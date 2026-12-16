@@ -830,12 +830,22 @@ function homeBlock() {
 }
 {
   const re = /<!--AUTO:HOME:START-->[\s\S]*?<!--AUTO:HOME:END-->/;
-  if (re.test(indexHtml)) {
-    const updated = indexHtml.replace(re, '<!--AUTO:HOME:START-->' + homeBlock() + '<!--AUTO:HOME:END-->');
+  /* أرقام الصفحة الرئيسية تتولد من البيانات نفسها (RULES §4: ممنوع رقم مكتوب بإيد) */
+  const arNum = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
+  const arGroup = n => arNum(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '٬'));
+  const totalEps = SERIES.reduce((a, s) => a + s.epCount, 0);
+  const nSh = arGroup(SHEIKHS.length), nSe = arGroup(SERIES.length), nEp = arGroup(totalEps);
+  const synced = indexHtml
+    .replace(/(يوتيوب: )[^<]*?(عالمًا وداعية و)[^<]*?(سلسلة، مجانية)/, '$1' + nSh + ' $2' + nSe + ' $3')
+    .replace(/(مكتبة مرتّبة لأبرز الدعاة والعلماء: )[^<]*?(حلقة،)/, '$1' + nSh + ' عالمًا وداعية و' + nSe + ' سلسلة و' + nEp + ' $2')
+    .replace(/تصفّح كل الشيوخ \([^)]*\)/, 'تصفّح كل الشيوخ (' + nSh + ')');
+  if (re.test(synced)) {
+    const updated = synced.replace(re, '<!--AUTO:HOME:START-->' + homeBlock() + '<!--AUTO:HOME:END-->');
     fs.writeFileSync(path.join(ROOT, 'index.html'), updated);
   } else {
     console.log('تحذير: علامات AUTO:HOME مش موجودة في index.html');
   }
+  console.log('أرقام الرئيسية: ' + nSh + ' شيخ، ' + nSe + ' سلسلة، ' + nEp + ' حلقة');
 }
 
 /* ---------------- sitemap + robots + تحويلات ---------------- */
