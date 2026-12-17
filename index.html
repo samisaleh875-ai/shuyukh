@@ -119,6 +119,10 @@ h3.sec::before{content:"";width:5px;height:22px;border-radius:3px;background:lin
 .playerbox .cover .big{width:72px;height:72px;border-radius:50%;background:rgba(224,70,63,.96);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 26px rgba(0,0,0,.45)}
 .playerbox .cover .big svg{width:26px;height:26px;fill:#fff;margin-inline-start:3px}
 .playerbox .cover p{color:#cfe3ee;font-size:.86rem;font-weight:700}
+.pctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.pbtn{font:inherit;font-size:15px;font-weight:800;min-height:46px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:#0f766e;cursor:pointer}
+.pbtn:active{background:#e6f4f1}
+.resume-line{background:#eefaf7;border:1.5px solid #bfe6de;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px;font-weight:800;color:#0f766e}
 /* ---------- misc ---------- */
 .note{margin:24px 0;background:var(--card2);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:14px;padding:14px 18px;font-size:.86rem;font-weight:600;color:var(--mut);line-height:1.95}
 .install{background:linear-gradient(150deg,var(--goldbg),var(--card));border:1.5px solid var(--gold);border-radius:var(--radius);padding:18px;margin:22px 0}
@@ -1095,6 +1099,7 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
     var playNow = document.getElementById("playNow");
     if(cover) cover.addEventListener("click", startPlayer);
     if(playNow) playNow.addEventListener("click", startPlayer);
+    try{ mountYT(); }catch(e){}
     wireTools();
     var sa = document.getElementById("shareApp");
     if(sa) sa.addEventListener("click", function(){ shareIt(t("app_t"), location.origin + location.pathname + "#/app"); });
@@ -1379,6 +1384,72 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
     h += '<div class="note">'+esc(t("note_rights"))+'</div>';
     return h;
   }
+  /* ---------- مشغل يوتيوب: سرعة، رجوع/تقديم، حلقة تالية، حفظ الموضع ---------- */
+  var POS_KEY="sh_pos_v1", LAST_KEY="sh_last_v1";
+  var YTL={loading:false,player:null,timer:null,pid:"",sid:"",vid:"",title:"",lastSave:0};
+  function arD(x){ return String(x).replace(/[0-9]/g,function(d){return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".charAt(+d);}); }
+  function fmtT(s){ s=Math.max(0,Math.floor(s||0)); var m=Math.floor(s/60), ss=s%60; return m+":"+(ss<10?"0":"")+ss; }
+  function posAll(){ try{ return JSON.parse(localStorage.getItem(POS_KEY)||"{}"); }catch(e){ return {}; } }
+  function posSave(vid,sec,meta){ if(!vid) return; try{ var o=posAll(); o[vid]={t:Math.floor(sec),at:Date.now()}; var ks=Object.keys(o); if(ks.length>300){ ks.sort(function(a,b){return (o[a].at||0)-(o[b].at||0);}); delete o[ks[0]]; } localStorage.setItem(POS_KEY,JSON.stringify(o)); if(meta) localStorage.setItem(LAST_KEY,JSON.stringify(meta)); }catch(e){} }
+  function posGet(vid){ var o=posAll(); return o[vid]?o[vid].t:0; }
+  function lastPlayed(){ try{ return JSON.parse(localStorage.getItem(LAST_KEY)||"null"); }catch(e){ return null; } }
+  function ytApi(cb){ if(window.YT&&window.YT.Player) return cb(); if(YTL.loading){ var t=setInterval(function(){ if(window.YT&&window.YT.Player){ clearInterval(t); cb(); } },300); return; } YTL.loading=true; var prev=window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady=function(){ if(prev){ try{prev();}catch(e){} } cb(); }; var s=document.createElement("script"); s.src="https://www.youtube.com/iframe_api"; s.async=true; document.head.appendChild(s); }
+  function mountYT(){
+    var f=document.getElementById("frame"); if(!f) return;
+    var vid=f.getAttribute("data-vid"); if(!vid) return;
+    YTL.pid=f.getAttribute("data-pid")||""; YTL.sid=f.getAttribute("data-sid")||""; YTL.vid=vid; YTL.title=f.getAttribute("data-title")||"";
+    var start=posGet(vid);
+    ytApi(function(){
+      var ff=document.getElementById("frame"); if(!ff) return;
+      try{
+        var old=ff.querySelector("iframe"); if(old) old.parentNode.removeChild(old);
+        var holder=document.createElement("div"); holder.id="ytp"; holder.style.cssText="position:absolute;inset:0"; ff.appendChild(holder);
+        YTL.player=new YT.Player("ytp",{videoId:vid,playerVars:{rel:0,hl:"ar",start:(start>10?Math.floor(start):0)},events:{
+          onReady:function(){ buildCtl(ff); startTimer(); },
+          onStateChange:function(ev){ if(ev.data===0){ nextEp(YTL.pid,YTL.vid); } }
+        }});
+      }catch(e){}
+    });
+  }
+  function buildCtl(f){
+    if(document.getElementById("pctl")) return;
+    var d=document.createElement("div"); d.id="pctl"; d.className="pctl";
+    d.innerHTML='<button class="pbtn" data-act="speed">\u0661\u00d7</button>'
+      +'<button class="pbtn" data-act="back">\u21ba \u0661\u0665\u0660\u0665</button>'
+      +'<button class="pbtn" data-act="fwd">\u0663\u0660\u0665 \u21bb</button>'
+      +'<button class="pbtn" data-act="next">\u0627\u0644\u062d\u0644\u0642\u0629 \u0627\u0644\u062a\u0627\u0644\u064a\u0629 \u23ed</button>';
+    d.innerHTML='<button class="pbtn" data-act="speed">'+arD("1")+'\u00d7</button>'
+      +'<button class="pbtn" data-act="back">\u21ba '+arD("15")+'\u062b</button>'
+      +'<button class="pbtn" data-act="fwd">'+arD("30")+'\u062b \u21bb</button>'
+      +'<button class="pbtn" data-act="next">\u0627\u0644\u062d\u0644\u0642\u0629 \u0627\u0644\u062a\u0627\u0644\u064a\u0629 \u23ed</button>';
+    f.parentNode.insertBefore(d, f.nextSibling);
+    var speeds=[1,1.25,1.5,2], si=0;
+    d.addEventListener("click", function(e){
+      var b=e.target; while(b&&b!==d&&!b.getAttribute) b=b.parentNode;
+      if(!b||b===d) return;
+      var act=b.getAttribute("data-act"); var p=YTL.player; if(!p||!p.getCurrentTime) return;
+      if(act==="speed"){ si=(si+1)%speeds.length; try{p.setPlaybackRate(speeds[si]);}catch(err){} b.textContent=arD(String(speeds[si]).replace(".", "\u066b"))+"\u00d7"; }
+      else if(act==="back"){ p.seekTo(Math.max(0,p.getCurrentTime()-15), true); }
+      else if(act==="fwd"){ p.seekTo(p.getCurrentTime()+30, true); }
+      else if(act==="next"){ nextEp(YTL.pid, YTL.vid); }
+    });
+  }
+  function startTimer(){
+    if(YTL.timer) clearInterval(YTL.timer);
+    YTL.timer=setInterval(function(){
+      var p=YTL.player; if(!p||!p.getCurrentTime) return;
+      var t=p.getCurrentTime(); if(!(t>0)) return;
+      var now=Date.now();
+      if(now-YTL.lastSave>5000){ YTL.lastSave=now; posSave(YTL.vid,t,{vid:YTL.vid,sid:YTL.sid,pid:YTL.pid,title:YTL.title,t:Math.floor(t),at:now}); }
+    },1000);
+  }
+  function nextEp(pid, vid){
+    var sr=null; SERIES.forEach(function(x){ if(x.pid===pid) sr=x; });
+    if(!sr) return;
+    var i=-1; sr.episodes.forEach(function(e,k){ if(e[0]===vid) i=k; });
+    if(i>=0 && i+1<sr.episodes.length){ var nx=sr.episodes[i+1]; location.hash="#/series/"+encodeURIComponent(sr.sid)+"/"+encodeURIComponent(pid)+"/"+encodeURIComponent(nx[0]); }
+  }
+
   function vSeries2(sid, pid, vid){
     var item = null;
     SERIES.forEach(function(x){ if(x.pid===pid && x.sid===sid) item=x; });
@@ -1391,7 +1462,9 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
     if(vid && IWAUD[vid]){
       h += '<div class="playerbox"><div class="frame" style="height:auto;padding:16px 12px"><audio controls preload="metadata" style="width:100%" src="'+esc(IWAUD[vid])+'"></audio><p style="margin:10px 0 0;font-size:14px;opacity:.75">'+esc("تسجيل صوتي — المصدر: إسلام ويب")+'</p></div></div>';
     } else if(vid){
-      h += '<div class="playerbox"><div class="frame"><iframe src="https://www.youtube.com/embed/'+esc(vid)+'?rel=0&hl=ar" title="'+esc(item.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" style="width:100%;height:100%;border:0"></iframe></div></div>';
+      var _sp = posGet(vid);
+      h += '<div class="playerbox"><div class="frame" id="frame" data-vid="'+esc(vid)+'" data-pid="'+esc(item.pid)+'" data-sid="'+esc(sid)+'" data-title="'+esc(item.title)+'"><iframe src="https://www.youtube.com/embed/'+esc(vid)+'?rel=0&hl=ar" title="'+esc(item.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" style="width:100%;height:100%;border:0"></iframe></div></div>';
+      if(_sp > 10) h += '<div class="resume-line">\u0643\u0645\u0651\u0644 \u0645\u0646 '+fmtT(_sp).replace(/[0-9]/g,function(d){return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".charAt(+d);})+' \u2014 \u0627\u0644\u0645\u0634\u063a\u0651\u0644 \u0628\u064a\u0628\u062f\u0623 \u0645\u0646 \u0647\u0646\u0627</div>';
     } else if(item.pid.indexOf('iw:')===0){
       h += '<p class="note" style="margin:10px 0 0">'+esc("اختر أي حلقة من القائمة تحت للتشغيل — كلها تسجيلات صوتية من إسلام ويب.")+'</p>';
     } else {

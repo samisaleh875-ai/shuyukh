@@ -249,7 +249,10 @@ for (const sh of SHEIKHS) {
         ADDITIONS.order++;
         ADDITIONS.series[pid] = { added: TODAY, order: ADDITIONS.order };
       }
-      const dispTitle = (_tc[String(title).trim()] > 1) ? (title + ' — ' + num(episodes.length) + ' حلقة') : title;
+      let dispTitle = (_tc[String(title).trim()] > 1) ? (title + ' — ' + num(episodes.length) + ' حلقة') : title;
+      if (!sh._disp) sh._disp = {};
+      if (sh._disp[dispTitle]) { dispTitle = dispTitle + ' — ' + pid.slice(-4); }
+      sh._disp[dispTitle] = 1;
       const item = {
         sid: sh.id, sname: sh.name, g: g, title: dispTitle, pid: pid,
         slug: slug, slugEnc: encodeURIComponent(slug), oldSlug: oldSlugOfPid(pid),
