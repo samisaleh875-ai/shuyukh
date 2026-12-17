@@ -189,14 +189,6 @@
   "masaed_tayyar": [
    "tafsir"
   ],
-  "laheedan": [
-   "fiqh",
-   "fatwa"
-  ],
-  "abbad": [
-   "aqeedah",
-   "hadith"
-  ],
   "bazmool": [
    "aqeedah",
    "hadith"
@@ -391,12 +383,6 @@
    "fiqh",
    "fatwa"
   ],
-  "duwish": [
-   "tazkiya"
-  ],
-  "hamidi": [
-   "tazkiya"
-  ],
   "alkhamees": [
    "fiqh",
    "hadith",
@@ -444,24 +430,6 @@
   "ramadan": [
    "tazkiya"
   ],
-  "rajhi": [
-   "fiqh",
-   "aqeedah"
-  ],
-  "albani": [
-   "hadith"
-  ],
-  "hamza": [
-   "sira",
-   "tazkiya"
-  ],
-  "abdulbasit": [
-   "qiraat"
-  ],
-  "murad": [
-   "fiqh",
-   "aqeedah"
-  ],
   "hosari": [
    "qiraat"
   ],
@@ -475,34 +443,11 @@
    "tafsir",
    "lugha"
   ],
-  "tarefe": [
-   "hadith",
-   "fiqh"
-  ],
-  "bakkar": [
-   "usra",
-   "tazkiya"
-  ],
   "jasem": [
    "usra"
   ],
-  "shehri": [
-   "lugha",
-   "tafsir"
-  ],
-  "ouni": [
-   "lugha"
-  ],
   "hulaibi": [
    "usra"
-  ],
-  "mishari": [
-   "shabab",
-   "sira"
-  ],
-  "ojairi": [
-   "shabab",
-   "aqeedah"
   ],
   "tabari": [
    "tafsir"
@@ -807,14 +752,14 @@
   "ibntaymiyya": [
    "fiqh"
   ],
+  "ibnarabi_muhyi": [
+   "aalam"
+  ],
   "abduh": [
    "tafsir"
   ],
   "rashid_rida": [
    "tafsir"
-  ],
-  "ibnarabi_muhyi": [
-   "aalam"
   ],
   "bouti": [
    "fiqh",

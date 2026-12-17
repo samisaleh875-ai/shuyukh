@@ -37,7 +37,10 @@ const MANIFEST = JSON.parse(indexHtml.match(/var MANIFEST = (\{.*?\});/s)[1]);
 const esc = s => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-const num = n => String(n);
+const ARD = '٠١٢٣٤٥٦٧٨٩';
+/* كل رقم ظاهر للمستخدم عربي-هندي (قاعدة سامي) — والفاصل ٬ */
+const ar = s => String(s == null ? '' : s).replace(/[0-9]/g, d => ARD[+d]);
+const num = n => ar(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '٬'));
 function plural(n, one, two, few, many) {
   if (n === 1) return one;
   if (n === 2) return two;
@@ -313,10 +316,10 @@ function footerHtml() {
   return '<footer>\n'
     + '  <a class="appdl" href="https://shuyukh-forms.samisaleh875.workers.dev/api/dl"><svg viewBox="0 0 24 24"><path d="M12 3v10.5l3.5-3.5 1.4 1.4L12 16.3l-4.9-4.9 1.4-1.4L12 13.5V3zM5 19h14v2H5z"/></svg> تحميل التطبيق</a>\n'
     + '  <div class="counters"><span>👁 <b id="c-visits-v2">—</b> <span>زائر</span></span><span>⬇ <b id="c-installs">—</b> <span>تحميل</span></span></div>\n'
-    + '  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">كل روابطي</a><a href="https://jannat-alquran.github.io/privacy.html">سياسة الخصوصية</a><a href="https://jannat-alquran.github.io/terms.html">الشروط والأحكام</a><a href="https://jannat-alquran.github.io/contact.html">اتصل بنا</a><a href="mailto:samisaleh875@gmail.com">samisaleh875@gmail.com</a></div>\n'
+    + '  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">كل روابطي</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/contact/">اتصل بنا</a><a href="mailto:samisaleh875@gmail.com">samisaleh875@gmail.com</a></div>\n'
     + '  <div class="footnote">موسوعة الشيوخ — صدقة جارية • جميع المواد تُعرض من قنوات أصحابها الرسمية</div>\n'
     + '  <div class="footnote" id="foot-rights">المحتوى من القنوات الرسمية على يوتيوب والحقوق لأصحابها، والموقع مجاني وبلا إعلانات.</div>\n'
-    + '  <div class="footcopy">© 2026 سامي صالح — جميع الحقوق محفوظة</div>\n'
+    + '  <div class="footcopy">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</div>\n'
     + '</footer>\n';
 }
 
@@ -384,7 +387,7 @@ function sheikhCard(sh) {
     + '<div class="info"><h4>' + esc(sh.name) + '</h4>'
     + (sh.tag ? '<div class="tag">' + esc(sh.tag) + '</div>' : '')
     + secChipsHtml(sh.id, true)
-    + '<div class="cnt">' + (sh.kind === 'alim' ? esc(sh.era || '') : (sl(sh._series.length) + ' • ' + pl(sh._eps))) + '</div>'
+    + '<div class="cnt">' + (sh.kind === 'alim' ? esc(ar(sh.era || '')) : (sl(sh._series.length) + ' • ' + pl(sh._eps))) + '</div>'
     + (sh.bio ? '<div class="bio">' + esc(sh.bio) + '</div>' : '')
     + '</div></a>';
 }
@@ -433,9 +436,10 @@ function sheikhPage(sh) {
   if (Array.isArray(sh.facts) && sh.facts.length) {
     body += '  <div class="facts"><h4>' + (sh.kind === 'alim' ? 'بطاقة العالم' : 'بطاقة الشيخ') + '</h4><ul>';
     for (const f of sh.facts) {
-      body += '<li><span>' + esc(f[0]) + '</span> ' + (f[2]
-        ? '<a class="bsrc" href="' + esc(f[2]) + '" target="_blank" rel="noopener">' + esc(/wikipedia\.org/.test(f[2]) ? 'ويكيبيديا — مصدر عام' : f[1]) + '</a>'
-        : '<b>' + esc(f[1]) + '</b>') + '</li>';
+      if (f[0] === 'الحالة') continue; /* ملاحظة تدقيق داخلية، مش للزوار */
+      body += '<li><span>' + esc(ar(f[0])) + '</span> ' + (f[2]
+        ? '<a class="bsrc" href="' + esc(f[2]) + '" target="_blank" rel="noopener">' + esc(/wikipedia\.org/.test(f[2]) ? 'ويكيبيديا — مصدر عام' : ar(f[1])) + '</a>'
+        : '<b>' + esc(ar(f[1])) + '</b>') + '</li>';
     }
     body += '</ul></div>\n';
   }
@@ -848,6 +852,84 @@ function homeBlock() {
   console.log('أرقام الرئيسية: ' + nSh + ' شيخ، ' + nSe + ' سلسلة، ' + nEp + ' حلقة');
 }
 
+/* ---------------- الصفحات القانونية: خاصة بموسوعة الشيوخ وحدها ---------------- */
+const CONTACT_MAIL = 'samisaleh875@gmail.com';
+function legalShell(slug, title, desc, body) {
+  const url = SITE + '/' + slug + '/';
+  return shell({
+    title: title + ' — موسوعة الشيوخ', desc: desc, canonical: url, active: '',
+    body: '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/sheikh/">→ كل الشيوخ</a></div>\n'
+      + '<h3 class="sec">' + title + '</h3>\n' + body
+      + '<div class="note">موسوعة الشيوخ موقع مستقل تابع لسامي صالح، ومحتواه من القنوات الرسمية لأصحابه على يوتيوب.</div>\n'
+      + '<div class="links"><a class="btn" href="/privacy/">سياسة الخصوصية</a><a class="btn" href="/terms/">الشروط والأحكام</a><a class="btn" href="/rights/">حقوق المحتوى والمصادر</a><a class="btn" href="/contact/">اتصل بنا</a></div>\n',
+    ld: [breadcrumbs([['الرئيسية', '/'], [title, '/' + slug + '/']])]
+  });
+}
+function privacyPage() {
+  const body = '<p>موسوعة الشيوخ موقع مجاني بلا إعلانات، ومفيش فيه تسجيل حساب ولا شراء ولا اشتراك.</p>\n'
+    + '<h4>اللي بنحتفظ بيه على جهازك</h4>\n'
+    + '<p>المفضلة، والوضع الليلي، واللغة، وآخر موضع وقفت عنده — كلها بتتخزن في متصفحك (localStorage) ومش بتتبعت لأي سيرفر.</p>\n'
+    + '<h4>العدّادات</h4>\n'
+    + '<p>عدّاد زيارات وعدّاد تحميلات للتطبيق، على سيرفر خاص بينا. بيعدّوا الرقم الكلي بس، من غير أسماء ولا إيميلات ولا تتبّع لتنقّل الزائر.</p>\n'
+    + '<h4>نماذج الاقتراح والبلاغ</h4>\n'
+    + '<p>لو بعت اقتراح شيخ أو بلاغ لينك مكسور، بنحتفظ بالنص ووسيلة التواصل اللي تكتبها (اختيارية) عشان نراجعها ونرد لو احتجنا.</p>\n'
+    + '<h4>يوتيوب</h4>\n'
+    + '<p>كل الخطب والدروس والتلاوات بتتعرض من يوتيوب نفسه (تضمين رسمي أو رابط)، ويوتيوب ممكن يحط كوكيز على جهازك حسب سياسة جوجل. إحنا مش بنحط كوكيز تتبّع ولا بنبيع بيانات لأي حد.</p>\n'
+    + '<h4>حقوق المحتوى</h4>\n'
+    + '<p>الموقع مش بيستضيف ولا بيعيد رفع أي صوت أو فيديو، والحقوق لأصحاب القنوات. لو أنت صاحب محتوى وعايز حاجة تتشال، راسلنا على <a href="mailto:' + CONTACT_MAIL + '">' + CONTACT_MAIL + '</a>.</p>\n'
+    + '<h4>تغييرات</h4>\n'
+    + '<p>لو السياسة اتغيرت، التغيير هيظهر في الصفحة دي.</p>';
+  return legalShell('privacy', 'سياسة الخصوصية', 'سياسة خصوصية موسوعة الشيوخ: بلا إعلانات ولا تسجيل، والعدّادان رقمان كليان بلا بيانات شخصية.', body);
+}
+function termsPage() {
+  const body = '<p>باستخدامك موسوعة الشيوخ، أنت موافق على الشروط دي.</p>\n'
+    + '<h4>المحتوى</h4>\n'
+    + '<p>كل الخطب والدروس والتلاوات بتتعرض من القنوات الرسمية لأصحابها على يوتيوب، والموقع مش بيستضيف ولا بيعيد رفع أي مادة.</p>\n'
+    + '<p>الحقوق الفكرية لأصحاب القنوات والمؤلفين، وإحنا بنعرض روابط وتضمين رسمي بس.</p>\n'
+    + '<p>التراجم والبطاقات مكتوبة للتعريف بالشيخ، ومصدرها مكتوب في البطاقة نفسها.</p>\n'
+    + '<h4>الاستخدام</h4>\n'
+    + '<p>الموقع مجاني وبلا إعلانات، وممنوع استخدامه في أي غرض مخالف للقانون.</p>\n'
+    + '<p>مفيش ضمان إن كل لينك شغال دايمًا؛ القنوات ممكن تحذف فيديو أو تغيّر قائمة تشغيل، وساعتها اللينك بيبوظ من عند صاحبه مش من عندنا.</p>\n'
+    + '<p>لو لقيت لينك مكسور، بلّغ عنه من <a href="/report/">صفحة البلاغ</a>.</p>\n'
+    + '<h4>طلبات الإزالة</h4>\n'
+    + '<p>لو أنت صاحب حق وعايز مادة تتشال، راسلنا على <a href="mailto:' + CONTACT_MAIL + '">' + CONTACT_MAIL + '</a> وهنراجع الطلب ونشيل اللينك لو لازم.</p>\n'
+    + '<h4>تغييرات</h4>\n'
+    + '<p>ممكن نحدّث الشروط، والنسخة السارية هي اللي في الصفحة دي.</p>';
+  return legalShell('terms', 'الشروط والأحكام', 'شروط استخدام موسوعة الشيوخ: محتوى من القنوات الرسمية، وعرض بروابط وتضمين رسمي بلا إعادة رفع.', body);
+}
+function contactPage() {
+  const body = '<p>عندك سؤال أو ملاحظة أو طلب إزالة؟ اختار الطريقة الأنسب:</p>\n'
+    + '<h4>إيميل</h4>\n'
+    + '<p><a href="mailto:' + CONTACT_MAIL + '">' + CONTACT_MAIL + '</a></p>\n'
+    + '<h4>اقتراح شيخ</h4>\n'
+    + '<p>من <a href="/suggest/">صفحة «اقترح شيخ»</a> — اكتب الاسم ورابط القناة الرسمية لو تعرفها.</p>\n'
+    + '<h4>بلاغ لينك مكسور</h4>\n'
+    + '<p>من <a href="/report/">صفحة البلاغ</a> — اكتب لينك الصفحة اللي فيها المشكلة.</p>\n'
+    + '<h4>قبل ما تبعت</h4>\n'
+    + '<p>لو اقتراح شيخ، الأفضل رابط <b>القناة الرسمية</b> على يوتيوب أو موقعه الرسمي، لأن الموسوعة بتعرض من المصادر الرسمية بس.</p>\n'
+    + '<p>ولو بلاغ لينك مكسور، اكتب اسم الشيخ أو السلسلة مع اللينك عشان نلاقيه بسرعة.</p>\n'
+    + '<p>بنراجع الرسايل بانتظام، والرد بيرجع على نفس وسيلة التواصل اللي تكتبها لو احتجنا.</p>';
+  return legalShell('contact', 'اتصل بنا', 'تواصل مع موسوعة الشيوخ: اقتراح شيخ، بلاغ عن لينك مكسور، أو طلب إزالة مادة.', body);
+}
+function rightsPage() {
+  const body = '<h4>من نعرض</h4>\n'
+    + '<p>المواد بتتعرض من <b>القنوات الرسمية لأصحابها</b> على يوتيوب فقط: قناة موثقة باسم الشيخ، أو قناة مربوطة من موقعه الرسمي. قنوات الأرشيف والتجميع والرفع من غير إذن مش بنستخدمها.</p>\n'
+    + '<h4>كيف نعرض</h4>\n'
+    + '<p>بتضمين يوتيوب الرسمي أو برابط مباشر للقناة أو قائمة التشغيل. <b>الموقع مش بيستضيف ولا بيعيد رفع أي صوت أو فيديو</b>، والحقوق كلها لأصحابها.</p>\n'
+    + '<h4>المصادر</h4>\n'
+    + '<p>المواد العلمية: قنوات أصحابها الرسمية. التراجم والبطاقات: بتتكتب للتعريف بالشيخ، ولو مصدرها ويكيبيديا بيتكتب عليها صريح <b>«ويكيبيديا — مصدر عام»</b>، ولو فيه مصدر رسمي أو متخصص لنفس المعلومة بنستخدمه بدل ويكيبيديا.</p>\n'
+    + '<p>الكتب المرجعية: روابط لصفحات الناشر أو المكتبة بس، ومفيش أي ملف كتاب مرفوع على الموقع.</p>\n'
+    + '<h4>طلب إزالة</h4>\n'
+    + '<p>لو أنت صاحب حق وعايز مادة أو ترجمة تتشال أو تتصحح، راسلنا على <a href="mailto:' + CONTACT_MAIL + '">' + CONTACT_MAIL + '</a> أو من <a href="/report/">صفحة البلاغ</a>، وهنراجع الطلب ونشيل اللينك لو لازم.</p>\n'
+    + '<h4>الحقوق</h4>\n'
+    + '<p>الموقع مجاني وبلا إعلانات، واتبنى صدقة جارية. حقوق النشر محفوظة: © ٢٠٢٦ سامي صالح.</p>';
+  return legalShell('rights', 'حقوق المحتوى والمصادر', 'حقوق محتوى موسوعة الشيوخ ومصادره: قنوات رسمية فقط، بلا استضافة أو إعادة رفع، ومصادر التراجم مكتوبة.', body);
+}
+writePage('privacy', privacyPage());
+writePage('terms', termsPage());
+writePage('contact', contactPage());
+writePage('rights', rightsPage());
+
 /* ---------------- sitemap + robots + تحويلات ---------------- */
 const urls = [];
 urls.push({ loc: SITE + '/', pri: '1.0', cf: 'weekly' });
@@ -860,6 +942,10 @@ urls.push({ loc: SITE + '/books/', pri: '0.5', cf: 'monthly' });
 urls.push({ loc: SITE + '/latest/', pri: '0.5', cf: 'daily' });
 urls.push({ loc: SITE + '/suggest/', pri: '0.3', cf: 'yearly' });
 urls.push({ loc: SITE + '/report/', pri: '0.3', cf: 'yearly' });
+urls.push({ loc: SITE + '/privacy/', pri: '0.2', cf: 'yearly' });
+urls.push({ loc: SITE + '/terms/', pri: '0.2', cf: 'yearly' });
+urls.push({ loc: SITE + '/rights/', pri: '0.2', cf: 'yearly' });
+urls.push({ loc: SITE + '/contact/', pri: '0.2', cf: 'yearly' });
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + urls.map(u => '  <url><loc>' + u.loc.replace(/&/g, '&amp;') + '</loc><lastmod>' + TODAY + '</lastmod><changefreq>' + u.cf + '</changefreq><priority>' + u.pri + '</priority></url>').join('\n')
   + '\n</urlset>\n';
