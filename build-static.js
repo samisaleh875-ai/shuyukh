@@ -231,6 +231,8 @@ for (const sh of SHEIKHS) {
   sh._series = [];
   sh._eps = 0;
   const eps = episodesFor(sh.id);
+  const _tc = {};
+  for (const g0 of Object.keys(sh.groups || {})) for (const it0 of sh.groups[g0]) { const k0 = String(it0[0]).trim(); _tc[k0] = (_tc[k0] || 0) + 1; }
   for (const g of Object.keys(sh.groups || {})) {
     for (const it of sh.groups[g]) {
       const title = it[0], pid = it[1];
@@ -247,8 +249,9 @@ for (const sh of SHEIKHS) {
         ADDITIONS.order++;
         ADDITIONS.series[pid] = { added: TODAY, order: ADDITIONS.order };
       }
+      const dispTitle = (_tc[String(title).trim()] > 1) ? (title + ' — ' + num(episodes.length) + ' حلقة') : title;
       const item = {
-        sid: sh.id, sname: sh.name, g: g, title: title, pid: pid,
+        sid: sh.id, sname: sh.name, g: g, title: dispTitle, pid: pid,
         slug: slug, slugEnc: encodeURIComponent(slug), oldSlug: oldSlugOfPid(pid),
         epCount: episodes.length, episodes: episodes,
         added: ADDITIONS.series[pid].added, order: ADDITIONS.series[pid].order
@@ -587,7 +590,8 @@ function filterBar() {
     + 'if(c&&norm(el.getAttribute("data-country"))!==c)ok=false;'
     + 'if(term&&norm(el.getAttribute("data-name")).indexOf(term)<0)ok=false;'
     + 'el.classList.toggle("hide",!ok);if(ok)shown++;});'
-    + 'if(cnt)cnt.textContent="ظاهر: "+shown+" من "+cards.length;}'
+    + 'function arn(x){return String(x).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(+d);});}'
+    + 'if(cnt)cnt.textContent="ظاهر: "+arn(shown)+" من "+arn(cards.length);}'
     + 'bar.querySelectorAll(".fbtn").forEach(function(b){b.addEventListener("click",function(){var f=b.getAttribute("data-f");'
     + 'st[f]=b.getAttribute("data-v")||"";bar.querySelectorAll(".fbtn[data-f=\'"+f+"\']").forEach(function(x){x.classList.remove("on");});'
     + 'b.classList.add("on");apply();});});'
