@@ -382,8 +382,14 @@ function seriesRow(s) {
     + '<div class="t"><b>' + esc(s.title) + '</b><small>' + (s.epCount ? pl(s.epCount) : 'قائمة التشغيل على القناة') + '</small></div>'
     + '</a>';
 }
+function countryOf(sh) {
+  const f = (sh.facts || []).find(x => x[0] === 'البلد');
+  return f ? String(f[1] || '').trim() : '';
+}
 function sheikhCard(sh) {
-  return '<a class="sheikh" href="/sheikh/' + sh.id + '/">' + avatarHtml(sh)
+  return '<a class="sheikh" href="/sheikh/' + sh.id + '/" data-sec="' + esc(secsOf(sh.id).join(' '))
+    + '" data-country="' + esc(countryOf(sh)) + '" data-kind="' + (sh.kind === 'alim' ? 'alim' : 'dai')
+    + '" data-name="' + esc(sh.name + ' ' + (sh.tag || '') + ' ' + countryOf(sh)) + '">' + avatarHtml(sh)
     + '<div class="info"><h4>' + esc(sh.name) + '</h4>'
     + (sh.tag ? '<div class="tag">' + esc(sh.tag) + '</div>' : '')
     + secChipsHtml(sh.id, true)
@@ -444,11 +450,12 @@ function sheikhPage(sh) {
     body += '</ul></div>\n';
   }
   body += '  <div class="links">'
-    + (sh.ch ? '<a class="btn primary" href="' + esc(sh.ch) + '" target="_blank" rel="noopener">' + YT_SVG + ' القناة الرسمية</a>' : '')
+    + (sh.ch ? '<a class="btn primary" href="' + esc(sh.ch) + '" target="_blank" rel="noopener">' + YT_SVG + ' ' + (sh.src === 'archive' ? 'أرشيف المحاضرات على يوتيوب' : 'القناة الرسمية') + '</a>' : '')
     + '<a class="btn" href="/#/sheikh/' + encodeURIComponent(sh.id) + '">صفحة الشيخ التفاعلية</a>'
     + '<a class="btn" href="/sheikh/">كل الشيوخ</a>'
     + '</div>\n';
   body += '</section>\n';
+  if (sh.src === 'archive') body += '<div class="note">المصدر: ' + esc(sh.srcName || 'أرشيف') + ' — أرشيف محاضراته، مش قناته الرسمية.</div>\n';
 
   if (sh.kind !== 'alim') body += '<h3 class="sec">السلاسل والدروس (' + num(sh._series.length) + ')</h3>\n';
   for (const g of Object.keys(sh.groups || {})) {
@@ -539,6 +546,54 @@ function seriesPage(s, sh) {
 }
 
 /* ---------------- فهرس الشيوخ ---------------- */
+function countryList() {
+  const m = new Map();
+  SHEIKHS.forEach(sh => { const c = countryOf(sh); if (c && c !== 'غير موثقة' && c !== 'غير موثق') m.set(c, (m.get(c) || 0) + 1); });
+  return [...m.entries()].sort((a, b) => b[1] - a[1]);
+}
+function filterBar() {
+  const countries = countryList();
+  let h = '<div class="shfilter" id="shfilter">';
+  h += '<input id="shq" type="search" placeholder="ابحث باسم الشيخ أو التخصص أو البلد…" aria-label="بحث في الشيوخ">';
+  h += '<div class="frow"><span class="flabel">القسم</span><button class="fbtn on" data-f="sec" data-v="">الكل</button>';
+  SECS.forEach(sec => { const n = SHEIKHS.filter(sh => secsOf(sh.id).indexOf(sec.id) > -1).length; if (!n) return;
+    h += '<button class="fbtn" data-f="sec" data-v="' + sec.id + '">' + esc(sec.name) + ' <span class="fn">(' + num(n) + ')</span></button>'; });
+  h += '</div><div class="frow"><span class="flabel">النوع</span><button class="fbtn on" data-f="kind" data-v="">الكل</button>'
+    + '<button class="fbtn" data-f="kind" data-v="dai">داعية بسلاسل</button>'
+    + '<button class="fbtn" data-f="kind" data-v="alim">بطاقة عالم</button></div>';
+  if (countries.length) {
+    h += '<div class="frow"><span class="flabel">البلد</span><select id="shcountry" aria-label="فلترة بالبلد"><option value="">كل البلدان</option>';
+    countries.forEach(c => { h += '<option value="' + esc(c[0]) + '">' + esc(c[0]) + ' (' + num(c[1]) + ')</option>'; });
+    h += '</select></div>';
+  }
+  h += '<div class="fcount" id="shcount"></div></div>';
+  h += '<style>.shfilter{background:#fff;border:1px solid #d6e6ee;border-radius:14px;padding:12px;margin:0 0 16px}'
+    + '.shfilter input{width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #d6e6ee;border-radius:10px;font:inherit;font-size:16px;margin-bottom:10px}'
+    + '.frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}'
+    + '.flabel{font-weight:800;color:#48606f;font-size:14px;margin-inline-end:4px}'
+    + '.fbtn{font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid #d6e6ee;background:#fff;color:#0f766e;cursor:pointer}'
+    + '.fbtn.on{background:#0f766e;color:#fff;border-color:#0f766e}'
+    + '.fbtn .fn{font-weight:600;opacity:.8}'
+    + '#shcountry{font:inherit;font-size:15px;padding:8px 10px;border:1.5px solid #d6e6ee;border-radius:10px;background:#fff;color:#17303a}'
+    + '.fcount{font-size:14px;color:#48606f;font-weight:700}'
+    + '.sheikh.hide{display:none}</style>';
+  h += '<script>document.addEventListener("DOMContentLoaded",function(){var bar=document.getElementById("shfilter");if(!bar)return;var grid=document.getElementById("shgrid");if(!grid)return;'
+    + 'var cards=[].slice.call(grid.querySelectorAll(".sheikh"));var q=document.getElementById("shq"),sel=document.getElementById("shcountry"),cnt=document.getElementById("shcount");'
+    + 'var st={sec:"",kind:""};function norm(s){return (s||"").replace(/[\u064B-\u0652]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase();}'
+    + 'function apply(){var term=norm(q&&q.value),c=sel?norm(sel.value):"";var shown=0;'
+    + 'cards.forEach(function(el){var ok=true;'
+    + 'if(st.sec&&(" "+el.getAttribute("data-sec")+" ").indexOf(" "+st.sec+" ")<0)ok=false;'
+    + 'if(st.kind&&el.getAttribute("data-kind")!==st.kind)ok=false;'
+    + 'if(c&&norm(el.getAttribute("data-country"))!==c)ok=false;'
+    + 'if(term&&norm(el.getAttribute("data-name")).indexOf(term)<0)ok=false;'
+    + 'el.classList.toggle("hide",!ok);if(ok)shown++;});'
+    + 'if(cnt)cnt.textContent="ظاهر: "+shown+" من "+cards.length;}'
+    + 'bar.querySelectorAll(".fbtn").forEach(function(b){b.addEventListener("click",function(){var f=b.getAttribute("data-f");'
+    + 'st[f]=b.getAttribute("data-v")||"";bar.querySelectorAll(".fbtn[data-f=\'"+f+"\']").forEach(function(x){x.classList.remove("on");});'
+    + 'b.classList.add("on");apply();});});'
+    + 'if(q)q.addEventListener("input",apply);if(sel)sel.addEventListener("change",apply);apply();});</script>';
+  return h;
+}
 function sheikhIndexPage() {
   const url = SITE + '/sheikh/';
   const title = 'موسوعة الشيوخ — كل الشيوخ (' + num(SHEIKHS.length) + ')';
@@ -546,7 +601,8 @@ function sheikhIndexPage() {
     + ' سلسلة و' + num(SHEIKHS.reduce((a, s) => a + s._eps, 0)) + ' حلقة، تُعرض من قنواتهم الرسمية على يوتيوب، مجانية وبلا إعلانات.';
   let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/sections/">→ الأقسام</a></div>\n';
   body += '<h3 class="sec">كل الشيوخ (' + num(SHEIKHS.length) + ')</h3>\n';
-  body += '<div class="grid">\n';
+  body += filterBar();
+  body += '<div class="grid" id="shgrid">\n';
   for (const sh of SHEIKHS) body += sheikhCard(sh) + '\n';
   body += '</div>\n';
   body += '<div class="note">' + esc(RIGHTS) + '</div>\n';
