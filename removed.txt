@@ -16,3 +16,4 @@
 /sheikh/ojairi/ /sheikh/ 301
 /sheikh/duwish/ /sheikh/ 301
 /sheikh/hamidi/ /sheikh/ 301
+/series/%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A7%D8%AA-%D9%88%D8%AE%D8%B7%D8%A8-%D8%B5%D9%88%D8%AA%D9%8A%D8%A9/ /sheikh/ 301
