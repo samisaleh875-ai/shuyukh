@@ -272,3 +272,13 @@ a.ep:hover{background:var(--card2)}
 a.sheikh{text-decoration:none}
 .secsum{font-size:.95rem;font-weight:700;color:#2c4655;margin:0 0 6px}
 .sharelinks{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:26px 0 4px}
+
+/* موبايل: خط أكبر وأزرار أسهل للمس */
+@media (max-width:560px){
+  html,body{overflow-x:hidden}
+  body{font-size:18px}
+  .wrap{padding-inline:12px}
+  a.btn,button.btn,.btn{min-height:46px;font-size:17px}
+  .sheikh .bio,.sheikh .tag{font-size:15px}
+  .row{min-height:56px}
+}

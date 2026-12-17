@@ -653,6 +653,39 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
     return h;
   }
 
+  var EP_CACHE={}, EP_PARTS=0, EP_RUN=0;
+  function epNorm(s){return String(s||"").replace(/[\u064B-\u0652]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase();}
+  function epRender(term, results, state){
+    var box=document.getElementById("epres"); if(!box) return;
+    var h="";
+    if(results.length){
+      h+='<h3 class="sec">'+esc(t("eps"))+' ('+results.length+')</h3><div class="rows">';
+      results.slice(0,80).forEach(function(r){
+        var nm=(byId[r[1]]||{}).name||"";
+        h+='<a class="row" href="#/series/'+encodeURIComponent(r[1])+'/'+encodeURIComponent(r[2])+'/'+encodeURIComponent(r[0])+'"><div class="ri"><div class="rt">'+esc(r[3])+'</div><div class="rmeta"><span class="chip small">'+esc(nm)+'</span></div></div></a>';
+      });
+      h+='</div>';
+    }
+    if(state) h+='<div class="note">'+esc(state)+'</div>';
+    box.innerHTML=h;
+  }
+  function epSearch(term){
+    var my=++EP_RUN, nterm=epNorm(term), all=[];
+    function step(i){
+      if(my!==EP_RUN) return;
+      if(i>EP_PARTS){ epRender(term, all, all.length?"":t("nores_t")); return; }
+      fetch("search/s"+i+".json").then(function(r){return r.json();}).then(function(d){
+        if(my!==EP_RUN) return;
+        var found=[];
+        (d.e||[]).forEach(function(e){ if(epNorm(e[3]).indexOf(nterm)>=0) found.push(e); });
+        all=all.concat(found);
+        epRender(term, all, found.length? "" : ("بندوّر في الحلقات… ("+i+"/"+EP_PARTS+")"));
+        setTimeout(function(){step(i+1);},25);
+      }).catch(function(){ setTimeout(function(){step(i+1);},25); });
+    }
+    if(EP_PARTS){ step(1); return; }
+    fetch("search/index.json").then(function(r){return r.json();}).then(function(d){ EP_PARTS=d.parts||10; step(1); }).catch(function(){});
+  }
   function vSearch(q){
     var term = q.trim().toLowerCase();
     var h = '<h3 class="sec">'+esc(t("results"))+' «'+esc(q.trim())+'»</h3>';
@@ -664,9 +697,6 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
       return hay.toLowerCase().indexOf(term)>=0;
     });
     var srs = SERIES.filter(function(x){ return (x.title+" "+x.g+" "+x.sname).toLowerCase().indexOf(term)>=0; });
-    if(!shs.length && !srs.length){
-      return h + '<div class="empty"><b>'+esc(t("nores_t"))+'</b>'+esc(t("nores_p"))+'</div>';
-    }
     if(shs.length){
       h += '<h3 class="sec">'+esc(t("sheikhs_h"))+'</h3><div class="grid">';
       shs.forEach(function(sh){
@@ -680,6 +710,11 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
       srs.slice(0,80).forEach(function(x){ h += rowHtml(x); });
       h += '</div>';
     }
+    if(!shs.length && !srs.length){
+      h += '<div class="note">'+esc(t("nores_p"))+'</div>';
+    }
+    h += '<div id="epres"></div>';
+    setTimeout(function(){ try{ epSearch(q.trim()); }catch(e){} }, 0);
     return h;
   }
 

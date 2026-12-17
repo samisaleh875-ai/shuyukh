@@ -263,7 +263,33 @@ for (const sh of SHEIKHS) {
   }
 }
 ADDITIONS.updated = TODAY;
-fs.writeFileSync(ADD_PATH, JSON.stringify(ADDITIONS));
+/* ---------------- فهرس بحث الحلقات: أجزاء صغيرة تُحمَّل عند الحاجة ---------------- */
+{
+  const NCH = 8;
+  const epsOf = new Map();
+  for (const sr of SERIES) epsOf.set(sr.sid, (epsOf.get(sr.sid) || 0) + sr.episodes.length);
+  const total = SERIES.reduce((a, sr) => a + sr.episodes.length, 0);
+  const target = Math.ceil(total / NCH);
+  const chunks = [];
+  let cur = { s: [], e: [] }, acc = 0;
+  for (const sh of SHEIKHS) {
+    const n = epsOf.get(sh.id) || 0;
+    if (acc > 0 && acc + n > target) { chunks.push(cur); cur = { s: [], e: [] }; acc = 0; }
+    cur.s.push(sh.id); acc += n;
+  }
+  chunks.push(cur);
+  const idxOf = new Map();
+  chunks.forEach((c, i) => c.s.forEach(id => idxOf.set(id, i)));
+  for (const sr of SERIES) {
+    const c = chunks[idxOf.get(sr.sid)];
+    if (!c) continue;
+    for (const e of sr.episodes) c.e.push([e[0], sr.sid, sr.pid, e[1]]);
+  }
+  fs.mkdirSync(path.join(ROOT, 'search'), { recursive: true });
+  chunks.forEach((c, i) => fs.writeFileSync(path.join(ROOT, 'search', 's' + (i + 1) + '.json'), JSON.stringify(c)));
+  console.log('فهرس بحث الحلقات: ' + chunks.length + ' أجزاء، ' + chunks.reduce((a, c) => a + c.e.length, 0) + ' حلقة، أكبر جزء ' + Math.max(...chunks.map(c => c.e.length)) + ' حلقة');
+  fs.writeFileSync(path.join(ROOT, 'search', 'index.json'), JSON.stringify({ parts: chunks.length, total: total }));
+}
 
 /* ---------------- ستايل الموقع نفسه ---------------- */
 const styles = [...indexHtml.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
@@ -558,7 +584,11 @@ function filterBar() {
   const countries = countryList();
   let h = '<div class="shfilter" id="shfilter">';
   h += '<input id="shq" type="search" placeholder="ابحث باسم الشيخ أو التخصص أو البلد…" aria-label="بحث في الشيوخ">';
-  h += '<div class="frow"><span class="flabel">القسم</span><button class="fbtn on" data-f="sec" data-v="">الكل</button>';
+  h += '<select id="shsec" class="mobsel" aria-label="القسم"><option value="">كل الأقسام</option>';
+  SECS.forEach(sec => { const n2 = SHEIKHS.filter(sh => secsOf(sh.id).indexOf(sec.id) > -1).length; if (!n2) return;
+    h += '<option value="' + sec.id + '">' + esc(sec.name) + ' (' + num(n2) + ')</option>'; });
+  h += '</select>';
+  h += '<div class="frow secs"><span class="flabel">القسم</span><button class="fbtn on" data-f="sec" data-v="">الكل</button>';
   SECS.forEach(sec => { const n = SHEIKHS.filter(sh => secsOf(sh.id).indexOf(sec.id) > -1).length; if (!n) return;
     h += '<button class="fbtn" data-f="sec" data-v="' + sec.id + '">' + esc(sec.name) + ' <span class="fn">(' + num(n) + ')</span></button>'; });
   h += '</div><div class="frow"><span class="flabel">النوع</span><button class="fbtn on" data-f="kind" data-v="">الكل</button>'
@@ -579,7 +609,10 @@ function filterBar() {
     + '.fbtn .fn{font-weight:600;opacity:.8}'
     + '#shcountry{font:inherit;font-size:15px;padding:8px 10px;border:1.5px solid #d6e6ee;border-radius:10px;background:#fff;color:#17303a}'
     + '.fcount{font-size:14px;color:#48606f;font-weight:700}'
-    + '.sheikh.hide{display:none}</style>';
+    + '.sheikh.hide{display:none}'
+    + '.mobsel{display:none;width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px;border:1.5px solid #d6e6ee;border-radius:12px;background:#fff;color:#17303a;margin-bottom:10px;min-height:48px}'
+    + '@media(max-width:560px){.frow.secs{display:none}.mobsel{display:block}.fbtn{font-size:16px;padding:10px 14px;min-height:46px}}'
+    + '</style>';
   h += '<script>document.addEventListener("DOMContentLoaded",function(){var bar=document.getElementById("shfilter");if(!bar)return;var grid=document.getElementById("shgrid");if(!grid)return;'
     + 'var cards=[].slice.call(grid.querySelectorAll(".sheikh"));var q=document.getElementById("shq"),sel=document.getElementById("shcountry"),cnt=document.getElementById("shcount");'
     + 'var st={sec:"",kind:""};function norm(s){return (s||"").replace(/[\u064B-\u0652]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase();}'
@@ -595,6 +628,8 @@ function filterBar() {
     + 'bar.querySelectorAll(".fbtn").forEach(function(b){b.addEventListener("click",function(){var f=b.getAttribute("data-f");'
     + 'st[f]=b.getAttribute("data-v")||"";bar.querySelectorAll(".fbtn[data-f=\'"+f+"\']").forEach(function(x){x.classList.remove("on");});'
     + 'b.classList.add("on");apply();});});'
+    + 'var secsel=document.getElementById("shsec");if(secsel)secsel.addEventListener("change",function(){st.sec=secsel.value;'
+    + 'bar.querySelectorAll(".fbtn[data-f=\'sec\']").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-v")===st.sec);});apply();});'
     + 'if(q)q.addEventListener("input",apply);if(sel)sel.addEventListener("change",apply);apply();});</script>';
   return h;
 }
