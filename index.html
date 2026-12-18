@@ -18,6 +18,7 @@
 .starter-paths{display:grid;gap:10px}.starter-paths .startcard{margin:0;min-height:76px}.starter-paths small,.scan-date{font-size:1rem}.scan-date{margin:12px 0;color:var(--mut);font-weight:750}.starter-paths b{font-size:1.12rem}
 .lesson-subjects{margin:0 0 18px;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card2)}
 .lesson-subjects h3{font-size:1.08rem;margin:0 0 8px}.lesson-subject-links{display:flex;flex-wrap:wrap;gap:8px}.lesson-subject-links .btn{min-height:46px;font-size:1rem}
+#featured-series small{display:block}
 </style>
 <style>
 :root{
@@ -511,8 +512,11 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
   }
 
   /* ---------------- views ---------------- */
+  var WEEK_FEATURE = {sid:"ahmad_sayyed", pid:"PLZmiPrHYOIsR8BQzb8IVbFthVbJzZxaQh", first:"Rxj8eZ89c3A", count:14};
   function vHome(){
-    var daily = dailyPick();
+    var weekly = startSeries(WEEK_FEATURE.sid, WEEK_FEATURE.pid);
+    if(unavailableNote(WEEK_FEATURE.first)) weekly = null;
+    var daily = weekly || dailyPick();
     var h = '';
     h += '<section class="hero">';
     h += '<div class="verse">﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾</div>';
@@ -534,8 +538,14 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
     if(last){
       h += '<a class="startcard resume" href="#/series/'+esc(last.sid)+'/'+esc(last.pid)+(last.vid?('/'+esc(last.vid)):'')+'"><div><b>'+esc(t("resume_t"))+'</b><small>'+esc(last.vid?t("resume_ep"):t("resume_series"))+' • '+esc(last.title)+' — '+esc(last.sname)+'</small></div><span class="sc">▶</span></a>';
     }
-    h += '<h3 class="sec">'+esc(t("daily"))+'</h3>';
-    h += '<a class="row" href="#/series/'+daily.sid+'/'+daily.pid+'"><div class="play">'+playIcon()+'</div><div class="t"><b>'+esc(daily.title)+'</b><small>'+esc(daily.sname)+' • '+esc(daily.g)+'</small></div></a>';
+    if(weekly){
+      var firstHref = '#/series/'+encodeURIComponent(weekly.sid)+'/'+encodeURIComponent(weekly.pid)+'/'+encodeURIComponent(WEEK_FEATURE.first);
+      h += '<h3 class="sec" id="featured-series-title">'+(L==="ar"?'سلسلة الأسبوع':'Series of the week')+'</h3>';
+      h += '<a class="row" id="featured-series" href="'+esc(firstHref)+'"><div class="play" aria-hidden="true">'+playIcon()+'</div><div class="t"><b>'+esc(weekly.title)+'</b><small>'+esc((L==="ar"?'المصدر: قناة أحمد السيد على يوتيوب':'Source: Ahmed Al-Sayed’s YouTube channel')+' · '+arD(WEEK_FEATURE.count)+(L==="ar"?' حلقة':' episodes'))+'</small><small>'+(L==="ar"?'افتح الحلقة الأولى':'Open episode one')+'</small></div></a>';
+    } else if(daily){
+      h += '<h3 class="sec">'+esc(t("daily"))+'</h3>';
+      h += '<a class="row" href="#/series/'+daily.sid+'/'+daily.pid+'"><div class="play">'+playIcon()+'</div><div class="t"><b>'+esc(daily.title)+'</b><small>'+esc(daily.sname)+' • '+esc(daily.g)+'</small></div></a>';
+    }
     h += '<h3 class="sec">'+esc(t("by_topic"))+'</h3><div class="topics">';
     TOPICS.forEach(function(tp){
       var n = SERIES.filter(function(x){return x.g===tp;}).length;
