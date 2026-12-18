@@ -1012,13 +1012,14 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
     return h;
   }
 
+  function shNorm(s){return (s||"").replace(/[\u064B-\u0652]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ابن/g,"بن").toLowerCase();}
   function sheikhGrid(ft,q){
     var h='<div class="grid">', shown=0;
-    var qq=(q||"").trim().toLowerCase();
+    var qq=shNorm(q||"").trim();
     S.forEach(function(sh){
       var ss = SERIES.filter(function(x){return x.sid===sh.id;});
       if(ft && !ss.some(function(x){return x.g===ft;})) return;
-      if(qq){ var hay=(sh.name+" "+(sh.tag||"")+" "+(sh.era||"")+" "+(shBio(sh)||"")).toLowerCase(); if(hay.indexOf(qq)<0) return; }
+      if(qq){ var hay=shNorm(sh.name+" "+(sh.tag||"")+" "+(sh.era||"")+" "+(shBio(sh)||"")); if(!qq.split(/\s+/).filter(Boolean).every(function(w){return hay.indexOf(w)>=0;})) return; }
       shown++;
       var n = ss.length;
       h += '<a class="sheikh" href="#/sheikh/'+sh.id+'">'+avatar(sh)+'<div class="info"><h4>'+nameHtml(sh)+'</h4><div class="tag">'+esc(shTag(sh))+'</div>'+secChips(sh,true)+'<div class="cnt">'+((sh.kind==="alim")?esc(sh.era||""):(n+' '+esc(t("series"))))+'</div><div class="bio">'+esc(shBio(sh))+'</div></div></a>';
