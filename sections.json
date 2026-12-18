@@ -46,11 +46,6 @@
    "desc": "الزواج وتربية الأبناء وأحكام الأسرة"
   },
   {
-   "id": "shabab",
-   "name": "الشباب",
-   "desc": "قضايا الشباب والتوبة وبناء الذات"
-  },
-  {
    "id": "sira",
    "name": "السيرة والدعوة",
    "desc": "السيرة النبوية والتاريخ الإسلامي والدعوة والخطابة"
@@ -74,12 +69,6 @@
    "id": "alimat",
    "name": "العالمات",
    "desc": "الفقيهات والمحدثات والعالمات من الصحابيات إلى المتأخرات"
-  },
-  {
-   "id": "aalam",
-   "name": "أعلام وتراجم",
-   "desc": "تعريف محايد بأعلام لم يكونوا فقهاء ولا محدثين ولا مفسرين",
-   "hidden": true
   }
  ],
  "sheikhs": {
@@ -96,8 +85,8 @@
    "tazkiya"
   ],
   "shouman": [
-   "shabab",
-   "tazkiya"
+   "tazkiya",
+   "sira"
   ],
   "saydah": [
    "tazkiya",
@@ -292,12 +281,12 @@
   ],
   "hosny": [
    "tazkiya",
-   "shabab",
-   "usra"
+   "usra",
+   "sira"
   ],
   "amr_khaled": [
    "tazkiya",
-   "shabab"
+   "sira"
   ],
   "habib_omar": [
    "tazkiya"
@@ -393,8 +382,8 @@
    "tazkiya"
   ],
   "ghaleez": [
-   "shabab",
-   "tazkiya"
+   "tazkiya",
+   "sira"
   ],
   "hazimi": [
    "usra",
@@ -753,7 +742,7 @@
    "fiqh"
   ],
   "ibnarabi_muhyi": [
-   "aalam"
+   "tazkiya"
   ],
   "abduh": [
    "tafsir"

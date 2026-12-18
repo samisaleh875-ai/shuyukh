@@ -346,7 +346,7 @@ function headerHtml(active) {
 
 function footerHtml() {
   return '<footer>\n'
-    + '  <a class="appdl" href="https://shuyukh-forms.samisaleh875.workers.dev/api/dl"><svg viewBox="0 0 24 24"><path d="M12 3v10.5l3.5-3.5 1.4 1.4L12 16.3l-4.9-4.9 1.4-1.4L12 13.5V3zM5 19h14v2H5z"/></svg> تحميل التطبيق</a>\n'
+    + '  <a class="appdl" href="https://shuyukh-forms.samisaleh875.workers.dev/api/dl"><svg viewBox="0 0 24 24"><path d="M12 3v10.5l3.5-3.5 1.4 1.4L12 16.3l-4.9-4.9 1.4-1.4L12 13.5V3zM5 19h14v2H5z"/></svg> تحميل تطبيق أندرويد (APK)</a>\n'
     + '  <div class="counters"><span>👁 <b id="c-visits-v2">—</b> <span>زائر</span></span><span>⬇ <b id="c-installs">—</b> <span>تحميل</span></span></div>\n'
     + '  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">كل روابطي</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/contact/">اتصل بنا</a><a href="mailto:samisaleh875@gmail.com">samisaleh875@gmail.com</a></div>\n'
     + '  <div class="footnote">موسوعة الشيوخ — صدقة جارية • جميع المواد تُعرض من قنوات أصحابها الرسمية</div>\n'
@@ -501,7 +501,7 @@ function sheikhPage(sh) {
   body += '<div class="note">الشيخ: <b>' + esc(sh.name) + '</b>' + (sh.tag ? ' • التخصص: ' + esc(sh.tag) : '')
     + '<br>' + esc(RIGHTS) + '</div>\n';
   body += '<div class="links"><a class="btn" href="/">→ الرئيسية</a><a class="btn" href="/sheikh/">→ كل الشيوخ</a>'
-    + '<a class="btn" href="/suggest/">اقترح شيخ</a><a class="btn" href="/report/">بلّغ عن لينك مكسور</a></div>\n';
+    + '<a class="btn" href="/suggest/">اقترح شيخ</a><a class="btn" href="/report/?url=' + encodeURIComponent(url) + '&about=' + encodeURIComponent(sh.name) + '">بلّغ عن لينك مكسور</a></div>\n';
 
   const ld = [{
     '@context': 'https://schema.org', '@type': 'Person',
@@ -795,6 +795,9 @@ function formPage(cfg) {
     + '</form>\n';
   body += '<div class="note">' + esc(RIGHTS) + '</div>\n';
   body += '<script>' + js + '</script>\n';
+  if (cfg.type === 'report') body += '<script>(function(){try{var q=new URLSearchParams(location.search),u=q.get("url"),a=q.get("about");'
+    + 'if(u){var f=document.querySelector("[name=surl]");if(f&&!f.value)f.value=u;}'
+    + 'if(a){var m=document.querySelector("[name=smsg]");if(m&&!m.value)m.value="بلاغ عن: "+a+"\\n";}}catch(e){}})();</script>\n';
   return shell({ title: 'موسوعة الشيوخ — ' + cfg.title, desc: cfg.intro, canonical: url, body, ld: [], active: '', robots: 'index,follow', noShare: true });
 }
 
