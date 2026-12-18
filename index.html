@@ -16,6 +16,8 @@
 .availability-note{display:block;color:#a13516;font-size:1rem;font-weight:800;margin-block-start:.25rem}
 [data-theme="dark"] .availability-note{color:#ffc09e}
 .starter-paths{display:grid;gap:10px}.starter-paths .startcard{margin:0;min-height:76px}.starter-paths small,.scan-date{font-size:1rem}.scan-date{margin:12px 0;color:var(--mut);font-weight:750}.starter-paths b{font-size:1.12rem}
+.lesson-subjects{margin:0 0 18px;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card2)}
+.lesson-subjects h3{font-size:1.08rem;margin:0 0 8px}.lesson-subject-links{display:flex;flex-wrap:wrap;gap:8px}.lesson-subject-links .btn{min-height:46px;font-size:1rem}
 </style>
 <style>
 :root{
@@ -1025,6 +1027,10 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
   function vLessons(){
     var h='<a class="crumb" href="#/">'+esc(t("home"))+'</a>';
     h+='<h2 class="sec">'+esc(t("lessons"))+' <span style="font-size:.8rem;color:var(--mut);font-weight:800">('+SERIES.length+')</span></h2>';
+    var subjects=[["tafsir","تفسير القرآن","Quran commentary"],["hadith","الحديث","Hadith"],["tazkiya","التزكية والرقائق","Spiritual growth"]];
+    h+='<section class="lesson-subjects" aria-labelledby="lesson-subject-title"><h3 id="lesson-subject-title">'+(L==="ar"?'تصفّح حسب ما تريد تعلّمه':'Browse by subject')+'</h3><div class="lesson-subject-links">';
+    subjects.forEach(function(subject){h+='<a class="btn" href="/section/'+subject[0]+'/">'+esc(L==="ar"?subject[1]:subject[2])+'</a>';});
+    h+='</div></section>';
     h+='<div class="topics" style="margin-bottom:18px">';
     TOPICS.forEach(function(tp){
       var n = SERIES.filter(function(x){return x.g===tp;}).length;
