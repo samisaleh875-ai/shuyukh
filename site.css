@@ -1,6 +1,7 @@
 @font-face{font-family:Cairo;font-style:normal;font-weight:400 900;font-display:swap;src:url("/cairo-ar.woff2") format("woff2")}
 .availability-note{display:block;color:#a13516;font-size:1rem;font-weight:800;margin-block-start:.25rem}
 [data-theme="dark"] .availability-note{color:#ffc09e}
+.starter-paths{display:grid;gap:10px}.starter-paths .startcard{margin:0;min-height:76px}.starter-paths small,.scan-date{font-size:1rem}.scan-date{margin:12px 0;color:var(--mut);font-weight:750}.starter-paths b{font-size:1.12rem}
 
 
 :root{

@@ -28,7 +28,9 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const availability = JSON.parse(fs.readFileSync(path.join(ROOT, 'episode-availability.json'), 'utf8'));
 const unavailable = Object.fromEntries(Object.entries(availability.unavailable).filter(([id, reason]) => /^[a-zA-Z0-9_-]{11}$/.test(id) && ['private','recording'].includes(reason)));
 const availabilityLabel = reason => reason === 'private' ? 'فيديو خاص على يوتيوب' : 'تسجيل البث غير متاح على يوتيوب';
-const availabilityJs = 'window.__EPISODE_AVAILABILITY__=' + JSON.stringify(unavailable) + ';';
+const checkTime = typeof availability.checked === 'string' ? Date.parse(availability.checked + 'T00:00:00Z') : NaN;
+const checked = Number.isFinite(checkTime) && new Date(checkTime).toISOString().slice(0, 10) === availability.checked && availability.checked <= TODAY ? availability.checked : '';
+const availabilityJs = 'window.__EPISODE_AVAILABILITY__=' + JSON.stringify(unavailable) + ';window.__EPISODE_CHECK_DATE__=' + JSON.stringify(checked) + ';';
 fs.writeFileSync(path.join(ROOT, 'episode-availability.js'), availabilityJs);
 
 
@@ -346,7 +348,7 @@ function headerHtml(active) {
     '<a href="' + href + '"' + (active === k ? ' class="on"' : '') + '>' + label + '</a>').join('');
   return '<header class="top">\n  <div class="wrap">\n    <div class="top-in">\n'
     + '      <a href="/" class="logo" aria-label="الرئيسية">' + LOGO_SVG + '</a>\n'
-    + '      <a class="brand" href="/" aria-label="الرئيسية"><h1>موسوعة الشيوخ</h1><p>الخطب والدروس والسلاسل من القنوات الرسمية</p></a>\n'
+    + '      <a class="brand" href="/" aria-label="الرئيسية"><h1>موسوعة الشيوخ</h1><p>خطب ودروس وسلاسل على يوتيوب</p></a>\n'
     + '      <a class="iconbtn" id="dlBtn" href="https://shuyukh-forms.samisaleh875.workers.dev/api/dl" aria-label="تحميل التطبيق" title="تحميل التطبيق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a1.2 1.2 0 0 1 1.2 1.2v8.1l2.6-2.6a1.2 1.2 0 0 1 1.7 1.7l-4.6 4.6a1.2 1.2 0 0 1-1.7 0L6.5 10.9a1.2 1.2 0 0 1 1.7-1.7l2.6 2.6V3.7A1.2 1.2 0 0 1 12 2.5zM4.5 18.2a1.2 1.2 0 0 1 1.2 1.2v.6h12.6v-.6a1.2 1.2 0 0 1 2.4 0v1.2a1.8 1.8 0 0 1-1.8 1.8H5.1a1.8 1.8 0 0 1-1.8-1.8v-1.2a1.2 1.2 0 0 1 1.2-1.2z"/></svg></a>\n'
     + '    </div>\n    <nav class="navrow">' + nav + '</nav>\n  </div>\n</header>\n';
 }
@@ -356,8 +358,8 @@ function footerHtml() {
     + '  <a class="appdl" href="https://shuyukh-forms.samisaleh875.workers.dev/api/dl"><svg viewBox="0 0 24 24"><path d="M12 3v10.5l3.5-3.5 1.4 1.4L12 16.3l-4.9-4.9 1.4-1.4L12 13.5V3zM5 19h14v2H5z"/></svg> تحميل تطبيق أندرويد (APK)</a>\n'
     + '  <div class="counters"><span>👁 <b id="c-visits-v2">—</b> <span>زائر</span></span><span>⬇ <b id="c-installs">—</b> <span>تحميل</span></span></div>\n'
     + '  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">كل روابطي</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/contact/">اتصل بنا</a><a href="mailto:samisaleh875@gmail.com">samisaleh875@gmail.com</a></div>\n'
-    + '  <div class="footnote">موسوعة الشيوخ — صدقة جارية • جميع المواد تُعرض من قنوات أصحابها الرسمية</div>\n'
-    + '  <div class="footnote" id="foot-rights">المحتوى من القنوات الرسمية على يوتيوب والحقوق لأصحابها، والموقع مجاني وبلا إعلانات.</div>\n'
+    + '  <div class="footnote">موسوعة الشيوخ — صدقة جارية</div>\n'
+    + '  <div class="footnote" id="foot-rights">مصدر كل مادة موضح في الموسوعة، وحقوقها لأصحابها. الموقع مجاني وبلا إعلانات.</div>\n'
     + '  <div class="footcopy">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</div>\n'
     + '</footer>\n';
 }
@@ -453,7 +455,7 @@ function breadcrumbs(items) {
     itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it[0], item: SITE + it[1] }))
   };
 }
-const RIGHTS = 'الموسوعة لا تستضيف ولا تعيد رفع أي مادة مرئية أو مسموعة. كل المشغلات تعرض المحتوى مباشرة من القنوات الرسمية لأصحابه على يوتيوب، والحقوق تعود لهم. الموسوعة مجانية وبلا إعلانات.';
+const RIGHTS = 'الموسوعة لا تستضيف التسجيلات ولا تعيد رفعها. تُعرض المواد عبر روابط أو مشغلات من المصدر الخارجي، وتبقى الحقوق لأصحابها. الموسوعة مجانية وبلا إعلانات.';
 
 /* ---------------- صفحة شيخ ---------------- */
 function sheikhPage(sh) {
@@ -462,7 +464,7 @@ function sheikhPage(sh) {
   const desc = (sh.bio || '').slice(0, 140) + (sh.bio && sh.bio.length > 140 ? '…' : '')
     + (sh.kind === 'alim'
       ? ' — بطاقة عالم موثقة في موسوعة الشيوخ: التخصص والبلد والزمن وأهم الأعمال ومصادرها.'
-      : ' سلاسل وخطب ' + sh.name + ' من قناته الرسمية على يوتيوب: ' + sl(sh._series.length) + ' و' + pl(sh._eps) + '.');
+      : ' سلاسل وخطب ' + sh.name + (sh.src === 'archive' ? ' من الأرشيف على يوتيوب: ' : ' على يوتيوب: ') + sl(sh._series.length) + ' و' + pl(sh._eps) + '.');
 
   let body = '<div class="crumbbar"><a class="crumb" href="/sheikh/">→ كل الشيوخ</a>'
     + (secsOf(sh.id)[0] ? '<a class="crumb" href="/section/' + secsOf(sh.id)[0] + '/">→ ' + esc(SEC_BY_ID[secsOf(sh.id)[0]].name) + '</a>' : '')
@@ -527,12 +529,13 @@ function seriesPage(s, sh) {
   const isIw = String(s.pid).indexOf('iw:') === 0;
   const desc = s.title + ' — ' + sh.name + (s.g ? ' (' + s.g + ')' : '') + ': ' + pl(s.epCount)
     + (isIw ? ' من تسجيلات إسلام ويب الصوتية، مجانية وبلا إعلانات.'
-      : ' تُعرض من قناة الشيخ الرسمية على يوتيوب، مجانية وبلا إعلانات.');
+      : (sh.src === 'archive' ? ' من أرشيف المحاضرات على يوتيوب.' : ' على يوتيوب.'));
   const playlistUrl = isIw ? (sh.ch || SITE + '/sheikh/' + sh.id + '/') : 'https://www.youtube.com/playlist?list=' + s.pid;
 
   let body = '<div class="crumbbar"><a class="crumb" href="/sheikh/' + sh.id + '/">→ ' + esc(sh.name) + '</a>'
     + '<a class="crumb" href="/sheikh/">كل الشيوخ</a></div>\n';
   body += '<h3 class="sec">' + esc(s.title) + '</h3>\n';
+  if (sh.src === 'archive') body += '<p class="note">المصدر: ' + esc(sh.srcName || 'أرشيف المحاضرات') + '</p>\n';
   body += '<div class="links">'
     + '<a class="btn primary" href="' + esc(playlistUrl) + '" target="_blank" rel="noopener">' + (isIw ? AUDIO_SVG + ' المصدر على إسلام ويب' : YT_SVG + ' شاهد السلسلة على يوتيوب') + '</a>'
     + '<a class="btn" href="/#/series/' + encodeURIComponent(s.sid) + '/' + encodeURIComponent(s.pid) + '">المشغّل على الموقع</a>'
@@ -557,7 +560,7 @@ function seriesPage(s, sh) {
       + '<span class="ept2">' + esc(et) + (unavailable[vid] ? '<small class="availability-note">' + availabilityLabel(unavailable[vid]) + '</small>' : '') + '</span>'
       + '<span class="epd">' + esc(dur || (aud ? 'صوت' : '')) + '</span></a>\n';
   });
-  if (!s.episodes.length) body += '<div class="note">قائمة الحلقات متاحة على القناة الرسمية.</div>\n';
+  if (!s.episodes.length) body += '<div class="note">يمكن مراجعة الحلقات لدى مصدر السلسلة.</div>\n';
   body += '</div>\n';
 
   const others = sh._series.filter(x => x.pid !== s.pid).slice(0, 6);
@@ -647,7 +650,7 @@ function sheikhIndexPage() {
   const url = SITE + '/sheikh/';
   const title = 'موسوعة الشيوخ — كل الشيوخ (' + num(SHEIKHS.length) + ')';
   const desc = 'فهرس كل شيوخ ودعاة الموسوعة (' + num(SHEIKHS.length) + ' شيخًا): ' + num(SERIES.length)
-    + ' سلسلة و' + num(SHEIKHS.reduce((a, s) => a + s._eps, 0)) + ' حلقة، تُعرض من قنواتهم الرسمية على يوتيوب، مجانية وبلا إعلانات.';
+    + ' سلسلة و' + num(SHEIKHS.reduce((a, s) => a + s._eps, 0)) + ' حلقة، تُعرض عبر يوتيوب، مجانية وبلا إعلانات.';
   let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/sections/">→ الأقسام</a></div>\n';
   body += '<h3 class="sec">كل الشيوخ (' + num(SHEIKHS.length) + ')</h3>\n';
   body += filterBar();
@@ -670,7 +673,7 @@ function sectionStats(id) {
 function sectionsIndexPage() {
   const url = SITE + '/sections/';
   const title = 'موسوعة الشيوخ — أقسام الموسوعة';
-  const desc = 'أقسام موسوعة الشيوخ: ' + SECS.map(s => s.name).join('، ') + '. كل قسم فيه شيوخه وسلاسله من القنوات الرسمية، مجانًا وبلا إعلانات.';
+  const desc = 'أقسام موسوعة الشيوخ: ' + SECS.map(s => s.name).join('، ') + '. لكل قسم فهرس بالشيوخ والسلاسل، مجانًا وبلا إعلانات.';
   let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/sheikh/">كل الشيوخ</a></div>\n';
   body += '<h3 class="sec">أقسام الموسوعة (' + num(SECS.length) + ')</h3>\n';
   body += '<div class="grid">\n';
@@ -697,7 +700,7 @@ function sectionPage(sec) {
     ? 'قسم ' + sec.name + ' في موسوعة الشيوخ: ' + sec.desc + '. ' + num(st.sheikhs.length)
       + ' عالمًا موثقًا ببطاقات فيها التخصص والبلد والزمن وأهم الأعمال ومصادرها، مجانًا وبلا إعلانات.'
     : 'قسم ' + sec.name + ' في موسوعة الشيوخ: ' + sec.desc + '. '
-      + num(st.sheikhs.length) + ' شيخًا و' + num(st.series) + ' سلسلة و' + num(st.eps) + ' حلقة من القنوات الرسمية، مجانًا وبلا إعلانات.';
+      + num(st.sheikhs.length) + ' شيخًا و' + num(st.series) + ' سلسلة و' + num(st.eps) + ' حلقة على يوتيوب، مجانًا وبلا إعلانات.';
   let body = '<div class="crumbbar"><a class="crumb" href="/sections/">→ كل الأقسام</a><a class="crumb" href="/sheikh/">كل الشيوخ</a></div>\n';
   body += '<h3 class="sec">' + esc(sec.name) + '</h3>\n';
   body += '<p class="secsum">' + esc(sec.desc) + '</p>\n';
@@ -746,7 +749,7 @@ function latestPage() {
   const url = SITE + '/latest/';
   const items = LATEST.slice(0, 100);
   const title = 'موسوعة الشيوخ — آخر الإضافات';
-  const desc = 'أحدث السلاسل المضافة لموسوعة الشيوخ (' + num(SERIES.length) + ' سلسلة إجمالًا)، من القنوات الرسمية لأصحابها، مجانًا وبلا إعلانات.';
+  const desc = 'أحدث السلاسل المضافة لموسوعة الشيوخ (' + num(SERIES.length) + ' سلسلة إجمالًا)، مجانًا وبلا إعلانات.';
   let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/sheikh/">كل الشيوخ</a></div>\n';
   body += '<h3 class="sec">آخر الإضافات</h3>\n';
   body += '<div class="rows">\n';
@@ -932,7 +935,8 @@ function homeBlock() {
   const latest = LATEST.slice(0, 8).map(s =>
     '<li style="margin-bottom:6px"><a href="/series/' + s.slugEnc + '/" style="color:#0f766e;font-weight:700">' + esc(s.title) + '</a>'
     + ' <span style="color:#48606f;font-size:14px">— ' + esc(s.sname) + '</span></li>').join('');
-  return '<h3 style="font-size:19px;margin:18px 0 8px;color:#0f766e">أقسام الموسوعة</h3>'
+  return '<p><a href="/#/start">ابدأ من هنا: ثلاثة مسارات مقترحة</a></p>'
+    + '<h3 style="font-size:19px;margin:18px 0 8px;color:#0f766e">أقسام الموسوعة</h3>'
     + '<div style="margin-bottom:6px">' + secLinks + '</div>'
     + '<h3 style="font-size:19px;margin:18px 0 8px;color:#0f766e">آخر الإضافات</h3>'
     + '<ul style="font-size:16px;margin:0;padding-inline-start:22px">' + latest + '</ul>'
@@ -968,7 +972,7 @@ function legalShell(slug, title, desc, body) {
     title: title + ' — موسوعة الشيوخ', desc: desc, canonical: url, active: '',
     body: '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/sheikh/">→ كل الشيوخ</a></div>\n'
       + '<h3 class="sec">' + title + '</h3>\n' + body
-      + '<div class="note">موسوعة الشيوخ موقع مستقل تابع لسامي صالح، ومحتواه من القنوات الرسمية لأصحابه على يوتيوب.</div>\n'
+      + '<div class="note">موسوعة الشيوخ موقع مستقل، ومصادر المواد موضّحة في الموسوعة.</div>\n'
       + '<div class="links"><a class="btn" href="/privacy/">سياسة الخصوصية</a><a class="btn" href="/terms/">الشروط والأحكام</a><a class="btn" href="/rights/">حقوق المحتوى والمصادر</a><a class="btn" href="/contact/">اتصل بنا</a></div>\n',
     ld: [breadcrumbs([['الرئيسية', '/'], [title, '/' + slug + '/']])]
   });
@@ -1014,24 +1018,24 @@ function contactPage() {
     + '<h4>بلاغ لينك مكسور</h4>\n'
     + '<p>من <a href="/report/">صفحة البلاغ</a> — اكتب لينك الصفحة اللي فيها المشكلة.</p>\n'
     + '<h4>قبل ما تبعت</h4>\n'
-    + '<p>لو اقتراح شيخ، الأفضل رابط <b>القناة الرسمية</b> على يوتيوب أو موقعه الرسمي، لأن الموسوعة بتعرض من المصادر الرسمية بس.</p>\n'
+    + '<p>لو اقتراح شيخ، الأفضل رابط <b>القناة الرسمية</b> على يوتيوب أو موقعه الرسمي لتسهيل مراجعة المصدر.</p>\n'
     + '<p>ولو بلاغ لينك مكسور، اكتب اسم الشيخ أو السلسلة مع اللينك عشان نلاقيه بسرعة.</p>\n'
     + '<p>بنراجع الرسايل بانتظام، والرد بيرجع على نفس وسيلة التواصل اللي تكتبها لو احتجنا.</p>';
   return legalShell('contact', 'اتصل بنا', 'تواصل مع موسوعة الشيوخ: اقتراح شيخ، بلاغ عن لينك مكسور، أو طلب إزالة مادة.', body);
 }
 function rightsPage() {
-  const body = '<h4>من نعرض</h4>\n'
-    + '<p>المواد بتتعرض من <b>القنوات الرسمية لأصحابها</b> على يوتيوب فقط: قناة موثقة باسم الشيخ، أو قناة مربوطة من موقعه الرسمي. قنوات الأرشيف والتجميع والرفع من غير إذن مش بنستخدمها.</p>\n'
+  const body = '<h4>مصادر التسجيلات</h4>\n'
+    + '<p>تضم الموسوعة روابط إلى القنوات الرسمية وإلى أرشيفات محددة، مثل «مشروع كبار العلماء» لأرشيف محاضرات الشيخ صالح اللحيدان والشيخ عبد المحسن العباد. يُذكر الأرشيف باسمه، ولا يُنسب إلى الشيخ بوصفه قناته الرسمية.</p>\n'
     + '<h4>كيف نعرض</h4>\n'
-    + '<p>بتضمين يوتيوب الرسمي أو برابط مباشر للقناة أو قائمة التشغيل. <b>الموقع مش بيستضيف ولا بيعيد رفع أي صوت أو فيديو</b>، والحقوق كلها لأصحابها.</p>\n'
+    + '<p>تُعرض التسجيلات بالتضمين من يوتيوب أو بروابط إلى المصادر الخارجية. <b>لا تستضيف الموسوعة التسجيلات الصوتية أو المرئية ولا تعيد رفعها</b>، وتبقى الحقوق لأصحابها.</p>\n'
     + '<h4>المصادر</h4>\n'
-    + '<p>المواد العلمية: قنوات أصحابها الرسمية. التراجم والبطاقات: بتتكتب للتعريف بالشيخ، ولو مصدرها ويكيبيديا بيتكتب عليها صريح <b>«ويكيبيديا — مصدر عام»</b>، ولو فيه مصدر رسمي أو متخصص لنفس المعلومة بنستخدمه بدل ويكيبيديا.</p>\n'
+    + '<p>تُذكر مراجع التراجم في البطاقات، ويشار إلى ويكيبيديا باعتبارها مصدرًا عامًا عند استخدامها.</p>\n'
     + '<p>الكتب المرجعية: روابط لصفحات الناشر أو المكتبة بس، ومفيش أي ملف كتاب مرفوع على الموقع.</p>\n'
     + '<h4>طلب إزالة</h4>\n'
     + '<p>لو أنت صاحب حق وعايز مادة أو ترجمة تتشال أو تتصحح، راسلنا على <a href="mailto:' + CONTACT_MAIL + '">' + CONTACT_MAIL + '</a> أو من <a href="/report/">صفحة البلاغ</a>، وهنراجع الطلب ونشيل اللينك لو لازم.</p>\n'
     + '<h4>الحقوق</h4>\n'
     + '<p>الموقع مجاني وبلا إعلانات، واتبنى صدقة جارية. حقوق النشر محفوظة: © ٢٠٢٦ سامي صالح.</p>';
-  return legalShell('rights', 'حقوق المحتوى والمصادر', 'حقوق محتوى موسوعة الشيوخ ومصادره: قنوات رسمية فقط، بلا استضافة أو إعادة رفع، ومصادر التراجم مكتوبة.', body);
+  return legalShell('rights', 'حقوق المحتوى والمصادر', 'مصادر التسجيلات والتراجم في موسوعة الشيوخ وكيفية التواصل لطلب التصحيح أو الإزالة.', body);
 }
 writePage('privacy', privacyPage());
 writePage('terms', termsPage());
