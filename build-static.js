@@ -316,6 +316,16 @@ a.ep:hover{background:var(--card2)}
 a.sheikh{text-decoration:none}
 .secsum{font-size:.95rem;font-weight:700;color:#2c4655;margin:0 0 6px}
 .sharelinks{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:26px 0 4px}
+.pickhelp{margin:0 0 16px;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--card2)}
+.pickhelp h4{margin:0 0 8px;font-size:1.05rem;color:var(--teal);font-weight:900}
+.pickhelp ul{margin:0;padding-inline-start:20px;line-height:1.9;font-size:1rem}
+.pickhelp .picknote{margin:10px 0 0;font-size:.9rem;color:var(--mut);font-weight:700}
+.sheikh.rcard{display:flex}
+.sheikh.rcard .bio{-webkit-line-clamp:4}
+.sheikh.rcard .rmeta{display:block;margin-top:10px;line-height:2}
+.sheikh.rcard .rmeta a.bsrc{display:inline-block}
+.sheikh.rcard h4 a{color:inherit}
+.sheikh.rcard .cnt2{color:#48606f;font-weight:700;margin-top:0}
 `;
 // بصمة إصدار لملفات البيانات عشان المتصفح ما يفضلش على نسخة قديمة
 try {
@@ -456,6 +466,45 @@ function breadcrumbs(items) {
   };
 }
 const RIGHTS = 'الموسوعة لا تستضيف التسجيلات ولا تعيد رفعها. تُعرض المواد عبر روابط أو مشغلات من المصدر الخارجي، وتبقى الحقوق لأصحابها. الموسوعة مجانية وبلا إعلانات.';
+const EMBED_NOTE = 'الفيديوهات تُشغَّل بالتضمين من قنوات أصحابها على يوتيوب؛ الموسوعة لا تستضيف التسجيلات ولا تعيد رفعها.';
+const PICK_HELP = '<div class="pickhelp"><h4>كيف تختار شيخًا؟</h4><ul>'
+  + '<li>ابدأ بالباب اللي تريده: تفسير، حديث، فقه، أو تزكية — كل قسم فيه شيوخه.</li>'
+  + '<li>اسمع حلقة واحدة قبل ما تبدأ سلسلة كاملة، وشوف الأسلوب يناسبك ولا لأ.</li>'
+  + '<li>السلسلة المكتملة أسهل في المتابعة من المتقطعة.</li>'
+  + '</ul><p class="picknote">' + EMBED_NOTE + '</p></div>';
+const RUHALA = JSON.parse(fs.readFileSync(path.join(ROOT, 'ruhala.json'), 'utf8'));
+
+/* ---------------- شيوخنا الراحلون ---------------- */
+function ruhalaPage() {
+  const url = SITE + '/ruhala/';
+  const rows = RUHALA.map(r => {
+    const sh = SHEIKHS.find(x => x.id === r.id);
+    if (!sh) throw new Error('ruhala id not in data: ' + r.id);
+    return { sh: sh, r: r, note: r.note || (sh.profile && sh.profile.bio) || sh.bio, death: r.h ? ('ت ' + r.h + ' / ' + r.g) : ('ت ' + r.g) };
+  }).sort((a, b) => b.r.sort - a.r.sort);
+  const title = 'موسوعة الشيوخ — شيوخنا الراحلون';
+  const desc = 'شيوخ وقراء رحلوا لهم صفحات وتسجيلات في الموسوعة: سنة الوفاة بمصدرها، ونبذة قصيرة، وعدد السلاسل والحلقات.';
+  let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/sheikh/">→ كل الشيوخ</a></div>\n';
+  body += '<h3 class="sec">شيوخنا الراحلون (' + num(rows.length) + ')</h3>\n';
+  body += '<p class="secsum">' + esc('شيوخ وقراء رحلوا ولهم صفحات وتسجيلات في الموسوعة. سنة الوفاة مذكورة بمصدرها، وما دخل أحد هنا إلا بوفاة مؤكدة من مصدر مقروء.') + '</p>\n';
+  body += '<div class="grid">\n';
+  for (const row of rows) {
+    const sh = row.sh, r = row.r;
+    body += '<div class="sheikh rcard">' + avatarHtml(sh)
+      + '<div class="info"><h4><a href="/sheikh/' + sh.id + '/">' + esc(sh.name) + '</a></h4>'
+      + '<div class="tag">' + esc(sh.tag || '') + '</div>'
+      + '<div class="cnt">' + esc(row.death) + '</div>'
+      + '<div class="cnt cnt2">' + sl(sh._series.length) + ' • ' + pl(sh._eps) + '</div>'
+      + '<div class="bio">' + esc(row.note) + '</div>'
+      + '<div class="rmeta"><a class="bsrc" href="' + esc(r.src.url) + '" target="_blank" rel="noopener">مصدر الوفاة: ' + esc(r.src.label) + '</a></div>'
+      + '</div></div>\n';
+  }
+  body += '</div>\n';
+  body += '<div class="note">' + esc('أعلام القرون السابقة لهم بطاقاتهم داخل أقسام الموسوعة.') + ' ' + esc(EMBED_NOTE) + ' ' + esc(RIGHTS) + '</div>\n';
+  const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url: url, inLanguage: 'ar' },
+    breadcrumbs([['الرئيسية', '/'], ['كل الشيوخ', '/sheikh/'], ['شيوخنا الراحلون', '/ruhala/']])];
+  return shell({ title: title, desc: desc, canonical: url, body: body, ld: ld, active: 'sheikhs' });
+}
 
 /* ---------------- صفحة شيخ ---------------- */
 function scholarProfileLinks(profile) {
@@ -661,8 +710,10 @@ function sheikhIndexPage() {
   const title = 'موسوعة الشيوخ — كل الشيوخ (' + num(SHEIKHS.length) + ')';
   const desc = 'فهرس كل شيوخ ودعاة الموسوعة (' + num(SHEIKHS.length) + ' شيخًا): ' + num(SERIES.length)
     + ' سلسلة و' + num(SHEIKHS.reduce((a, s) => a + s._eps, 0)) + ' حلقة، تُعرض عبر يوتيوب، مجانية وبلا إعلانات.';
-  let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/sections/">→ الأقسام</a></div>\n';
+  let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/sections/">→ الأقسام</a><a class="crumb" href="/ruhala/">→ شيوخنا الراحلون</a></div>\n';
   body += '<h3 class="sec">كل الشيوخ (' + num(SHEIKHS.length) + ')</h3>\n';
+  body += '<p class="secsum"><a href="/ruhala/" style="color:#0f766e;font-weight:800">شيوخنا الراحلون (' + num(RUHALA.length) + ') ←</a></p>\n';
+  body += PICK_HELP;
   body += filterBar();
   body += '<div class="grid" id="shgrid">\n';
   for (const sh of SHEIKHS) body += sheikhCard(sh) + '\n';
@@ -894,6 +945,7 @@ for (const sh of SHEIKHS) {
   }
 }
 writePage('sheikh', sheikhIndexPage());
+writePage('ruhala', ruhalaPage());
 writePage('sections', sectionsIndexPage());
 for (const sec of SECS) writePage('section/' + sec.id, sectionPage(sec));
 writePage('books', booksPage());
@@ -950,7 +1002,7 @@ function homeBlock() {
     + '<div style="margin-bottom:6px">' + secLinks + '</div>'
     + '<h3 style="font-size:19px;margin:18px 0 8px;color:#0f766e">آخر الإضافات</h3>'
     + '<ul style="font-size:16px;margin:0;padding-inline-start:22px">' + latest + '</ul>'
-    + '<p style="font-size:16px;margin:10px 0 0"><a href="/latest/" style="color:#0f766e;font-weight:800">كل الإضافات ←</a> · <a href="/books/" style="color:#0f766e;font-weight:800">كتب مرجعية ←</a></p>'
+    + '<p style="font-size:16px;margin:10px 0 0"><a href="/latest/" style="color:#0f766e;font-weight:800">كل الإضافات ←</a> · <a href="/books/" style="color:#0f766e;font-weight:800">كتب مرجعية ←</a> · <a href="/ruhala/" style="color:#0f766e;font-weight:800">شيوخنا الراحلون ←</a></p>'
     + '<h3 style="font-size:19px;margin:18px 0 8px;color:#0f766e">شارك معنا</h3>'
     + '<p style="font-size:16px;margin:0"><a href="/suggest/" style="color:#0f766e;font-weight:800">اقترح شيخًا</a> · <a href="/report/" style="color:#0f766e;font-weight:800">بلّغ عن لينك مكسور</a></p>';
 }
@@ -1058,6 +1110,7 @@ urls.push({ loc: SITE + '/', pri: '1.0', cf: 'weekly' });
 urls.push({ loc: SITE + '/sections/', pri: '0.9', cf: 'weekly' });
 SECS.forEach(sec => urls.push({ loc: SITE + '/section/' + sec.id + '/', pri: '0.8', cf: 'monthly' }));
 urls.push({ loc: SITE + '/sheikh/', pri: '0.9', cf: 'weekly' });
+urls.push({ loc: SITE + '/ruhala/', pri: '0.7', cf: 'monthly' });
 SHEIKHS.forEach(sh => urls.push({ loc: SITE + '/sheikh/' + sh.id + '/', pri: '0.8', cf: 'monthly' }));
 SERIES.forEach(s => urls.push({ loc: SITE + '/series/' + s.slugEnc + '/', pri: '0.6', cf: 'monthly' }));
 urls.push({ loc: SITE + '/books/', pri: '0.5', cf: 'monthly' });
