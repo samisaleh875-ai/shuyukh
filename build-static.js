@@ -372,6 +372,7 @@ function footerHtml() {
     + '  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">كل روابطي</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/contact/">اتصل بنا</a><a href="mailto:samisaleh875@gmail.com">samisaleh875@gmail.com</a></div>\n'
     + '  <div class="footnote">موسوعة الشيوخ — صدقة جارية</div>\n'
     + '  <div class="footnote" id="foot-rights">مصدر كل مادة موضح في الموسوعة، وحقوقها لأصحابها. الموقع مجاني وبلا إعلانات.</div>\n'
+    + '  <div class="dedline">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</div>\n'
     + '  <div class="footcopy">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</div>\n'
     + '</footer>\n';
 }
