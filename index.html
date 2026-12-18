@@ -12,7 +12,10 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
 
-<style>@font-face{font-family:Cairo;font-style:normal;font-weight:400 900;font-display:swap;src:url("cairo-ar.woff2") format("woff2")}</style>
+<style>@font-face{font-family:Cairo;font-style:normal;font-weight:400 900;font-display:swap;src:url("cairo-ar.woff2") format("woff2")}
+.availability-note{display:block;color:#a13516;font-size:1rem;font-weight:800;margin-block-start:.25rem}
+[data-theme="dark"] .availability-note{color:#ffc09e}
+</style>
 <style>
 :root{
   --fs:18px;
@@ -334,6 +337,7 @@ sami-a11y{--sami-a11y-edge:12px}
 
 <script src="sheikhs-data.js?v=46f519f2"></script>
 <script src="sections-data.js?v=46f519f2"></script>
+<script src="/episode-availability.js"></script>
 <script>
 const SHEIKHS = window.__SHEIKHS_DATA__||[];
 </script>
@@ -600,7 +604,6 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
     h += '<div class="links" style="margin-top:14px">';
     h += '<button class="btn primary" id="playNow">'+playIcon()+' '+esc(t("play"))+'</button>';
     h += '<a class="btn" href="'+url+'" target="_blank" rel="noopener">'+ytIcon()+' '+esc(t("yt"))+'</a>';
-    h += '<a class="btn" href="/report/?url='+encodeURIComponent(location.origin+location.pathname+'#/series/'+sid+'/'+pid+(vid?('/'+vid):''))+'&about='+encodeURIComponent(item.sname+' — '+item.title)+'">بلّغ عن لينك مكسور</a>';
     h += shareBtns(item.title+' — '+item.sname, location.origin+location.pathname+'#/series/'+sid+'/'+pid);
     h += '</div>';
     h += '<div class="note">'+esc(t("note_sheikh"))+': <b>'+esc(item.sname)+'</b>'+((L!=="ar"&&ENX.n&&ENX.n[item.sid])?' <span class="lat inline">'+esc(ENX.n[item.sid])+'</span>':'')+' • '+esc(t("note_group"))+': '+esc(topicName(item.g))+'<br>'+esc(t("note_rights"))+'</div>';
@@ -668,7 +671,7 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
       h+='<h3 class="sec">'+esc(t("eps"))+' ('+results.length+')</h3><div class="rows">';
       results.slice(0,80).forEach(function(r){
         var nm=(byId[r[1]]||{}).name||"";
-        h+='<a class="row" href="#/series/'+encodeURIComponent(r[1])+'/'+encodeURIComponent(r[2])+'/'+encodeURIComponent(r[0])+'"><div class="ri"><div class="rt">'+esc(r[3])+'</div><div class="rmeta"><span class="chip small">'+esc(nm)+'</span></div></div></a>';
+        h+='<a class="row" href="#/series/'+encodeURIComponent(r[1])+'/'+encodeURIComponent(r[2])+'/'+encodeURIComponent(r[0])+'"><div class="ri"><div class="rt">'+esc(r[3])+availabilityMarkup(r[0])+'</div><div class="rmeta"><span class="chip small">'+esc(nm)+'</span></div></div></a>';
       });
       h+='</div>';
     }
@@ -1288,13 +1291,23 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
       }).catch(function(){ next(i + 1); });
     })(0);
   }
+  function unavailableNote(vid){
+    var reason = (window.__EPISODE_AVAILABILITY__||{})[vid];
+    if(reason !== "private" && reason !== "recording") return "";
+    if(L!=="ar") return reason==="private" ? "Private on YouTube" : "Livestream recording unavailable on YouTube";
+    return reason==="private" ? "فيديو خاص على يوتيوب" : "تسجيل البث غير متاح على يوتيوب";
+  }
+  function availabilityMarkup(vid){
+    var text = unavailableNote(vid);
+    return text ? '<small class="availability-note">'+esc(text)+'</small>' : '';
+  }
   function epListHtml(sid, pid, eps, cur){
     var h = '';
     eps.forEach(function(e, i){
       var on = (cur && cur === e[0]) ? ' on' : '';
       h += '<a class="ep'+on+'" href="#/series/'+sid+'/'+pid+'/'+e[0]+'">'
          + '<span class="epi">'+(i+1)+'</span>'
-         + '<span class="ept2">'+esc(e[1])+'</span>'
+         + '<span class="ept2">'+esc(e[1])+availabilityMarkup(e[0])+'</span>'
          + '<span class="epd">'+esc(e[2]||"")+'</span></a>';
     });
     return h;
@@ -1341,6 +1354,12 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
       }
     });
   }
+  function seriesReportUrl(item, vid, episode){
+    var route = location.origin + '/#/series/' + encodeURIComponent(item.sid) + '/' + encodeURIComponent(item.pid);
+    if(vid) route += '/' + encodeURIComponent(vid);
+    var about = item.sname + ': ' + item.title + (episode ? ' | الحلقة ' + arD(episode) : '');
+    return '/report/?'+new URLSearchParams({url:route, about:about}).toString();
+  }
   function upgradeSeries(sid, pid, vid){
     var box = document.getElementById("serEps");
     if(!box) return;
@@ -1349,6 +1368,13 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
       var s = null;
       data.forEach(function(x){ if(x.p === pid) s = x; });
       if(!s) return;
+      if(document.getElementById("serEps")!==box) return;
+      var report = document.getElementById("seriesReport");
+      if(report && vid){
+        var ix = s.e.findIndex(function(ep){return ep[0]===vid;});
+        var item = SERIES.find(function(row){return row.sid===sid&&row.pid===pid;});
+        if(ix>=0 && item) report.href=seriesReportUrl(item,vid,ix+1);
+      }
       box.innerHTML = epListHtml(sid, pid, s.e, vid || null);
       var c = document.getElementById("epcount");
       if(c) c.textContent = '(' + s.n + ')';
@@ -1485,7 +1511,9 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
     var url = item.pid.indexOf("iw:")===0 ? (location.origin+location.pathname+"#/series/"+sid+"/"+encodeURIComponent(pid)) : "https://www.youtube.com/playlist?list="+item.pid;
     var h = '<a class="crumb" href="#/sheikh/'+sid+'">'+esc("→ "+item.sname)+'</a>';
     h += '<h3 class="sec">'+esc(item.title)+'</h3>';
-    if(vid && IWAUD[vid]){
+    if(vid && unavailableNote(vid)){
+      h += '<p class="note">'+esc(unavailableNote(vid))+'</p>';
+    } else if(vid && IWAUD[vid]){
       h += '<div class="playerbox"><div class="frame" style="height:auto;padding:16px 12px"><audio controls preload="metadata" style="width:100%" src="'+esc(IWAUD[vid])+'"></audio><p style="margin:10px 0 0;font-size:14px;opacity:.75">'+esc("تسجيل صوتي — المصدر: إسلام ويب")+'</p></div></div>';
     } else if(vid){
       var _sp = posGet(vid);
@@ -1500,6 +1528,7 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
     h += '<div class="links" style="margin-top:14px">';
     if(!vid) h += '<button class="btn primary" id="playNow">'+playIcon()+' '+esc(t("play"))+'</button>';
     h += '<a class="btn" href="'+url+'" target="_blank" rel="noopener">'+ytIcon()+' '+esc(t("yt"))+'</a>';
+    h += '<a class="btn" id="seriesReport" href="'+esc(seriesReportUrl(item,vid))+'">أبلغ عن رابط لا يعمل</a>';
     h += shareBtns(item.title+' — '+item.sname, location.origin+location.pathname+'#/series/'+sid+'/'+pid);
     h += '</div>';
     if(L!=="ar") h += '<p class="lnote">'+esc(t("lang_note"))+'</p>';

@@ -25,6 +25,13 @@ const SITE = 'https://shuyukh.pages.dev';
 const WORKER = 'https://shuyukh-forms.samisaleh875.workers.dev';
 const TODAY = new Date().toISOString().slice(0, 10);
 
+const availability = JSON.parse(fs.readFileSync(path.join(ROOT, 'episode-availability.json'), 'utf8'));
+const unavailable = Object.fromEntries(Object.entries(availability.unavailable).filter(([id, reason]) => /^[a-zA-Z0-9_-]{11}$/.test(id) && ['private','recording'].includes(reason)));
+const availabilityLabel = reason => reason === 'private' ? 'فيديو خاص على يوتيوب' : 'تسجيل البث غير متاح على يوتيوب';
+const availabilityJs = 'window.__EPISODE_AVAILABILITY__=' + JSON.stringify(unavailable) + ';';
+fs.writeFileSync(path.join(ROOT, 'episode-availability.js'), availabilityJs);
+
+
 /* ---------------- البيانات ---------------- */
 const rawSheikhs = fs.readFileSync(path.join(ROOT, 'sheikhs-data.js'), 'utf8');
 const SHEIKHS = JSON.parse(rawSheikhs.slice(rawSheikhs.indexOf('['), rawSheikhs.lastIndexOf(']') + 1));
@@ -547,7 +554,7 @@ function seriesPage(s, sh) {
     const href = aud ? aud : ('https://www.youtube.com/watch?v=' + encodeURIComponent(vid));
     body += '<a class="ep" href="' + esc(href) + '" target="_blank" rel="noopener">'
       + '<span class="epi">' + num(i + 1) + '</span>'
-      + '<span class="ept2">' + esc(et) + '</span>'
+      + '<span class="ept2">' + esc(et) + (unavailable[vid] ? '<small class="availability-note">' + availabilityLabel(unavailable[vid]) + '</small>' : '') + '</span>'
       + '<span class="epd">' + esc(dur || (aud ? 'صوت' : '')) + '</span></a>\n';
   });
   if (!s.episodes.length) body += '<div class="note">قائمة الحلقات متاحة على القناة الرسمية.</div>\n';
