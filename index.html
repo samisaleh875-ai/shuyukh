@@ -649,7 +649,7 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
       var x=startSeries(path.sid,path.pid);
       h+='<a class="startcard starter-path" href="#/series/'+encodeURIComponent(x.sid)+'/'+encodeURIComponent(x.pid)+'"><div><b>'+esc(L==="ar"?path.ar:path.en)+'</b><small>'+esc(x.title)+' · '+esc(x.sname)+'</small></div><span class="sc" aria-hidden="true">›</span></a>';
     });
-    h+='</div><p><a class="btn" href="https://samisaleh875-ai.github.io/#tafsir">'+(L==="ar"?'اقرأ القرآن والتفسير في جنة القرءان':'Read Quran commentary at Jannat Al-Quran')+'</a></p>';
+    h+='</div><p><a class="btn" href="https://samisaleh875-ai.github.io/tafsir.html">'+(L==="ar"?'اقرأ القرآن والتفسير في جنة القرءان':'Read Quran commentary at Jannat Al-Quran')+'</a></p>';
     h+=startDate();
     h+='<h3 class="sec">'+(L==="ar"?'المزيد من السلاسل المختارة':'More selected series')+' ('+arD(old.length)+')</h3><div class="rows" id="start-more">';
     old.forEach(function(o){
