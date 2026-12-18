@@ -458,10 +458,19 @@ function breadcrumbs(items) {
 const RIGHTS = 'الموسوعة لا تستضيف التسجيلات ولا تعيد رفعها. تُعرض المواد عبر روابط أو مشغلات من المصدر الخارجي، وتبقى الحقوق لأصحابها. الموسوعة مجانية وبلا إعلانات.';
 
 /* ---------------- صفحة شيخ ---------------- */
+function scholarProfileLinks(profile) {
+  function list(entries) {
+    return '<ul>' + entries.map(x => '<li><a class="bsrc" href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>').join('') + '</ul>';
+  }
+  return '<div class="facts" id="profile-references"><h4>مصادر السيرة</h4>' + list(profile.references) + '</div>'
+    + '<div class="facts" id="profile-publisher"><h4>من مؤلفاته لدى دار المنارة</h4><p>روابط إلى فهرس الناشر، وليست روابط تنزيل مجاني.</p>' + list(profile.publisherTitles) + '</div>';
+}
 function sheikhPage(sh) {
   const url = SITE + '/sheikh/' + sh.id + '/';
   const title = 'موسوعة الشيوخ — ' + sh.name;
-  const desc = (sh.bio || '').slice(0, 140) + (sh.bio && sh.bio.length > 140 ? '…' : '')
+  const profile = sh.profile;
+  const bio = (profile && profile.bio) || sh.bio;
+  const desc = (bio || '').slice(0, 140) + (bio && bio.length > 140 ? '…' : '')
     + (sh.kind === 'alim'
       ? ' — بطاقة عالم موثقة في موسوعة الشيوخ: التخصص والبلد والزمن وأهم الأعمال ومصادرها.'
       : ' سلاسل وخطب ' + sh.name + (sh.src === 'archive' ? ' من الأرشيف على يوتيوب: ' : ' على يوتيوب: ') + sl(sh._series.length) + ' و' + pl(sh._eps) + '.');
@@ -479,7 +488,8 @@ function sheikhPage(sh) {
       + '<div class="cs"><b>' + num(Object.keys(sh.groups || {}).length) + '</b><span>مجموعة</span></div>'
       + '</div>\n';
   }
-  if (sh.bio) body += '  <div class="bio">' + esc(sh.bio) + '</div>\n';
+  if (bio) body += '  <div class="bio">' + esc(bio) + '</div>\n';
+  if (profile) body += scholarProfileLinks(profile);
   if (Array.isArray(sh.facts) && sh.facts.length) {
     body += '  <div class="facts"><h4>' + (sh.kind === 'alim' ? 'بطاقة العالم' : 'بطاقة الشيخ') + '</h4><ul>';
     for (const f of sh.facts) {
@@ -491,7 +501,7 @@ function sheikhPage(sh) {
     body += '</ul></div>\n';
   }
   body += '  <div class="links">'
-    + (sh.ch ? '<a class="btn primary" href="' + esc(sh.ch) + '" target="_blank" rel="noopener">' + YT_SVG + ' ' + (sh.src === 'archive' ? 'أرشيف المحاضرات على يوتيوب' : 'القناة الرسمية') + '</a>' : '')
+    + (sh.ch ? '<a class="btn primary" href="' + esc(sh.ch) + '" target="_blank" rel="noopener">' + YT_SVG + ' ' + esc((profile && profile.channelLabel) || (sh.src === 'archive' ? 'أرشيف المحاضرات على يوتيوب' : 'القناة الرسمية')) + '</a>' : '')
     + '<a class="btn" href="/#/sheikh/' + encodeURIComponent(sh.id) + '">صفحة الشيخ التفاعلية</a>'
     + '<a class="btn" href="/sheikh/">كل الشيوخ</a>'
     + '</div>\n';

@@ -339,8 +339,8 @@ sami-a11y{--sami-a11y-edge:12px}
 <div class="samisites" style="font-size:12px;opacity:.78;line-height:2;margin-top:10px;text-align:center">مواقع سامي: <a href="https://shuyukh.pages.dev">الشيوخ</a> · <a href="https://mawso3at-alshatranj.pages.dev">الشطرنج</a> · <a href="https://samisaleh875-ai.github.io">جنة القرءان</a> · <a href="https://miraj-7ng.pages.dev">مِعراج</a> · <a href="https://bawsala-tools.pages.dev">بوصلة</a> · <a href="https://rawafed-dio.pages.dev">روافد</a> · <a href="https://sanad-c19.pages.dev">سند</a> · <a href="https://mashro3ak.pages.dev">مشروعك</a> · <a href="https://withaq-ez4.pages.dev">وثاق</a> · <a href="https://eshtaghal-min-elbait.pages.dev">اشتغل من البيت</a> · <a href="https://rawabti.pages.dev">روابطي</a> · <a href="https://dalel-foras.blogspot.com">دليل فرص</a></div></footer>
 <div class="toast" id="toast"></div>
 
-<script src="sheikhs-data.js?v=46f519f2"></script>
-<script src="sections-data.js?v=46f519f2"></script>
+<script src="sheikhs-data.js?v=fad705ba"></script>
+<script src="sections-data.js?v=fad705ba"></script>
 <script src="/episode-availability.js"></script>
 <script>
 const SHEIKHS = window.__SHEIKHS_DATA__||[];
@@ -1437,14 +1437,20 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
         + (nb? '<div class="cs"><b>'+nb+'</b><span>'+esc(t("books_h"))+'</span></div>' : '')
         + '</div>';
     }
-    h += '<div class="bio">'+esc(shBio(sh))+'</div>';
+    var profile = sh.profile;
+    h += '<div class="bio">'+esc(profile ? profile.bio : shBio(sh))+'</div>';
+    if(profile){
+      function profileList(items){return '<ul>'+items.map(function(x){return '<li><a class="bsrc" href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a></li>';}).join('')+'</ul>';}
+      h += '<div class="facts" id="profile-references"><h4>'+(L==="ar"?'مصادر السيرة':'Biography sources')+'</h4>'+profileList(profile.references)+'</div>';
+      h += '<div class="facts" id="profile-publisher"><h4>'+(L==="ar"?'من مؤلفاته لدى دار المنارة':'Selected books from Dar Al-Manara')+'</h4><p>'+(L==="ar"?'روابط إلى فهرس الناشر، وليست روابط تنزيل مجاني.':'Publisher catalog links, not free downloads.')+'</p>'+profileList(profile.publisherTitles)+'</div>';
+    }
     var fs = shFacts(sh);
     if(fs.length){
       h += '<div class="facts"><h4>'+esc(t("bio_src_h"))+'</h4><ul>';
       fs.forEach(function(f){ h += '<li><span>'+esc(f[0])+'</span> '+(f[2]?('<a class="bsrc" href="'+esc(f[2])+'" target="_blank" rel="noopener">'+esc(f[1])+'</a>'):('<b>'+esc(f[1])+'</b>'))+'</li>'; });
       h += '</ul></div>';
     }
-    h += '<div class="links">'+(sh.ch?('<a class="btn primary" href="'+esc(sh.ch)+'" target="_blank" rel="noopener">'+ytIcon()+' '+esc(sh.src==="archive"?(L==="ar"?"أرشيف المحاضرات على يوتيوب":"Lecture archive on YouTube"):t("channel"))+'</a>'):'');
+    h += '<div class="links">'+(sh.ch?('<a class="btn primary" href="'+esc(sh.ch)+'" target="_blank" rel="noopener">'+ytIcon()+' '+esc(profile ? (L==="ar"?profile.channelLabel:"Ali al-Tantawi recording archive on YouTube") : (sh.src==="archive"?(L==="ar"?"أرشيف المحاضرات على يوتيوب":"Lecture archive on YouTube"):t("channel")))+'</a>'):'');
     h += '<button class="btn star'+(isShFav(sh.id)?" on":"")+'" data-shfav="'+esc(sh.id)+'">'+(isShFav(sh.id)?"★":"☆")+' '+esc(t("favs"))+'</button>';
     h += shareBtns(sh.name, location.origin+location.pathname+'#/sheikh/'+sh.id) + '</div>';
     h += '</section>';
