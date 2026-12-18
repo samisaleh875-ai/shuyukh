@@ -322,10 +322,12 @@ a.sheikh{text-decoration:none}
 .pickhelp .picknote{margin:10px 0 0;font-size:.9rem;color:var(--mut);font-weight:700}
 .sheikh.rcard{display:flex}
 .sheikh.rcard .bio{-webkit-line-clamp:4}
-.sheikh.rcard .rmeta{display:block;margin-top:10px;line-height:2}
+.sheikh.rcard .rmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;line-height:1.6}
+.sheikh.rcard .rmeta.chips{margin-top:8px}
+.sheikh.rcard .chip.small{background:var(--card2);color:#2c4655;font-weight:800}
 .sheikh.rcard .rmeta a.bsrc{display:inline-block}
 .sheikh.rcard h4 a{color:inherit}
-.sheikh.rcard .cnt2{color:#48606f;font-weight:700;margin-top:0}
+
 `;
 // بصمة إصدار لملفات البيانات عشان المتصفح ما يفضلش على نسخة قديمة
 try {
@@ -493,8 +495,10 @@ function ruhalaPage() {
     body += '<div class="sheikh rcard">' + avatarHtml(sh)
       + '<div class="info"><h4><a href="/sheikh/' + sh.id + '/">' + esc(sh.name) + '</a></h4>'
       + '<div class="tag">' + esc(sh.tag || '') + '</div>'
-      + '<div class="cnt">' + esc(row.death) + '</div>'
-      + '<div class="cnt cnt2">' + sl(sh._series.length) + ' • ' + pl(sh._eps) + '</div>'
+      + '<div class="rmeta chips">'
+      + '<span class="chip small">' + esc(row.death) + '</span>'
+      + '<span class="chip small">' + sl(sh._series.length) + '</span>'
+      + '<span class="chip small">' + pl(sh._eps) + '</span></div>'
       + '<div class="bio">' + esc(row.note) + '</div>'
       + '<div class="rmeta"><a class="bsrc" href="' + esc(r.src.url) + '" target="_blank" rel="noopener">مصدر الوفاة: ' + esc(r.src.label) + '</a></div>'
       + '</div></div>\n';
