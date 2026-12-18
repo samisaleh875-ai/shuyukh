@@ -1012,14 +1012,30 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
     return h;
   }
 
-  function shNorm(s){return (s||"").replace(/[\u064B-\u0652]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ابن/g,"بن").toLowerCase();}
+  function shNorm(s){return String(s||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/ابن/g,"بن").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[ؤئ]/g,"ء").toLowerCase();}
+  function shToks(s){return shNorm(s).split(/[^0-9a-z\u0600-\u06FF]+/).filter(Boolean).map(function(w){return w.replace(/^ال/,"");});}
+  function shRank(hay,q){
+    var toks=shToks(q); if(!toks.length) return 2;
+    var ws=shToks(hay);
+    if(toks.every(function(t){return ws.indexOf(t)>=0;})) return 2;
+    if(toks.every(function(t){return ws.some(function(w){return w.indexOf(t)===0;});})) return 1;
+    return 0;
+  }
+  function shMatch(hay,q){return shRank(hay,q)>0;}
   function sheikhGrid(ft,q){
     var h='<div class="grid">', shown=0;
-    var qq=shNorm(q||"").trim();
-    S.forEach(function(sh){
+    var qq=(q||"").trim();
+    var list=S.filter(function(sh){
+      if(!ft) return true;
+      return SERIES.some(function(x){return x.sid===sh.id && x.g===ft;});
+    });
+    if(qq){
+      var scored=list.map(function(sh){return {sh:sh, r:shRank(sh.name+" "+(sh.tag||"")+" "+(sh.era||"")+" "+(shBio(sh)||""), qq)};}).filter(function(o){return o.r>0;});
+      if(scored.some(function(o){return o.r===2;})) scored=scored.filter(function(o){return o.r===2;});
+      list=scored.map(function(o){return o.sh;});
+    }
+    list.forEach(function(sh){
       var ss = SERIES.filter(function(x){return x.sid===sh.id;});
-      if(ft && !ss.some(function(x){return x.g===ft;})) return;
-      if(qq){ var hay=shNorm(sh.name+" "+(sh.tag||"")+" "+(sh.era||"")+" "+(shBio(sh)||"")); if(!qq.split(/\s+/).filter(Boolean).every(function(w){return hay.indexOf(w)>=0;})) return; }
       shown++;
       var n = ss.length;
       h += '<a class="sheikh" href="#/sheikh/'+sh.id+'">'+avatar(sh)+'<div class="info"><h4>'+nameHtml(sh)+'</h4><div class="tag">'+esc(shTag(sh))+'</div>'+secChips(sh,true)+'<div class="cnt">'+((sh.kind==="alim")?esc(sh.era||""):(n+' '+esc(t("series"))))+'</div><div class="bio">'+esc(shBio(sh))+'</div></div></a>';
