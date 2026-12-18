@@ -1067,3 +1067,29 @@ console.log('أقسام: ' + SECS.length);
 console.log('روابط sitemap: ' + urls.length);
 console.log('تحويلات قديمة: ' + SERIES.length);
 console.log('إجمالي الحلقات المفهرسة: ' + SERIES.reduce((a, s) => a + s.epCount, 0));
+
+/* ---------------- حرس الأرقام: أي عدّاد عام لازم يطابق البيانات ---------------- */
+{
+  const nSh = num(SHEIKHS.length), nSe = num(SERIES.length), nEp = num(SERIES.reduce((a, s) => a + s.epCount, 0));
+  const problems = [];
+  const checks = [
+    { file: 'index.html', re: /([٠-٩٬]+) عالمًا وداعية و([٠-٩٬]+) سلسلة و([٠-٩٬]+) حلقة/g, want: [nSh, nSe, nEp] },
+    { file: 'sheikh/index.html', re: /كل الشيوخ \(([٠-٩٬]+)\)/g, want: [nSh] }
+  ];
+  for (const c of checks) {
+    const f = path.join(ROOT, c.file);
+    if (!fs.existsSync(f)) continue;
+    const html = fs.readFileSync(f, 'utf8');
+    let m;
+    while ((m = c.re.exec(html))) {
+      for (let i = 0; i < c.want.length; i++) {
+        const got = m[i + 1];
+        if (got && got !== c.want[i]) problems.push(c.file + ': «' + got + '» بدل «' + c.want[i] + '»');
+      }
+    }
+  }
+  const seen = new Set();
+  const uniq = problems.filter(p2 => !seen.has(p2) && seen.add(p2));
+  console.log(uniq.length ? ('⚠️ أرقام مش متسقة: ' + uniq.join(' | ')) : ('حرس الأرقام: كل العدّادات تطابق البيانات (' + nSh + ' شيخ، ' + nSe + ' سلسلة، ' + nEp + ' حلقة)'));
+}
+
