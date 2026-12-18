@@ -1,6 +1,6 @@
 /* jsonFirst: data files go network-first */
-const CACHE = "shuyukh-v5";
-const ASSETS = ["./","./index.html","./manifest.webmanifest","./icon.svg"];
+const CACHE = "shuyukh-v7";
+const ASSETS = ["./","./index.html","./manifest.webmanifest","./brand/shuyukh-v1/favicon.ico"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

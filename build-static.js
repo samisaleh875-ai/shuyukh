@@ -359,7 +359,7 @@ function headerHtml(active) {
   const nav = NAV.map(([href, k, label]) =>
     '<a href="' + href + '"' + (active === k ? ' class="on"' : '') + '>' + label + '</a>').join('');
   return '<header class="top">\n  <div class="wrap">\n    <div class="top-in">\n'
-    + '      <a href="/" class="logo" aria-label="الرئيسية">' + LOGO_SVG + '</a>\n'
+    + '      <a href="/" class="logo" aria-label="الرئيسية"><img class="shuyukh-brand-mark" src="/brand/shuyukh-v1/header.webp" alt="" width="34" height="34" decoding="async"></a>\n'
     + '      <a class="brand" href="/" aria-label="الرئيسية"><h1>موسوعة الشيوخ</h1><p>خطب ودروس وسلاسل على يوتيوب</p></a>\n'
     + '      <a class="iconbtn" id="dlBtn" href="https://shuyukh-forms.samisaleh875.workers.dev/api/dl" aria-label="تحميل التطبيق" title="تحميل التطبيق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a1.2 1.2 0 0 1 1.2 1.2v8.1l2.6-2.6a1.2 1.2 0 0 1 1.7 1.7l-4.6 4.6a1.2 1.2 0 0 1-1.7 0L6.5 10.9a1.2 1.2 0 0 1 1.7-1.7l2.6 2.6V3.7A1.2 1.2 0 0 1 12 2.5zM4.5 18.2a1.2 1.2 0 0 1 1.2 1.2v.6h12.6v-.6a1.2 1.2 0 0 1 2.4 0v1.2a1.8 1.8 0 0 1-1.8 1.8H5.1a1.8 1.8 0 0 1-1.8-1.8v-1.2a1.2 1.2 0 0 1 1.2-1.2z"/></svg></a>\n'
     + '    </div>\n    <nav class="navrow">' + nav + '</nav>\n  </div>\n</header>\n';
@@ -403,23 +403,21 @@ function shell(opts) {
     + '<meta property="og:title" content="' + esc(opts.title) + '">\n'
     + '<meta property="og:description" content="' + esc(opts.desc) + '">\n'
     + '<meta property="og:url" content="' + esc(opts.canonical) + '">\n'
-    + '<meta property="og:image" content="' + SITE + '/og.png">\n'
+    + '<meta property="og:image" content="' + SITE + '/brand/shuyukh-v1/og.jpg">\n'
     + '<meta name="twitter:card" content="summary_large_image">\n'
     + '<meta name="twitter:title" content="' + esc(opts.title) + '">\n'
     + '<meta name="twitter:description" content="' + esc(opts.desc) + '">\n'
-    + '<meta name="twitter:image" content="' + SITE + '/og.png">\n'
+    + '<meta name="twitter:image" content="' + SITE + '/brand/shuyukh-v1/og.jpg">\n'
     + '<link rel="manifest" href="/manifest.webmanifest">\n'
-    + '<link rel="icon" href="/icon.svg" type="image/svg+xml">\n'
-    + '<link rel="apple-touch-icon" href="/icon.svg">\n'
     + '<link rel="stylesheet" href="/site.css">\n'
     + ld + '\n'
-    + '</head>\n<body>\n'
+    + '<link rel="icon" href="/brand/shuyukh-v1/favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="apple-touch-icon" href="/brand/shuyukh-v1/apple-touch-icon.png"><link rel="stylesheet" href="/brand/shuyukh-v1/header.css"></head>\n<body>\n'
     + headerHtml(opts.active)
     + '<main class="wrap staticwrap">\n' + opts.body + '\n'
     + (opts.noShare ? '' : '<div class="sharelinks"><a class="btn" href="/suggest/">اقترح شيخ</a><a class="btn" href="/report/">بلّغ عن لينك مكسور</a><a class="btn" href="/latest/">آخر الإضافات</a><a class="btn" href="/sections/">الأقسام</a></div>\n')
     + '</main>\n'
     + footerHtml()
-    + '<script defer src="/sami-a11y.js?v=2.3"></script>\n'
+    + '<script defer src="/sami-a11y-3.js"></script>\n'
     + countersScript()
     + '</body>\n</html>\n';
 }
