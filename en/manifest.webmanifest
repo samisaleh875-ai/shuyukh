@@ -1,0 +1,33 @@
+{
+ "name": "موسوعة الشيوخ — خطب ودروس",
+ "short_name": "موسوعة الشيوخ",
+ "description": "خطب ودروس وسلاسل علمية لأبرز الدعاة من قنواتهم الرسمية.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#eef6f9",
+ "theme_color": "#0f766e",
+ "icons": [
+  {
+   "src": "/brand/shuyukh-v1/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/brand/shuyukh-v1/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/brand/shuyukh-v1/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

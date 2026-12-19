@@ -1083,6 +1083,8 @@ function homeBlock() {
     .replace('<title>موسوعة الشيوخ — خطب ودروس وسلاسل على يوتيوب</title>', '<title>Encyclopedia of Scholars — sermons, lessons and series</title>');
   fs.mkdirSync(path.join(ROOT, 'en'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'en', 'index.html'), enHtml);
+  /* نسخة من المانيفست جوه /en/ عشان أي متصفح يحل المسار نسبةً لمجلد الصفحة يلاقيه 200 */
+  fs.copyFileSync(path.join(ROOT, 'manifest.webmanifest'), path.join(ROOT, 'en', 'manifest.webmanifest'));
   /* مرجع اللغة في النسخة العربية */
   let idxNow = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   if (!idxNow.includes('hreflang="en"')) {
