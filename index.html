@@ -1538,9 +1538,19 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
       h += '<div class="facts"><h4>'+esc(t("bio_src_h"))+'</h4><ul>';
       fs.forEach(function(f){
         if(L!=="ar"){
-          if(f[0]==="ملاحظة") return;
           var lab=(FACTS_EN.l[f[0]])||f[0];
-          var val=(FACTS_EN.v[f[1]])||(f[0]==="الزمن"?eraEn(f[1]):((FACTS_EN.s[f[1]])||(FACTS_EN.src[f[1]])||f[1]));
+          var val;
+          if(f[0]==="أهم الأعمال"){
+            val=f[1].split("؛").map(function(it){
+              it=it.trim(); if(!it) return "";
+              var e=(ENX.bk&&ENX.bk[it])||(ENX.t&&ENX.t[it]);
+              return e ? (e+" ("+it+")") : it;
+            }).filter(Boolean).join(" ; ");
+          } else if(f[0]==="ملاحظة"){
+            val=(ENX.note&&ENX.note[f[1]])||f[1];
+          } else {
+            val=(FACTS_EN.v[f[1]])||(f[0]==="الزمن"?eraEn(f[1]):((FACTS_EN.s[f[1]])||(FACTS_EN.src[f[1]])||f[1]));
+          }
           h += '<li><span>'+esc(lab)+'</span> '+(f[2]?('<a class="bsrc" href="'+esc(f[2])+'" target="_blank" rel="noopener">'+esc(val)+'</a>'):('<b>'+esc(val)+'</b>'))+'</li>';
           return;
         }
