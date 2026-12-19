@@ -1080,7 +1080,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     h+='<h2 class="sec">'+esc(t("sheikhs_h"))+' <span style="font-size:.8rem;color:var(--mut);font-weight:800">('+S.length+')</span></h2>';
     h+='<p style="margin:0 0 12px"><a href="/ruhala/" style="font-weight:800;color:#0f766e">'+esc(t("ruhala_h"))+' ←</a></p>';
     h+='<section class="lesson-subjects" aria-labelledby="pickhelp-t"><h3 id="pickhelp-t">'+esc(t("pickhelp_t"))+'</h3><ul style="margin:0;padding-inline-start:20px;line-height:1.9;font-size:1rem"><li>'+esc(t("pickhelp_1"))+'</li><li>'+esc(t("pickhelp_2"))+'</li><li>'+esc(t("pickhelp_3"))+'</li></ul><p style="margin:8px 0 0;font-size:.9rem;color:var(--mut);font-weight:700">'+esc(t("embed_note"))+'</p></section>';
-    h+='<input id="shsheikhq" class="shq" type="search" placeholder="ابحث باسم الشيخ أو التخصص…" aria-label="بحث في الشيوخ" value="'+esc(shQuery)+'">';
+    h+='<input id="shsheikhq" class="shq" type="search" placeholder="'+(L==="ar"?"ابحث باسم الشيخ أو التخصص…":"Search a scholar or a topic…")+'" aria-label="'+(L==="ar"?"بحث في الشيوخ":"Search scholars")+'" value="'+esc(shQuery)+'">';
     h+='<div class="ftlabel">'+esc(t("filter_topic"))+'</div><div class="topics" id="shtopics">';
     h+='<button type="button" class="chip'+(shTopic?"":" on")+'" data-st="">'+esc(t("all_topics"))+'<span class="n">'+S.length+'</span></button>';
     TOPICS.forEach(function(tp){
