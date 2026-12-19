@@ -776,6 +776,15 @@
   "abbad": [
    "aqeedah",
    "hadith"
+  ],
+  "mutlaq": [
+   "fiqh",
+   "fatwa",
+   "aqeedah"
+  ],
+  "khaderi": [
+   "tafsir",
+   "lugha"
   ]
  }
 }
