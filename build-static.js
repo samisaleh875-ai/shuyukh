@@ -411,7 +411,7 @@ function shell(opts) {
     + '<link rel="manifest" href="/manifest.webmanifest">\n'
     + '<link rel="stylesheet" href="/site.css">\n'
     + ld + '\n'
-    + '<link rel="icon" href="/brand/shuyukh-v1/favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="apple-touch-icon" href="/brand/shuyukh-v1/apple-touch-icon.png"><link rel="stylesheet" href="/brand/shuyukh-v1/header.css"></head>\n<body>\n'
+    + '<link rel="icon" href="/brand/shuyukh-v1/favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shuyukh-v1/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/brand/shuyukh-v1/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/brand/shuyukh-v1/apple-touch-icon.png"><link rel="stylesheet" href="/brand/shuyukh-v1/header.css"></head>\n<body>\n'
     + headerHtml(opts.active)
     + '<main class="wrap staticwrap">\n' + opts.body + '\n'
     + (opts.noShare ? '' : '<div class="sharelinks"><a class="btn" href="/suggest/">اقترح شيخ</a><a class="btn" href="/report/">بلّغ عن لينك مكسور</a><a class="btn" href="/latest/">آخر الإضافات</a><a class="btn" href="/sections/">الأقسام</a></div>\n')
