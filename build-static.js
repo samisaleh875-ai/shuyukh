@@ -1161,6 +1161,37 @@ try {
   }
 } catch (e) {}
 
+
+/* ---------------- صفحات مسارات التطبيق (كانت بترجع 404 لو اتكتبت مباشرة) ---------------- */
+{
+  const ROUTES = [
+    ['texts',   'المتون',        '#/texts'],
+    ['search',  'البحث',         '#/sheikhs'],
+    ['tools',   'أدوات',         '#/tools'],
+    ['sheikhs', 'الشيوخ',        '#/sheikhs'],
+    ['lessons', 'الدروس',        '#/lessons'],
+    ['favs',    'المفضلة',       '#/favs'],
+    ['start',   'ابدأ من هنا',   '#/start']
+  ];
+  for (const [dir, title, hash] of ROUTES) {
+    const d = path.join(ROOT, dir);
+    fs.mkdirSync(d, { recursive: true });
+    const html = '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n'
+      + '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+      + '<meta name="robots" content="noindex,follow">\n'
+      + '<title>' + title + ' — موسوعة الشيوخ</title>\n'
+      + '<link rel="icon" href="/brand/shuyukh-v1/favicon.ico" sizes="16x16 32x32 48x48 64x64">\n'
+      + '<link rel="stylesheet" href="/brand/shuyukh-v1/header.css">\n'
+      + '<style>body{font-family:Cairo,system-ui,sans-serif;background:#eef6f9;color:#17303a;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;padding:24px;text-align:center}a{display:inline-block;margin-top:14px;padding:13px 26px;border-radius:999px;background:#0f766e;color:#fff;text-decoration:none;font-weight:900}</style>\n'
+      + '<script>location.replace("/' + hash + '"+location.search);</script>\n'
+      + '<noscript><meta http-equiv="refresh" content="0;url=/' + hash + '"></noscript>\n'
+      + '</head>\n<body>\n<div><h1 style="font-size:1.2rem;margin:0 0 6px">' + title + '</h1>\n'
+      + '<p style="margin:0;opacity:.75">بيتم تحويلك داخل الموسوعة…</p>\n'
+      + '<a href="/' + hash + '">افتح ' + title + '</a></div>\n</body>\n</html>\n';
+    fs.writeFileSync(path.join(d, 'index.html'), html);
+  }
+}
+
 fs.writeFileSync(path.join(ROOT, '_redirects'), redirects);
 
 console.log('صفحات الشيوخ: ' + nSheikh);
