@@ -373,7 +373,7 @@ function headerHtml(active) {
 function footerHtml() {
   return '<footer>\n'
     + '  <div class="counters"><span>👁 <b id="c-visits-v2">—</b> <span>زائر</span></span><span>⬇ <b id="c-installs">—</b> <span>تحميل</span></span></div>\n'
-    + '  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">كل روابطي</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/contact/">اتصل بنا</a><a href="mailto:samisaleh875@gmail.com">samisaleh875@gmail.com</a></div>\n'
+    + '  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">كل روابطي</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/app/contact.html" data-i18n="fl_contact">تواصل معي</a></div>\n'
     + '  <div class="footnote">موسوعة الشيوخ — صدقة جارية</div>\n'
     + '  <div class="footnote" id="foot-rights">مصدر كل مادة موضح في الموسوعة، وحقوقها لأصحابها. الموقع مجاني وبلا إعلانات.</div>\n'
     + '  <div class="dedline">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</div>\n'
@@ -392,7 +392,7 @@ function countersScript() {
 function shell(opts) {
   const ld = (opts.ld || []).filter(Boolean)
     .map(o => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>').join('\n');
-  return '<!DOCTYPE html>\n<html lang="ar" dir="rtl" data-theme="light">\n<head>\n'
+  return '<!DOCTYPE html>\n<html lang="ar" dir="rtl" data-theme="light" data-color="bronze">\n<head>\n'
     + '<script>/* GHMIRROR */if(/\.github\.io$/i.test(location.hostname)){location.replace("https://shuyukh.pages.dev"+(location.pathname.replace(/^\\/shuyukh/,"")||"/")+location.search+location.hash);}</script>\n'
     + '<meta charset="utf-8">\n'
     + '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
@@ -874,7 +874,7 @@ function formPage(cfg) {
     + '  <div class="hp"><label for="shp">اتركه فاضي</label><input id="shp" name="shp" type="text" tabindex="-1" autocomplete="off"></div>\n'
     + '  <button id="sendbtn" type="submit">' + esc(cfg.button) + '</button>\n'
     + '  <div class="formmsg" id="formmsg" role="status" aria-live="polite"></div>\n'
-    + '  <noscript><p class="hint" style="margin-top:10px">الفورم محتاج جافاسكريبت. تقدر كمان تبعت على samisaleh875@gmail.com</p></noscript>\n'
+    + '  <noscript><p class="hint" style="margin-top:10px">الفورم محتاج جافاسكريبت — فعّله في المتصفح وجرّب تاني.</p></noscript>\n'
     + '</form>\n';
   body += '<div class="note">' + esc(RIGHTS) + '</div>\n';
   body += '<script>' + js + '</script>\n';
@@ -986,6 +986,20 @@ writePage('report', formPage({
     { name: 'scontact', label: 'وسيلة تواصل (اختياري)' }
   ]
 }));
+/* صفحة تواصل عامة بلا إيميل ظاهر: /app/contact.html */
+fs.mkdirSync(path.join(ROOT, 'app'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'app', 'contact.html'), formPage({
+  type: 'suggest', path: '/app/contact.html', title: 'تواصل معي',
+  intro: 'اكتب رسالتك هنا: سؤال، ملاحظة، اقتراح شيخ، أو طلب إزالة مادة. بنراجع الرسايل بانتظام، والرد بيرجع على وسيلة التواصل اللي تكتبها لو احتجنا.',
+  button: 'ابعت الرسالة',
+  thanks: 'وصلت رسالتك، جزاك الله خيرًا. هنراجعها ونرد عليك لو احتاجنا.',
+  fields: [
+    { name: 'sname', label: 'اسمك (اختياري)' },
+    { name: 'smsg', label: 'رسالتك', type: 'textarea', ph: 'اكتب رسالتك بالتفصيل', required: true },
+    { name: 'scontact', label: 'وسيلة تواصل (اختياري)', ph: 'إيميل أو تليجرام لو تحب نرد عليك' }
+  ]
+}));
+
 fs.writeFileSync(path.join(ROOT, '404.html'), notFoundPage());
 
 /* خريطة الأقسام لموقع SPA */
@@ -1057,7 +1071,6 @@ function homeBlock() {
 }
 
 /* ---------------- الصفحات القانونية: خاصة بموسوعة الشيوخ وحدها ---------------- */
-const CONTACT_MAIL = 'samisaleh875@gmail.com';
 function legalShell(slug, title, desc, body) {
   const url = SITE + '/' + slug + '/';
   return shell({
@@ -1080,7 +1093,7 @@ function privacyPage() {
     + '<h4>يوتيوب</h4>\n'
     + '<p>كل الخطب والدروس والتلاوات بتتعرض من يوتيوب نفسه (تضمين رسمي أو رابط)، ويوتيوب ممكن يحط كوكيز على جهازك حسب سياسة جوجل. إحنا مش بنحط كوكيز تتبّع ولا بنبيع بيانات لأي حد.</p>\n'
     + '<h4>حقوق المحتوى</h4>\n'
-    + '<p>الموقع مش بيستضيف ولا بيعيد رفع أي صوت أو فيديو، والحقوق لأصحاب القنوات. لو أنت صاحب محتوى وعايز حاجة تتشال، راسلنا على <a href="mailto:' + CONTACT_MAIL + '">' + CONTACT_MAIL + '</a>.</p>\n'
+    + '<p>الموقع مش بيستضيف ولا بيعيد رفع أي صوت أو فيديو، والحقوق لأصحاب القنوات. لو أنت صاحب محتوى وعايز حاجة تتشال، استخدم <a href="/app/contact.html">صفحة التواصل</a>.</p>\n'
     + '<h4>تغييرات</h4>\n'
     + '<p>لو السياسة اتغيرت، التغيير هيظهر في الصفحة دي.</p>';
   return legalShell('privacy', 'سياسة الخصوصية', 'سياسة خصوصية موسوعة الشيوخ: بلا إعلانات ولا تسجيل، والعدّادان رقمان كليان بلا بيانات شخصية.', body);
@@ -1096,15 +1109,15 @@ function termsPage() {
     + '<p>مفيش ضمان إن كل لينك شغال دايمًا؛ القنوات ممكن تحذف فيديو أو تغيّر قائمة تشغيل، وساعتها اللينك بيبوظ من عند صاحبه مش من عندنا.</p>\n'
     + '<p>لو لقيت لينك مكسور، بلّغ عنه من <a href="/report/">صفحة البلاغ</a>.</p>\n'
     + '<h4>طلبات الإزالة</h4>\n'
-    + '<p>لو أنت صاحب حق وعايز مادة تتشال، راسلنا على <a href="mailto:' + CONTACT_MAIL + '">' + CONTACT_MAIL + '</a> وهنراجع الطلب ونشيل اللينك لو لازم.</p>\n'
+    + '<p>لو أنت صاحب حق وعايز مادة تتشال، ابعت من <a href="/app/contact.html">صفحة التواصل</a> وهنراجع الطلب ونشيل اللينك لو لازم.</p>\n'
     + '<h4>تغييرات</h4>\n'
     + '<p>ممكن نحدّث الشروط، والنسخة السارية هي اللي في الصفحة دي.</p>';
   return legalShell('terms', 'الشروط والأحكام', 'شروط استخدام موسوعة الشيوخ: محتوى من القنوات الرسمية، وعرض بروابط وتضمين رسمي بلا إعادة رفع.', body);
 }
 function contactPage() {
   const body = '<p>عندك سؤال أو ملاحظة أو طلب إزالة؟ اختار الطريقة الأنسب:</p>\n'
-    + '<h4>إيميل</h4>\n'
-    + '<p><a href="mailto:' + CONTACT_MAIL + '">' + CONTACT_MAIL + '</a></p>\n'
+    + '<h4>رسالة مباشرة</h4>\n'
+    + '<p>من <a href="/app/contact.html">صفحة التواصل</a> — اكتب رسالتك وهتوصلنا على طول.</p>\n'
     + '<h4>اقتراح شيخ</h4>\n'
     + '<p>من <a href="/suggest/">صفحة «اقترح شيخ»</a> — اكتب الاسم ورابط القناة الرسمية لو تعرفها.</p>\n'
     + '<h4>بلاغ لينك مكسور</h4>\n'
@@ -1124,7 +1137,7 @@ function rightsPage() {
     + '<p>تُذكر مراجع التراجم في البطاقات، ويشار إلى ويكيبيديا باعتبارها مصدرًا عامًا عند استخدامها.</p>\n'
     + '<p>الكتب المرجعية: روابط لصفحات الناشر أو المكتبة بس، ومفيش أي ملف كتاب مرفوع على الموقع.</p>\n'
     + '<h4>طلب إزالة</h4>\n'
-    + '<p>لو أنت صاحب حق وعايز مادة أو ترجمة تتشال أو تتصحح، راسلنا على <a href="mailto:' + CONTACT_MAIL + '">' + CONTACT_MAIL + '</a> أو من <a href="/report/">صفحة البلاغ</a>، وهنراجع الطلب ونشيل اللينك لو لازم.</p>\n'
+    + '<p>لو أنت صاحب حق وعايز مادة أو ترجمة تتشال أو تتصحح، ابعت من <a href="/app/contact.html">صفحة التواصل</a> أو من <a href="/report/">صفحة البلاغ</a>، وهنراجع الطلب ونشيل اللينك لو لازم.</p>\n'
     + '<h4>الحقوق</h4>\n'
     + '<p>الموقع مجاني وبلا إعلانات، واتبنى صدقة جارية. حقوق النشر محفوظة: © ٢٠٢٦ سامي صالح.</p>';
   return legalShell('rights', 'حقوق المحتوى والمصادر', 'مصادر التسجيلات والتراجم في موسوعة الشيوخ وكيفية التواصل لطلب التصحيح أو الإزالة.', body);

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html lang="ar" dir="rtl" data-theme="light" data-color="bronze">
 <head>
 <script>/* GHMIRROR */if(/.github.io$/i.test(location.hostname)){location.replace("https://shuyukh.pages.dev"+(location.pathname.replace(/^\/shuyukh/,"")||"/")+location.search+location.hash);}</script>
 <meta charset="utf-8">
@@ -51,7 +51,7 @@
   <div class="hp"><label for="shp">اتركه فاضي</label><input id="shp" name="shp" type="text" tabindex="-1" autocomplete="off"></div>
   <button id="sendbtn" type="submit">ابعت البلاغ</button>
   <div class="formmsg" id="formmsg" role="status" aria-live="polite"></div>
-  <noscript><p class="hint" style="margin-top:10px">الفورم محتاج جافاسكريبت. تقدر كمان تبعت على samisaleh875@gmail.com</p></noscript>
+  <noscript><p class="hint" style="margin-top:10px">الفورم محتاج جافاسكريبت — فعّله في المتصفح وجرّب تاني.</p></noscript>
 </form>
 <div class="note">الموسوعة لا تستضيف التسجيلات ولا تعيد رفعها. تُعرض المواد عبر روابط أو مشغلات من المصدر الخارجي، وتبقى الحقوق لأصحابها. الموسوعة مجانية وبلا إعلانات.</div>
 <script>(function(){var W="https://shuyukh-forms.samisaleh875.workers.dev/api/submit";var f=document.getElementById("theform"),m=document.getElementById("formmsg"),b=document.getElementById("sendbtn");if(!f)return;f.addEventListener("submit",function(ev){ev.preventDefault();var g=function(n){var el=f.elements[n];return el?el.value:"";};var d={type:"report",name:g("sname"),url:g("surl"),message:g("smsg"),contact:g("scontact"),hp:g("shp")};b.disabled=true;m.className="formmsg";m.textContent="";fetch(W,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j||{}};});}).then(function(x){if(x.j.ok){f.reset();m.className="formmsg ok";m.textContent="وصلنا البلاغ، شكرًا لك. هنراجع اللينك ونصلّحه.";}else{m.className="formmsg err";m.textContent=(x.j.error==="message")?"الرسالة قصيرة جدًا — اكتب سطرين للتوضيح.":"ماحصلش إرسال، جرّب تاني بعد شوية.";}}).catch(function(){m.className="formmsg err";m.textContent="ماحصلش إرسال — اتأكد من الاتصال وجرّب تاني.";}).then(function(){b.disabled=false;});});})();</script>
@@ -60,7 +60,7 @@
 </main>
 <footer>
   <div class="counters"><span>👁 <b id="c-visits-v2">—</b> <span>زائر</span></span><span>⬇ <b id="c-installs">—</b> <span>تحميل</span></span></div>
-  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">كل روابطي</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/contact/">اتصل بنا</a><a href="mailto:samisaleh875@gmail.com">samisaleh875@gmail.com</a></div>
+  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">كل روابطي</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/app/contact.html" data-i18n="fl_contact">تواصل معي</a></div>
   <div class="footnote">موسوعة الشيوخ — صدقة جارية</div>
   <div class="footnote" id="foot-rights">مصدر كل مادة موضح في الموسوعة، وحقوقها لأصحابها. الموقع مجاني وبلا إعلانات.</div>
   <div class="dedline">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</div>
