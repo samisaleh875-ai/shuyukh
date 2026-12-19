@@ -125,9 +125,6 @@ h3.sec::before{content:"";width:5px;height:22px;border-radius:3px;background:lin
 .empty{text-align:center;padding:44px 16px;color:var(--mut);font-weight:700;background:var(--card);border:1.5px dashed var(--line);border-radius:var(--radius)}
 .empty b{display:block;font-size:1.05rem;color:var(--txt);margin-bottom:6px}
 footer{text-align:center;padding:24px 16px 104px;color:var(--mut);font-size:.8rem;font-weight:600;line-height:2;border-top:1px solid var(--line);margin-top:24px}
-.appdl{display:inline-flex;align-items:center;gap:8px;margin:0 auto 16px;padding:13px 24px;border-radius:999px;background:var(--teal);color:#fff;font-weight:900;font-size:.95rem;box-shadow:0 6px 18px rgba(13,148,136,.28);min-height:48px}
-.appdl svg{width:18px;height:18px;fill:#fff}
-.appdl:hover{background:var(--teal2)}
 .footcopy{font-size:.8rem;font-weight:800;color:var(--txt);margin-top:10px}
 .dedline{font-size:.9rem;line-height:1.8;color:var(--gold);font-weight:700;margin-top:8px;text-align:center}
 footer a{color:var(--teal);font-weight:800}
@@ -219,6 +216,22 @@ html.hc body{background:#fff}
 html.hc .navrow a,html.hc .navmore,html.hc .iconbtn,html.hc .menuact{border-width:2px}
 html.hc .top{border-bottom:2px solid #000}
 .menuact .sw{font-size:.78rem;font-weight:800;opacity:.7}
+
+/* ===== أربع لوحات لونية — نفس قيم جنة القرءان بالحرف ===== */
+:root[data-color="bronze"]{--bg:#dff0f8;--bg2:#c9e6f2;--card:#fffdf8;--card2:#f6f0e4;--txt:#1f2a33;--mut:#4d5f6b;--line:#dfd3c0;--teal:#8a5a30;--teal2:#a8763f}
+:root[data-color="gold"]{--bg:#f7f2e6;--bg2:#f1e8d4;--card:#fffdf7;--card2:#fbf6e9;--txt:#2a2214;--mut:#6b5a41;--line:#e7dcc2;--teal:#7d5430;--teal2:#b3893f}
+:root[data-color="emerald"]{--bg:#f2f6f2;--bg2:#e7efe8;--card:#ffffff;--card2:#eef5f0;--txt:#16241e;--mut:#54655c;--line:#d9e5dc;--teal:#0b5a46;--teal2:#0d6b52}
+:root[data-color="sky"]{--bg:#e6f4fd;--bg2:#cfe9f9;--card:#ffffff;--card2:#f0f8fd;--txt:#16242c;--mut:#4a6070;--line:#cfe3ec;--teal:#17607e;--teal2:#1b6d8c}
+:root[data-color="bronze"][data-theme="dark"]{--bg:#14100b;--bg2:#191410;--card:#1e1811;--card2:#17120d;--txt:#f6efe6;--mut:#c6b3a0;--line:#3b2f24;--teal:#a8763f;--teal2:#c9975a}
+:root[data-color="gold"][data-theme="dark"]{--bg:#14100a;--bg2:#191308;--card:#1d1709;--card2:#171206;--txt:#f6efdf;--mut:#c9b48d;--line:#3a2f1a;--teal:#b3893f;--teal2:#d0a45c}
+:root[data-color="emerald"][data-theme="dark"]{--bg:#07130f;--bg2:#0a1a15;--card:#0d221b;--card2:#0a1c16;--txt:#e7f3ee;--mut:#9dbfb2;--line:#1d3a30;--teal:#0d6b52;--teal2:#16a37e}
+:root[data-color="sky"][data-theme="dark"]{--bg:#07141b;--bg2:#0a1c26;--card:#0d2430;--card2:#0a1e28;--txt:#e6f2f8;--mut:#9dbecd;--line:#1d3b49;--teal:#1b6d8c;--teal2:#2f9cc4}
+.colorrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+.colorrow .lbl{font-weight:900;font-size:.9rem;color:var(--txt)}
+.dots{display:flex;gap:8px}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid rgba(0,0,0,.18);cursor:pointer;padding:0}
+.dot[aria-pressed="true"]{outline:3px solid var(--teal);outline-offset:2px}
+
 #rlbar{position:fixed;inset-inline:0;top:45vh;height:2.6em;background:rgba(255,224,102,.35);border-block:1px solid rgba(180,140,0,.45);pointer-events:none;z-index:40;display:none}
 html.rl #rlbar{display:block}
 
