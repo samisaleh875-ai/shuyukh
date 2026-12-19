@@ -518,8 +518,11 @@ function scholarProfileLinks(profile) {
   function list(entries) {
     return '<ul>' + entries.map(x => '<li><a class="bsrc" href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>').join('') + '</ul>';
   }
-  return '<div class="facts" id="profile-references"><h4>مصادر السيرة</h4>' + list(profile.references) + '</div>'
-    + '<div class="facts" id="profile-publisher"><h4>من مؤلفاته لدى دار المنارة</h4><p>روابط إلى فهرس الناشر، وليست روابط تنزيل مجاني.</p>' + list(profile.publisherTitles) + '</div>';
+  const refs = (profile.references && profile.references.length)
+    ? '<div class="facts" id="profile-references"><h4>مصادر السيرة</h4>' + list(profile.references) + '</div>' : '';
+  const pubs = (profile.publisherTitles && profile.publisherTitles.length)
+    ? '<div class="facts" id="profile-publisher"><h4>من مؤلفاته لدى دار المنارة</h4><p>روابط إلى فهرس الناشر، وليست روابط تنزيل مجاني.</p>' + list(profile.publisherTitles) + '</div>' : '';
+  return refs + pubs;
 }
 function sheikhPage(sh) {
   const url = SITE + '/sheikh/' + sh.id + '/';

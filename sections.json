@@ -750,6 +750,8 @@
   "rashid_rida": [
    "tafsir"
   ],
+  "albani": [],
+  "ibnhajar": [],
   "bouti": [
    "fiqh",
    "aqeedah",
@@ -785,6 +787,18 @@
   "khaderi": [
    "tafsir",
    "lugha"
+  ],
+  "rushdy": [
+   "aqeedah",
+   "fatwa",
+   "sira",
+   "usra"
+  ],
+  "abuzayd": [
+   "lugha",
+   "fiqh",
+   "tafsir",
+   "qiraat"
   ]
  }
 }

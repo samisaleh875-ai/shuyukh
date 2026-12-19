@@ -214,6 +214,14 @@ html[dir="ltr"] .facts li::before{right:auto;left:2px}
 .moremenu a .badge.on{display:inline-flex}
 .menuact{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font-family:inherit;font-weight:900;font-size:.9rem;cursor:pointer}
 .menuact .aa{font-size:1.05rem;letter-spacing:.5px}
+html.hc{--bg:#ffffff;--bg2:#ffffff;--card:#ffffff;--card2:#ffffff;--txt:#000000;--mut:#1b2a33;--line:#000000;--teal:#0a4f49;--teal2:#0a4f49;--gold:#6b4a00;--goldbg:#fff3c4}
+html.hc body{background:#fff}
+html.hc .navrow a,html.hc .navmore,html.hc .iconbtn,html.hc .menuact{border-width:2px}
+html.hc .top{border-bottom:2px solid #000}
+.menuact .sw{font-size:.78rem;font-weight:800;opacity:.7}
+#rlbar{position:fixed;inset-inline:0;height:2.6em;background:rgba(255,224,102,.35);border-block:1px solid rgba(180,140,0,.45);pointer-events:none;z-index:40;display:none}
+html.rl #rlbar{display:block}
+
 
 .hero .hh{font-size:1.62rem;font-weight:900;letter-spacing:-.4px;margin:4px 0 2px;line-height:1.35}
 .startcard{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(20,140,150,.12),rgba(20,140,150,.03));border:1.8px solid var(--teal);box-shadow:var(--shadow);color:var(--txt)}

@@ -1,423 +1,526 @@
 {
  "sheikhs": [
   {
-   "id": "mutlaq",
-   "name": "الشيخ د. مطلق الجاسر",
-   "tag": "الفقه وأصوله والفتوى",
-   "ch": "https://www.youtube.com/@dr-mutlaq",
-   "bio": "د. مطلق بن جاسر الجاسر، كويتي، إمام وخطيب بوزارة الأوقاف والشؤون الإسلامية منذ 2009م، وأستاذ مشارك بقسم الفقه المقارن والسياسة الشرعية بجامعة الكويت، وعضو هيئة الفتوى بالوزارة. له دروس في شرح كتب الفقه وأصوله.",
+   "id": "rushdy",
+   "name": "الشيخ د. عبد الله رشدي",
+   "tag": "العقيدة والرد على الشبهات",
+   "ch": "https://www.youtube.com/channel/UCb5kp2EMETR2RCR1kT0c26g",
+   "bio": "باحث وداعية إسلامي مصري، متخصص في مقارنة الأديان والرد على الشبهات الفكرية، ومدرّب معتمد في الإرشاد الأسري. يقدّم دروسًا ومحاضرات وبرامج مرئية في العقيدة والفكر الإسلامي، وله مكتبة مرئية ومكتوبة على موقعه الرسمي.",
    "grad": "linear-gradient(135deg,#0f766e,#0b1520)",
    "sections": [
-    "fiqh",
+    "aqeedah",
     "fatwa",
-    "aqeedah"
+    "sira",
+    "usra"
    ],
    "groups": {
-    "سلاسل علمية": [
-     [
-      "محاضرات فكرية",
-      "PLjpZThbHfMTWJoiw9Ncflwe8ig_AU_ZvG"
-     ],
-     [
-      "مسائل في زكاة الفطر",
-      "PLjpZThbHfMTVrCxOThmdJpni4_kuleJmu"
-     ],
-     [
-      "وقفات",
-      "PLjpZThbHfMTVDzFPYskGlCQTxOBHE7VkG"
-     ],
-     [
-      "فقه المواريث - د. مطلق الجاسر (مكتمل)",
-      "PLjpZThbHfMTU6NmATp1jkdmTBC7Uk6C4r"
-     ],
-     [
-      "المنتقى في الأحكام الشرعية لابن تيمية - تعليق د. #مطلق_الجاسر",
-      "PLjpZThbHfMTVWLi-8or1YB6db7KgZ22lK"
-     ],
-     [
-      "مجالس إملاء الحديث النبوي (مكتمل)",
-      "PLjpZThbHfMTUXzN69PHGdBd4ZRLXUqaHp"
-     ],
-     [
-      "في رحاب سورة الفاتحة - #مطلق_الجاسر (درس مستمر)",
-      "PLjpZThbHfMTUtW8SY5t_i7Do4e3dNFTCi"
-     ],
-     [
-      "منوع",
-      "PLjpZThbHfMTW5c5Jjp-wh0fl4jf4sDcOx"
-     ],
-     [
-      "بودكاست أ. ياسر الحزيمي مع د. مطلق الجاسر",
-      "PLjpZThbHfMTXh73drZt02_aDAJlQz0vj4"
-     ],
-     [
-      "التذكرة في مصطلح الحديث (مكتمل)",
-      "PLjpZThbHfMTU5Z9WGeZkqMcjHto2ncVFQ"
-     ],
-     [
-      "أسوة حسنة",
-      "PLjpZThbHfMTVLxtBeQQQjQcY7CIPDKR0U"
-     ],
-     [
-      "أحكام التداول",
-      "PLjpZThbHfMTWjXl3odzoRpuNzibi8yQDo"
-     ],
-     [
-      "أخلاق العلماء",
-      "PLjpZThbHfMTUkTG4TgjEq-xFE1Td7zFbk"
-     ],
-     [
-      "شبهات ومفاهيم خاطئة عن الدين",
-      "PLjpZThbHfMTWULWqs8YPXLfz71Szgy97N"
-     ],
-     [
-      "#زبدة_كتاب للدكتور مطلق الجاسر",
-      "PLjpZThbHfMTX3Sh5lXYO-Zw00lWsxGymF"
-     ],
-     [
-      "محاضرات شرعية للدكتور #مطلق_الجاسر",
-      "PLjpZThbHfMTUu0uPYpmMHvEGObqwMfkSA"
-     ],
-     [
-      "#جولة_في_المكتبة",
-      "PLjpZThbHfMTWKd806F1du9czrVBPSuURh"
-     ],
-     [
-      "الرسالة اللطيفة الجامعة في أصول الفقه للشيخ عبدالرحمن السعدي رحمه الله (مكتمل)",
-      "PLjpZThbHfMTUkhZYhsmKLAeOEoXifhS4S"
-     ],
-     [
-      "آداب طالب العلم - الشيخ مطلق الجاسر",
-      "PLjpZThbHfMTVJFq9luTftbToIoffWc6B_"
-     ],
-     [
-      "المضامين العقدية في سورة الأنعام (مكتمل)",
-      "PLjpZThbHfMTXPlBL0nvqRm7JqyAHlXbBF"
-     ],
-     [
-      "بودكاست #مطلق_الجاسر",
-      "PLjpZThbHfMTVroHVnHZwIXPzvmIEDVABo"
-     ]
-    ],
-    "شروح ودروس": [
-     [
-      "دورة إحكام الأحكام شرح عمدة الأحكام - كتاب الصيام (مكتمل)",
-      "PLjpZThbHfMTUpiCi7g4Zd0haTdWtNk0T0"
-     ],
-     [
-      "قراءة وتعليق على رسائل",
-      "PLjpZThbHfMTWY9h3GLJxklTFPKyn0pTzT"
-     ],
-     [
-      "التعليق على صحيح البخاري",
-      "PLjpZThbHfMTX_Hif4evPB9eohgTrOYM-a"
-     ],
-     [
-      "التعليق على كناب الآداب الشرعية لابن مفلح - اليخ مطلق الجاسر",
-      "PLjpZThbHfMTUfer6heZY82hyV3IyDAsbi"
-     ],
-     [
-      "شرح كتاب التوحيد - د. مطلق الجاسر",
-      "PLXH87nz1zsNE"
-     ],
-     [
-      "شرح قرة العين لشرح ورقات إمام الحرمين للحطاب الرعيني رحمه الله (درس مكتمل)",
-      "PLjpZThbHfMTX7FqELgOZDx5knslkyp-Dw"
-     ],
-     [
-      "القراءة والتعليق على دليل الطالب لنيل المطالب - د. مطلق الجاسر",
-      "PLjpZThbHfMTVC1p1w75NX1yKSoucIMFTN"
-     ],
-     [
-      "شرح المسائل الفقهية (مكتمل)",
-      "PLjpZThbHfMTVnH6TwQRI7xS90T9viRyK5"
-     ],
-     [
-      "شرح كتاب الصيام من الروض المربع - د. مطلق الجاسر",
-      "PLjpZThbHfMTUPISIy5GGWQxKCKa8x3s1x"
-     ],
-     [
-      "عمدة الطالب لنيل المآرب - الشرح الجديد (درس مكتمل)",
-      "PLjpZThbHfMTWnB0pb24YahD4pRlHGbC4h"
-     ],
-     [
-      "التعليق على كتاب الشمائل المحمدية للإمام الترمذي (مكتمل)",
-      "PLYvPWaEV7osM"
-     ],
-     [
-      "شرح الفصول في سيرة الرسول ﷺ لابن كثير رحمه الله",
-      "PLjpZThbHfMTVCOzfyeKgM-NVBpCu1OMRT"
-     ],
-     [
-      "شرح أخصر المختصرات - د. مطلق الجاسر",
-      "PLjpZThbHfMTUa3QMUdE49uFd-j47Y7rOs"
-     ],
-     [
-      "شرح دليل طالب لنيل المطالب (مكتمل)",
-      "PLjpZThbHfMTXanL-dBSpzX7Pj5VtWH0BO"
-     ],
-     [
-      "شرح الروض المربع - درس مستمر | الشيخ مطلق الجاسر",
-      "PLjpZThbHfMTUve8rmAZsiXh6MLyu5kC7N"
-     ],
-     [
-      "التعليق على مختصر الترغيب والترهيب للحافظ ابن حجر - د. مطلق الجاسر",
-      "PLjpZThbHfMTWf1r58wRVv8VacWQ0lub6T"
-     ],
-     [
-      "شرح مختصر الروضة للطوفي رحمه الله - د. مطلق الجاسر",
-      "PLURrmtRCu1qg"
-     ],
-     [
-      "شرح حائية ابن أبي داؤود (مكتمل)",
-      "PLjpZThbHfMTWplX1cTAT4Sl91bCDm5anh"
-     ],
-     [
-      "شرح العقيدة الواسطية (مكتمل)",
-      "PLjpZThbHfMTWp5OlwZm97S-akAgXSDHoI"
-     ],
-     [
-      "شرح أصول السنة للإمام أحمد (مكتمل)",
-      "PLjpZThbHfMTXYTQ2Uq0I0MBIsHwXLjhO-"
-     ],
-     [
-      "الأصول الثلاثة - الشرح الثاني (مكتمل)",
-      "PLjpZThbHfMTXZBfxbXILruw_4L-nu129x"
-     ],
-     [
-      "سلسلة مجالس قراءة رسائل أئمة السلف في الاعتقاد",
-      "PLDESO-BGUsVc"
-     ],
-     [
-      "التعليق على كتاب الطريق السالم إلى الله (مكتمل)",
-      "PLjpZThbHfMTUdtqLGvVLilVTmXgbCcHxp"
-     ],
-     [
-      "بداية العابد وكفاية الزاهد - الشرح الجديد (مكتمل)",
-      "PLjpZThbHfMTVoa9FAa4TBdHQxJMhRAl3p"
-     ],
-     [
-      "كشف المخدرات والرياض المزهرات لشرح أخصر المختصرات (درس مكتمل)",
-      "PLjpZThbHfMTVI4WYEPe7aVJJhBcOAjuwF"
-     ],
-     [
-      "الأربعون النووية - الشرح الثاني (مكتمل)",
-      "PLjpZThbHfMTVzJyq7T7hM8YyLoPzuYIdX"
-     ],
-     [
-      "شرح كفاية الناسك لأداء المناسك  -  د. مطلق الجاسر",
-      "PLjpZThbHfMTV3nhF-eMKcsnTOt9dMf6Km"
-     ],
-     [
-      "شرح كتاب الحج من كتاب الروض المربع - د. مطلق الجاسر",
-      "PLjpZThbHfMTX_-Zi_OQgYNMPGB_tOzg3A"
-     ],
-     [
-      "شرح أسماء الله الحسنى - (درس مستمر)",
-      "PLjpZThbHfMTVcUF27Ej8OEAFLq-PjM7nC"
-     ],
-     [
-      "شرح رسالة بعنوان  بيان خاتم النبيين لأصول الدين (مكتمل)",
-      "PLjpZThbHfMTW7dA0u7MnfgU8HB5-ehCyQ"
-     ],
-     [
-      "شرح منظومة سلم الوصول إلى علم الأصول (مكتمل)",
-      "PLjpZThbHfMTV8pRwv61RH5OxBobGzfi8i"
-     ],
-     [
-      "شرح صفوة أصول الفقه للسعدي رحمه الله (مكتمل)",
-      "PLjpZThbHfMTXI0avAH25Lbgz_DolQnt6f"
-     ],
-     [
-      "شرح عمدة الأحكام من كلام خير الأنام (درس مكتمل)",
-      "PLjpZThbHfMTVEGdz41QKAJV7IFcWZzsau"
-     ],
-     [
-      "الحلل البهية على المنظومة الفقهية - الشرح الثاني (مكتمل)",
-      "PLjpZThbHfMTX37Ue62QEVzQaImkCFWvd3"
-     ]
-    ],
-    "خطب الجمعة": [
-     [
-      "خطب الجمعة للدكتور #مطلق_الجاسر",
-      "PLjpZThbHfMTXPrYaikT08jzbef3N9a_wi"
-     ],
-     [
-      "ملخص خطب الجمعة",
-      "PLjpZThbHfMTWOEJOtJtzJQ7WwJUdjC9gC"
-     ],
-     [
-      "فوائد من خطب الجمعة",
-      "PLYfcuS00aY8M"
-     ]
-    ],
     "تفسير وتدبر": [
      [
-      "قصص القرآن الكريم | د.مطلق الجاسر",
-      "PLjpZThbHfMTWoIGAy8U_zWGFUeKFKUqU2"
+      "كل يوم آية",
+      "PLkEApMuxh3Gd9Q8G8J5gVy34vjhn21XJm"
      ],
      [
-      "مدارسة جامع البيان في تفسير القرآن للإيجي (مكتمل)",
-      "PLjpZThbHfMTWEeGZEr5GwG3SZgKUz_yvZ"
+      "يوم القيامة",
+      "PLkEApMuxh3GeWbMn5OdyC_FhAh-dpLXA0"
      ],
      [
-      "التعليق على تفسير الجلالين - د. مطلق الجاسر",
-      "PLjpZThbHfMTWeNcAuAYZSEbS8eFd3Rc3b"
+      "علامات الساعة",
+      "PLkEApMuxh3GcWZdw-CLhag5AijBW2cI0U"
      ],
      [
-      "الأمثال القرآنية",
-      "PLjpZThbHfMTVPHKRj22jXMqwUjBZ5aWLl"
+      "آيات الحق",
+      "PLkEApMuxh3GfTw8NVq_5SAO5I_ehJU41T"
      ],
      [
-      "مدارسة توفيق الرحمن في دورس القرآن في ليالي رمضان - د. مطلق الجاسر",
-      "PLjpZThbHfMTVN1V-xWUD8wcgqAguE6-HR"
+      "الإسلام للمبتدئين",
+      "PLkEApMuxh3GcpRhGz8K8SGtXEkY3YluiA"
      ],
      [
-      "مجالس مدارسة الخلاصة من تفسير الطبري (مكتمل)",
-      "PLjpZThbHfMTULfDsBlVZzOVgk19dMReSe"
-     ],
-     [
-      "تأملات في الجزء 26",
-      "PLjpZThbHfMTXzclt3z-A1MqlP6dU1nzZQ"
-     ],
-     [
-      "تأملات في جزء تبارك (مكتمل)",
-      "PLjpZThbHfMTVaeljmhb_-IEfJRX39051d"
-     ],
-     [
-      "القراءة والتعليق على تفسير القرطبي | د. مطلق الجاسر",
-      "PLjpZThbHfMTVZUIlRxjmWebkD1OVFH6Xh"
-     ],
-     [
-      "تأملات في جزء الذاريات (مكتمل)",
-      "PLjpZThbHfMTViKHeRtqBJs_hBMVzN5-yM"
-     ],
-     [
-      "دورة تفسير الفاتحة وقصار المفصل (مكتمل)",
-      "PLjpZThbHfMTV1adJ7yASb53QbaIzwxyui"
-     ],
-     [
-      "تأملات في جزء المجادلة (مكتمل)",
-      "PLjpZThbHfMTXycjkivrUs2-SirugqM4BP"
+      "قصص ومواعظ",
+      "PLkEApMuxh3Gf1XiPuPPojq1Dus9Wwg2nC"
      ]
     ],
-    "برامج ودورات": [
+    "سلاسل علمية": [
      [
-      "برنامج #مع_احترامي (مكتمل)",
-      "PLjpZThbHfMTXHtRfCGFk73231heP82ynz"
+      "أدعياء التصوف",
+      "PLkEApMuxh3GdlktD5FVjJvFUOv7s2swt1"
      ],
      [
-      "برنامج #طلائع_العلم  (مكتمل)",
-      "PLjpZThbHfMTVzRTDhrLkqKlsbm_KuXn4W"
+      "عبثيات",
+      "PLkEApMuxh3GcKDA1nFcKV4eIN-83L0_eW"
      ],
      [
-      "برنامج #آيات_الجمال (مكتمل)",
-      "PLjpZThbHfMTUfgvqOYTUy9y5IvUUnmLor"
+      "رد الشبهات",
+      "PLkEApMuxh3Gc-I2-L0ZpWe6V4pPQO0soS"
+     ],
+     [
+      "الإلحاد",
+      "PLkEApMuxh3Gf-hsTz5p7QjTstzoGrjNRL"
      ]
     ],
     "فتاوى وأسئلة": [
      [
-      "التعليق على كتاب الفتوى الحموية الكبرى لشيخ الإسلام ابن تيمية رحمه الله (مكتمل)",
-      "PLjpZThbHfMTVSSaXa2yu1orlB49bTjl2M"
+      "مناظرات",
+      "PLkEApMuxh3Geex3Ugyiw6OkqDUs4y3zBV"
      ],
      [
-      "برنامج الفتوى بين السائل والمجيب",
-      "PLWX9wX7o5PkA"
+      "رسائل مهمة",
+      "PLkEApMuxh3Gdx_RZ8wfD36kIxBxn0cqk1"
+     ],
+     [
+      "فتاوى وأحكام",
+      "PLkEApMuxh3Geh_CtGzKN5NdgHeiMPBgv6"
+     ],
+     [
+      "ردود وتعليقات",
+      "PLkEApMuxh3GeO8ma41hIHeKKvaZ2GYMvi"
+     ],
+     [
+      "ندوات",
+      "PLkEApMuxh3Gex7bNkCfI5teH08u43d5fj"
+     ],
+     [
+      "فضفضة للرد على استفساراتكم",
+      "PLkEApMuxh3GeAhOACHtRTH66TQNU2-yj0"
+     ]
+    ],
+    "برامج ودورات": [
+     [
+      "عيد الأضحي",
+      "PLkEApMuxh3GcIGR9O4a4V-YDdpS9b1a9n"
+     ],
+     [
+      "رمضان",
+      "PLkEApMuxh3Gc6vp1Sg-ijTLSIl8Dga5w9"
+     ],
+     [
+      "برنامج في كلمتين",
+      "PLkEApMuxh3GfvhT06UWFtBSWjl_g5OvHL"
      ]
     ]
    },
    "manifest": [
-    "e920.json"
+    "e930.json"
    ],
-   "episodes": 1535
+   "episodes": 788
   },
   {
-   "id": "khaderi",
-   "name": "الشيخ د. محمد الخضيري",
-   "tag": "التفسير وعلوم القرآن",
-   "ch": "https://www.youtube.com/channel/UCw83jH3Tm61JoEDnZJXra3A",
-   "bio": "د. محمد بن عبدالعزيز الخضيري، أستاذ مساعد بقسم الدراسات القرآنية بجامعة الملك سعود، ورئيس مجلس إدارة مركز معاهد للاستشارات، وله برامج ودروس في علوم القرآن والتفسير.",
+   "id": "abuzayd",
+   "name": "الشيخ محمد محمود أحمد الشنقيطي (أبو زيد)",
+   "tag": "اللغة والنحو والفقه المالكي",
+   "ch": "https://www.youtube.com/@chankititv",
+   "bio": "عالم موريتاني، صاحب «أكاديمية الشنقيطي للدراسات الشرعية واللغوية» التي تُدرّس المتون في النحو والبلاغة والعروض والقراءات والفقه المالكي وأصوله، وله قناة يوتيوب رسمية مرتبطة بالموقع.",
    "grad": "linear-gradient(135deg,#1e3a8a,#0f172a)",
    "sections": [
+    "lugha",
+    "fiqh",
     "tafsir",
-    "lugha"
+    "qiraat"
    ],
    "groups": {
-    "برامج ودورات": [
+    "شروح ودروس": [
      [
-      "برنامج بينات سنة 1429",
-      "PL31sPsm3tq5IwzIrhrXuaHnThPuEflmZO"
+      "شرح الجوهر المكنون (تسجيل جديد)",
+      "PLPgAZOTg2gA8"
      ],
      [
-      "برنامج بينات سنة 1431",
-      "PL31sPsm3tq5K4OteCtrKcUgDYWZCZK9hn"
+      "شرح المنظومة الجزرية",
+      "PLNL03iYjIOZA"
      ],
      [
-      "برنامج بينات سنة 1433",
-      "PL31sPsm3tq5JWumxzjJHkBeLwqzm8u_jO"
+      "شح معلقة زهير بن أبي سُلمى (جديد)",
+      "PLrTbvvXShHHfhnownkipeuuNFAfQQffMw"
      ],
      [
-      "برنامج بينات سنة 1430",
-      "PL31sPsm3tq5IJKc2CDSkQLO2wsCU7LI_X"
+      "شرح منظومة ابن أبي قفة",
+      "PLrTbvvXShHHdxMGP1ShKxfdEBWiK3HY5T"
      ],
      [
-      "برنامج بينات سنة 1428",
-      "PL31sPsm3tq5K0hSIZa7R5Yy_L0lZ1hKHI"
+      "شرح منظومة طلعة الأنوار",
+      "PLrTbvvXShHHf3TSBK9MOFBuKE0jxQ0jsK"
      ],
      [
-      "برنامج بينات سنة 1432",
-      "PL31sPsm3tq5J2ivPmGhK0uOneGVXl7m3J"
+      "شرح فقه ابن عاشر (مكتمل)",
+      "PLrTbvvXShHHfjOGWoMU6T8Jwa4alCdvDF"
      ],
      [
-      "دورة الأترجة العلمية",
-      "PL31sPsm3tq5L5_LwInPwpUjgVzUEogtOJ"
+      "شرح ديوان عنترة",
+      "PLrTbvvXShHHccpwR94HZyf03Wwq4ZAThl"
+     ],
+     [
+      "شرح موطئة الفصيح",
+      "PLrTbvvXShHHf7YwBydg9Wil2UdYuatN9r"
+     ],
+     [
+      "تحفة الحكام (العاصمية)",
+      "PLrTbvvXShHHd0YESzHgHpTqJVTcrqhX3p"
+     ],
+     [
+      "شرح كتاب (مقدمة في أصول التفسير)",
+      "PLrTbvvXShHHeTaNIHMRO_zU20EyTWkCIa"
+     ],
+     [
+      "شرح موطأ الإمام مالك",
+      "PLrTbvvXShHHdwJ5kK8VqavkviuAU6LOdv"
+     ],
+     [
+      "شرح معلقة امرئ القيس (تسجيل جديد)",
+      "PLrTbvvXShHHfkd32_i5wZXJYcKWnHZ_0R"
+     ],
+     [
+      "شرح ديوان طرفة بن العبد (مكتمل)",
+      "PLrTbvvXShHHckhcJD2xqZiPyLZk21F1OI"
+     ],
+     [
+      "شرح مذكرة علم العروض (مكتمل)",
+      "PLrTbvvXShHHeuaANY0L-Ms6pFQomuu_hs"
+     ],
+     [
+      "شرح ديوان زهير بن أبي سُلمى (مكتمل)",
+      "PLrTbvvXShHHdi8bNvWkJTuwHfFXtIXV03"
+     ],
+     [
+      "لامية ابن الوردي (مكتمل)",
+      "PLrTbvvXShHHeszPjX0uvECiVC29Hy1JfM"
+     ],
+     [
+      "تحفة الأريب بما في القرآن من الغريب (مكتمل)",
+      "PLrTbvvXShHHc614xTsYyJMwOpOBDjAE06"
+     ],
+     [
+      "شرح لامية العجم (مكتمل)",
+      "PLrTbvvXShHHe8sdoFLXAjKOgS8O0mH_gF"
+     ],
+     [
+      "شرح مختصر الأخضري (مكتمل)",
+      "PLrTbvvXShHHfaAYL_2w-m5F9Wlgx04tAW"
+     ],
+     [
+      "شرح مقامات الحريري (مكتمل)",
+      "PLrTbvvXShHHfNR8gxIBjOavdZrKWinYV6"
+     ],
+     [
+      "شرح المنهج المنتخب (متجدد)",
+      "PLrTbvvXShHHekCF60aJcFx5oP7U1sep-l"
+     ],
+     [
+      "شرح الزمزمية (مكتمل)",
+      "PLrTbvvXShHHdc4pecKnhngo9z1LzP_SyH"
+     ],
+     [
+      "شرح ديوان النابغة الذبياني (مكتمل)",
+      "PLrTbvvXShHHcBfebs8hF81XLbcUhGozYQ"
+     ],
+     [
+      "شرح منظومة القواعد الفقهية (مكتمل)",
+      "PLrTbvvXShHHettCHvIFyF6LhVJuQEc_Xj"
+     ],
+     [
+      "شرح كتاب الأربعين النووية (مكتمل)",
+      "PLrTbvvXShHHcgbp7DQAavuuzJmEiUlZCk"
+     ],
+     [
+      "شرح ألفية العراقي في السيرة (مكتمل)",
+      "PLrTbvvXShHHd8IlxCfXvfbae7RbtliMtq"
+     ],
+     [
+      "شرح نظم البرور (مكتمل)",
+      "PLrTbvvXShHHdEmjFI3h1S0y0eJ3XHT5fN"
+     ],
+     [
+      "شرح نظم السلم المنورق (مكتمل)",
+      "PLrTbvvXShHHfq_AYiRLOU-WOnogyF8tqk"
+     ],
+     [
+      "شرح منظومة محارم اللسان (مكتمل)",
+      "PLrTbvvXShHHcyP9URHy5T8O5jAOwKPFp8"
+     ],
+     [
+      "شرح نظم عمود النسب (مكتمل)",
+      "PLrTbvvXShHHcMaOmdSpEmcGV36cAjjG4C"
+     ],
+     [
+      "شرح كتاب فضائل أصحاب النبي صلى الله عليه وسلم",
+      "PLrTbvvXShHHeydA7X3rHsuahINDI9is_A"
+     ],
+     [
+      "ديوان علقمة (مكتمل)",
+      "PLrTbvvXShHHc7deMvOBrgjgMhlGfvGtgF"
+     ],
+     [
+      "شرح منظومة زبدة البلاغة (مكتمل)",
+      "PLrTbvvXShHHc2NrrfWQ2PpeA0azZ5-XJz"
+     ],
+     [
+      "شرح منظومة الشمائل النبوية(مكتمل)",
+      "PLrTbvvXShHHflS0zGwdkPO7u8U0VERSy4"
+     ],
+     [
+      "شرح متن الدرة اليتيمة في علم النحو (مكتمل)",
+      "PLrTbvvXShHHcnaPMzMS9Ol6Rc_WWqrNFN"
+     ],
+     [
+      "شرح قصيدة بانت سعاد (مكتمل)",
+      "PLrTbvvXShHHeKvud5c4fbhvT6dZ7c7jBl"
+     ],
+     [
+      "شرح تهذيب قرة الأبصار (مكتمل)",
+      "PLrTbvvXShHHcZbdV5vQ9nr5gZDl3kJ3_W"
+     ],
+     [
+      "شرح منظومة الرحبية (مكتمل)",
+      "PLrTbvvXShHHfbrQUIoFAt_B1bZheghYp5"
+     ],
+     [
+      "شرح مرتقى الوصول إلى الضروري من الأصول (مكتمل)",
+      "PLrTbvvXShHHflhff0PcQcN525zzcktq2U"
+     ],
+     [
+      "التعليق على ديوان حماسة أبي تمام (متجدد)",
+      "PLrTbvvXShHHeHDLWjl8tj7Xcf-F4_QGbs"
+     ],
+     [
+      "شرح منظومة باكورة التعريف بالمهم من التصريف(مكتمل)",
+      "PLrTbvvXShHHertz5dV1SxHBuCblyWDlOP"
+     ],
+     [
+      "شرح منظومة الإمام الزواوي(مكتمل)",
+      "PLrTbvvXShHHfEHKz-4yp-oAvigblTmtGC"
+     ],
+     [
+      "شرح مختصر التحرير في أصول الفقه (متجدد)",
+      "PLrTbvvXShHHcxIPxYTSj3xbmNMBOU5Fph"
+     ],
+     [
+      "شرح مقصورة ابن دريد (مكتمل)",
+      "PLrTbvvXShHHfjmEghJCR6xBCQrS0kPFBY"
+     ],
+     [
+      "شرح مقدمة ابن القصار (مكتمل)",
+      "PLrTbvvXShHHc3-LrNQOvsdvyn_sjR4eYW"
+     ],
+     [
+      "شرح الأرجوزة الميئية مع التشجير (مكتمل)",
+      "PLrTbvvXShHHex7u_gC1RVPbSkym2_rF4k"
+     ],
+     [
+      "شرح نظم الآجرومية مع التشجير(مكتمل)",
+      "PLrTbvvXShHHdoo3D0bKRPt47llJso43mm"
+     ],
+     [
+      "شرح مذكرة الصرف (مكتمل)",
+      "PLrTbvvXShHHezsFn6eTKa6Ly9FXC0fs2V"
+     ],
+     [
+      "شرح نظم حوادث السنين النبوية",
+      "PLrTbvvXShHHc-C1FwfK3ef2AwJ24ZGyYl"
+     ],
+     [
+      "شرح مقدمة كتاب التسهيل لعلوم التنزيل (مكتمل)",
+      "PLrTbvvXShHHccD-_ojwtnt0NmiyD1MVX-"
+     ],
+     [
+      "شرح منظومة مئة المعاني والبيان (مكتمل)",
+      "PLrTbvvXShHHd-5sZSxj9ktJK2-_5toEg_"
+     ],
+     [
+      "شرح معلقة الأعشى الكبير (مكتمل)",
+      "PLrTbvvXShHHec6bFjWA6hoegyodE8akay"
+     ],
+     [
+      "شرح كتاب العوامل المئة (مكتمل)",
+      "PLrTbvvXShHHcFvXTY1yExBwPF4d8iwvkF"
+     ],
+     [
+      "ديوان امرئ القيس (مكتمل)",
+      "PLrTbvvXShHHeppypMyJuDn2kE41Ez8ITF"
+     ],
+     [
+      "شرح كتاب قواعد الإعراب (مكتمل)",
+      "PLrTbvvXShHHe8ROxXhJocKJwUnKXcb7Uk"
+     ],
+     [
+      "شرح لامية الأفعال (مكتمل)",
+      "PLrTbvvXShHHf8iH9eevezOiSdS4SnF8l_"
+     ],
+     [
+      "شرح لامية العرب (مكتمل)",
+      "PLrTbvvXShHHdjWuuMsWVPO1QFvcFaAn3p"
+     ],
+     [
+      "شرح معلقة لبيد بن ربيعة العامري (مكتمل)",
+      "PLrTbvvXShHHee4uRsj6Dwb5hzBtPPmQJN"
+     ],
+     [
+      "شرح كتاب الصيام من الموطأ (مكتمل)",
+      "PLrTbvvXShHHd7bcQMfQHJ-QXR3mY9VjeZ"
+     ],
+     [
+      "شرح معلقة طرفة بن العبد (مكتمل)",
+      "PLrTbvvXShHHeCqWd_ZRni0ZA6exe2E40p"
+     ],
+     [
+      "شرح معلقة زهير بن أبي سُلمى (مكتمل)",
+      "PLrTbvvXShHHfsPAu6NvSsesRS-6iUDhzG"
+     ],
+     [
+      "شرح سواطع الجمان (مكتمل)",
+      "PLrTbvvXShHHd52U2QX2C0_vY3_kRXjQsL"
+     ],
+     [
+      "شرح مراقي السعود (مكتمل)",
+      "PLrTbvvXShHHe1U86tSsglR4N1up-5g6eX"
+     ],
+     [
+      "شرح تحفة المودود في المقصور والممدود (مكتمل)",
+      "PLrTbvvXShHHd5jL4zYfdDP3ESFqbt6Q-j"
+     ],
+     [
+      "شرح نظم الآجرومية (مكتمل)",
+      "PLrTbvvXShHHfpGghr9BP-2lSNT_FHtQJo"
+     ],
+     [
+      "شرح كتاب الورقات في علم أصول الفقه (مكتمل)",
+      "PLrTbvvXShHHdbAEbRsYCaT10OzZm20iqs"
+     ],
+     [
+      "شرح كتاب قواعد الإعراب (مكتمل)",
+      "PLrTbvvXShHHckttPk8WhgbQgfX0P9qd0V"
+     ],
+     [
+      "شرح منظومة المغازي (مكتمل)",
+      "PLrTbvvXShHHcwD_sOsMhUcWYWIj7L2Nqa"
+     ],
+     [
+      "شرح كتاب الإعلام بمثلث الكلام (مكتمل)",
+      "PLrTbvvXShHHePgOudNJTc6GPs109pkZbB"
+     ],
+     [
+      "شرح معلقة طرفة بن العبد (مكتمل)",
+      "PLrTbvvXShHHeJV4O-am5uX7h7o08c-30K"
+     ],
+     [
+      "شرح معلقة عنترة بن شداد العبسي (مكتمل)",
+      "PLrTbvvXShHHcRluRBe3ZBZIINZMG_f7as"
+     ],
+     [
+      "شرح معلقة الحارث بن حلزة (مكتمل)",
+      "PLrTbvvXShHHfLWSKSMfH83jlSsNnuiLmp"
+     ],
+     [
+      "شرح معلقة عمرو بن كلثوم (مكتمل)",
+      "PLrTbvvXShHHciO-IgnCKiCK_oP7O8geAv"
+     ],
+     [
+      "شرح الأرجوزة الميئية في السيرة النبوية (مكتمل)",
+      "PLrTbvvXShHHfqmm1IUMBsZGUy3b4g07ip"
+     ],
+     [
+      "شرح طرة الحسن الشنقيطي على لامية الأفعال (مكتمل)",
+      "PLrTbvvXShHHehEwEp5eRXde7cydv8U0GD"
+     ],
+     [
+      "شرح ألفية ابن مالك (مكتمل)",
+      "PLrTbvvXShHHeAyeUQDZUd0eOVaJxLOsT6"
+     ],
+     [
+      "شرح رسالة ابن أبي زيد القيرواني (مكتمل)",
+      "PLrTbvvXShHHcJt3nDMha6ddu0YNJRVgZo"
+     ],
+     [
+      "شرح نظم أمهات المؤمنين (مكتمل)",
+      "PLrTbvvXShHHf8iqzWbGGpfEMWj77_4GYT"
+     ],
+     [
+      "شرح الشمقمقية (مكتمل)",
+      "PLrTbvvXShHHelG_3JH0dPEymLZR4COdNH"
+     ],
+     [
+      "شرح معلقة امرئ القيس (مكتمل)",
+      "PLrTbvvXShHHc0P7-A61h0Ugt1vWZCA_lA"
+     ],
+     [
+      "شرح نظم مثلث قطرب (مكتمل)",
+      "PLrTbvvXShHHeD5kFQCsr4nFPXcrfm4M4l"
+     ],
+     [
+      "شرح موطأ الإمام مالك",
+      "PLrTbvvXShHHd0RABvfWghQDhtUgCrQhUQ"
+     ],
+     [
+      "شرح صحيح البخاري - كتاب الطهارة",
+      "PLrTbvvXShHHdS5JnbRO3_z6YrkfLVhL0k"
+     ],
+     [
+      "شرح الجوهر المكنون (مكتمل)",
+      "PLrTbvvXShHHdNdbvwyCqIqEVec603iilI"
+     ],
+     [
+      "شرح منظومة إعراب الجمل (مكتمل)",
+      "PLrTbvvXShHHfa2v4AwuE9L1ODIyFeHj2Y"
+     ],
+     [
+      "شرح قطر الندى (مكتمل)",
+      "PLrTbvvXShHHdGCwnljCrNwf1d1-Srkb3h"
+     ],
+     [
+      "شرح ألفية العراقي (مكتمل)",
+      "PLrTbvvXShHHdOIHo0R-1JHxicNruSTiWV"
      ]
     ],
     "سلاسل علمية": [
      [
-      "قصار السور مفصل",
-      "PL31sPsm3tq5Ky_03jK9mx4E1t9kHgcH5l"
+      "رقم الحلل في نظم الدول",
+      "PLrTbvvXShHHd3VzI_sEPZl_7-N5vHcawo"
      ],
      [
-      "سلسلة محاضرة اليوم",
-      "PL31sPsm3tq5IJJtEC_HVpAbsJjfx-7PQA"
+      "القنطرة",
+      "PLrTbvvXShHHeNM3TMQeL2-DG6tST3PdmC"
      ],
      [
-      "رياض الصالحين",
-      "PL31sPsm3tq5JuhT1Aq4ninguB-OtR5bU6"
+      "أكاديمية الشنقيطي للدراسات الشرعية واللغوية",
+      "PLrTbvvXShHHflK2fq5TXiThrOvDjHSws6"
      ],
      [
-      "منوعات",
-      "PL31sPsm3tq5K1Fxn2lt-di8iJSy_j2ZsG"
+      "القراءات الصوتية للمنظومات",
+      "PLrTbvvXShHHcSP7wjKXGpFLyAF_0z-ap6"
      ],
      [
-      "خواطر حول سورة النساء",
-      "PL31sPsm3tq5JidIxlZIDx2vvXTm49kOj-"
+      "قصة شاهد",
+      "PLrTbvvXShHHdStzasFkYZRQc6nyw19fSe"
+     ],
+     [
+      "قرآنا عجبا",
+      "PLrTbvvXShHHeFknkMC7c7eGpTyKUTN_fD"
+     ],
+     [
+      "لقاءات الأكاديمية العلمية",
+      "PLrTbvvXShHHe1HMbjOf3nt3T5BR2FbmhX"
+     ],
+     [
+      "الألغاز الفقهية (متجدد)",
+      "PLrTbvvXShHHc6xqUWr_TlZB0JA6dkJ7m_"
      ]
     ],
     "تفسير وتدبر": [
      [
-      "التفسير المباشر الحلقة الثانية عشر - رمضان 1431هـ",
-      "PL31sPsm3tq5LNvAGONYhEeS4IFiLNX35f"
+      "تفسير الجزء الرابع من القرآن الكريم",
+      "PLrTbvvXShHHe6aXbOwqn4OccK5a3TNgbN"
      ],
      [
-      "التفسير المباشر الحلقة الثالثة عشر رمضان 1431",
-      "PL31sPsm3tq5Lpo7DvUIxKEvR5J9RXAiYS"
+      "تفسير جزء عم من كتاب تفسير الجلالين (مكتمل)",
+      "PLrTbvvXShHHcow6dZfKAAvIVWAJKzGsxS"
      ],
      [
-      "تفسير جزء عم",
-      "PL31sPsm3tq5Jdstj-5a9bCDF9C7N_G6Tb"
-     ],
-     [
-      "برنامج علوم القرآن",
-      "PL31sPsm3tq5IcdqJGO0ToZouuEZPjev6r"
+      "فوائد من تفسير الجلالين",
+      "PLrTbvvXShHHfg8pu9vyqbhgczWQ_kxSYv"
      ]
     ]
    },
    "manifest": [
-    "e921.json"
+    "e931.json"
    ],
-   "episodes": 235
+   "episodes": 1930
   }
  ]
 }
