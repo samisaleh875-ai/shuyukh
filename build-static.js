@@ -437,7 +437,7 @@ function shell(opts) {
     + '<link rel="manifest" href="/manifest.webmanifest">\n'
     + '<link rel="stylesheet" href="/site.css">\n'
     + ld + '\n'
-    + '<link rel="icon" href="/brand/shuyukh-v1/favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shuyukh-v1/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/brand/shuyukh-v1/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/brand/shuyukh-v1/apple-touch-icon.png"><link rel="stylesheet" href="/brand/shuyukh-v1/header.css"></head>\n<body>\n'
+    + '<link rel="icon" type="image/png" sizes="16x16" href="/brand/shuyukh-v1/icon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/brand/shuyukh-v1/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shuyukh-v1/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/brand/shuyukh-v1/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/brand/shuyukh-v1/apple-touch-icon.png"><link rel="apple-touch-icon" sizes="152x152" href="/brand/shuyukh-v1/icon-152.png"><link rel="apple-touch-icon" sizes="120x120" href="/brand/shuyukh-v1/icon-120.png"><link rel="stylesheet" href="/brand/shuyukh-v1/header.css"></head>\n<body>\n'
     + headerHtml(opts.active)
     + '<main class="wrap staticwrap">\n' + opts.body + '\n'
     + (opts.noShare ? '' : '<div class="sharelinks"><a class="btn" href="/suggest/">اقترح شيخ</a><a class="btn" href="/report/">بلّغ عن لينك مكسور</a><a class="btn" href="/latest/">آخر الإضافات</a><a class="btn" href="/sections/">الأقسام</a></div>\n')
@@ -1221,7 +1221,7 @@ try {
       + '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
       + '<meta name="robots" content="noindex,follow">\n'
       + '<title>' + title + ' — موسوعة الشيوخ</title>\n'
-      + '<link rel="icon" href="/brand/shuyukh-v1/favicon.ico" sizes="16x16 32x32 48x48 64x64">\n'
+      + '<link rel="icon" type="image/png" sizes="16x16" href="/brand/shuyukh-v1/icon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/brand/shuyukh-v1/icon-32.png">\n'
       + '<link rel="stylesheet" href="/brand/shuyukh-v1/header.css">\n'
       + '<style>body{font-family:Cairo,system-ui,sans-serif;background:#eef6f9;color:#17303a;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;padding:24px;text-align:center}a{display:inline-block;margin-top:14px;padding:13px 26px;border-radius:999px;background:#0f766e;color:#fff;text-decoration:none;font-weight:900}</style>\n'
       + '<script>location.replace("/' + hash + '"+location.search);</script>\n'
