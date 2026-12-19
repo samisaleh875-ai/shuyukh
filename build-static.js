@@ -1030,6 +1030,24 @@ function homeBlock() {
     console.log('تحذير: علامات AUTO:HOME مش موجودة في index.html');
   }
   console.log('أرقام الرئيسية: ' + nSh + ' شيخ، ' + nSe + ' سلسلة، ' + nEp + ' حلقة');
+
+  /* النسخة الإنجليزية: نفس التطبيق بمسار /en/ ولغة إنجليزية */
+  const arHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const enHtml = arHtml
+    .replace('<html lang="ar" dir="rtl"', '<html lang="en" dir="ltr"')
+    .replace('<head>', '<head>\n<base href="/">', 1)
+    .replace('<link rel="canonical" href="https://shuyukh.pages.dev/">',
+      '<link rel="canonical" href="https://shuyukh.pages.dev/en/"><link rel="alternate" hreflang="ar" href="https://shuyukh.pages.dev/"><link rel="alternate" hreflang="en" href="https://shuyukh.pages.dev/en/"><link rel="alternate" hreflang="x-default" href="https://shuyukh.pages.dev/">')
+    .replace('<title>موسوعة الشيوخ — خطب ودروس وسلاسل على يوتيوب</title>', '<title>Encyclopedia of Scholars — sermons, lessons and series</title>');
+  fs.mkdirSync(path.join(ROOT, 'en'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'en', 'index.html'), enHtml);
+  /* مرجع اللغة في النسخة العربية */
+  let idxNow = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  if (!idxNow.includes('hreflang="en"')) {
+    idxNow = idxNow.replace('<link rel="canonical" href="https://shuyukh.pages.dev/">',
+      '<link rel="canonical" href="https://shuyukh.pages.dev/"><link rel="alternate" hreflang="ar" href="https://shuyukh.pages.dev/"><link rel="alternate" hreflang="en" href="https://shuyukh.pages.dev/en/"><link rel="alternate" hreflang="x-default" href="https://shuyukh.pages.dev/">');
+    fs.writeFileSync(path.join(ROOT, 'index.html'), idxNow);
+  }
 }
 
 /* ---------------- الصفحات القانونية: خاصة بموسوعة الشيوخ وحدها ---------------- */
@@ -1117,6 +1135,7 @@ urls.push({ loc: SITE + '/sections/', pri: '0.9', cf: 'weekly' });
 SECS.forEach(sec => urls.push({ loc: SITE + '/section/' + sec.id + '/', pri: '0.8', cf: 'monthly' }));
 urls.push({ loc: SITE + '/sheikh/', pri: '0.9', cf: 'weekly' });
 urls.push({ loc: SITE + '/ruhala/', pri: '0.7', cf: 'monthly' });
+urls.push({ loc: SITE + '/en/', pri: '0.9', cf: 'weekly' });
 SHEIKHS.forEach(sh => urls.push({ loc: SITE + '/sheikh/' + sh.id + '/', pri: '0.8', cf: 'monthly' }));
 SERIES.forEach(s => urls.push({ loc: SITE + '/series/' + s.slugEnc + '/', pri: '0.6', cf: 'monthly' }));
 urls.push({ loc: SITE + '/books/', pri: '0.5', cf: 'monthly' });
