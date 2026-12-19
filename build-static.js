@@ -422,7 +422,6 @@ function shell(opts) {
     + (opts.noShare ? '' : '<div class="sharelinks"><a class="btn" href="/suggest/">اقترح شيخ</a><a class="btn" href="/report/">بلّغ عن لينك مكسور</a><a class="btn" href="/latest/">آخر الإضافات</a><a class="btn" href="/sections/">الأقسام</a></div>\n')
     + '</main>\n'
     + footerHtml()
-    + '<script defer src="/sami-a11y-3.js"></script>\n'
     + countersScript()
     + '</body>\n</html>\n';
 }
