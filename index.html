@@ -376,10 +376,12 @@ const SHEIKHS = window.__SHEIKHS_DATA__||[];
   var shTopic = "";
   var shQuery = "";
   var ENX = {n:{},t:{},b:{}};
+  var FACTS_EN = {v:{},l:{},s:{},src:{}};
   function loadI18n(){
     try{
       fetch("i18n_en.json?v=2").then(function(r){ return r.json(); }).then(function(d){
         if(d && d.n){ ENX = d; try{ localizeSeries(); }catch(e){} if(L!=="ar"){ render(); } }
+      fetch("facts_en.json?v=1").then(function(r){ return r.json(); }).then(function(f){ if(f && f.v){ FACTS_EN = f; if(L!=="ar"){ render(); } } }).catch(function(){});
       }).catch(function(){});
     }catch(e){}
   }
@@ -1532,7 +1534,16 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     var fs = shFacts(sh);
     if(fs.length){
       h += '<div class="facts"><h4>'+esc(t("bio_src_h"))+'</h4><ul>';
-      fs.forEach(function(f){ h += '<li><span>'+esc(f[0])+'</span> '+(f[2]?('<a class="bsrc" href="'+esc(f[2])+'" target="_blank" rel="noopener">'+esc(f[1])+'</a>'):('<b>'+esc(f[1])+'</b>'))+'</li>'; });
+      fs.forEach(function(f){
+        if(L!=="ar"){
+          if(f[0]==="ملاحظة") return;
+          var lab=(FACTS_EN.l[f[0]])||f[0];
+          var val=(FACTS_EN.v[f[1]])||(f[0]==="الزمن"?eraEn(f[1]):((FACTS_EN.s[f[1]])||(FACTS_EN.src[f[1]])||f[1]));
+          h += '<li><span>'+esc(lab)+'</span> '+(f[2]?('<a class="bsrc" href="'+esc(f[2])+'" target="_blank" rel="noopener">'+esc(val)+'</a>'):('<b>'+esc(val)+'</b>'))+'</li>';
+          return;
+        }
+        h += '<li><span>'+esc(f[0])+'</span> '+(f[2]?('<a class="bsrc" href="'+esc(f[2])+'" target="_blank" rel="noopener">'+esc(f[1])+'</a>'):('<b>'+esc(f[1])+'</b>'))+'</li>';
+      });
       h += '</ul></div>';
     }
     h += '<div class="links">'+(sh.ch?('<a class="btn primary" href="'+esc(sh.ch)+'" target="_blank" rel="noopener">'+ytIcon()+' '+esc(profile ? (L==="ar"?profile.channelLabel:"Ali al-Tantawi recording archive on YouTube") : (sh.src==="archive"?(L==="ar"?"أرشيف المحاضرات على يوتيوب":"Lecture archive on YouTube"):t("channel")))+'</a>'):'');
