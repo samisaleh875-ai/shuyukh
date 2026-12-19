@@ -60,7 +60,7 @@ header.top{position:sticky;top:0;z-index:60;background:var(--card);background:co
 .iconbtn:active{transform:scale(.95)}
 .iconbtn .badge{position:absolute;top:-5px;inset-inline-start:-5px;background:var(--gold);color:#fff;font-size:.66rem;font-weight:800;min-width:19px;height:19px;border-radius:10px;display:none;align-items:center;justify-content:center;padding:0 4px}
 .iconbtn .badge.on{display:flex}
-.logo{order:0}.brand{order:1}#favBtn{order:2}#themeBtn{order:3}#langBtn{order:4}#dlBtn{order:5}
+.logo{order:0}.brand{order:1}#favBtn{order:2}#themeBtn{order:3}#colorBtn{order:4}#langBtn{order:5}#dlBtn{order:6}
 .search{margin:8px 0 10px;flex:1 1 100%;order:9}
 .search input{width:100%;padding:15px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font-family:inherit;font-size:1rem;font-weight:600;outline:none}
 .search input:focus{border-color:var(--teal2);box-shadow:0 0 0 4px rgba(13,148,136,.12)}
@@ -241,11 +241,12 @@ html.hc .top{border-bottom:2px solid #000}
 :root[data-color="gold"][data-theme="dark"]{--bg:#14100a;--bg2:#191308;--card:#1d1709;--card2:#171206;--txt:#f6efdf;--mut:#c9b48d;--line:#3a2f1a;--teal:#b3893f;--teal2:#d0a45c}
 :root[data-color="emerald"][data-theme="dark"]{--bg:#07130f;--bg2:#0a1a15;--card:#0d221b;--card2:#0a1c16;--txt:#e7f3ee;--mut:#9dbfb2;--line:#1d3a30;--teal:#0d6b52;--teal2:#16a37e}
 :root[data-color="sky"][data-theme="dark"]{--bg:#07141b;--bg2:#0a1c26;--card:#0d2430;--card2:#0a1e28;--txt:#e6f2f8;--mut:#9dbecd;--line:#1d3b49;--teal:#1b6d8c;--teal2:#2f9cc4}
-.colorrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
-.colorrow .lbl{font-weight:900;font-size:.9rem;color:var(--txt)}
-.dots{display:flex;gap:8px}
-.dot{width:26px;height:26px;border-radius:50%;border:2px solid rgba(0,0,0,.18);cursor:pointer;padding:0}
+.dots{display:flex;gap:10px}
+.dot{width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.18);cursor:pointer;padding:0;flex:0 0 auto}
 .dot[aria-pressed="true"]{outline:3px solid var(--teal);outline-offset:2px}
+.colorpop{position:absolute;top:calc(100% + 4px);inset-inline-end:16px;z-index:61;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);box-shadow:0 10px 28px rgba(15,60,60,.18)}
+.colorpop.hide{display:none}
+.iconbtn[aria-expanded="true"]{border-color:var(--teal);color:var(--teal)}
 
 #rlbar{position:fixed;inset-inline:0;top:45vh;height:2.6em;background:rgba(255,224,102,.35);border-block:1px solid rgba(180,140,0,.45);pointer-events:none;z-index:40;display:none}
 html.rl #rlbar{display:block}
@@ -288,8 +289,9 @@ h2.sec{font-size:1.22rem}
   .search{order:2;flex:1 1 320px;max-width:620px;margin:0 12px}
   #favBtn{order:3}
   #themeBtn{order:4}
-  #langBtn{order:5}
-  #dlBtn{order:6}
+  #colorBtn{order:5}
+  #langBtn{order:6}
+  #dlBtn{order:7}
   .navrow{padding:2px 0 10px}
 }
 @media(min-width:1400px){
@@ -344,6 +346,8 @@ h2.sec{font-size:1.22rem}
     </div>
       <a class="iconbtn" id="dlBtn" href="https://shuyukh-forms.samisaleh875.workers.dev/api/dl" aria-label="تحميل تطبيق أندرويد (APK)" title="تحميل تطبيق أندرويد (APK)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a1.2 1.2 0 0 1 1.2 1.2v8.1l2.6-2.6a1.2 1.2 0 0 1 1.7 1.7l-4.6 4.6a1.2 1.2 0 0 1-1.7 0L6.5 10.9a1.2 1.2 0 0 1 1.7-1.7l2.6 2.6V3.7A1.2 1.2 0 0 1 12 2.5zM4.5 18.2a1.2 1.2 0 0 1 1.2 1.2v.6h12.6v-.6a1.2 1.2 0 0 1 2.4 0v1.2a1.8 1.8 0 0 1-1.8 1.8H5.1a1.8 1.8 0 0 1-1.8-1.8v-1.2a1.2 1.2 0 0 1 1.2-1.2z"/></svg></a>
       <button class="iconbtn" id="langBtn" aria-label="اللغة"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="8.9" style="fill:none;stroke:currentColor"/><path d="M3.1 12h17.8" style="fill:none;stroke:currentColor"/><ellipse cx="12" cy="12" rx="4" ry="8.9" style="fill:none;stroke:currentColor"/><path d="M5.3 7.3c1.85 1 4.15 1.5 6.7 1.5s4.85-.5 6.7-1.5" style="fill:none;stroke:currentColor"/><path d="M5.3 16.7c1.85-1 4.15-1.5 6.7-1.5s4.85.5 6.7 1.5" style="fill:none;stroke:currentColor"/></svg></button>
+            <button class="iconbtn" id="colorBtn" aria-label="ألوان الموقع" aria-haspopup="true" aria-expanded="false" aria-controls="colorPop" title="ألوان الموقع"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg></button>
+            <div class="colorpop hide" id="colorPop" role="group" aria-label="ألوان الموقع"><span class="dots"><button type="button" class="dot" data-color="bronze" title="برونزي" aria-label="برونزي" aria-pressed="false" style="background:linear-gradient(140deg,#a8763f,#8a5a30)"></button><button type="button" class="dot" data-color="gold" title="ذهبي" aria-label="ذهبي" aria-pressed="false" style="background:linear-gradient(140deg,#d9b45c,#b3893f)"></button><button type="button" class="dot" data-color="emerald" title="زمردي" aria-label="زمردي" aria-pressed="false" style="background:linear-gradient(140deg,#2fae86,#0b5a46)"></button><button type="button" class="dot" data-color="sky" title="سماوي" aria-label="سماوي" aria-pressed="false" style="background:linear-gradient(140deg,#3fa7d6,#17607e)"></button></span></div>
             <button class="iconbtn" id="themeBtn" aria-label="تبديل المظهر"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;display:block;fill:currentColor"><path d="M20.5 15.2A9 9 0 1 1 8.8 3.5a7.2 7.2 0 0 0 11.7 11.7z"></path></svg></button>
     </div>
     <nav class="navrow" id="navrow">
@@ -358,7 +362,6 @@ h2.sec{font-size:1.22rem}
         <a href="#/favs" data-nav="favs" id="favsLink">★ المفضلة<span class="badge" id="favCount">0</span></a>
         <button type="button" id="fontBtn" class="menuact" aria-label="حجم الخط"><span class="aa">Aa</span><span id="fontLvl" dir="ltr">100%</span></button>
         <button type="button" id="hcBtn" class="menuact" aria-pressed="false"><span>تباين عالي</span><span id="hcState" class="sw">مقفول</span></button>
-        <div class="colorrow" id="colorRow" role="group" aria-label="ألوان الموقع"><span class="lbl">ألوان الموقع</span><span class="dots"><button type="button" class="dot" data-color="bronze" title="برونزي" aria-label="برونزي" aria-pressed="false" style="background:linear-gradient(140deg,#a8763f,#8a5a30)"></button><button type="button" class="dot" data-color="gold" title="ذهبي" aria-label="ذهبي" aria-pressed="false" style="background:linear-gradient(140deg,#b3893f,#7d5430)"></button><button type="button" class="dot" data-color="emerald" title="زمردي" aria-label="زمردي" aria-pressed="false" style="background:linear-gradient(140deg,#0d6b52,#073f32)"></button><button type="button" class="dot" data-color="sky" title="سماوي" aria-label="سماوي" aria-pressed="false" style="background:linear-gradient(140deg,#1b6d8c,#17607e)"></button></span></div>
         <button type="button" id="rlBtn" class="menuact" aria-pressed="false"><span>تظليل القراءة</span><span id="rlState" class="sw">مقفول</span></button>
       </div>
     </nav>
@@ -1459,15 +1462,22 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   var COLOR_KEY="sh_color";
   function setColor(k){
     if(k) document.documentElement.setAttribute("data-color", k); else document.documentElement.removeAttribute("data-color");
-    document.querySelectorAll("#colorRow .dot").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-color")===k ? "true":"false"); });
+    document.querySelectorAll("#colorPop .dot").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-color")===k ? "true":"false"); });
     if(k) store(COLOR_KEY,k);
   }
   (function(){
     var saved=""; try{ saved=load(COLOR_KEY,""); }catch(e){}
     setColor(saved||"bronze");
-    document.querySelectorAll("#colorRow .dot").forEach(function(b){
-      b.addEventListener("click", function(){ setColor(b.getAttribute("data-color")); });
-    });
+    var cBtn=document.getElementById("colorBtn"), cPop=document.getElementById("colorPop");
+    function closeColors(){ if(!cPop) return; cPop.classList.add("hide"); if(cBtn) cBtn.setAttribute("aria-expanded","false"); }
+    if(cBtn&&cPop){
+      cBtn.addEventListener("click", function(e){ e.stopPropagation(); var open=cPop.classList.toggle("hide")===false; cBtn.setAttribute("aria-expanded", open?"true":"false"); });
+      cPop.querySelectorAll(".dot").forEach(function(b){
+        b.addEventListener("click", function(){ setColor(b.getAttribute("data-color")); closeColors(); });
+      });
+      document.addEventListener("click", function(e){ if(cPop.classList.contains("hide")) return; if(cPop.contains(e.target)||cBtn.contains(e.target)) return; closeColors(); });
+      document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeColors(); });
+    }
   })();
   var moreBtn=document.getElementById("moreBtn"), moreMenu=document.getElementById("moreMenu");
   if(moreBtn&&moreMenu){
