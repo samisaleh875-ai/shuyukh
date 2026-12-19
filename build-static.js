@@ -352,17 +352,22 @@ const PLAY_SVG = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
 const AUDIO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 const YT_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.9-.5-5.7a3 3 0 0 0-2.1-2.1C18.6 3.7 12 3.7 12 3.7s-6.6 0-8.4.5A3 3 0 0 0 1.5 6.3C1 8.1 1 12 1 12s0 3.9.5 5.7a3 3 0 0 0 2.1 2.1c1.8.5 8.4.5 8.4.5s6.6 0 8.4-.5a3 3 0 0 0 2.1-2.1C23 15.9 23 12 23 12zM9.8 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>';
 
-const NAV = [['/', 'home', 'الرئيسية'], ['/sections/', 'sections', 'الأقسام'], ['/#/sheikhs', 'sheikhs', 'الشيوخ'],
-  ['/#/lessons', 'lessons', 'الدروس'], ['/#/texts', 'texts', 'المتون'], ['/#/tools', 'tools', 'أدوات']];
+const NAV = [['/', 'home', 'الرئيسية'], ['/sections/', 'sections', 'الأقسام'], ['/#/tools', 'tools', 'أدوات']];
+const NAV_MORE = [['/#/sheikhs', 'sheikhs', 'الشيوخ'], ['/#/lessons', 'lessons', 'الدروس'], ['/#/texts', 'texts', 'المتون']];
+const NAV_CSS = '<style>.navmore{white-space:nowrap;padding:9px 15px;border-radius:999px;border:1.5px solid #dfe9ee;background:#fff;color:#17303a;font-weight:900;font-size:1rem;min-height:42px;display:flex;align-items:center;justify-content:center;line-height:1;cursor:pointer}.navmore[aria-expanded="true"]{background:#0f766e;color:#fff;border-color:#0f766e}.navrow{position:relative}.moremenu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:60;display:flex;flex-direction:column;gap:6px;min-width:190px;padding:8px;border-radius:16px;border:1px solid #dfe9ee;background:#fff;box-shadow:0 14px 34px rgba(9,17,30,.16)}.moremenu.hide{display:none}.moremenu a{justify-content:flex-start;padding:11px 16px;border-radius:12px}</style>';
+const NAV_JS = '<script>(function(){var b=document.getElementById("moreBtn"),m=document.getElementById("moreMenu");if(!b||!m)return;function close(){m.classList.add("hide");b.setAttribute("aria-expanded","false")}b.addEventListener("click",function(e){e.stopPropagation();var open=m.classList.toggle("hide")===false;b.setAttribute("aria-expanded",open?"true":"false")});document.addEventListener("click",function(e){if(m.classList.contains("hide"))return;if(m.contains(e.target)||b.contains(e.target))return;close()});document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});m.querySelectorAll("a").forEach(function(a){a.addEventListener("click",close)});})();</script>';
 
 function headerHtml(active) {
   const nav = NAV.map(([href, k, label]) =>
     '<a href="' + href + '"' + (active === k ? ' class="on"' : '') + '>' + label + '</a>').join('');
-  return '<header class="top">\n  <div class="wrap">\n    <div class="top-in">\n'
+  const more = NAV_MORE.map(([href, k, label]) => '<a href="' + href + '">' + label + '</a>').join('');
+  return NAV_CSS + '<header class="top">\n  <div class="wrap">\n    <div class="top-in">\n'
     + '      <a href="/" class="logo" aria-label="الرئيسية"><img class="shuyukh-brand-mark" src="/brand/shuyukh-v1/header.webp" alt="" width="34" height="34" decoding="async"></a>\n'
     + '      <a class="brand" href="/" aria-label="الرئيسية"><h1>موسوعة الشيوخ</h1><p>خطب ودروس وسلاسل على يوتيوب</p></a>\n'
     + '      <a class="iconbtn" id="dlBtn" href="https://shuyukh-forms.samisaleh875.workers.dev/api/dl" aria-label="تحميل التطبيق" title="تحميل التطبيق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a1.2 1.2 0 0 1 1.2 1.2v8.1l2.6-2.6a1.2 1.2 0 0 1 1.7 1.7l-4.6 4.6a1.2 1.2 0 0 1-1.7 0L6.5 10.9a1.2 1.2 0 0 1 1.7-1.7l2.6 2.6V3.7A1.2 1.2 0 0 1 12 2.5zM4.5 18.2a1.2 1.2 0 0 1 1.2 1.2v.6h12.6v-.6a1.2 1.2 0 0 1 2.4 0v1.2a1.8 1.8 0 0 1-1.8 1.8H5.1a1.8 1.8 0 0 1-1.8-1.8v-1.2a1.2 1.2 0 0 1 1.2-1.2z"/></svg></a>\n'
-    + '    </div>\n    <nav class="navrow">' + nav + '</nav>\n  </div>\n</header>\n';
+    + '    </div>\n    <nav class="navrow" id="navrow">' + nav
+    + '<button type="button" class="navmore" id="moreBtn" aria-expanded="false" aria-controls="moreMenu" aria-label="المزيد">☰</button>'
+    + '<div class="moremenu hide" id="moreMenu">' + more + '</div></nav>\n  </div>\n</header>\n' + NAV_JS;
 }
 
 function footerHtml() {

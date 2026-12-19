@@ -219,6 +219,13 @@ html[dir="ltr"] .facts li::before{right:auto;left:2px}
 .navrow::-webkit-scrollbar{display:none}
 .navrow a{white-space:nowrap;padding:9px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font-weight:900;font-size:.86rem;min-height:42px;display:flex;align-items:center}
 .navrow a.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.navmore{white-space:nowrap;padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font-weight:900;font-size:1rem;min-height:42px;display:flex;align-items:center;justify-content:center;line-height:1;cursor:pointer}
+.navmore[aria-expanded="true"],.navmore.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.navrow{position:relative}
+.moremenu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:60;display:flex;flex-direction:column;gap:6px;min-width:190px;padding:8px;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:0 14px 34px rgba(9,17,30,.16)}
+.moremenu.hide{display:none}
+.moremenu a{justify-content:flex-start;padding:11px 16px;border-radius:12px}
+
 .hero .hh{font-size:1.62rem;font-weight:900;letter-spacing:-.4px;margin:4px 0 2px;line-height:1.35}
 .startcard{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(20,140,150,.12),rgba(20,140,150,.03));border:1.8px solid var(--teal);box-shadow:var(--shadow);color:var(--txt)}
 .startcard b{display:block;font-size:1.06rem;font-weight:900}
@@ -313,15 +320,19 @@ sami-a11y{--sami-a11y-edge:12px}
     </div>
 <button class="iconbtn" id="favBtn" aria-label="مفضلتي">★<span class="badge" id="favCount">0</span></button>
       <a class="iconbtn" id="dlBtn" href="https://shuyukh-forms.samisaleh875.workers.dev/api/dl" aria-label="تحميل تطبيق أندرويد (APK)" title="تحميل تطبيق أندرويد (APK)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a1.2 1.2 0 0 1 1.2 1.2v8.1l2.6-2.6a1.2 1.2 0 0 1 1.7 1.7l-4.6 4.6a1.2 1.2 0 0 1-1.7 0L6.5 10.9a1.2 1.2 0 0 1 1.7-1.7l2.6 2.6V3.7A1.2 1.2 0 0 1 12 2.5zM4.5 18.2a1.2 1.2 0 0 1 1.2 1.2v.6h12.6v-.6a1.2 1.2 0 0 1 2.4 0v1.2a1.8 1.8 0 0 1-1.8 1.8H5.1a1.8 1.8 0 0 1-1.8-1.8v-1.2a1.2 1.2 0 0 1 1.2-1.2z"/></svg></a>
-      <button class="iconbtn" id="langBtn" aria-label="اللغة">🌐</button>
+      <button class="iconbtn" id="langBtn" aria-label="اللغة"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="8.9" style="fill:none;stroke:currentColor"/><path d="M3.1 12h17.8" style="fill:none;stroke:currentColor"/><ellipse cx="12" cy="12" rx="4" ry="8.9" style="fill:none;stroke:currentColor"/><path d="M5.3 7.3c1.85 1 4.15 1.5 6.7 1.5s4.85-.5 6.7-1.5" style="fill:none;stroke:currentColor"/><path d="M5.3 16.7c1.85-1 4.15-1.5 6.7-1.5s4.85.5 6.7 1.5" style="fill:none;stroke:currentColor"/></svg></button>
             <button class="iconbtn" id="themeBtn" aria-label="تبديل المظهر">🌙</button>
     </div>
     <nav class="navrow" id="navrow">
       <a href="#/" data-nav="/">الرئيسية</a>
-      <a href="/sections/" data-i18n="nav_sections">الأقسام</a><a href="#/sheikhs" data-nav="sheikhs">الشيوخ</a>
-      <a href="#/lessons" data-nav="lessons">الدروس</a>
-      <a href="#/texts" data-nav="texts">المتون</a>
+      <a href="/sections/" data-i18n="nav_sections">الأقسام</a>
       <a href="#/tools" data-nav="tools">أدوات</a>
+      <button type="button" class="navmore" id="moreBtn" aria-expanded="false" aria-controls="moreMenu" aria-label="المزيد">☰</button>
+      <div class="moremenu hide" id="moreMenu">
+        <a href="#/sheikhs" data-nav="sheikhs">الشيوخ</a>
+        <a href="#/lessons" data-nav="lessons">الدروس</a>
+        <a href="#/texts" data-nav="texts">المتون</a>
+      </div>
     </nav>
     <div class="langmenu hide" id="langMenu">
       <button data-lang="ar">العربية</button><button data-lang="en">English</button>
@@ -1123,6 +1134,8 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
       var k=a.getAttribute("data-nav");
       a.classList.toggle("on", k===cur || (k==="/" && !p.length));
     });
+    var mb=document.getElementById("moreBtn");
+    if(mb){ var anyOn=false; row.querySelectorAll("#moreMenu a").forEach(function(a){ if(a.classList.contains("on")) anyOn=true; }); mb.classList.toggle("on", anyOn); }
   }
 
   /* ---------------- router ---------------- */
@@ -1372,6 +1385,22 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   }
   setTheme(load(TH_KEY,"light"));
   /* Text size is handled by the shared «أ» control (sami-a11y.js). */
+  var moreBtn=document.getElementById("moreBtn"), moreMenu=document.getElementById("moreMenu");
+  if(moreBtn&&moreMenu){
+    moreBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var open=moreMenu.classList.toggle("hide")===false;
+      moreBtn.setAttribute("aria-expanded", open?"true":"false");
+      moreBtn.setAttribute("aria-label", open ? (L==="en"?"Close menu":"إغلاق القائمة") : (L==="en"?"More":"المزيد"));
+    });
+    document.addEventListener("click", function(e){
+      if(moreMenu.classList.contains("hide")) return;
+      if(moreMenu.contains(e.target)||moreBtn.contains(e.target)) return;
+      moreMenu.classList.add("hide"); moreBtn.setAttribute("aria-expanded","false");
+    });
+    document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ moreMenu.classList.add("hide"); moreBtn.setAttribute("aria-expanded","false"); } });
+    moreMenu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ moreMenu.classList.add("hide"); moreBtn.setAttribute("aria-expanded","false"); }); });
+  }
   document.getElementById("themeBtn").addEventListener("click", function(){
     setTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
   });
