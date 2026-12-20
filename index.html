@@ -337,6 +337,8 @@ h2.sec{font-size:1.22rem}
 .si-bar{display:none!important}
 </style>
 <style id="sami-shuyukh-cleanup">
+.stdhdr-left>#fontBtn{display:none!important}#fontBtn{display:none!important}.stdhdr-colors img{display:block;width:28px;height:28px;object-fit:contain;border-radius:7px}
+
 .sami-site-logo{display:inline-block;flex:0 0 42px;width:42px;height:42px;border-radius:12px;background-image:url('/brand/sami-site-logos/sprite.svg');background-size:400% 400%;background-position:66.666% 66.666%;background-repeat:no-repeat;border:1px solid rgba(255,255,255,.25);box-shadow:0 2px 9px rgba(0,0,0,.18)}
 .sami-site-logo-small{width:34px;height:34px;flex-basis:34px;border-radius:9px;box-shadow:none}
 .stdhdr-name{display:inline-flex!important;align-items:center;gap:8px}
@@ -439,7 +441,7 @@ html[data-std-theme="sky"] .stdhdr{--std-brand:#17607e;background:#17607e!import
      الأيقونات كلها من Lucide بمساراتها الأصلية — ممنوع ترسم أي أيقونة بإيدك. -->
 <header class="stdhdr" id="stdHeader" style="background:#0b1d27;color:#fff">
   <div class="stdhdr-right">
-    <a class="stdhdr-name" href="#/"><span class="shuyukh-logo sami-site-logo" aria-hidden="true"></span><span>موسوعة الشيوخ</span></a>
+    <a class="stdhdr-name" href="#/"><img class="shuyukh-logo" src="/brand/shuyukh-v1/header.webp" alt="" aria-hidden="true" width="34" height="34" decoding="async"><span>موسوعة الشيوخ</span></a>
     <button class="stdhdr-btn stdhdr-fav" id="stdFav" type="button" aria-label="أضف للمفضلة" title="أضف للمفضلة">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
       <span>أضف للمفضلة</span>
@@ -451,7 +453,7 @@ html[data-std-theme="sky"] .stdhdr{--std-brand:#17607e;background:#17607e!import
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
     </button>
     <!-- أيقونة الألوان = أيقونة الموقع اللي سامي بعتها — ممنوع التغيير -->
-    <button class="stdhdr-btn stdhdr-colors" id="stdColors" type="button" aria-label="الألوان" title="الألوان"><span class="sami-site-logo sami-site-logo-small" aria-hidden="true"></span></button>
+    <button class="stdhdr-btn stdhdr-colors" id="stdColors" type="button" aria-label="الألوان" title="الألوان"><img src="/brand/shuyukh-v1/header.webp" alt="" aria-hidden="true" width="28" height="28" decoding="async" style="display:block;width:28px;height:28px;object-fit:contain;border-radius:7px"></button>
     <button class="stdhdr-btn" id="stdLang" type="button" aria-label="اللغات" title="اللغات">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
     </button>
@@ -668,7 +670,7 @@ html[data-std-theme="sky"] .stdhdr{--std-brand:#17607e;background:#17607e!import
   function moveSiteBtns(){
     var left=document.querySelector('.stdhdr-left');
     if(!left) return;
-    ['colorBtn','fontBtn'].forEach(function(id){
+    ['colorBtn'].forEach(function(id){
       var b=document.getElementById(id);
       if(b && b.parentElement!==left){
         b.style.cssText='width:32px;height:32px;min-width:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);color:#fff;padding:0;cursor:pointer';
