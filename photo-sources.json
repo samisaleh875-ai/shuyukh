@@ -510,9 +510,12 @@
   "source": "صورة القناة الرسمية على يوتيوب"
  },
  "tabari": {
-  "photo": null,
-  "class": "none",
-  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
+  "photo": "scholars/tabari.jpg",
+  "class": "wiki",
+  "file": "الطبري.png",
+  "artist": "السيف ذو الوشاح",
+  "license": "CC BY-SA 4.0",
+  "page": "https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D8%A7%D9%84%D8%B7%D8%A8%D8%B1%D9%8A.png"
  },
  "qurtubi": {
   "photo": null,
@@ -555,14 +558,20 @@
   "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "shawkani": {
-  "photo": null,
-  "class": "none",
-  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
+  "photo": "scholars/shawkani.jpg",
+  "class": "wiki",
+  "file": "Al_Shawkani.png",
+  "artist": "ShafiNotes",
+  "license": "CC0",
+  "page": "https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3AAl_Shawkani.png"
  },
  "muslim": {
-  "photo": null,
-  "class": "none",
-  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
+  "photo": "scholars/muslim.jpg",
+  "class": "wiki",
+  "file": "ImamMuslim1.png",
+  "artist": "Bakkouz",
+  "license": "CC BY-SA 4.0",
+  "page": "https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3AImamMuslim1.png"
  },
  "tirmidhi": {
   "photo": null,
@@ -575,14 +584,20 @@
   "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "nasai": {
-  "photo": null,
-  "class": "none",
-  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
+  "photo": "scholars/nasai.jpg",
+  "class": "wiki",
+  "file": "النسائي.png",
+  "artist": "إسلام",
+  "license": "CC BY-SA 4.0",
+  "page": "https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D8%A7%D9%84%D9%86%D8%B3%D8%A7%D8%A6%D9%8A.png"
  },
  "ibnmajah": {
-  "photo": null,
-  "class": "none",
-  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
+  "photo": "scholars/ibnmajah.jpg",
+  "class": "wiki",
+  "file": "ابن_ماجة.png",
+  "artist": "إسلام",
+  "license": "CC BY-SA 4.0",
+  "page": "https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D8%A7%D8%A8%D9%86_%D9%85%D8%A7%D8%AC%D8%A9.png"
  },
  "darimi": {
   "photo": null,
@@ -605,9 +620,12 @@
   "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "nawawi": {
-  "photo": null,
-  "class": "none",
-  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
+  "photo": "scholars/nawawi.jpg",
+  "class": "wiki",
+  "file": "يحيى_بن_شرف_النووي.PNG",
+  "artist": "السيف ذو الوشاح",
+  "license": "CC BY-SA 4.0",
+  "page": "https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D9%8A%D8%AD%D9%8A%D9%89_%D8%A8%D9%86_%D8%B4%D8%B1%D9%81_%D8%A7%D9%84%D9%86%D9%88%D9%88%D9%8A.PNG"
  },
  "ibnjazari": {
   "photo": null,
@@ -615,9 +633,12 @@
   "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "shatibi_qari": {
-  "photo": null,
-  "class": "none",
-  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
+  "photo": "scholars/shatibi_qari.jpg",
+  "class": "wiki",
+  "file": "Shatebe.png",
+  "artist": "ناصر خلبان",
+  "license": "CC0",
+  "page": "https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3AShatebe.png"
  },
  "dani": {
   "photo": null,
@@ -630,9 +651,12 @@
   "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "nafi": {
-  "photo": null,
-  "class": "none",
-  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
+  "photo": "scholars/nafi.jpg",
+  "class": "wiki",
+  "file": "نافع_المدني.png",
+  "artist": "عبد العزيز علي",
+  "license": "Public domain",
+  "page": "https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D9%86%D8%A7%D9%81%D8%B9_%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A.png"
  },
  "warsh": {
   "photo": null,
@@ -640,9 +664,12 @@
   "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "qalun": {
-  "photo": null,
-  "class": "none",
-  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
+  "photo": "scholars/qalun.jpg",
+  "class": "wiki",
+  "file": "قالون.png",
+  "artist": "عبد العزيز علي",
+  "license": "Public domain",
+  "page": "https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D9%82%D8%A7%D9%84%D9%88%D9%86.png"
  },
  "hafs": {
   "photo": null,
@@ -710,14 +737,20 @@
   "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "layth": {
-  "photo": null,
-  "class": "none",
-  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
+  "photo": "scholars/layth.jpg",
+  "class": "wiki",
+  "file": "الليث_بن_سعد.png",
+  "artist": "إسلام",
+  "license": "CC BY-SA 4.0",
+  "page": "https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D8%A7%D9%84%D9%84%D9%8A%D8%AB_%D8%A8%D9%86_%D8%B3%D8%B9%D8%AF.png"
  },
  "awzai": {
-  "photo": null,
-  "class": "none",
-  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
+  "photo": "scholars/awzai.jpg",
+  "class": "wiki",
+  "file": "عبد_الرحمن_الأوزاعي.png",
+  "artist": "عبد العزيز علي",
+  "license": "Public domain",
+  "page": "https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86_%D8%A7%D9%84%D8%A3%D9%88%D8%B2%D8%A7%D8%B9%D9%8A.png"
  },
  "ibnhazm": {
   "photo": null,
@@ -800,9 +833,12 @@
   "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnabdis": {
-  "photo": null,
-  "class": "none",
-  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
+  "photo": "scholars/ibnabdis.jpg",
+  "class": "wiki",
+  "file": "عبد-الحميد-إبن-باديس.jpg",
+  "artist": "Riad Salih",
+  "license": "Public domain",
+  "page": "https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%AD%D9%85%D9%8A%D8%AF-%D8%A5%D8%A8%D9%86-%D8%A8%D8%A7%D8%AF%D9%8A%D8%B3.jpg"
  },
  "khidr": {
   "photo": null,
@@ -815,9 +851,12 @@
   "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "kharshi": {
-  "photo": null,
-  "class": "none",
-  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
+  "photo": "scholars/kharshi.jpg",
+  "class": "wiki",
+  "file": "Kharashy.jpg",
+  "artist": "الرَّافِع الأصيل للملفِّ هو Wafaashohdy في  ويكيبيديا العربية.",
+  "license": "Public domain",
+  "page": "https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3AKharashy.jpg"
  },
  "dardir": {
   "photo": null,
@@ -895,9 +934,12 @@
   "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "iyad": {
-  "photo": null,
-  "class": "none",
-  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
+  "photo": "scholars/iyad.jpg",
+  "class": "wiki",
+  "file": "القاضي_عياض.png",
+  "artist": "السيف ذو الوشاح",
+  "license": "CC BY-SA 4.0",
+  "page": "https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D8%A7%D9%84%D9%82%D8%A7%D8%B6%D9%8A_%D8%B9%D9%8A%D8%A7%D8%B6.png"
  },
  "ibnarabi_b": {
   "photo": null,
@@ -975,9 +1017,12 @@
   "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "fihriyya": {
-  "photo": null,
-  "class": "none",
-  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
+  "photo": "scholars/fihriyya.jpg",
+  "class": "wiki",
+  "file": "فاطمة_بنت_محمد_الفهرية.jpg",
+  "artist": "المصم",
+  "license": "CC BY-SA 4.0",
+  "page": "https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D9%81%D8%A7%D8%B7%D9%85%D8%A9_%D8%A8%D9%86%D8%AA_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D9%81%D9%87%D8%B1%D9%8A%D8%A9.jpg"
  },
  "karima_marwaziyya": {
   "photo": null,
