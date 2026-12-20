@@ -47,7 +47,7 @@ header.top{position:sticky;top:0;z-index:60;background:var(--card);background:co
 .iconbtn:active{transform:scale(.95)}
 .iconbtn .badge{position:absolute;top:-5px;inset-inline-start:-5px;background:var(--gold);color:#fff;font-size:.66rem;font-weight:800;min-width:19px;height:19px;border-radius:10px;display:none;align-items:center;justify-content:center;padding:0 4px}
 .iconbtn .badge.on{display:flex}
-.logo{order:0}.brand{order:1}#favBtn{order:2}#themeBtn{order:3}#colorBtn{order:4}#langBtn{order:5}#dlBtn{order:6}#shareBtn{order:7}
+.logo{order:0}.brand{order:1}#favBtn{order:2}#themeBtn{order:3}.cw{order:4}#langBtn{order:5}#dlBtn{order:6}#shareBtn{order:7}
 .search{margin:8px 0 10px;flex:1 1 100%;order:9}
 .search input{width:100%;padding:15px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font-family:inherit;font-size:1rem;font-weight:600;outline:none}
 .search input:focus{border-color:var(--teal2);box-shadow:0 0 0 4px rgba(13,148,136,.12)}
@@ -234,6 +234,11 @@ html.hc .top{border-bottom:2px solid #000}
 .dots{display:flex;gap:10px}
 .dot{width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.18);cursor:pointer;padding:0;flex:0 0 auto}
 .dot[aria-pressed="true"]{outline:3px solid var(--teal);outline-offset:2px}
+.tools{display:flex;align-items:center;gap:6px;position:relative;flex:0 0 auto}
+@media(min-width:760px){.tools{margin-inline-start:auto}}
+.cw{position:relative;display:flex}
+.cw .colorpop{top:calc(100% + 8px);inset-inline-end:auto;inset-inline-start:0}
+@media(max-width:430px){.tools{gap:5px;margin-inline-start:0}.tools .iconbtn{width:38px;height:38px;min-width:38px;flex:0 0 38px}.tools .iconbtn img{width:24px;height:24px}}
 .colorpop{position:absolute;top:calc(100% + 4px);inset-inline-end:16px;z-index:61;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);box-shadow:0 10px 28px rgba(15,60,60,.18)}
 .colorpop.hide{display:none}
 .iconbtn[aria-expanded="true"]{border-color:var(--teal);color:var(--teal)}
@@ -279,7 +284,7 @@ h2.sec{font-size:1.22rem}
   .search{order:2;flex:1 1 320px;max-width:620px;margin:0 12px}
   #favBtn{order:3}
   #themeBtn{order:4}
-  #colorBtn{order:5}
+  .cw{order:5}
   #langBtn{order:6}
   #dlBtn{order:7}
   .navrow{padding:2px 0 10px}
