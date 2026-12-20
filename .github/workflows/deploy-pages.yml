@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - '**.md'
+      - 'AI-BRIDGE.md'
   workflow_dispatch:
 
 permissions:
@@ -36,10 +39,16 @@ jobs:
             exit 1
           fi
 
+      - name: Prepare deploy folder (بدون ملفات التوثيق)
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          rsync -a ./ out/ --exclude '.git' --exclude '.github' --exclude '*.md'
+
       - name: Deploy exact repository snapshot to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy . --project-name=shuyukh --branch=main
+          command: pages deploy out --project-name=shuyukh --branch=main
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
