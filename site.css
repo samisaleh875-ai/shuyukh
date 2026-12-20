@@ -136,6 +136,16 @@ h3.sec::before{content:"";width:5px;height:22px;border-radius:3px;background:lin
 #prayerBox .row .t{flex:1 1 auto;min-width:0;text-align:start}
 #prayerBox .row .t b{display:block;width:100%;text-align:start}
 #prayerBox .ptime{flex:0 0 auto}
+/* ---------- أرضية حجم النص: مفيش ليبل أصغر من ده ----------
+   سبب القاعدة (سامي، ٢٠ ديسمبر ١:١٤ م): سامي ضعيف النظر، وفي Cairo الحروف الصغيرة
+   بتلخبط التاء المربوطة مع الياء الهمزة، و٥ مع ٠، و٨٦٠ مع ٨١٠. أصغر ليبل = 0.88rem. */
+.chip,.chip .n,.chip.small,.secchip,.epbadge,.footnote,.sheikh .cnt,.sheikh .tag,.sheikh .ph .era,
+.row .t small,.sec small,.tcard small,.startcard small,.group h4 span.n,.hstat span,.brand p,
+.note,.counters,.stat,.crumb,.empty .chips .btn,.pskelcap,.shqstate,.toast,.wk-kick,.qnum small,
+.ep .epd,.epgroup summary .epn,.footcopy,.footlinks a,footer,.ftlabel,.scan-date,.lat,.lat.inline,
+.sheikhhead .lat,.bsrc,.menuact .sw,.colorrow .lbl,.fform .hint,.inboxitem .h,.inboxitem .u,
+#seo-static div a span{font-size:.88rem;line-height:1.7}
+.iconbtn .badge{font-size:.76rem}
 .pskel{display:flex;flex-direction:column;gap:9px}
 .pskel i{display:block;height:44px;border-radius:15px;border:1px solid var(--line);background:linear-gradient(90deg,var(--card) 25%,rgba(15,60,70,.07) 37%,var(--card) 63%);background-size:400% 100%;animation:pshim 1.3s ease-in-out infinite}
 .pskelcap{text-align:center;font-weight:800;font-size:.85rem;color:var(--mut);margin-top:10px}
@@ -426,16 +436,20 @@ svg.ic-sm{width:18px;height:18px}
   background:linear-gradient(180deg,rgba(4,18,16,.06) 0%,rgba(4,18,16,.80) 11%,rgba(4,18,16,.92) 24%,rgba(4,18,16,.95) 100%)}
 .hero-arch{display:flex;justify-content:center;width:100%;margin:0 0 var(--sp3);opacity:.9;color:var(--gold-2)}
 .hero-arch .ic{width:56px;height:56px;stroke-width:1.3}
-.hero-verse{font-family:'Amiri Quran','Traditional Arabic',serif;font-size:1.06rem;line-height:2.05;color:#F6E6BE;opacity:.97;margin-bottom:var(--sp3);text-shadow:0 1px 14px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.6)}
+.hero-verse{font-family:'Amiri Quran','Traditional Arabic',serif;font-size:1.12rem;line-height:2.05;color:#F6E6BE;opacity:.97;margin:0 auto var(--sp4);padding:14px 0;border-top:1px solid rgba(231,211,161,.22);border-bottom:1px solid rgba(231,211,161,.22);text-shadow:0 1px 14px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.6)}
 .hh{font-size:clamp(2.1rem,7vw,3.6rem);font-weight:900;letter-spacing:-.5px;line-height:1.25;color:#FFF9EC;text-shadow:0 2px 18px rgba(0,0,0,.35);margin-bottom:var(--sp2)}
 .hero-sub{font-size:.95rem;font-weight:700;color:#F5EEDC;max-width:34ch;margin:0 auto var(--sp5);line-height:1.9;text-shadow:0 1px 10px rgba(0,0,0,.5)}
 .hstats{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin:0 0 var(--sp4);padding:var(--sp3) 0;border-radius:var(--r);background:rgba(8,30,27,.42);border:1px solid rgba(231,211,161,.24);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .hstat{display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center;padding:2px var(--sp2);background:none;border:0;border-radius:0;color:#FFF8E8}
 .hstat+.hstat{border-inline-start:1px solid rgba(231,211,161,.22)}
-.hstat b{font-size:1.7rem;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.hstat b{font-size:1.7rem;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.5px;color:#F2E2B8}
 .hstat span{font-size:.74rem;font-weight:700;color:#E3D9C2}
+.hero::after{content:"";position:absolute;inset:12px;border:1px solid rgba(231,211,161,.22);border-radius:calc(var(--r) - 8px);pointer-events:none;z-index:3}
 .hero-cta{display:inline-flex;align-items:center;gap:var(--sp2);padding:13px 26px;border-radius:999px;background:linear-gradient(140deg,var(--gold-2),var(--gold));color:#2A1F08;font-weight:900;font-size:.98rem;box-shadow:0 10px 26px rgba(0,0,0,.28);transition:transform .18s ease,box-shadow .18s ease}
 .hero-cta:active{transform:scale(.97)}
+.hero-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.hero-cta2{display:inline-flex;align-items:center;gap:6px;padding:12px 22px;border-radius:999px;border:1.5px solid rgba(231,211,161,.45);color:#F6EBD2;font-weight:800;font-size:.92rem;text-decoration:none;background:rgba(8,30,27,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .18s ease,transform .18s ease}
+@media(hover:hover){.hero-cta2:hover{border-color:rgba(231,211,161,.8);transform:translateY(-2px)}}
 @media(hover:hover){.hero-cta:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,0,0,.34)}}
 @media(min-width:760px){
   .hero{min-height:620px}
@@ -486,9 +500,9 @@ svg.ic-sm{width:18px;height:18px}
 .sheikh .ph .era{position:absolute;inset-block-end:8px;inset-inline-start:8px;z-index:2;font-size:.68rem;font-weight:800;
   color:#FFF6E2;background:rgba(6,25,23,.55);border:1px solid rgba(231,211,161,.35);border-radius:999px;padding:3px 9px;backdrop-filter:blur(4px)}
 .sheikh .info{padding:var(--sp3);display:flex;flex-direction:column;gap:4px}
-.sheikh h4{font-size:.9rem;font-weight:900;line-height:1.45;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sheikh h4{font-size:1rem;font-weight:900;line-height:1.45;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sheikh .tag{font-size:.74rem;font-weight:700;color:var(--brand);line-height:1.5}
-.sheikh .cnt{font-size:.72rem;font-weight:700;color:var(--ink-3)}
+.sheikh .cnt{display:inline-flex;align-self:flex-start;align-items:center;gap:5px;margin-top:2px;padding:4px 10px;border-radius:999px;background:var(--goldbg);border:1px solid var(--line-gold);font-size:.88rem;font-weight:800;color:var(--brand)}
 .sheikh .bio{display:none}
 .sheikh:active{transform:scale(.985)}
 @media(hover:hover){
