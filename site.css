@@ -543,8 +543,9 @@ svg.ic-sm{width:18px;height:18px}
 /* ---------- صور الشيوخ (تُستخدم في الصفحات الثابتة أيضًا) ---------- */
 .ph{position:relative;overflow:hidden;background:var(--brand-3)}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph.medal{display:grid;place-items:center;color:var(--gold);background:linear-gradient(150deg,var(--brand-3),var(--card))}
-.ph.medal svg{width:44%;height:44%;opacity:.9}
+.ph.medal{display:grid;place-items:center;color:var(--gold);background:radial-gradient(120% 120% at 30% 20%,color-mix(in srgb,var(--gold) 14%,var(--card)),var(--brand-3))}
+.ph.medal svg{width:50%;height:50%;opacity:.92}
+.sheikh .ph.medal::after{display:none}
 .sheikhhead .ph{width:92px;height:92px;border-radius:18px;flex:0 0 auto}
 .sheikhhead{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-sm)}
 
