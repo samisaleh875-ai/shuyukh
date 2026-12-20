@@ -111,10 +111,6 @@ h3.sec::before{content:"";width:5px;height:22px;border-radius:3px;background:lin
 .playerbox .frame{position:relative;aspect-ratio:16/9;width:100%}
 .playerbox .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .playerbox .cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(150deg,#12303c,#07161e);cursor:pointer;padding:16px;text-align:center}
-#prayerBox .row{justify-content:flex-start;gap:14px}
-#prayerBox .row .t{flex:0 0 auto;min-width:5.2em}
-.ptime{min-width:4.6em}
-.toolsWrap{max-width:660px;margin-inline-start:0;margin-inline-end:auto}
 .playerbox .cover .covimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .playerbox .cover::after{content:"";position:absolute;inset:0;z-index:1;
   background:linear-gradient(180deg,rgba(4,16,22,.22),rgba(4,16,22,.74))}
@@ -134,6 +130,15 @@ h3.sec::before{content:"";width:5px;height:22px;border-radius:3px;background:lin
 .install ol{margin:10px 18px 0;font-size:.88rem;font-weight:600;color:var(--mut);line-height:2}
 .empty{text-align:center;padding:44px 16px;color:var(--mut);font-weight:700;background:var(--card);border:1.5px dashed var(--line);border-radius:var(--radius)}
 .empty b{display:block;font-size:1.05rem;color:var(--txt);margin-bottom:6px}
+.empty .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.empty .chips .btn{font-size:.85rem;padding:8px 14px}
+.pskel{display:flex;flex-direction:column;gap:9px}
+.pskel i{display:block;height:44px;border-radius:15px;border:1px solid var(--line);background:linear-gradient(90deg,var(--card) 25%,rgba(15,60,70,.07) 37%,var(--card) 63%);background-size:400% 100%;animation:pshim 1.3s ease-in-out infinite}
+.pskelcap{text-align:center;font-weight:800;font-size:.85rem;color:var(--mut);margin-top:10px}
+.pempty{text-align:center;padding:8px 0 4px}
+.pempty b{display:block;font-size:.95rem;color:var(--txt);margin-bottom:10px;font-weight:800}
+@keyframes pshim{0%{background-position:100% 0}100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.pskel i{animation:none}}
 footer{text-align:center;padding:24px 16px 104px;color:var(--mut);font-size:.8rem;font-weight:600;line-height:2;border-top:1px solid var(--line);margin-top:24px}
 .footcopy{font-size:.8rem;font-weight:800;color:var(--txt);margin-top:10px}
 .dedline{font-size:.9rem;line-height:1.8;color:var(--gold);font-weight:700;margin-top:8px;text-align:center}
