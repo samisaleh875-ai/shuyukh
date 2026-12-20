@@ -1561,22 +1561,11 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     return qi >= 0 ? h.slice(qi+1) : "";
   }
   function animateCounts(root){
+    /* الأرقام تُعرض نهائية من أول لحظة: مفيش عدّاد بيبدأ من صفر ولا رقم متحرك */
     var els = root.querySelectorAll("[data-count]");
-    if(!els.length) return;
-    var reduce = false;
-    try{ reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
     Array.prototype.forEach.call(els, function(el){
       var n = parseInt(el.getAttribute("data-count"), 10) || 0;
-      if(reduce || n < 2) return;
-      var t0 = null, dur = 900;
-      el.textContent = arD(0);
-      function step(ts){
-        if(!t0) t0 = ts;
-        var p = Math.min(1, (ts - t0) / dur);
-        el.textContent = arD(Math.round(n * (1 - Math.pow(1 - p, 3))));
-        if(p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
+      el.textContent = arD(n);
     });
   }
 
