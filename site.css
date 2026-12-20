@@ -238,6 +238,12 @@ html.hc .top{border-bottom:2px solid #000}
 @media(min-width:760px){.tools{margin-inline-start:auto}}
 .cw{position:relative;display:flex}
 .cw .colorpop{top:calc(100% + 8px);inset-inline-end:auto;inset-inline-start:0}
+/* صف الأدوات في أقصى شمال الشاشة: الهيدر بعرض كامل مش جوه max-width */
+.top>.wrap{max-width:none;padding-inline:0}
+.top-in{padding-inline:24px}
+.navrow{padding-inline:24px}
+@media(min-width:760px){.top-in{justify-content:space-between}.tools{margin-inline-start:0}}
+@media(max-width:759px){.top-in{padding-inline:16px}.navrow{padding-inline:16px}}
 @media(max-width:430px){.tools{gap:5px;margin-inline-start:0}.tools .iconbtn{width:38px;height:38px;min-width:38px;flex:0 0 38px}.tools .iconbtn img{width:24px;height:24px}}
 .colorpop{position:absolute;top:calc(100% + 4px);inset-inline-end:16px;z-index:61;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);box-shadow:0 10px 28px rgba(15,60,60,.18)}
 .colorpop.hide{display:none}
@@ -279,7 +285,7 @@ h2.sec{font-size:1.22rem}
   .grid{grid-template-columns:1fr 1fr}
   .hero .hh{font-size:2rem}
   /* desktop header: logo + name, search in the middle, buttons at the edge */
-  .top-in{flex-wrap:nowrap;gap:10px;padding:10px 0}
+  .top-in{flex-wrap:nowrap;gap:10px;padding-block:10px}
   .brand{flex:0 1 auto;max-width:34%}
   .search{order:2;flex:1 1 320px;max-width:620px;margin:0 12px}
   #favBtn{order:3}
@@ -559,8 +565,8 @@ svg.ic-sm{width:18px;height:18px}
 
 
 
-.top-in{padding-inline-end:60px}
-@media (max-width:420px){.top-in{padding-inline-end:58px}}
+/* الشريط المرسوم على اليمين (inline-start في RTL) — نسيب له مساحة على اليمين بس */
+@media(min-width:1024px){.top-in,.navrow{padding-inline-start:64px}}
 
 
 /* شريط التنقّل المرسوم — من الهيدر المعياري، بألوان اللوحة الجديدة */
