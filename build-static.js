@@ -304,7 +304,7 @@ ADDITIONS.updated = TODAY;
 }
 
 /* ---------------- ستايل الموقع نفسه ---------------- */
-const styles = [...indexHtml.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
+const styles = [...indexHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
 const extraCss = `
 /* ---- صفحات ثابتة (مولّدة) ---- */
 a.row{text-decoration:none}
@@ -447,11 +447,17 @@ function shell(opts) {
     + '</body>\n</html>\n';
 }
 
-function avatarLetter(name) {
-  return name.replace(/^(الشيخ|د\.|الدكتور|فضيلة)\s*/, '').charAt(0);
+const NO_PHOTO = new Set(['hafs','hamza_zayyat','farahi','hamidullah','ummdarda','bauniyya']);
+const MEDAL_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">'
+  + '<path d="M32 5.5 38.8 17.4 52 14.2 45.4 26 55.6 33.4 43 36.6 44.8 50 33.4 44.2 32 58.5 30.6 44.2 19.2 50 21 36.6 8.4 33.4 18.6 26 12 14.2 25.2 17.4z"/>'
+  + '<circle cx="32" cy="31.5" r="8.4"/><circle cx="32" cy="31.5" r="3.4"/></svg>';
+function hasPhoto(id) {
+  try { return !NO_PHOTO.has(id) && fs.existsSync(path.join(ROOT, 'brand/shuyukh-v1/scholars/' + id + '.jpg')); }
+  catch (e) { return false; }
 }
 function avatarHtml(sh) {
-  return '<div class="avatar" style="background:' + esc(sh.grad) + '">' + esc(avatarLetter(sh.name)) + '</div>';
+  if (!hasPhoto(sh.id)) return '<div class="ph medal">' + MEDAL_SVG + '</div>';
+  return '<div class="ph"><img src="/brand/shuyukh-v1/scholars/' + esc(sh.id) + '.jpg" alt="" loading="lazy" decoding="async"></div>';
 }
 function seriesRow(s) {
   return '<a class="row" href="/series/' + s.slugEnc + '/">'
