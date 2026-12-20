@@ -456,11 +456,12 @@ function footerHtml() {
 }
 
 function countersScript() {
-  return '<script>(function(){fetch("' + WORKER + '/api/counter",{cache:"no-store"}).then(function(r){return r.json();})'
-    + '.then(function(d){var v=document.getElementById("c-visits-v2");if(v&&d&&typeof d.total==="number"){v.textContent=d.total;var w=v.closest(".cnt");if(w)w.hidden=false;}})'
+  return '<script>function arNum(n){return String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g,"\\u066C").replace(/[0-9]/g,function(d){return "\\u0660\\u0661\\u0662\\u0663\\u0664\\u0665\\u0666\\u0667\\u0668\\u0669".charAt(+d);});}'
+    + '(function(){fetch("' + WORKER + '/api/counter",{cache:"no-store"}).then(function(r){return r.json();})'
+    + '.then(function(d){var v=document.getElementById("c-visits-v2");if(v&&d&&typeof d.total==="number"){v.textContent=arNum(d.total);var w=v.closest(".cnt");if(w)w.hidden=false;}})'
     + '.catch(function(){});'
     + 'fetch("' + WORKER + '/api/dlc",{cache:"no-store"}).then(function(r){return r.json();})'
-    + '.then(function(d){var i=document.getElementById("c-installs");if(i&&d&&typeof d.total==="number"){i.textContent=d.total;var w=i.closest(".cnt");if(w)w.hidden=false;}})'
+    + '.then(function(d){var i=document.getElementById("c-installs");if(i&&d&&typeof d.total==="number"){i.textContent=arNum(d.total);var w=i.closest(".cnt");if(w)w.hidden=false;}})'
     + '.catch(function(){});})();</script>\n';
 }
 function shell(opts) {
