@@ -383,25 +383,6 @@ const NAV_CSS = '<style>.navmore{white-space:nowrap;padding:9px 15px;border-radi
 const NAV_JS = '<script>(function(){var b=document.getElementById("moreBtn"),m=document.getElementById("moreMenu");if(!b||!m)return;function close(){m.classList.add("hide");b.setAttribute("aria-expanded","false")}b.addEventListener("click",function(e){e.stopPropagation();var open=m.classList.toggle("hide")===false;b.setAttribute("aria-expanded",open?"true":"false")});document.addEventListener("click",function(e){if(m.classList.contains("hide"))return;if(m.contains(e.target)||b.contains(e.target))return;close()});document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});m.querySelectorAll("a").forEach(function(a){a.addEventListener("click",close)});})();</script>';
 
 const PAL_SVG = '<img src="/brand/shuyukh-v1/header.webp" alt="" aria-hidden="true" width="28" height="28" decoding="async" style="display:block;width:28px;height:28px;object-fit:cover;border-radius:9px">';
-const COLOR_DOTS = '<span class="dots">'
-  + '<button type="button" class="dot" data-color="bronze" title="برونزي" aria-label="برونزي" aria-pressed="false" style="background:linear-gradient(140deg,#a8763f,#8a5a30)"></button>'
-  + '<button type="button" class="dot" data-color="gold" title="ذهبي" aria-label="ذهبي" aria-pressed="false" style="background:linear-gradient(140deg,#d9b45c,#b3893f)"></button>'
-  + '<button type="button" class="dot" data-color="emerald" title="زمردي" aria-label="زمردي" aria-pressed="false" style="background:linear-gradient(140deg,#2fae86,#0b5a46)"></button>'
-  + '<button type="button" class="dot" data-color="sky" title="سماوي" aria-label="سماوي" aria-pressed="false" style="background:linear-gradient(140deg,#3fa7d6,#17607e)"></button>'
-  + '</span>';
-const COLOR_JS = '<script>(function(){var K="sh_color";'
-  + 'function set(k){if(k)document.documentElement.setAttribute("data-color",k);'
-  + 'document.querySelectorAll("#colorPop .dot").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-color")===k?"true":"false")});'
-  + 'if(k){try{localStorage.setItem(K,k)}catch(e){}}}'
-  + 'var saved="";try{saved=localStorage.getItem(K)||""}catch(e){}'
-  + 'set(saved||"bronze");'
-  + 'var b=document.getElementById("colorBtn"),p=document.getElementById("colorPop");if(!b||!p)return;'
-  + 'function close(){p.classList.add("hide");b.setAttribute("aria-expanded","false")}'
-  + 'b.addEventListener("click",function(e){e.stopPropagation();var o=p.classList.toggle("hide")===false;b.setAttribute("aria-expanded",o?"true":"false")});'
-  + 'p.querySelectorAll(".dot").forEach(function(d){d.addEventListener("click",function(){set(d.getAttribute("data-color"));close()})});'
-  + 'document.addEventListener("click",function(e){if(p.classList.contains("hide"))return;if(p.contains(e.target)||b.contains(e.target))return;close()});'
-  + 'document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});})();</script>';
-
 const SHARE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
 const LANG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="8.9"/><path d="M3.1 12h17.8"/><ellipse cx="12" cy="12" rx="4" ry="8.9"/><path d="M5.3 7.3c1.85 1 4.15 1.5 6.7 1.5s4.85-.5 6.7-1.5"/><path d="M5.3 16.7c1.85-1 4.15-1.5 6.7-1.5s4.85.5 6.7 1.5"/></svg>';
 const MOON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;display:block;fill:currentColor"><path d="M20.5 15.2A9 9 0 1 1 8.8 3.5a7.2 7.2 0 0 0 11.7 11.7z"></path></svg>';
@@ -435,7 +416,7 @@ function headerHtml(active) {
     + '      </div>\n'
     + '    </div>\n    <nav class="navrow" id="navrow">' + nav
     + '<button type="button" class="navmore" id="moreBtn" aria-expanded="false" aria-controls="moreMenu" aria-label="المزيد">☰</button>'
-    + '<div class="moremenu hide" id="moreMenu">' + more + '</div></nav>\n  </div>\n</header>\n' + NAV_JS + COLOR_JS + HEADER_JS;
+    + '<div class="moremenu hide" id="moreMenu">' + more + '</div></nav>\n  </div>\n</header>\n' + NAV_JS + HEADER_JS;
 }
 
 const C_EYE = '<svg viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" style="vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M2.4 12S6.3 5.6 12 5.6 21.6 12 21.6 12 17.7 18.4 12 18.4 2.4 12 2.4 12Z"/><circle cx="12" cy="12" r="2.9"/></svg>';
