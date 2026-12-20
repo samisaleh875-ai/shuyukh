@@ -393,6 +393,8 @@ html[dir="ltr"] .shq{background-position:left 15px center;padding:14px 16px 14px
 .sermeta .sepdot{width:4px;height:4px;border-radius:50%;background:var(--mut);opacity:.5;display:inline-block}
 .sermeta .sermeta-l{color:var(--brand);font-weight:900;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--brand) 35%,transparent)}
 .sermeta .chip.small{margin:0}
+#serCountWrap{display:inline-flex;align-items:center;gap:9px}
+#serCountWrap[hidden]{display:none}
 .ep{padding:13px 14px}
 .ep .epi{font-size:.95rem}
 @media(hover:hover){.ep:hover{background:color-mix(in srgb,var(--teal) 6%,transparent)}}
@@ -1219,11 +1221,10 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     if(!item) return vNotFound();
     addRecent(item);
     var url = item.pid.indexOf("iw:")===0 ? (location.origin+location.pathname+"#/series/"+sid+"/"+encodeURIComponent(pid)) : "https://www.youtube.com/playlist?list="+item.pid;
-    var _ne = (item.episodes||[]).length;
     var h = '<a class="crumb" href="#/sheikh/'+sid+'">'+esc("→ "+item.sname)+'</a>';
     h += '<header class="serhead"><h1 class="sertitle">'+esc(item.title)+'</h1>'
-      + '<div class="sermeta"><span class="nbadge">'+arD(_ne)+'</span><span>'+esc(epsWord(_ne))+'</span>'
-      + '<i class="sepdot" aria-hidden="true"></i><a class="sermeta-l" href="#/sheikh/'+sid+'">'+esc(item.sname)+'</a>'
+      + '<div class="sermeta"><span id="serCountWrap" hidden><span class="nbadge" id="serCount"></span><span id="serCountL"></span><i class="sepdot" aria-hidden="true"></i></span>'
+      + '<a class="sermeta-l" href="#/sheikh/'+sid+'">'+esc(item.sname)+'</a>'
       + '<i class="sepdot" aria-hidden="true"></i><a class="chip small" href="#/topic/'+encodeURIComponent(item.g)+'">'+esc(topicName(item.g))+'</a></div></header>';
     h += '<div class="playerbox"><div class="frame" id="frame" data-pid="'+esc(item.pid)+'">'
       + '<div class="cover" id="cover"><div class="big">'+playIcon()+'</div><p>'+esc(t("cover"))+'</p></div></div></div>';
@@ -2250,7 +2251,9 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
       }
       box.innerHTML = epListHtml(sid, pid, s.e, vid || null);
       var c = document.getElementById("epcount");
-      if(c) c.textContent = '(' + s.n + ')';
+      if(c) c.textContent = '(' + arN(s.n) + ')';
+      var cw = document.getElementById("serCountWrap"), cn = document.getElementById("serCount"), cl = document.getElementById("serCountL");
+      if(cw && cn && cl && +s.n > 0){ cn.textContent = arD(s.n); cl.textContent = epsWord(+s.n); cw.hidden = false; }
       var head = document.getElementById("ephead");
       if(head) head.style.display = '';
     });
@@ -2458,11 +2461,10 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     addRecent(item);
     setLast({sid:sid, pid:pid, vid:vid||"", title:item.title, sname:item.sname, ts:Date.now()});
     var url = item.pid.indexOf("iw:")===0 ? (location.origin+location.pathname+"#/series/"+sid+"/"+encodeURIComponent(pid)) : "https://www.youtube.com/playlist?list="+item.pid;
-    var _ne = (item.episodes||[]).length;
     var h = '<a class="crumb" href="#/sheikh/'+sid+'">'+esc("→ "+item.sname)+'</a>';
     h += '<header class="serhead"><h1 class="sertitle">'+esc(item.title)+'</h1>'
-      + '<div class="sermeta"><span class="nbadge">'+arD(_ne)+'</span><span>'+esc(epsWord(_ne))+'</span>'
-      + '<i class="sepdot" aria-hidden="true"></i><a class="sermeta-l" href="#/sheikh/'+sid+'">'+esc(item.sname)+'</a>'
+      + '<div class="sermeta"><span id="serCountWrap" hidden><span class="nbadge" id="serCount"></span><span id="serCountL"></span><i class="sepdot" aria-hidden="true"></i></span>'
+      + '<a class="sermeta-l" href="#/sheikh/'+sid+'">'+esc(item.sname)+'</a>'
       + '<i class="sepdot" aria-hidden="true"></i><a class="chip small" href="#/topic/'+encodeURIComponent(item.g)+'">'+esc(topicName(item.g))+'</a></div></header>';
     var sourceScholar=byId[sid];
     if(sourceScholar && sourceScholar.src==="archive") h+='<p class="note">'+esc((L==="ar"?"الأرشيف: ":"Archive: ")+sourceScholar.srcName)+'</p>';
