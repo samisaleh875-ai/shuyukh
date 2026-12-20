@@ -472,7 +472,7 @@ function shell(opts) {
     + '</body>\n</html>\n';
 }
 
-const NO_PHOTO = new Set(['hafs','hamza_zayyat','farahi','hamidullah','ummdarda','bauniyya']);
+const NO_PHOTO = new Set(['tabari','qurtubi','ibnkathir','baghawi','baydawi','ibnjawzi','razi','nasafi','abusuud','shawkani','muslim','tirmidhi','abudawud','nasai','ibnmajah','darimi','ibnhuban','hakim','bayhaqi','nawawi','ibnjazari','shatibi_qari','dani','ibnkathir_makki','nafi','warsh','qalun','hafs','asim','hamza_zayyat','sibawayh','khalil','ibnjinni','askari','zamakhshari','zarkashi','suyuti','ibnhisham','abuhayyan','ibnmalik','layth','awzai','ibnhazm','ghazali','ibnrushd','ibnabdulbarr','qarafi','shatibi_faqih','ibnqayyim','izz','fodio','ahmadbaba','laqani','ibndaqiq','sanusi','ibnata','zarruq','nasiri','ibnabdis','khidr','ibnashur','kharshi','dardir','walyullah','abdulhaq','qari','thanawi','farahi','kashmiri','shafi','hamidullah','nadwi','taqi','mubarakfuri','sirhindi','lakhnawi','ibnatia','iyad','ibnarabi_b','ibnsida','ibnabdrabbih','ibnmada','khatib','battuta','thaalibi','yusi','maqqari','ibnashir','aisha','ummsalama','asma','ummdarda','nafisa','fihriyya','karima_marwaziyya','shuhda','zaynab_kamal','bauniyya','hafsa_sirin','amra','ibntaymiyya','ibnarabi_muhyi','abduh','rashid_rida','albani','ibnhajar']);
 const MEDAL_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">'
   + '<path d="M32 5.5 38.8 17.4 52 14.2 45.4 26 55.6 33.4 43 36.6 44.8 50 33.4 44.2 32 58.5 30.6 44.2 19.2 50 21 36.6 8.4 33.4 18.6 26 12 14.2 25.2 17.4z"/>'
   + '<circle cx="32" cy="31.5" r="8.4"/><circle cx="32" cy="31.5" r="3.4"/></svg>';

@@ -510,730 +510,534 @@
   "source": "صورة القناة الرسمية على يوتيوب"
  },
  "tabari": {
-  "photo": "scholars/tabari.jpg",
-  "class": "wikimedia",
-  "file": "Ali_Murtaza_Masjid_an-Nabawi_Calligraphy.svg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "علي بن أبي طالب"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "qurtubi": {
-  "photo": "scholars/qurtubi.jpg",
-  "class": "wikimedia",
-  "file": "Abu_Bakr_Masjid_an-Nabawi_Calligraphy.svg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "أبو بكر الصديق"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnkathir": {
-  "photo": "scholars/ibnkathir.jpg",
-  "class": "unverified",
-  "article": "محمد بن إسماعيل البخاري",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "baghawi": {
-  "photo": "scholars/baghawi.jpg",
-  "class": "unverified",
-  "article": "محمد بن إسماعيل البخاري",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "baydawi": {
-  "photo": "scholars/baydawi.jpg",
-  "class": "unverified",
-  "article": "عمر بن عبد العزيز",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnjawzi": {
-  "photo": "scholars/ibnjawzi.jpg",
-  "class": "unverified",
-  "article": "علي بن أبي طالب",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "razi": {
-  "photo": "scholars/razi.jpg",
-  "class": "wikimedia",
-  "file": "Husayn_Masjid_an-Nabawi_Calligraphy.svg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "الحسين بن علي"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "nasafi": {
-  "photo": "scholars/nasafi.jpg",
-  "class": "wikimedia",
-  "file": "Ahmad_ibn_Hanbal_Masjid_an-Nabawi_Calligraphy.svg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "أحمد بن حنبل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "abusuud": {
-  "photo": "scholars/abusuud.jpg",
-  "class": "unverified",
-  "article": "محمد بن فيصل بن سعود آل سعود",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "shawkani": {
-  "photo": "scholars/shawkani.jpg",
-  "class": "unverified",
-  "article": "محمد بن إسماعيل البخاري",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "muslim": {
-  "photo": "scholars/muslim.jpg",
-  "class": "unverified",
-  "article": "مسلم بن الحجاج",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "tirmidhi": {
-  "photo": "scholars/tirmidhi.jpg",
-  "class": "unverified",
-  "article": "محمد",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "abudawud": {
-  "photo": "scholars/abudawud.jpg",
-  "class": "unverified",
-  "article": "سنن أبي داود",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "nasai": {
-  "photo": "scholars/nasai.jpg",
-  "class": "wikimedia",
-  "file": "Ahmad_ibn_Hanbal_Masjid_an-Nabawi_Calligraphy.svg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "أحمد بن حنبل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnmajah": {
-  "photo": "scholars/ibnmajah.jpg",
-  "class": "unverified",
-  "article": "محمد بن عبد الوهاب",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "darimi": {
-  "photo": "scholars/darimi.jpg",
-  "class": "wikimedia",
-  "file": "Qadi_Nasir_al-Din_Abu_Sa'id_'Abdullah_Baydawi;_Kitab_Nizam_al-Tawarikh,_probably_Tabriz,_Safavid_Iran,_16th_century.jpg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "عبد الله بن عمر البيضاوي"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnhuban": {
-  "photo": "scholars/ibnhuban.jpg",
-  "class": "unverified",
-  "article": "الأحنف بن قيس",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "hakim": {
-  "photo": "scholars/hakim.jpg",
-  "class": "unverified",
-  "article": "محمد بن عبد الوهاب",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "bayhaqi": {
-  "photo": "scholars/bayhaqi.jpg",
-  "class": "unverified",
-  "article": "الحسين بن علي",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "nawawi": {
-  "photo": "scholars/nawawi.jpg",
-  "class": "unverified",
-  "article": "يحيى بن شرف النووي",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnjazari": {
-  "photo": "scholars/ibnjazari.jpg",
-  "class": "unverified",
-  "article": "محمد",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "shatibi_qari": {
-  "photo": "scholars/shatibi_qari.jpg",
-  "class": "unverified",
-  "article": "متن الشاطبية",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "dani": {
-  "photo": "scholars/dani.jpg",
-  "class": "wikimedia",
-  "file": "Uthman_Dhul-nurayn_Masjid_an-Nabawi_Calligraphy.svg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "عثمان بن عفان"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnkathir_makki": {
-  "photo": "scholars/ibnkathir_makki.jpg",
-  "class": "unverified",
-  "article": "عمرو بن العاص",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "nafi": {
-  "photo": "scholars/nafi.jpg",
-  "class": "wikimedia",
-  "file": "Ali_Murtaza_Masjid_an-Nabawi_Calligraphy.svg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "علي بن أبي طالب"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "warsh": {
-  "photo": "scholars/warsh.jpg",
-  "class": "unverified",
-  "article": "محمد",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "qalun": {
-  "photo": "scholars/qalun.jpg",
-  "class": "unverified",
-  "article": "القراءات العشر",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "hafs": {
   "photo": null,
-  "class": "none"
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "asim": {
-  "photo": "scholars/asim.jpg",
-  "class": "unverified",
-  "article": "رواية حفص عن عاصم",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "hamza_zayyat": {
   "photo": null,
-  "class": "none"
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "sibawayh": {
-  "photo": "scholars/sibawayh.jpg",
-  "class": "wikimedia",
-  "file": "Bust_of_Sibawayh,_28_February_2022_(cropped).jpg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "سيبويه"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "khalil": {
-  "photo": "scholars/khalil.jpg",
-  "class": "wikimedia",
-  "file": "فراهيدي.jpg",
-  "license": "CC BY-SA 3.0",
-  "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:%D8%",
-  "url": "https://commons.wikimedia.org/wiki/File:%D9%81%D8%B1%D8%A7%D9%87%D9%8A%D8%AF%D9%8A.jpg",
-  "article": "الخليل بن أحمد الفراهيدي"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnjinni": {
-  "photo": "scholars/ibnjinni.jpg",
-  "class": "unverified",
-  "article": "عثمان بن عفان",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "askari": {
-  "photo": "scholars/askari.jpg",
-  "class": "wikimedia",
-  "file": "Hasan_Masjid_an-Nabawi_Calligraphy.svg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "الحسن بن علي"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "zamakhshari": {
-  "photo": "scholars/zamakhshari.jpg",
-  "class": "unverified",
-  "article": "علي بن أبي طالب",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "zarkashi": {
-  "photo": "scholars/zarkashi.jpg",
-  "class": "unverified",
-  "article": "بدر الدين الزركشي",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "suyuti": {
-  "photo": "scholars/suyuti.jpg",
-  "class": "unverified",
-  "article": "علي بن أبي طالب",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnhisham": {
-  "photo": "scholars/ibnhisham.jpg",
-  "class": "wikimedia",
-  "file": "Ahmad_ibn_Hanbal_Masjid_an-Nabawi_Calligraphy.svg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "أحمد بن حنبل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "abuhayyan": {
-  "photo": "scholars/abuhayyan.jpg",
-  "class": "wikimedia",
-  "file": "IbnTaymiyyah.png",
-  "license": "CC BY-SA 4.0",
-  "artist": "Abū Ibrāhīm Al-Irbilī",
-  "url": "https://commons.wikimedia.org/wiki/File:IbnTaymiyyah.png",
-  "article": "ابن تيمية"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnmalik": {
-  "photo": "scholars/ibnmalik.jpg",
-  "class": "unverified",
-  "article": "علي بن أبي طالب",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "layth": {
-  "photo": "scholars/layth.jpg",
-  "class": "wikimedia",
-  "file": "الليث_بن_سعد.png",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "الليث بن سعد"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "awzai": {
-  "photo": "scholars/awzai.jpg",
-  "class": "wikimedia",
-  "file": "عبد_الرحمن_الأوزاعي.png",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "عبد الرحمن الأوزاعي"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnhazm": {
-  "photo": "scholars/ibnhazm.jpg",
-  "class": "wikimedia",
-  "file": "Ahmad_ibn_Hanbal_Masjid_an-Nabawi_Calligraphy.svg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "أحمد بن حنبل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ghazali": {
-  "photo": "scholars/ghazali.jpg",
-  "class": "unverified",
-  "article": "محمد بن إسماعيل البخاري",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnrushd": {
-  "photo": "scholars/ibnrushd.jpg",
-  "class": "unverified",
-  "article": "محمد",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnabdulbarr": {
-  "photo": "scholars/ibnabdulbarr.jpg",
-  "class": "wikimedia",
-  "file": "First_Umayyad_gold_dinar,_Caliph_Abd_al-Malik,_695_CE.jpg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "عبد الملك بن مروان"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "qarafi": {
-  "photo": "scholars/qarafi.jpg",
-  "class": "unverified",
-  "article": "شهاب الدين القرافي",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "shatibi_faqih": {
-  "photo": "scholars/shatibi_faqih.jpg",
-  "class": "unverified",
-  "article": "إبراهيم بن موسى الشاطبي",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnqayyim": {
-  "photo": "scholars/ibnqayyim.jpg",
-  "class": "unverified",
-  "article": "علي بن أبي طالب",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "izz": {
-  "photo": "scholars/izz.jpg",
-  "class": "unverified",
-  "article": "فيصل بن عبد العزيز آل سعود",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "fodio": {
-  "photo": "scholars/fodio.jpg",
-  "class": "unverified",
-  "article": "عثمان بن فودي",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ahmadbaba": {
-  "photo": "scholars/ahmadbaba.jpg",
-  "class": "unverified",
-  "article": "أحمد بابا التنبكتي",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "laqani": {
-  "photo": "scholars/laqani.jpg",
-  "class": "unverified",
-  "article": "إبراهيم اللقاني",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibndaqiq": {
-  "photo": "scholars/ibndaqiq.jpg",
-  "class": "unverified",
-  "article": "علي بن أبي طالب",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "sanusi": {
-  "photo": "scholars/sanusi.jpg",
-  "class": "unverified",
-  "article": "محمد بن يوسف السنوسي",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnata": {
-  "photo": "scholars/ibnata.jpg",
-  "class": "unverified",
-  "article": "محمد بن عبد الوهاب",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "zarruq": {
-  "photo": "scholars/zarruq.jpg",
-  "class": "unverified",
-  "article": "زاوية سيدي أحمد زروق البرنسي",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "nasiri": {
-  "photo": "scholars/nasiri.jpg",
-  "class": "unverified",
-  "article": "أحمد بن خالد الناصري",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnabdis": {
-  "photo": "scholars/ibnabdis.jpg",
-  "class": "unverified",
-  "article": "عبد الحميد بن باديس",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "khidr": {
-  "photo": "scholars/khidr.jpg",
-  "class": "wikimedia",
-  "file": "Husayn_Masjid_an-Nabawi_Calligraphy.svg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "الحسين بن علي"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnashur": {
-  "photo": "scholars/ibnashur.jpg",
-  "class": "wikimedia",
-  "file": "ImamBukhari1.png",
-  "license": "CC BY-SA 4.0",
-  "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Bakkouz\" title=\"U",
-  "url": "https://commons.wikimedia.org/wiki/File:ImamBukhari1.png",
-  "article": "محمد بن إسماعيل البخاري"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "kharshi": {
-  "photo": "scholars/kharshi.jpg",
-  "class": "unverified",
-  "article": "محمد بن عبد الله الخرشي",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "dardir": {
-  "photo": "scholars/dardir.jpg",
-  "class": "unverified",
-  "article": "أحمد بن عجيبة",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "walyullah": {
-  "photo": "scholars/walyullah.jpg",
-  "class": "unverified",
-  "article": "شاه ولي الله الدهلوي",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "abdulhaq": {
-  "photo": "scholars/abdulhaq.jpg",
-  "class": "unverified",
-  "article": "محمد بن إسماعيل البخاري",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "qari": {
-  "photo": "scholars/qari.jpg",
-  "class": "unverified",
-  "article": "الملا علي القاري",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "thanawi": {
-  "photo": "scholars/thanawi.jpg",
-  "class": "unverified",
-  "article": "أشرف علي التهانوي",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "farahi": {
   "photo": null,
-  "class": "none"
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "kashmiri": {
-  "photo": "scholars/kashmiri.jpg",
-  "class": "unverified",
-  "article": "أنور شاه الكشميري",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "shafi": {
-  "photo": "scholars/shafi.jpg",
-  "class": "unverified",
-  "article": "محمد شفيع الديوبندي",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "hamidullah": {
   "photo": null,
-  "class": "none"
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "nadwi": {
-  "photo": "scholars/nadwi.jpg",
-  "class": "wikimedia",
-  "file": "Hasan_Masjid_an-Nabawi_Calligraphy.svg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "الحسن بن علي"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "taqi": {
-  "photo": "scholars/taqi.jpg",
-  "class": "wikimedia",
-  "file": "Taqi_Usmani_in_London_(2016).jpg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "محمد تقي العثماني"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "mubarakfuri": {
-  "photo": "scholars/mubarakfuri.jpg",
-  "class": "unverified",
-  "article": "عبد الرحمن المباركفوري",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "sirhindi": {
-  "photo": "scholars/sirhindi.jpg",
-  "class": "wikimedia",
-  "file": "Ahmad_Sirhindi.jpg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "أحمد السرهندي"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "lakhnawi": {
-  "photo": "scholars/lakhnawi.jpg",
-  "class": "unverified",
-  "article": "محمد بن عبد الوهاب",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnatia": {
-  "photo": "scholars/ibnatia.jpg",
-  "class": "unverified",
-  "article": "محمد بن إدريس الشافعي",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "iyad": {
-  "photo": "scholars/iyad.jpg",
-  "class": "wikimedia",
-  "file": "القاضي_عياض.png",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "القاضي عياض"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnarabi_b": {
-  "photo": "scholars/ibnarabi_b.jpg",
-  "class": "unverified",
-  "article": "علي بن أبي طالب",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnsida": {
-  "photo": "scholars/ibnsida.jpg",
-  "class": "unverified",
-  "article": "عبد الحفيظ بن الحسن",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnabdrabbih": {
-  "photo": "scholars/ibnabdrabbih.jpg",
-  "class": "wikimedia",
-  "file": "Umar_ibn_Abdulaziz_Caliph_Calligraphy.png",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "عمر بن عبد العزيز"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnmada": {
-  "photo": "scholars/ibnmada.jpg",
-  "class": "wikimedia",
-  "file": "Ali_Murtaza_Masjid_an-Nabawi_Calligraphy.svg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "علي بن أبي طالب"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "khatib": {
-  "photo": "scholars/khatib.jpg",
-  "class": "unverified",
-  "article": "لسان الدين بن الخطيب",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "battuta": {
-  "photo": "scholars/battuta.jpg",
-  "class": "wikimedia",
-  "file": "Bust_of_Ibn_Battuta_at_Ibn_Battuta_museum.jpg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "ابن بطوطة"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "thaalibi": {
-  "photo": "scholars/thaalibi.jpg",
-  "class": "unverified",
-  "article": "عبد الرحمان الثعالبي",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "yusi": {
-  "photo": "scholars/yusi.jpg",
-  "class": "unverified",
-  "article": "محمد بن عبد الوهاب",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "maqqari": {
-  "photo": "scholars/maqqari.jpg",
-  "class": "unverified",
-  "article": "أحمد المقري التلمساني",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnashir": {
-  "photo": "scholars/ibnashir.jpg",
-  "class": "unverified",
-  "article": "فيصل بن عبد العزيز آل سعود",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "aisha": {
-  "photo": "scholars/aisha.jpg",
-  "class": "wikimedia",
-  "file": "Abu_Bakr_Masjid_an-Nabawi_Calligraphy.svg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "أبو بكر الصديق"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ummsalama": {
-  "photo": "scholars/ummsalama.jpg",
-  "class": "wikimedia",
-  "file": "تخطيط_اسم_أم_سلمة.png",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "أم سلمة"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "asma": {
-  "photo": "scholars/asma.jpg",
-  "class": "wikimedia",
-  "file": "Abu_Bakr_Masjid_an-Nabawi_Calligraphy.svg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "أبو بكر الصديق"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ummdarda": {
   "photo": null,
-  "class": "none"
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "nafisa": {
-  "photo": "scholars/nafisa.jpg",
-  "class": "unverified",
-  "article": "نفيسة بنت الحسن",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "fihriyya": {
-  "photo": "scholars/fihriyya.jpg",
-  "class": "unverified",
-  "article": "فاطمة بنت محمد الفهرية",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "karima_marwaziyya": {
-  "photo": "scholars/karima_marwaziyya.jpg",
-  "class": "unverified",
-  "article": "كريمة المروزية",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "shuhda": {
-  "photo": "scholars/shuhda.jpg",
-  "class": "unverified",
-  "article": "السخرية في شعر أحمد مطر",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "zaynab_kamal": {
-  "photo": "scholars/zaynab_kamal.jpg",
-  "class": "wikimedia",
-  "file": "Umar_ibn_Abdulaziz_Caliph_Calligraphy.png",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "عمر بن عبد العزيز"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "bauniyya": {
   "photo": null,
-  "class": "none"
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "hafsa_sirin": {
-  "photo": "scholars/hafsa_sirin.jpg",
-  "class": "wikimedia",
-  "file": "Hafsah_Bint_Sireen_Name.svg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "حفصة بنت سيرين"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "amra": {
-  "photo": "scholars/amra.jpg",
-  "class": "wikimedia",
-  "file": "Abd_ar-Rahman_ibn_Nasir_as-Sa'di.jpg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "عبد الرحمن بن ناصر السعدي"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibntaymiyya": {
-  "photo": "scholars/ibntaymiyya.jpg",
-  "class": "unverified",
-  "article": "ابن تيمية",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnarabi_muhyi": {
-  "photo": "scholars/ibnarabi_muhyi.jpg",
-  "class": "unverified",
-  "article": "محمد بن إسماعيل البخاري",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "abduh": {
-  "photo": "scholars/abduh.jpg",
-  "class": "wikimedia",
-  "file": "Hasan_Masjid_an-Nabawi_Calligraphy.svg",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "الحسن بن علي"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "rashid_rida": {
-  "photo": "scholars/rashid_rida.jpg",
-  "class": "unverified",
-  "article": "محمد رشيد رضا",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "albani": {
-  "photo": "scholars/albani.jpg",
-  "class": "unverified",
-  "article": "محمد ناصر الدين الألباني",
-  "note": "صورة تاريخية من مقال الشيخ على ويكيبيديا العربية؛ الملف الأصلي غير مسجّل"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "ibnhajar": {
-  "photo": "scholars/ibnhajar.jpg",
-  "class": "wikimedia",
-  "file": "تخطيط_كلمة_ابن_حجر.png",
-  "license": null,
-  "artist": "",
-  "url": null,
-  "article": "ابن حجر العسقلاني"
+  "photo": null,
+  "class": "none",
+  "note": "مدالية مرسومة (مفيش صورة موثّقة)"
  },
  "bouti": {
   "photo": "scholars/bouti.jpg",
