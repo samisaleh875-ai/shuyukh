@@ -300,6 +300,7 @@ h2.sec{font-size:1.22rem}
   .grid{grid-template-columns:repeat(3,1fr)}
 }
 
+.arcnote{display:inline-block;margin:6px 0 2px;font-size:.86rem;font-weight:800;line-height:1.5;color:#7c2d12;background:#fde8d7;border:1px solid #f0c3a0;border-radius:10px;padding:5px 10px}
 .shstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .shstats .cs{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
 .shstats .cs b{display:block;font-size:1.5rem;color:var(--teal);font-weight:900;line-height:1.1}

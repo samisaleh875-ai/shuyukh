@@ -476,7 +476,7 @@ function shell(opts) {
     + '</body>\n</html>\n';
 }
 
-const NO_PHOTO = new Set(['qurtubi','ibnkathir','baghawi','baydawi','ibnjawzi','razi','nasafi','abusuud','tirmidhi','abudawud','darimi','ibnhuban','hakim','bayhaqi','ibnjazari','dani','ibnkathir_makki','warsh','hafs','asim','hamza_zayyat','sibawayh','khalil','ibnjinni','askari','zamakhshari','zarkashi','suyuti','ibnhisham','abuhayyan','ibnmalik','ibnhazm','ghazali','ibnrushd','ibnabdulbarr','qarafi','shatibi_faqih','ibnqayyim','izz','fodio','ahmadbaba','laqani','ibndaqiq','sanusi','ibnata','zarruq','nasiri','khidr','ibnashur','dardir','walyullah','abdulhaq','qari','thanawi','farahi','kashmiri','shafi','hamidullah','nadwi','taqi','mubarakfuri','sirhindi','lakhnawi','ibnatia','ibnarabi_b','ibnsida','ibnabdrabbih','ibnmada','khatib','battuta','thaalibi','yusi','maqqari','ibnashir','aisha','ummsalama','asma','ummdarda','nafisa','karima_marwaziyya','shuhda','zaynab_kamal','bauniyya','hafsa_sirin','amra','ibntaymiyya','ibnarabi_muhyi','abduh','rashid_rida','albani','ibnhajar','hamza_yusuf','samir','huwaini','munajjid','khudair','shinqiti','ruhaily','masaed_tayyar','osaimi','mosleh','barrak','ghafis','sadhan','ghunaiman','muqaddam','hotaybah','mashhour','hazmi','muqbil','imam_mohammed','al_saad','al_qusayr','shaal','hawali','abbad']);
+const NO_PHOTO = new Set(['qurtubi','ibnkathir','baghawi','baydawi','ibnjawzi','razi','nasafi','abusuud','tirmidhi','abudawud','darimi','ibnhuban','hakim','bayhaqi','ibnjazari','dani','ibnkathir_makki','warsh','hafs','asim','hamza_zayyat','sibawayh','khalil','ibnjinni','askari','zamakhshari','zarkashi','suyuti','ibnhisham','abuhayyan','ibnmalik','ibnhazm','ghazali','ibnrushd','ibnabdulbarr','qarafi','shatibi_faqih','ibnqayyim','izz','fodio','ahmadbaba','laqani','ibndaqiq','sanusi','ibnata','zarruq','nasiri','khidr','ibnashur','dardir','walyullah','abdulhaq','qari','thanawi','farahi','kashmiri','shafi','hamidullah','nadwi','taqi','mubarakfuri','sirhindi','lakhnawi','ibnatia','ibnarabi_b','ibnsida','ibnabdrabbih','ibnmada','khatib','battuta','thaalibi','yusi','maqqari','ibnashir','aisha','ummsalama','asma','ummdarda','nafisa','karima_marwaziyya','shuhda','zaynab_kamal','bauniyya','hafsa_sirin','amra','ibntaymiyya','ibnarabi_muhyi','abduh','rashid_rida','albani','ibnhajar','abdulbasit','abdulhakim','hamza_yusuf','samir','huwaini','munajjid','khudair','shinqiti','ruhaily','masaed_tayyar','osaimi','mosleh','barrak','ghafis','sadhan','ghunaiman','muqaddam','hotaybah','mashhour','hazmi','muqbil','imam_mohammed','al_saad','al_qusayr','shaal','hawali','abbad']);
 const MEDAL_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">'
   + '<path d="M32 5.5 38.8 17.4 52 14.2 45.4 26 55.6 33.4 43 36.6 44.8 50 33.4 44.2 32 58.5 30.6 44.2 19.2 50 21 36.6 8.4 33.4 18.6 26 12 14.2 25.2 17.4z"/>'
   + '<circle cx="32" cy="31.5" r="8.4"/><circle cx="32" cy="31.5" r="3.4"/></svg>';
@@ -484,6 +484,7 @@ function hasPhoto(id) {
   try { return !NO_PHOTO.has(id) && fs.existsSync(path.join(ROOT, 'brand/shuyukh-v1/scholars/' + id + '.jpg')); }
   catch (e) { return false; }
 }
+function arcBadge(sh) { return (sh && sh.src === 'archive') ? '<div class="arcnote">قناة أرشيفية — لم نتحقق من ارتباطها بجهة رسمية</div>' : ''; }
 function avatarHtml(sh) {
   if (!hasPhoto(sh.id)) return '<div class="ph medal">' + MEDAL_SVG + '</div>';
   return '<div class="ph"><img src="/brand/shuyukh-v1/scholars/' + esc(sh.id) + '.jpg" alt="" loading="lazy" decoding="async"></div>';
@@ -503,7 +504,7 @@ function sheikhCard(sh) {
     + '" data-country="' + esc(countryOf(sh)) + '" data-kind="' + (sh.kind === 'alim' ? 'alim' : 'dai')
     + '" data-name="' + esc(sh.name + ' ' + (sh.tag || '') + ' ' + countryOf(sh)) + '">' + avatarHtml(sh)
     + '<div class="info"><h4>' + esc(sh.name) + '</h4>'
-    + (sh.tag ? '<div class="tag">' + esc(sh.tag) + '</div>' : '')
+    + (sh.tag ? '<div class="tag">' + esc(sh.tag) + '</div>' : '') + arcBadge(sh)
     + secChipsHtml(sh.id, true)
     + '<div class="cnt">' + (sh.kind === 'alim' ? esc(ar(sh.era || '')) : (sl(sh._series.length) + ' • ' + pl(sh._eps))) + '</div>'
     + (sh.bio ? '<div class="bio">' + esc(sh.bio) + '</div>' : '')
@@ -553,7 +554,7 @@ function ruhalaPage() {
     const sh = row.sh, r = row.r;
     body += '<div class="sheikh rcard">' + avatarHtml(sh)
       + '<div class="info"><h4><a href="/sheikh/' + sh.id + '/">' + esc(sh.name) + '</a></h4>'
-      + '<div class="tag">' + esc(sh.tag || '') + '</div>'
+      + '<div class="tag">' + esc(sh.tag || '') + '</div>' + arcBadge(sh)
       + '<div class="rmeta chips">'
       + '<span class="chip small">' + esc(row.death) + '</span>'
       + '<span class="chip small">' + sl(sh._series.length) + '</span>'
@@ -595,7 +596,7 @@ function sheikhPage(sh) {
     + '</div>\n';
   body += '<section class="sheikhhead">\n';
   body += '  <div class="top">' + avatarHtml(sh) + '<div><h2>' + esc(sh.name) + '</h2>'
-    + (sh.tag ? '<div class="tag">' + esc(sh.tag) + '</div>' : '') + secChipsHtml(sh.id) + '</div></div>\n';
+    + (sh.tag ? '<div class="tag">' + esc(sh.tag) + '</div>' : '') + arcBadge(sh) + secChipsHtml(sh.id) + '</div></div>\n';
   if (sh.kind !== 'alim') {
     body += '  <div class="shstats">'
       + '<div class="cs"><b>' + num(sh._series.length) + '</b><span>' + slWord(sh._series.length) + '</span></div>'
