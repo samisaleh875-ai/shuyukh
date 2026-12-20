@@ -126,7 +126,10 @@ h3.sec::before{content:"";width:5px;height:22px;border-radius:3px;background:lin
 .playerbox .frame{position:relative;aspect-ratio:16/9;width:100%}
 .playerbox .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .playerbox .cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(150deg,#12303c,#07161e);cursor:pointer;padding:16px;text-align:center}
-#prayerBox .rows{max-width:560px}
+#prayerBox .row{justify-content:flex-start;gap:14px}
+#prayerBox .row .t{flex:0 0 auto;min-width:5.2em}
+.ptime{min-width:4.6em}
+.toolsWrap{max-width:660px;margin-inline-start:0;margin-inline-end:auto}
 .playerbox .cover .covimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .playerbox .cover::after{content:"";position:absolute;inset:0;z-index:1;
   background:linear-gradient(180deg,rgba(4,16,22,.22),rgba(4,16,22,.74))}
@@ -1377,6 +1380,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     var h='<a class="crumb" href="#/">'+esc(t("home"))+'</a>';
     h+='<h2 class="sec">'+esc(t("tools_t"))+'</h2><div class="note" style="margin-bottom:14px">'+esc(t("tools_p"))+'</div>';
 
+    h+='<div class="toolsWrap">';
     /* hijri + gregorian */
     h+='<div class="group"><h4>'+esc(t("hijri_t"))+'</h4><div class="rows"><div class="row"><div class="t"><b>'+esc(hijriToday()||"—")+'</b><small>'+esc(gregToday())+'</small></div></div></div></div>';
 
@@ -1404,7 +1408,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     h+='<div id="tasbihN" style="font-size:2.2rem;font-weight:900;margin:14px 0 6px">'+tc+'</div>';
     h+='<button id="tasbihReset" class="btn">'+esc(t("tasbih_reset"))+'</button></div></div></div>';
 
-    h+='<div class="note">'+esc(t("tools_note"))+'</div>';
+    h+='<div class="note">'+esc(t("tools_note"))+'</div></div>';
     return h;
   }
   function paintPrayers(lat,lon,label){
