@@ -619,7 +619,7 @@ html[data-std-theme="sky"] .stdhdr{--std-brand:#17607e;background:#17607e!import
 /* الهيدر القديم sr-only: الـh1 والبحث بتاعهم بيفضلوا في الـDOM (سيو + محرّك بحث شغال) */
 header.top{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;
   clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;margin:-1px!important;padding:0!important}
-#stdColors{display:none!important}
+#stdColors{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative!important;align-items:center!important;justify-content:center!important}#stdColors img{display:block!important;width:28px!important;height:28px!important;object-fit:contain!important}#colorBtn{display:none!important}#fontBtn{display:none!important}
 .stdhdr{background:#0f2a33!important;color:#fff!important;border-bottom:1px solid rgba(255,255,255,.10)}
 .stdhdr{flex-wrap:wrap!important;padding:8px 14px!important}
 .stdhdr-right{order:1!important}
@@ -670,7 +670,7 @@ html[data-std-theme="sky"] .stdhdr{--std-brand:#17607e;background:#17607e!import
   function moveSiteBtns(){
     var left=document.querySelector('.stdhdr-left');
     if(!left) return;
-    ['colorBtn'].forEach(function(id){
+    [].forEach(function(id){
       var b=document.getElementById(id);
       if(b && b.parentElement!==left){
         b.style.cssText='width:32px;height:32px;min-width:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);color:#fff;padding:0;cursor:pointer';
