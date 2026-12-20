@@ -977,7 +977,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
       h += '<a class="tcard" style="--tcol:' + c.col + '" href="#/topic/' + c.id + '">'
         + '<span class="ticon">' + icon(c.icon) + '</span>'
         + '<b>' + esc(c.name) + '</b>'
-        + '<small>' + arD(counts[c.id]) + ' ' + esc(t("series")) + '</small></a>';
+        + '<small>' + esc(plSeries(counts[c.id])) + '</small></a>';
     });
     h += '</div>';
     /* ---- سلسلة الأسبوع / اقتراح اليوم ---- */
@@ -1005,7 +1005,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
       h += '<a class="sheikh" href="#/sheikh/' + sh.id + '">' + avatar(sh)
         + '<div class="info"><h4>' + nameHtml(sh) + '</h4>'
         + '<div class="tag">' + esc(shTag(sh)) + '</div>'
-        + '<div class="cnt">' + ((sh.kind === "alim") ? esc(eraEn(sh.era) || "") : (arD(n) + ' ' + esc(t("series")))) + '</div></div></a>';
+        + '<div class="cnt">' + ((sh.kind === "alim") ? esc(eraEn(sh.era) || "") : esc(plSeries(n))) + '</div></div></a>';
     });
     h += '</div><a class="btn wide" href="#/sheikhs">' + (L === "ar" ? 'كل الشيوخ' : 'All scholars') + '</a>';
     /* ---- الأدوات والمتون ---- */
@@ -1046,7 +1046,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     if(!sh) return vNotFound();
     var n = SERIES.filter(function(x){return x.sid===sh.id;}).length;
     var h = '<a class="crumb" href="#/">'+esc(t("all_sheikhs"))+'</a>';
-    h += '<section class="sheikhhead"><div class="top">'+avatar(sh)+'<div><h2>'+esc(sh.name)+'</h2><div class="tag">'+esc(sh.tag)+' • '+n+' '+esc(t("series"))+'</div></div></div>';
+    h += '<section class="sheikhhead"><div class="top">'+avatar(sh)+'<div><h2>'+esc(sh.name)+'</h2><div class="tag">'+esc(sh.tag)+' • '+esc(plSeries(n))+'</div></div></div>';
     h += '<div class="bio">'+esc(sh.bio)+'</div>';
     if(L!=="ar") h += '<div class="lnote">'+esc(t("lang_note"))+'</div>';
     h += '<div class="links">'+(sh.ch?('<a class="btn primary" href="'+esc(sh.ch)+'" target="_blank" rel="noopener">'+ytIcon()+' '+esc(sh.src==="archive"?"أرشيف المحاضرات على يوتيوب":t("channel"))+'</a>'):'');
@@ -1126,7 +1126,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
       var x=o.item;
       h+='<div class="row"><a class="play" href="#/series/'+esc(x.sid)+'/'+esc(x.pid)+'" aria-label="'+esc(t("play"))+'">'+playIcon()+'</a>'
         +'<a class="t" href="#/series/'+esc(x.sid)+'/'+esc(x.pid)+'"><b>'+esc(x.title)+'</b><small>'+esc(x.sname)+' • '+esc(topicName(x.g))+'</small></a>'
-        +'<span class="epbadge">'+arD(o.count)+' '+esc(o.count===1?t("ep"):t("eps"))+'</span></div>';
+        +'<span class="epbadge">'+esc(plEps(o.count))+'</span></div>';
     });
     return h+'</div>';
   }
@@ -1139,7 +1139,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
       shl.forEach(function(id){
         var sh = byId[id]; if(!sh) return;
         var n = SERIES.filter(function(x){return x.sid===sh.id;}).length;
-        hs += '<a class="sheikh" href="#/sheikh/'+sh.id+'">'+avatar(sh)+'<div class="info"><h4>'+nameHtml(sh)+'</h4><div class="tag">'+esc(shTag(sh))+'</div>'+secChips(sh,true)+'<div class="cnt">'+((sh.kind==="alim")?esc(eraEn(sh.era)||""):(n+' '+esc(t("series"))))+'</div></div></a>';
+        hs += '<a class="sheikh" href="#/sheikh/'+sh.id+'">'+avatar(sh)+'<div class="info"><h4>'+nameHtml(sh)+'</h4><div class="tag">'+esc(shTag(sh))+'</div>'+secChips(sh,true)+'<div class="cnt">'+((sh.kind==="alim")?esc(eraEn(sh.era)||""):esc(plSeries(n)))+'</div></div></a>';
       });
       hs += '</div>';
     }
@@ -1204,7 +1204,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
       h += '<h3 class="sec">'+esc(t("sheikhs_h"))+'</h3><div class="grid">';
       shs.forEach(function(sh){
         var n = SERIES.filter(function(x){return x.sid===sh.id;}).length;
-        h += '<a class="sheikh" href="#/sheikh/'+sh.id+'">'+avatar(sh)+'<div class="info"><h4>'+nameHtml(sh)+'</h4><div class="tag">'+esc(shTag(sh))+'</div>'+secChips(sh,true)+'<div class="cnt">'+((sh.kind==="alim")?esc(eraEn(sh.era)||""):(n+' '+esc(t("series"))))+'</div></div></a>';
+        h += '<a class="sheikh" href="#/sheikh/'+sh.id+'">'+avatar(sh)+'<div class="info"><h4>'+nameHtml(sh)+'</h4><div class="tag">'+esc(shTag(sh))+'</div>'+secChips(sh,true)+'<div class="cnt">'+((sh.kind==="alim")?esc(eraEn(sh.era)||""):esc(plSeries(n)))+'</div></div></a>';
       });
       h += '</div>';
     }
@@ -1499,7 +1499,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
       var ss = SERIES.filter(function(x){return x.sid===sh.id;});
       shown++;
       var n = ss.length;
-      h += '<a class="sheikh" href="#/sheikh/'+sh.id+'">'+avatar(sh)+'<div class="info"><h4>'+nameHtml(sh)+'</h4><div class="tag">'+esc(shTag(sh))+'</div>'+secChips(sh,true)+'<div class="cnt">'+((sh.kind==="alim")?esc(eraEn(sh.era)||""):(n+' '+esc(t("series"))))+'</div><div class="bio">'+esc(shBio(sh))+'</div></div></a>';
+      h += '<a class="sheikh" href="#/sheikh/'+sh.id+'">'+avatar(sh)+'<div class="info"><h4>'+nameHtml(sh)+'</h4><div class="tag">'+esc(shTag(sh))+'</div>'+secChips(sh,true)+'<div class="cnt">'+((sh.kind==="alim")?esc(eraEn(sh.era)||""):esc(plSeries(n)))+'</div><div class="bio">'+esc(shBio(sh))+'</div></div></a>';
     });
     if(!shown) h += '<div class="note">'+esc(t("nores_t"))+'</div>';
     return h+'</div>';
@@ -1977,7 +1977,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
         var s = map[pid];
         if(!s) return;
         var badge = det.querySelector(".epn");
-        if(badge) badge.textContent = s.n + ' ' + (s.n===1?t("ep"):t("eps"));
+        if(badge) badge.textContent = plEps(s.n);
         var box = det.querySelector(".eplist");
         if(box) box.innerHTML = epListHtml(sid, pid, s.e, null);
       });
@@ -2047,8 +2047,8 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     h += '<section class="sheikhhead"><div class="top">'+avatar(sh)+'<div><h2>'+esc(_bigName)+'</h2>'+(_subName?'<div class="lat big">'+esc(_subName)+'</div>':'')+'<div class="tag">'+esc(shTag(sh))+'</div>'+secChips(sh)+'</div></div>';
     if(sh.kind!=="alim"){
       h += '<div class="shstats">'
-        + '<div class="cs"><b>'+m.s+'</b><span>'+esc(t("series"))+'</span></div>'
-        + '<div class="cs"><b>'+(m.e||0)+'</b><span>'+esc((m.e===1)?t("ep"):t("eps"))+'</span></div>'
+        + '<div class="cs"><b>'+arD(m.s)+'</b><span>'+esc(seriesWord(m.s))+'</span></div>'
+        + '<div class="cs"><b>'+arD(m.e||0)+'</b><span>'+esc(epsWord(m.e||0))+'</span></div>'
         + (nb? '<div class="cs"><b>'+nb+'</b><span>'+esc(t("books_h"))+'</span></div>' : '')
         + '</div>';
     }
@@ -2127,6 +2127,19 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   var POS_KEY="sh_pos_v1", LAST_KEY="sh_last_v1";
   var YTL={loading:false,player:null,timer:null,pid:"",sid:"",vid:"",title:"",lastSave:0};
   function arD(x){ if(L!=="ar") return String(x); return String(x).replace(/[0-9]/g,function(d){return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".charAt(+d);}); }
+  /* جمع عربي صحيح: ١ مفرد، ٢ مثنى، ٣-١٠ جمع قلة، ١١+ مفرد منصوب */
+  function arPlural(n, one, two, few, many){
+    n = +n || 0;
+    if(n === 1) return one;
+    if(n === 2) return two;
+    if(n >= 3 && n <= 10) return arD(n) + ' ' + few;
+    return arD(n) + ' ' + many;
+  }
+  function plSeries(n){ return (L === "ar") ? arPlural(n, 'سلسلة واحدة', 'سلسلتان', 'سلاسل', 'سلسلة') : arD(n) + ' ' + t("series"); }
+  function plEps(n){ return (L === "ar") ? arPlural(n, 'حلقة واحدة', 'حلقتان', 'حلقات', 'حلقة') : arD(n) + ' ' + ((+n === 1) ? t("ep") : t("eps")); }
+  function seriesWord(n){ n=+n||0; if(L!=="ar") return t("series"); return (n>=3&&n<=10)?'سلاسل':'سلسلة'; }
+  function epsWord(n){ n=+n||0; if(L!=="ar") return (n===1)?t("ep"):t("eps"); return (n>=3&&n<=10)?'حلقات':'حلقة'; }
+  function plSheikhs(n){ return (L === "ar") ? arPlural(n, 'شيخ واحد', 'شيخان', 'شيوخ', 'شيخًا') : arD(n) + ' ' + t("sheikhs_h"); }
   function fmtT(s){ s=Math.max(0,Math.floor(s||0)); var m=Math.floor(s/60), ss=s%60; return m+":"+(ss<10?"0":"")+ss; }
   function posAll(){ try{ return JSON.parse(localStorage.getItem(POS_KEY)||"{}"); }catch(e){ return {}; } }
   function posSave(vid,sec,meta){ if(!vid) return; try{ var o=posAll(); o[vid]={t:Math.floor(sec),at:Date.now()}; var ks=Object.keys(o); if(ks.length>300){ ks.sort(function(a,b){return (o[a].at||0)-(o[b].at||0);}); delete o[ks[0]]; } localStorage.setItem(POS_KEY,JSON.stringify(o)); if(meta) localStorage.setItem(LAST_KEY,JSON.stringify(meta)); }catch(e){} }

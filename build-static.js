@@ -58,6 +58,9 @@ function plural(n, one, two, few, many) {
 }
 const pl = n => plural(n, 'حلقة واحدة', 'حلقتان', 'حلقات', 'حلقة');
 const sl = n => plural(n, 'سلسلة واحدة', 'سلسلتان', 'سلاسل', 'سلسلة');
+const shl = n => plural(n, 'شيخ واحد', 'شيخان', 'شيوخ', 'شيخًا');
+const slWord = n => (n >= 3 && n <= 10) ? 'سلاسل' : 'سلسلة';
+const plWord = n => (n >= 3 && n <= 10) ? 'حلقات' : 'حلقة';
 
 /* ---------- تنظيف عناوين الحلقات من بقايا يوتيوب ---------- */
 const HONORIFIC_WORDS = ['الشيخ', 'الشيخان', 'الدكتور', 'الدكتورة', 'د', 'أ', 'أ.', 'د.', 'أ.د', 'أ.د.', 'فضيلة', 'العلامة', 'الإمام', 'المهندس', 'الحاج', 'الأستاذ', 'استاذ'];
@@ -258,7 +261,7 @@ for (const sh of SHEIKHS) {
         ADDITIONS.order++;
         ADDITIONS.series[pid] = { added: TODAY, order: ADDITIONS.order };
       }
-      let dispTitle = (_tc[String(title).trim()] > 1) ? (title + ' — ' + num(episodes.length) + ' حلقة') : title;
+      let dispTitle = (_tc[String(title).trim()] > 1) ? (title + ' — ' + pl(episodes.length)) : title;
       if (!sh._disp) sh._disp = {};
       if (sh._disp[dispTitle]) { dispTitle = dispTitle + ' — ' + pid.slice(-4); }
       sh._disp[dispTitle] = 1;
@@ -594,8 +597,8 @@ function sheikhPage(sh) {
     + (sh.tag ? '<div class="tag">' + esc(sh.tag) + '</div>' : '') + secChipsHtml(sh.id) + '</div></div>\n';
   if (sh.kind !== 'alim') {
     body += '  <div class="shstats">'
-      + '<div class="cs"><b>' + num(sh._series.length) + '</b><span>سلسلة</span></div>'
-      + '<div class="cs"><b>' + num(sh._eps) + '</b><span>حلقة</span></div>'
+      + '<div class="cs"><b>' + num(sh._series.length) + '</b><span>' + slWord(sh._series.length) + '</span></div>'
+      + '<div class="cs"><b>' + num(sh._eps) + '</b><span>' + plWord(sh._eps) + '</span></div>'
       + '<div class="cs"><b>' + num(Object.keys(sh.groups || {}).length) + '</b><span>مجموعة</span></div>'
       + '</div>\n';
   }
@@ -808,7 +811,7 @@ function sectionsIndexPage() {
     body += '<a class="sheikh" href="/section/' + sec.id + '/">'
       + secAvatar(sec)
       + '<div class="info"><h4>' + esc(sec.name) + '</h4>'
-      + '<div class="tag">' + num(st.sheikhs.length) + ' شيخًا • ' + num(st.series) + ' سلسلة</div>'
+      + '<div class="tag">' + shl(st.sheikhs.length) + ' • ' + sl(st.series) + '</div>'
       + '<div class="bio">' + esc(sec.desc) + '</div></div></a>\n';
   }
   body += '</div>\n';
@@ -826,14 +829,14 @@ function sectionPage(sec) {
     ? 'قسم ' + sec.name + ' في موسوعة الشيوخ: ' + sec.desc + '. ' + num(st.sheikhs.length)
       + ' عالمًا موثقًا ببطاقات فيها التخصص والبلد والزمن وأهم الأعمال ومصادرها، مجانًا وبلا إعلانات.'
     : 'قسم ' + sec.name + ' في موسوعة الشيوخ: ' + sec.desc + '. '
-      + num(st.sheikhs.length) + ' شيخًا و' + num(st.series) + ' سلسلة و' + num(st.eps) + ' حلقة على يوتيوب، مجانًا وبلا إعلانات.';
+      + shl(st.sheikhs.length) + ' و' + sl(st.series) + ' و' + pl(st.eps) + ' على يوتيوب، مجانًا وبلا إعلانات.';
   let body = '<div class="crumbbar"><a class="crumb" href="/sections/">→ كل الأقسام</a><a class="crumb" href="/sheikh/">كل الشيوخ</a></div>\n';
   body += '<h3 class="sec">' + esc(sec.name) + '</h3>\n';
   body += '<p class="secsum">' + esc(sec.desc) + '</p>\n';
   body += '<div class="shstats">'
     + '<div class="cs"><b>' + num(st.sheikhs.length) + '</b><span>' + (onlyAlim ? 'عالم' : 'شيخ') + '</span></div>'
-    + (onlyAlim ? '' : '<div class="cs"><b>' + num(st.series) + '</b><span>سلسلة</span></div>'
-      + '<div class="cs"><b>' + num(st.eps) + '</b><span>حلقة</span></div>')
+    + (onlyAlim ? '' : '<div class="cs"><b>' + num(st.series) + '</b><span>' + slWord(st.series) + '</span></div>'
+      + '<div class="cs"><b>' + num(st.eps) + '</b><span>' + plWord(st.eps) + '</span></div>')
     + '</div>\n';
   body += '<h3 class="sec">' + (onlyAlim ? 'علماء القسم' : 'شيوخ القسم') + '</h3>\n<div class="grid">\n';
   for (const sh of st.sheikhs) body += sheikhCard(sh) + '\n';
@@ -875,7 +878,7 @@ function latestPage() {
   const url = SITE + '/latest/';
   const items = LATEST.slice(0, 100);
   const title = 'موسوعة الشيوخ — آخر الإضافات';
-  const desc = 'أحدث السلاسل المضافة لموسوعة الشيوخ (' + num(SERIES.length) + ' سلسلة إجمالًا)، مجانًا وبلا إعلانات.';
+  const desc = 'أحدث السلاسل المضافة لموسوعة الشيوخ (' + sl(SERIES.length) + ' إجمالًا)، مجانًا وبلا إعلانات.';
   let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/sheikh/">كل الشيوخ</a></div>\n';
   body += '<h3 class="sec">آخر الإضافات</h3>\n';
   body += '<div class="rows">\n';
