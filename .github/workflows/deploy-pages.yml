@@ -1,12 +1,7 @@
 name: Deploy Shuyukh to Cloudflare Pages
 
 on:
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - '**.md'
-      - 'AI-BRIDGE.md'
+  # النشر المباشر هو الأساس — الـworkflow ده يدوي للطوارئ بس، مش بيشتغل على push.
   workflow_dispatch:
 
 permissions:
