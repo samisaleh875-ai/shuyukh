@@ -497,7 +497,7 @@ function shell(opts) {
     + '</main>\n'
     + footerHtml()
     + countersScript()
-    + '<script src="/sami-a11y.js" data-mount="shTools"></script>\n'
+    + '<script src="/sami-a11y.js?v=2.3" data-mount="shTools"></script>\n'
     + '\n'
     + '</body>\n</html>\n';
 }
