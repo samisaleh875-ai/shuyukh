@@ -331,6 +331,28 @@ a.sheikh{text-decoration:none}
 .sheikh.rcard .rmeta a.bsrc{display:inline-block}
 .sheikh.rcard h4 a{color:inherit}
 
+/* ---- صفحات ثابتة: تصميم الموسوعة ---- */
+.pagehead{margin:var(--sp5) 0 var(--sp4)}
+.pagehead h1{font-size:clamp(1.5rem,4.4vw,2rem);font-weight:900;color:var(--ink);line-height:1.4;margin:12px 0 8px;letter-spacing:-.3px}
+.pagehead .pagelead{margin:0;font-size:.95rem;font-weight:600;color:var(--ink-2);line-height:1.9;max-width:64ch}
+.legalgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp3);align-items:start}
+.legalcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--sp4);box-shadow:var(--sh-sm)}
+.legalcard.legalpre{grid-column:1/-1;background:var(--card2);box-shadow:none;border-style:dashed}
+.legalcard h2{display:flex;align-items:center;gap:9px;font-size:1.02rem;font-weight:900;color:var(--ink);margin:0 0 10px;line-height:1.5}
+.legalcard h2::before{content:"";flex:0 0 auto;width:4px;height:17px;border-radius:2px;background:linear-gradient(var(--gold),var(--gold-2))}
+.legalcard p{font-size:.93rem;line-height:1.95;color:var(--ink-2);font-weight:600;margin:0 0 9px}
+.legalcard p:last-child{margin-bottom:0}
+.legalcard b{color:var(--ink);font-weight:900}
+.legalcard a{color:var(--brand);font-weight:800;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--brand) 32%,transparent)}
+.legalcard ul{margin:8px 0 0;padding-inline-start:18px;font-size:.87rem;line-height:1.95;color:var(--ink-2);font-weight:600}
+.legalcard li{margin-bottom:7px}
+.legalcard li:last-child{margin-bottom:0}
+.legalgrid.single{grid-template-columns:1fr;max-width:860px}
+.legalcard .fname{display:inline-block;direction:ltr;unicode-bidi:isolate;font-weight:800;color:var(--ink);letter-spacing:.2px}
+.legalnote{margin:var(--sp4) 0 var(--sp3);padding:9px 14px;border-inline-start:3px solid color-mix(in srgb,var(--gold) 70%,transparent);font-size:.85rem;font-weight:700;color:var(--ink-3);line-height:1.85}
+.pagelinks{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 var(--sp4)}
+@media(max-width:760px){.legalgrid{grid-template-columns:1fr}.pagehead{margin-top:var(--sp4)}}
+
 `;
 // بصمة إصدار لملفات البيانات عشان المتصفح ما يفضلش على نسخة قديمة
 try {
@@ -410,7 +432,7 @@ function headerHtml(active) {
     + '      <a class="iconbtn" id="dlBtn" href="https://shuyukh-forms.samisaleh875.workers.dev/api/dl" aria-label="تحميل تطبيق أندرويد (APK)" title="تحميل تطبيق أندرويد (APK)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a1.2 1.2 0 0 1 1.2 1.2v8.1l2.6-2.6a1.2 1.2 0 0 1 1.7 1.7l-4.6 4.6a1.2 1.2 0 0 1-1.7 0L6.5 10.9a1.2 1.2 0 0 1 1.7-1.7l2.6 2.6V3.7A1.2 1.2 0 0 1 12 2.5zM4.5 18.2a1.2 1.2 0 0 1 1.2 1.2v.6h12.6v-.6a1.2 1.2 0 0 1 2.4 0v1.2a1.8 1.8 0 0 1-1.8 1.8H5.1a1.8 1.8 0 0 1-1.8-1.8v-1.2a1.2 1.2 0 0 1 1.2-1.2z"/></svg></a>\n'
     + '      <button class="iconbtn" id="langBtn" type="button" aria-label="اللغة">' + LANG_SVG + '</button>\n'
     + '      <div class="cw">\n'
-    + '      <button class="iconbtn" id="colorBtn" aria-label="ألوان الموقع" aria-haspopup="true" aria-expanded="false" aria-controls="colorPop" title="ألوان الموقع"><img src="/brand/shuyukh-v1/header.webp" alt="" aria-hidden="true" width="26" height="26" decoding="async" style="display:block;width:26px;height:26px;object-fit:cover;border-radius:50%"></button>\n'
+    + '      <button class="iconbtn" id="colorBtn" aria-label="ألوان الموقع" aria-haspopup="true" aria-expanded="false" aria-controls="colorPop" title="ألوان الموقع"><img src="/brand/shuyukh-v1/colors-jannat-256.png" alt="" aria-hidden="true" width="30" height="30" decoding="async" style="display:block;width:30px;height:30px;object-fit:contain"></button>\n'
     + '      <div class="colorpop hide" id="colorPop" role="group" aria-label="ألوان الموقع">' + COLOR_DOTS + '</div>\n'
     + '      </div>\n'
     + '      <button class="iconbtn" id="themeBtn" type="button" aria-label="تبديل المظهر">' + MOON_SVG + '</button>\n'
@@ -420,9 +442,11 @@ function headerHtml(active) {
     + '<div class="moremenu hide" id="moreMenu">' + more + '</div></nav>\n  </div>\n</header>\n' + NAV_JS + COLOR_JS + HEADER_JS;
 }
 
+const C_EYE = '<svg viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" style="vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M2.4 12S6.3 5.6 12 5.6 21.6 12 21.6 12 17.7 18.4 12 18.4 2.4 12 2.4 12Z"/><circle cx="12" cy="12" r="2.9"/></svg>';
+const C_DL = '<svg viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" style="vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M12 4v10.5M8 11l4 4 4-4M5 19.5h14"/></svg>';
 function footerHtml() {
   return '<footer>\n'
-    + '  <div class="counters"><span>👁 <b id="c-visits-v2">—</b> <span>زائر</span></span><span>⬇ <b id="c-installs">—</b> <span>تحميل</span></span></div>\n'
+    + '  <div class="counters"><span class="cnt" hidden>' + C_EYE + ' <b id="c-visits-v2"></b> <span>زائر</span></span><span class="cnt" hidden>' + C_DL + ' <b id="c-installs"></b> <span>تحميل</span></span></div>\n'
     + '  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">كل روابطي</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/app/contact.html" data-i18n="fl_contact">تواصل معي</a></div>\n'
     + '  <div class="footnote">موسوعة الشيوخ — صدقة جارية</div>\n'
     + '  <div class="footnote" id="foot-rights">مصدر كل مادة موضح في الموسوعة، وحقوقها لأصحابها. الموقع مجاني وبلا إعلانات.</div>\n'
@@ -433,10 +457,10 @@ function footerHtml() {
 
 function countersScript() {
   return '<script>(function(){fetch("' + WORKER + '/api/counter",{cache:"no-store"}).then(function(r){return r.json();})'
-    + '.then(function(d){var v=document.getElementById("c-visits-v2");if(v&&d&&typeof d.total==="number")v.textContent=d.total;})'
+    + '.then(function(d){var v=document.getElementById("c-visits-v2");if(v&&d&&typeof d.total==="number"){v.textContent=d.total;var w=v.closest(".cnt");if(w)w.hidden=false;}})'
     + '.catch(function(){});'
     + 'fetch("' + WORKER + '/api/dlc",{cache:"no-store"}).then(function(r){return r.json();})'
-    + '.then(function(d){var i=document.getElementById("c-installs");if(i&&d&&typeof d.total==="number")i.textContent=d.total;})'
+    + '.then(function(d){var i=document.getElementById("c-installs");if(i&&d&&typeof d.total==="number"){i.textContent=d.total;var w=i.closest(".cnt");if(w)w.hidden=false;}})'
     + '.catch(function(){});})();</script>\n';
 }
 function shell(opts) {
@@ -1136,14 +1160,38 @@ function homeBlock() {
 }
 
 /* ---------------- الصفحات القانونية: خاصة بموسوعة الشيوخ وحدها ---------------- */
+function legalCards(body) {
+  const i = body.indexOf('<h4>');
+  const pre = i > 0 ? body.slice(0, i).trim() : '';
+  const rest = i >= 0 ? body.slice(i) : body;
+  const cards = [];
+  rest.split('<h4>').slice(1).forEach(c => {
+    const m = c.match(/^([\s\S]*?)<\/h4>([\s\S]*)$/);
+    if (!m) return;
+    const inner = m[2].trim().replace(/<span dir="ltr" style="unicode-bidi:isolate">([\s\S]*?)<\/span>/g,
+      '<b class="fname" dir="ltr">$1</b><br>');
+    cards.push({ h: m[1].trim(), inner: inner });
+  });
+  const single = cards.some(c => c.inner.length > 780);
+  let out = '';
+  if (pre) out += '<div class="legalcard legalpre">' + pre + '</div>';
+  out += '<div class="legalgrid' + (single ? ' single' : '') + '">';
+  cards.forEach(c => { out += '<section class="legalcard"><h2>' + c.h + '</h2>' + c.inner + '</section>'; });
+  out += '</div>';
+  return out;
+}
 function legalShell(slug, title, desc, body) {
   const url = SITE + '/' + slug + '/';
   return shell({
-    title: title + ' — موسوعة الشيوخ', desc: desc, canonical: url, active: '',
-    body: '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/sheikh/">→ كل الشيوخ</a></div>\n'
-      + '<h3 class="sec">' + title + '</h3>\n' + body
-      + '<div class="note">موسوعة الشيوخ موقع مستقل، ومصادر المواد موضّحة في الموسوعة.</div>\n'
-      + '<div class="links"><a class="btn" href="/privacy/">سياسة الخصوصية</a><a class="btn" href="/terms/">الشروط والأحكام</a><a class="btn" href="/rights/">حقوق المحتوى والمصادر</a><a class="btn" href="/contact/">اتصل بنا</a></div>\n',
+    title: title + ' — موسوعة الشيوخ', desc: desc, canonical: url, active: '', noShare: true,
+    body: '<div class="pagehead">'
+      + '<nav class="crumbbar" aria-label="مسار التنقل"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/sheikh/">→ كل الشيوخ</a></nav>'
+      + '<h1>' + esc(title) + '</h1>'
+      + '<p class="pagelead">' + esc(desc) + '</p>'
+      + '</div>\n'
+      + legalCards(body)
+      + '<div class="legalnote">موسوعة الشيوخ موقع مستقل، ومصادر المواد موضّحة في الموسوعة.</div>\n'
+      + '<div class="pagelinks"><a class="btn" href="/privacy/">سياسة الخصوصية</a><a class="btn" href="/terms/">الشروط والأحكام</a><a class="btn" href="/rights/">حقوق المحتوى والمصادر</a><a class="btn" href="/contact/">اتصل بنا</a></div>\n',
     ld: [breadcrumbs([['الرئيسية', '/'], [title, '/' + slug + '/']])]
   });
 }
