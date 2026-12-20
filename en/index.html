@@ -1537,7 +1537,12 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   /* ---------------- router ---------------- */
   function parse(){
     var h = location.hash.replace(/^#/,"") || "/";
+    var qi = h.indexOf("?"); if(qi >= 0) h = h.slice(0, qi);
     return h.split("/").filter(Boolean);
+  }
+  function hashQuery(){
+    var h = location.hash, qi = h.indexOf("?");
+    return qi >= 0 ? h.slice(qi+1) : "";
   }
   function animateCounts(root){
     var els = root.querySelectorAll("[data-count]");
@@ -1561,6 +1566,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
 
   function render(){
     var p = parse();
+    try{ var _sq=new URLSearchParams(location.search).get("q") || new URLSearchParams(hashQuery()).get("q"); if(_sq && !qEl.value.trim()){ qEl.value=_sq; } }catch(e){}
     var q = qEl.value.trim();
     var html;
     if(q.length >= 2 && p[0]!=="series"){ html = vSearch(q); }
