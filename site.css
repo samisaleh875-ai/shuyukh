@@ -1,3 +1,5 @@
+
+@font-face{font-family:'ArDigits';src:url('/ar-digits.woff2') format('woff2');font-display:swap;font-weight:100 900}
 @font-face{font-family:Cairo;font-style:normal;font-weight:400 900;font-display:swap;src:url("/cairo-ar.woff2") format("woff2")}
 .availability-note{display:block;color:#a13516;font-size:1rem;font-weight:800;margin-block-start:.25rem}
 [data-theme="dark"] .availability-note{color:#ffc09e}
@@ -379,6 +381,14 @@ html[dir="ltr"] .shq{background-position:left 15px center;padding:14px 16px 14px
 .sermeta .sepdot{width:4px;height:4px;border-radius:50%;background:var(--mut);opacity:.5;display:inline-block}
 .sermeta .sermeta-l{color:var(--brand);font-weight:900;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--brand) 35%,transparent)}
 .sermeta .chip.small{margin:0}
+
+/* خط الأرقام: ٥ في Cairo دايرة مقفولة وبتتقرا صفر. Amiri بيرسمها بشكل مميز. للأرقام بس. */
+.epi,.epn,.nbadge,.chip .n,.shstats .cs b,.hstat b,.stat b,.counters b,.qnum,.epd,.ephead span,
+.group>h4 .n,.sec .n,#serCount,.pctl .pbtn,.wk-meta b,.epbadge,.ar-num{font-family:'ArDigits',inherit;letter-spacing:.02em}
+/* Amiri أخف من Cairo في نفس المقاس — تعويض بسيط للحجم والسُمك */
+.shstats .cs b,.hstat b,.stat b,.counters b,.qnum{font-size:1.06em;-webkit-text-stroke:.35px currentColor}
+.nbadge,.chip .n,.epn{-webkit-text-stroke:.25px currentColor}
+
 #serCountWrap{display:inline-flex;align-items:center;gap:9px}
 #serCountWrap[hidden]{display:none}
 .ep{padding:13px 14px}
