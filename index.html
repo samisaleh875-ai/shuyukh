@@ -210,6 +210,20 @@ footer a{color:var(--teal);font-weight:800}
 .modal .close{margin-top:18px;width:100%;justify-content:center}
 .book .rt{font-weight:800;font-size:.98rem;line-height:1.6}
 .book .rmeta{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
+/* الكتب: شبكة تملأ العرض بدل صف طويل فاضي على الشمال */
+.group.books .rows{display:grid;grid-template-columns:1fr;gap:9px}
+@media(min-width:700px){.group.books .rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1080px){.group.books .rows{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.group.books .row{align-items:flex-start}
+.group.books .row .ri{flex:1 1 auto;min-width:0}
+.group.books .row .rt{line-height:1.5}
+/* حقائق السيرة: عمودان على الطرفين — مش سطر طويل بيفضى على الشمال */
+.facts li{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+/* ملاحظة القسم: سطر هادي على اليمين، مش كارت فاضي بعرض الصفحة */
+.group>.note{margin:12px 0 6px;background:none;border:0;border-inline-start:3px solid color-mix(in srgb,var(--gold) 70%,transparent);border-radius:0;padding:6px 12px;font-size:.9rem;font-weight:700;color:var(--mut);line-height:1.8;text-align:start}
+.facts li>span{flex:0 0 auto;color:var(--mut);font-weight:800;font-size:.88rem;white-space:nowrap}
+.facts li>b,.facts li>a{margin-inline-start:auto;text-align:end;max-width:68%;overflow-wrap:anywhere}
+@media(max-width:520px){.facts li{flex-wrap:wrap;gap:2px}.facts li>b,.facts li>a{max-width:100%;text-align:start;margin-inline-start:0}}
 .chip.small{font-size:.72rem;padding:4px 10px}
 .bsrc{font-size:.78rem;font-weight:700;color:var(--teal);text-decoration:underline}
 .hide{display:none!important}
@@ -343,11 +357,14 @@ h2.sec{font-size:1.22rem}
 }
 
 .arcnote{display:inline-block;margin:6px 0 2px;font-size:.86rem;font-weight:800;line-height:1.5;color:#7c2d12;background:#fde8d7;border:1px solid #f0c3a0;border-radius:10px;padding:5px 10px}
-.shstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-.shstats .cs{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
-.shstats .cs b{display:block;font-size:1.5rem;color:var(--teal);font-weight:900;line-height:1.1}
-.shstats .cs span{display:block;font-size:.86rem;color:var(--mut);font-weight:800;margin-top:4px}
-.shq{width:100%;padding:14px 16px;min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font-size:1.02rem;font-weight:800;margin:6px 0 4px}
+.shstats{display:flex;align-items:stretch;justify-content:space-between;margin:16px 0 2px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.shstats .cs{flex:1 1 0;text-align:center;padding:11px 10px;position:relative}
+.shstats .cs+.cs::before{content:"";position:absolute;inset-inline-start:0;top:18%;height:64%;width:1px;background:var(--line)}
+.shstats .cs b{display:block;font-size:1.4rem;color:var(--teal);font-weight:900;line-height:1.15}
+.shstats .cs span{display:block;font-size:.9rem;color:var(--mut);font-weight:800;margin-top:3px}
+.shq{width:100%;padding:14px 46px 14px 16px;min-height:54px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--brand) 28%,var(--line));background:var(--card);color:var(--txt);font-size:1.02rem;font-weight:800;margin:6px 0 4px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a6a52' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4.2-4.2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:20px 20px;background-position:right 15px center}
+html[dir="ltr"] .shq{background-position:left 15px center;padding:14px 16px 14px 46px}
+.shq::placeholder{color:color-mix(in srgb,var(--txt) 55%,transparent);font-weight:700}
 .shqstate{font-size:.85rem;color:var(--mut);font-weight:800;min-height:18px;margin-bottom:8px}
 .epgroup{background:var(--card);border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;width:fit-content;min-width:min(100%,520px);max-width:100%}
 .epgroup summary{list-style:none;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:14px 12px;cursor:pointer;font-weight:900;font-size:1rem}
@@ -370,8 +387,17 @@ h2.sec{font-size:1.22rem}
 .ep .ept2{flex:1}
 .ep .epd{flex:0 0 auto;font-size:.8rem;color:var(--mut);font-weight:800}
 .ephead{font-size:1.1rem;margin:18px 0 8px;font-weight:900}
+.serhead{margin:6px 0 14px}
+.sertitle{font-size:clamp(1.45rem,2.6vw,2.15rem);font-weight:900;line-height:1.35;color:var(--teal);margin:0 0 10px;letter-spacing:-.2px}
+.sermeta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:.9rem;font-weight:800;color:var(--mut)}
+.sermeta .sepdot{width:4px;height:4px;border-radius:50%;background:var(--mut);opacity:.5;display:inline-block}
+.sermeta .sermeta-l{color:var(--brand);font-weight:900;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--brand) 35%,transparent)}
+.sermeta .chip.small{margin:0}
+.ep{padding:13px 14px}
+.ep .epi{font-size:.95rem}
+@media(hover:hover){.ep:hover{background:color-mix(in srgb,var(--teal) 6%,transparent)}}
 @media(min-width:760px){
-  .shstats .cs b{font-size:1.8rem}
+  .shstats .cs b{font-size:1.55rem}
 }
 .lnote{background:rgba(13,148,136,.08);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem;font-weight:800;color:var(--mut);margin:10px 0}
 </style>
@@ -1193,8 +1219,12 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     if(!item) return vNotFound();
     addRecent(item);
     var url = item.pid.indexOf("iw:")===0 ? (location.origin+location.pathname+"#/series/"+sid+"/"+encodeURIComponent(pid)) : "https://www.youtube.com/playlist?list="+item.pid;
+    var _ne = (item.episodes||[]).length;
     var h = '<a class="crumb" href="#/sheikh/'+sid+'">'+esc("→ "+item.sname)+'</a>';
-    h += '<h3 class="sec">'+esc(item.title)+'</h3>';
+    h += '<header class="serhead"><h1 class="sertitle">'+esc(item.title)+'</h1>'
+      + '<div class="sermeta"><span class="nbadge">'+arD(_ne)+'</span><span>'+esc(epsWord(_ne))+'</span>'
+      + '<i class="sepdot" aria-hidden="true"></i><a class="sermeta-l" href="#/sheikh/'+sid+'">'+esc(item.sname)+'</a>'
+      + '<i class="sepdot" aria-hidden="true"></i><a class="chip small" href="#/topic/'+encodeURIComponent(item.g)+'">'+esc(topicName(item.g))+'</a></div></header>';
     h += '<div class="playerbox"><div class="frame" id="frame" data-pid="'+esc(item.pid)+'">'
       + '<div class="cover" id="cover"><div class="big">'+playIcon()+'</div><p>'+esc(t("cover"))+'</p></div></div></div>';
     h += '<div class="links" style="margin-top:14px">';
@@ -2133,7 +2163,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     eps.forEach(function(e, i){
       var on = (cur && cur === e[0]) ? ' on' : '';
       h += '<a class="ep'+on+'" href="#/series/'+sid+'/'+pid+'/'+e[0]+'">'
-         + '<span class="epi">'+(i+1)+'</span>'
+         + '<span class="epi">'+arD(i+1)+'</span>'
          + '<span class="ept2">'+esc(e[1])+availabilityMarkup(e[0])+'</span>'
          + '<span class="epd">'+esc(e[2]||"")+'</span></a>';
     });
@@ -2428,8 +2458,12 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     addRecent(item);
     setLast({sid:sid, pid:pid, vid:vid||"", title:item.title, sname:item.sname, ts:Date.now()});
     var url = item.pid.indexOf("iw:")===0 ? (location.origin+location.pathname+"#/series/"+sid+"/"+encodeURIComponent(pid)) : "https://www.youtube.com/playlist?list="+item.pid;
+    var _ne = (item.episodes||[]).length;
     var h = '<a class="crumb" href="#/sheikh/'+sid+'">'+esc("→ "+item.sname)+'</a>';
-    h += '<h3 class="sec">'+esc(item.title)+'</h3>';
+    h += '<header class="serhead"><h1 class="sertitle">'+esc(item.title)+'</h1>'
+      + '<div class="sermeta"><span class="nbadge">'+arD(_ne)+'</span><span>'+esc(epsWord(_ne))+'</span>'
+      + '<i class="sepdot" aria-hidden="true"></i><a class="sermeta-l" href="#/sheikh/'+sid+'">'+esc(item.sname)+'</a>'
+      + '<i class="sepdot" aria-hidden="true"></i><a class="chip small" href="#/topic/'+encodeURIComponent(item.g)+'">'+esc(topicName(item.g))+'</a></div></header>';
     var sourceScholar=byId[sid];
     if(sourceScholar && sourceScholar.src==="archive") h+='<p class="note">'+esc((L==="ar"?"الأرشيف: ":"Archive: ")+sourceScholar.srcName)+'</p>';
 
@@ -2454,7 +2488,6 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     h += shareBtns(item.title+' — '+item.sname, location.origin+location.pathname+'#/series/'+sid+'/'+pid);
     h += '</div>';
     if(L!=="ar") h += '<p class="lnote">'+esc(t("lang_note"))+'</p>';
-    h += '<div class="topicline"><a class="chip small" href="#/topic/'+encodeURIComponent(item.g)+'">'+esc(topicName(item.g))+'</a></div>';
     h += '<div class="note">'+esc(t("note_sheikh"))+': <b>'+esc(item.sname)+'</b> • '+esc(t("note_group"))+': '+esc(topicName(item.g))+'<br>'+esc(t("note_rights"))+'</div>';
     h += '<h4 class="ephead" id="ephead" style="display:none">'+esc(t("all_eps"))+' <span id="epcount"></span></h4><div class="eplist" id="serEps"></div>';
     var others = SERIES.filter(function(x){ return x.sid===sid && x.pid!==pid; }).slice(0,6);
