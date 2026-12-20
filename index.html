@@ -329,7 +329,14 @@ h2.sec{font-size:1.22rem}
 .top-in{padding-inline-end:60px}
 @media (max-width:420px){.top-in{padding-inline-end:58px}}
 </style>
-<link rel="icon" type="image/png" sizes="16x16" href="/brand/shuyukh-v1/icon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/brand/shuyukh-v1/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shuyukh-v1/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/brand/shuyukh-v1/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/brand/shuyukh-v1/apple-touch-icon.png"><link rel="apple-touch-icon" sizes="152x152" href="/brand/shuyukh-v1/icon-152.png"><link rel="apple-touch-icon" sizes="120x120" href="/brand/shuyukh-v1/icon-120.png"><link rel="stylesheet" href="/brand/shuyukh-v1/header.css"></head>
+<link rel="icon" type="image/png" sizes="16x16" href="/brand/shuyukh-v1/icon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/brand/shuyukh-v1/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shuyukh-v1/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/brand/shuyukh-v1/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/brand/shuyukh-v1/apple-touch-icon.png"><link rel="apple-touch-icon" sizes="152x152" href="/brand/shuyukh-v1/icon-152.png"><link rel="apple-touch-icon" sizes="120x120" href="/brand/shuyukh-v1/icon-120.png"><link rel="stylesheet" href="/brand/shuyukh-v1/header.css"><style id="sami-site-identity">
+.sami-site-logo{display:inline-block;flex:0 0 42px;width:42px;height:42px;border-radius:12px;background-image:url('/brand/sami-site-logos/sprite.svg');background-size:400% 400%;background-position:66.666% 66.666%;background-repeat:no-repeat;border:1px solid rgba(255,255,255,.25);box-shadow:0 2px 9px rgba(0,0,0,.18)}
+.logo .sami-site-logo{width:46px;height:46px;flex-basis:46px}
+#colorBtn{display:inline-flex;align-items:center;justify-content:center}
+.sami-site-logo-small{width:30px;height:30px;flex-basis:30px;border-radius:8px;box-shadow:none}
+.si-bar{display:none!important}
+</style>
+</head>
 <body>
 <style>/* ===== الهيدر المعياري — الأنماط =====
    الأيقونات: Lucide · 22px · لون واحد · بدون بيلّات ولا خلفيات.
@@ -683,7 +690,7 @@ html[data-std-theme="sky"] .stdhdr{--std-brand:#17607e;background:#17607e!import
 <header class="top">
   <div class="wrap">
     <div class="top-in">
-      <a href="#/" class="logo" aria-label="الرئيسية"><img class="shuyukh-brand-mark" src="/brand/shuyukh-v1/header.webp" alt="" width="34" height="34" decoding="async">
+      <a href="#/" class="logo" aria-label="الرئيسية"><span class="shuyukh-brand-mark sami-site-logo" aria-hidden="true"></span>
       </a>
       <a class="brand" href="#/" aria-label="الرئيسية">
         <h1>موسوعة الشيوخ</h1>
@@ -694,7 +701,7 @@ html[data-std-theme="sky"] .stdhdr{--std-brand:#17607e;background:#17607e!import
     </div>
       <a class="iconbtn" id="dlBtn" href="https://shuyukh-forms.samisaleh875.workers.dev/api/dl" aria-label="تحميل تطبيق أندرويد (APK)" title="تحميل تطبيق أندرويد (APK)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a1.2 1.2 0 0 1 1.2 1.2v8.1l2.6-2.6a1.2 1.2 0 0 1 1.7 1.7l-4.6 4.6a1.2 1.2 0 0 1-1.7 0L6.5 10.9a1.2 1.2 0 0 1 1.7-1.7l2.6 2.6V3.7A1.2 1.2 0 0 1 12 2.5zM4.5 18.2a1.2 1.2 0 0 1 1.2 1.2v.6h12.6v-.6a1.2 1.2 0 0 1 2.4 0v1.2a1.8 1.8 0 0 1-1.8 1.8H5.1a1.8 1.8 0 0 1-1.8-1.8v-1.2a1.2 1.2 0 0 1 1.2-1.2z"/></svg></a>
       <button class="iconbtn" id="langBtn" aria-label="اللغة"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="8.9" style="fill:none;stroke:currentColor"/><path d="M3.1 12h17.8" style="fill:none;stroke:currentColor"/><ellipse cx="12" cy="12" rx="4" ry="8.9" style="fill:none;stroke:currentColor"/><path d="M5.3 7.3c1.85 1 4.15 1.5 6.7 1.5s4.85-.5 6.7-1.5" style="fill:none;stroke:currentColor"/><path d="M5.3 16.7c1.85-1 4.15-1.5 6.7-1.5s4.85.5 6.7 1.5" style="fill:none;stroke:currentColor"/></svg></button>
-            <button class="iconbtn" id="colorBtn" aria-label="ألوان الموقع" aria-haspopup="true" aria-expanded="false" aria-controls="colorPop" title="ألوان الموقع"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg></button>
+            <button class="iconbtn" id="colorBtn" aria-label="ألوان الموقع" aria-haspopup="true" aria-expanded="false" aria-controls="colorPop" title="ألوان الموقع"><span class="sami-site-logo sami-site-logo-small" aria-hidden="true"></span></button>
             <div class="colorpop hide" id="colorPop" role="group" aria-label="ألوان الموقع"><span class="dots"><button type="button" class="dot" data-color="bronze" title="برونزي" aria-label="برونزي" aria-pressed="false" style="background:linear-gradient(140deg,#a8763f,#8a5a30)"></button><button type="button" class="dot" data-color="gold" title="ذهبي" aria-label="ذهبي" aria-pressed="false" style="background:linear-gradient(140deg,#d9b45c,#b3893f)"></button><button type="button" class="dot" data-color="emerald" title="زمردي" aria-label="زمردي" aria-pressed="false" style="background:linear-gradient(140deg,#2fae86,#0b5a46)"></button><button type="button" class="dot" data-color="sky" title="سماوي" aria-label="سماوي" aria-pressed="false" style="background:linear-gradient(140deg,#3fa7d6,#17607e)"></button></span></div>
             <button class="iconbtn" id="themeBtn" aria-label="تبديل المظهر"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;display:block;fill:currentColor"><path d="M20.5 15.2A9 9 0 1 1 8.8 3.5a7.2 7.2 0 0 0 11.7 11.7z"></path></svg></button>
     </div>
