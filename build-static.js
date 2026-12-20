@@ -1238,6 +1238,11 @@ const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://w
   + urls.map(u => '  <url><loc>' + u.loc.replace(/&/g, '&amp;') + '</loc><lastmod>' + TODAY + '</lastmod><changefreq>' + u.cf + '</changefreq><priority>' + u.pri + '</priority></url>').join('\n')
   + '\n</urlset>\n';
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap);
+/* فهرس سطر واحد يشاور على sitemap.xml بس — مفيش تقسيم ولا أطفال 404 */
+const sitemapIndex = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+  + '  <sitemap><loc>' + SITE + '/sitemap.xml</loc><lastmod>' + TODAY + '</lastmod></sitemap>\n'
+  + '</sitemapindex>\n';
+fs.writeFileSync(path.join(ROOT, 'sitemap-index.xml'), sitemapIndex);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n');
 const redirects = SERIES.map(s => '/series/' + s.oldSlug + '/ /series/' + s.slugEnc + '/ 301').join('\n') + '\n';
 try {
