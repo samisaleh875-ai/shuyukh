@@ -212,6 +212,9 @@ html[dir="ltr"] .facts li::before{right:auto;left:2px}
 .moremenu a .badge{position:static;display:none;margin-inline-start:6px}
 .moremenu a .badge.on{display:inline-flex}
 .menuact{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font-family:inherit;font-weight:900;font-size:.9rem;cursor:pointer}
+.colorrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+.colorrow .lbl{font-weight:900;font-size:.84rem;color:var(--ink-2)}
+.colorrow .dots{display:flex;gap:8px}
 .menuact .aa{font-size:1.05rem;letter-spacing:.5px}
 html.hc{--bg:#ffffff;--bg2:#ffffff;--card:#ffffff;--card2:#ffffff;--txt:#000000;--mut:#1b2a33;--line:#000000;--teal:#0a4f49;--teal2:#0a4f49;--gold:#6b4a00;--goldbg:#fff3c4}
 html.hc body{background:#fff}

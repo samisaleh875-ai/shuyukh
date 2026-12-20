@@ -227,6 +227,9 @@ html[dir="ltr"] .facts li::before{right:auto;left:2px}
 .moremenu a .badge{position:static;display:none;margin-inline-start:6px}
 .moremenu a .badge.on{display:inline-flex}
 .menuact{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font-family:inherit;font-weight:900;font-size:.9rem;cursor:pointer}
+.colorrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+.colorrow .lbl{font-weight:900;font-size:.84rem;color:var(--ink-2)}
+.colorrow .dots{display:flex;gap:8px}
 .menuact .aa{font-size:1.05rem;letter-spacing:.5px}
 html.hc{--bg:#ffffff;--bg2:#ffffff;--card:#ffffff;--card2:#ffffff;--txt:#000000;--mut:#1b2a33;--line:#000000;--teal:#0a4f49;--teal2:#0a4f49;--gold:#6b4a00;--goldbg:#fff3c4}
 html.hc body{background:#fff}
@@ -600,8 +603,8 @@ html[data-theme=dark] #stdTrack{background:rgba(255,255,255,.10)}
       <button class="iconbtn" id="shareBtn" type="button" aria-label="مشاركة الصفحة" title="مشاركة" onclick="if(window.__shareIt)window.__shareIt(document.title,location.href)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
       <a class="iconbtn" id="dlBtn" href="https://shuyukh-forms.samisaleh875.workers.dev/api/dl" aria-label="تحميل تطبيق أندرويد (APK)" title="تحميل تطبيق أندرويد (APK)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a1.2 1.2 0 0 1 1.2 1.2v8.1l2.6-2.6a1.2 1.2 0 0 1 1.7 1.7l-4.6 4.6a1.2 1.2 0 0 1-1.7 0L6.5 10.9a1.2 1.2 0 0 1 1.7-1.7l2.6 2.6V3.7A1.2 1.2 0 0 1 12 2.5zM4.5 18.2a1.2 1.2 0 0 1 1.2 1.2v.6h12.6v-.6a1.2 1.2 0 0 1 2.4 0v1.2a1.8 1.8 0 0 1-1.8 1.8H5.1a1.8 1.8 0 0 1-1.8-1.8v-1.2a1.2 1.2 0 0 1 1.2-1.2z"/></svg></a>
       <button class="iconbtn" id="langBtn" aria-label="اللغة"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="8.9" style="fill:none;stroke:currentColor"/><path d="M3.1 12h17.8" style="fill:none;stroke:currentColor"/><ellipse cx="12" cy="12" rx="4" ry="8.9" style="fill:none;stroke:currentColor"/><path d="M5.3 7.3c1.85 1 4.15 1.5 6.7 1.5s4.85-.5 6.7-1.5" style="fill:none;stroke:currentColor"/><path d="M5.3 16.7c1.85-1 4.15-1.5 6.7-1.5s4.85.5 6.7 1.5" style="fill:none;stroke:currentColor"/></svg></button>
-            <button class="iconbtn" id="colorBtn" aria-label="ألوان الموقع" aria-haspopup="true" aria-expanded="false" aria-controls="colorPop" title="ألوان الموقع"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg></button>
-            <div class="colorpop hide" id="colorPop" role="group" aria-label="ألوان الموقع"><span class="dots"><button type="button" class="dot" data-color="bronze" title="برونزي" aria-label="برونزي" aria-pressed="false" style="background:linear-gradient(140deg,#a8763f,#8a5a30)"></button><button type="button" class="dot" data-color="gold" title="ذهبي" aria-label="ذهبي" aria-pressed="false" style="background:linear-gradient(140deg,#d9b45c,#b3893f)"></button><button type="button" class="dot" data-color="emerald" title="زمردي" aria-label="زمردي" aria-pressed="false" style="background:linear-gradient(140deg,#2fae86,#0b5a46)"></button><button type="button" class="dot" data-color="sky" title="سماوي" aria-label="سماوي" aria-pressed="false" style="background:linear-gradient(140deg,#3fa7d6,#17607e)"></button></span></div>
+            
+            
             <button class="iconbtn" id="themeBtn" aria-label="تبديل المظهر"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;display:block;fill:currentColor"><path d="M20.5 15.2A9 9 0 1 1 8.8 3.5a7.2 7.2 0 0 0 11.7 11.7z"></path></svg></button>
     </div>
     <nav class="navrow" id="navrow">
@@ -614,6 +617,7 @@ html[data-theme=dark] #stdTrack{background:rgba(255,255,255,.10)}
         <a href="#/lessons" data-nav="lessons">الدروس</a>
         <a href="#/texts" data-nav="texts">المتون</a>
         <a href="#/favs" data-nav="favs" id="favsLink">★ المفضلة<span class="badge" id="favCount">0</span></a>
+        <div class="colorrow" id="colorPop" role="group" aria-label="ألوان الموقع"><span class="lbl">ألوان الموقع</span><span class="dots"><button type="button" class="dot" data-color="bronze" title="برونزي" aria-label="برونزي" aria-pressed="false" style="background:linear-gradient(140deg,#a8763f,#8a5a30)"></button><button type="button" class="dot" data-color="gold" title="ذهبي" aria-label="ذهبي" aria-pressed="false" style="background:linear-gradient(140deg,#d9b45c,#b3893f)"></button><button type="button" class="dot" data-color="emerald" title="زمردي" aria-label="زمردي" aria-pressed="false" style="background:linear-gradient(140deg,#2fae86,#0b5a46)"></button><button type="button" class="dot" data-color="sky" title="سماوي" aria-label="سماوي" aria-pressed="false" style="background:linear-gradient(140deg,#3fa7d6,#17607e)"></button></span></div>
         <button type="button" class="menuact" onclick="if(window.__shareIt)window.__shareIt(document.title,location.href)" aria-label="مشاركة الصفحة"><span>مشاركة الصفحة</span><span class="sw">↗</span></button>
         <button type="button" id="fontBtn" class="menuact" aria-label="حجم الخط"><span class="aa">Aa</span><span id="fontLvl" dir="ltr">100%</span></button>
         <button type="button" id="hcBtn" class="menuact" aria-pressed="false"><span>تباين عالي</span><span id="hcState" class="sw">مقفول</span></button>
@@ -1855,15 +1859,11 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   (function(){
     var saved=""; try{ saved=load(COLOR_KEY,""); }catch(e){}
     setColor(saved||"bronze");
-    var cBtn=document.getElementById("colorBtn"), cPop=document.getElementById("colorPop");
-    function closeColors(){ if(!cPop) return; cPop.classList.add("hide"); if(cBtn) cBtn.setAttribute("aria-expanded","false"); }
-    if(cBtn&&cPop){
-      cBtn.addEventListener("click", function(e){ e.stopPropagation(); var open=cPop.classList.toggle("hide")===false; cBtn.setAttribute("aria-expanded", open?"true":"false"); });
+    var cPop=document.getElementById("colorPop");
+    if(cPop){
       cPop.querySelectorAll(".dot").forEach(function(b){
-        b.addEventListener("click", function(){ setColor(b.getAttribute("data-color")); closeColors(); });
+        b.addEventListener("click", function(){ setColor(b.getAttribute("data-color")); });
       });
-      document.addEventListener("click", function(e){ if(cPop.classList.contains("hide")) return; if(cPop.contains(e.target)||cBtn.contains(e.target)) return; closeColors(); });
-      document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeColors(); });
     }
   })();
   var moreBtn=document.getElementById("moreBtn"), moreMenu=document.getElementById("moreMenu");

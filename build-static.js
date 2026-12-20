@@ -357,7 +357,7 @@ const NAV_MORE = [['/#/sheikhs', 'sheikhs', 'الشيوخ'], ['/#/lessons', 'les
 const NAV_CSS = '<style>.navmore{white-space:nowrap;padding:9px 15px;border-radius:999px;border:1.5px solid #dfe9ee;background:#fff;color:#17303a;font-weight:900;font-size:1rem;min-height:42px;display:flex;align-items:center;justify-content:center;line-height:1;cursor:pointer}.navmore[aria-expanded="true"]{background:#0f766e;color:#fff;border-color:#0f766e}.navrow{position:relative}.moremenu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:60;display:flex;flex-direction:column;gap:6px;min-width:190px;padding:8px;border-radius:16px;border:1px solid #dfe9ee;background:#fff;box-shadow:0 14px 34px rgba(9,17,30,.16)}.moremenu.hide{display:none}.moremenu a{justify-content:flex-start;padding:11px 16px;border-radius:12px}</style>';
 const NAV_JS = '<script>(function(){var b=document.getElementById("moreBtn"),m=document.getElementById("moreMenu");if(!b||!m)return;function close(){m.classList.add("hide");b.setAttribute("aria-expanded","false")}b.addEventListener("click",function(e){e.stopPropagation();var open=m.classList.toggle("hide")===false;b.setAttribute("aria-expanded",open?"true":"false")});document.addEventListener("click",function(e){if(m.classList.contains("hide"))return;if(m.contains(e.target)||b.contains(e.target))return;close()});document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});m.querySelectorAll("a").forEach(function(a){a.addEventListener("click",close)});})();</script>';
 
-const PAL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg>';
+const PAL_SVG = '<img src="/brand/shuyukh-v1/header.webp" alt="" aria-hidden="true" width="28" height="28" decoding="async" style="display:block;width:28px;height:28px;object-fit:cover;border-radius:9px">';
 const COLOR_DOTS = '<span class="dots">'
   + '<button type="button" class="dot" data-color="bronze" title="برونزي" aria-label="برونزي" aria-pressed="false" style="background:linear-gradient(140deg,#a8763f,#8a5a30)"></button>'
   + '<button type="button" class="dot" data-color="gold" title="ذهبي" aria-label="ذهبي" aria-pressed="false" style="background:linear-gradient(140deg,#d9b45c,#b3893f)"></button>'
@@ -370,12 +370,8 @@ const COLOR_JS = '<script>(function(){var K="sh_color";'
   + 'if(k){try{localStorage.setItem(K,k)}catch(e){}}}'
   + 'var saved="";try{saved=localStorage.getItem(K)||""}catch(e){}'
   + 'set(saved||"bronze");'
-  + 'var b=document.getElementById("colorBtn"),p=document.getElementById("colorPop");if(!b||!p)return;'
-  + 'function close(){p.classList.add("hide");b.setAttribute("aria-expanded","false")}'
-  + 'b.addEventListener("click",function(e){e.stopPropagation();var o=p.classList.toggle("hide")===false;b.setAttribute("aria-expanded",o?"true":"false")});'
-  + 'p.querySelectorAll(".dot").forEach(function(d){d.addEventListener("click",function(){set(d.getAttribute("data-color"));close()})});'
-  + 'document.addEventListener("click",function(e){if(p.classList.contains("hide"))return;if(p.contains(e.target)||b.contains(e.target))return;close()});'
-  + 'document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});})();</script>';
+  + 'var p=document.getElementById("colorPop");if(!p)return;'
+  + 'p.querySelectorAll(".dot").forEach(function(d){d.addEventListener("click",function(){set(d.getAttribute("data-color"))})});})();</script>';
 
 function headerHtml(active) {
   const nav = NAV.map(([href, k, label]) =>
@@ -385,11 +381,9 @@ function headerHtml(active) {
     + '      <a href="/" class="logo" aria-label="الرئيسية"><img class="shuyukh-brand-mark" src="/brand/shuyukh-v1/header.webp" alt="" width="34" height="34" decoding="async"></a>\n'
     + '      <a class="brand" href="/" aria-label="الرئيسية"><h1>موسوعة الشيوخ</h1><p>خطب ودروس وسلاسل على يوتيوب</p></a>\n'
     + '      <a class="iconbtn" id="dlBtn" href="https://shuyukh-forms.samisaleh875.workers.dev/api/dl" aria-label="تحميل التطبيق" title="تحميل التطبيق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a1.2 1.2 0 0 1 1.2 1.2v8.1l2.6-2.6a1.2 1.2 0 0 1 1.7 1.7l-4.6 4.6a1.2 1.2 0 0 1-1.7 0L6.5 10.9a1.2 1.2 0 0 1 1.7-1.7l2.6 2.6V3.7A1.2 1.2 0 0 1 12 2.5zM4.5 18.2a1.2 1.2 0 0 1 1.2 1.2v.6h12.6v-.6a1.2 1.2 0 0 1 2.4 0v1.2a1.8 1.8 0 0 1-1.8 1.8H5.1a1.8 1.8 0 0 1-1.8-1.8v-1.2a1.2 1.2 0 0 1 1.2-1.2z"/></svg></a>\n'
-    + '      <button class="iconbtn" id="colorBtn" aria-label="ألوان الموقع" aria-haspopup="true" aria-expanded="false" aria-controls="colorPop" title="ألوان الموقع">' + PAL_SVG + '</button>\n'
-    + '      <div class="colorpop hide" id="colorPop" role="group" aria-label="ألوان الموقع">' + COLOR_DOTS + '</div>\n'
     + '    </div>\n    <nav class="navrow" id="navrow">' + nav
     + '<button type="button" class="navmore" id="moreBtn" aria-expanded="false" aria-controls="moreMenu" aria-label="المزيد">☰</button>'
-    + '<div class="moremenu hide" id="moreMenu">' + more + '</div></nav>\n  </div>\n</header>\n' + NAV_JS + COLOR_JS;
+    + '<div class="moremenu hide" id="moreMenu">' + more + '<div class="colorrow" id="colorPop" role="group" aria-label="ألوان الموقع"><span class="lbl">ألوان الموقع</span>' + COLOR_DOTS + '</div></div></nav>\n  </div>\n</header>\n' + NAV_JS + COLOR_JS;
 }
 
 function footerHtml() {
