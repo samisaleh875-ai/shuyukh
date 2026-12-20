@@ -81,7 +81,7 @@ h3.sec::before{content:"";width:5px;height:22px;border-radius:3px;background:lin
 .topics{display:flex;flex-wrap:wrap;gap:9px}
 .chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font-size:.9rem;font-weight:700;color:var(--txt);display:inline-flex;align-items:center;gap:7px}
 .chip:hover{border-color:var(--teal2)}
-.chip .n{font-size:.76rem;color:var(--mut);font-weight:700}
+.chip .n{font-size:1rem;font-weight:900;letter-spacing:.02em;margin-inline-start:6px}
 .chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
 .chip.on .n{color:rgba(255,255,255,.8)}
 /* ---------- cards ---------- */
@@ -106,7 +106,7 @@ h3.sec::before{content:"";width:5px;height:22px;border-radius:3px;background:lin
 .row .t{flex:1 1 auto;min-width:0}
 .row .t b{display:block;font-size:1rem;font-weight:800;line-height:1.5}
 .row .t small{font-size:.78rem;color:#2c4655;font-weight:800}
-.star{background:none;border:0;font-size:1.25rem;line-height:1;color:var(--mut);padding:4px 6px;flex:0 0 auto}
+.star{background:none;border:0;font-size:1rem;line-height:1;color:#A79880;padding:2px 4px;flex:0 0 auto;opacity:.85}
 .star.on{color:var(--gold)}
 /* ---------- sheikh page ---------- */
 .sheikhhead{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin:18px 0 8px}
@@ -543,7 +543,7 @@ svg.ic-sm{width:18px;height:18px}
 /* ---------- شرائح ---------- */
 .chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--card);
   border:1px solid var(--line);color:var(--ink);font-weight:800;font-size:.82rem;transition:all .18s ease}
-.chip .n{font-size:.72rem;font-weight:900;color:var(--ink-3);background:var(--brand-3);border-radius:999px;padding:1px 7px}
+.chip .n{font-size:.95rem;font-weight:900;color:var(--brand);background:var(--goldbg);border-radius:999px;padding:2px 8px;letter-spacing:.02em}
 .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .chip.on .n{background:rgba(255,255,255,.2);color:#fff}
 @media(hover:hover){.chip:hover{border-color:var(--line-gold)}}
@@ -690,17 +690,14 @@ html[data-jqt] .hero h1,html[data-jqt] .hero .hh{color:#fdf9ee!important;text-sh
 @media(min-width:1024px){.top-in,.navrow{padding-inline-start:64px}}
 </style>
 <link rel="icon" type="image/png" sizes="16x16" href="/brand/shuyukh-v1/icon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/brand/shuyukh-v1/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shuyukh-v1/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/brand/shuyukh-v1/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/brand/shuyukh-v1/apple-touch-icon.png"><link rel="apple-touch-icon" sizes="152x152" href="/brand/shuyukh-v1/icon-152.png"><link rel="apple-touch-icon" sizes="120x120" href="/brand/shuyukh-v1/icon-120.png"><link rel="stylesheet" href="/brand/shuyukh-v1/header.css"><style id="scrollbar-ui">
-/* شريط التنقّل المرسوم — من الهيدر المعياري، بألوان اللوحة الجديدة */
-#stdBar{position:fixed;inset-inline-start:12px;top:50%;transform:translateY(-50%);z-index:60;display:none;flex-direction:column;align-items:center;gap:4px;padding:5px 4px;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);border:1px solid var(--line-gold);border-radius:999px;box-shadow:var(--sh)}
-#stdBar button{width:26px;height:22px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:var(--brand);cursor:pointer;border-radius:8px;padding:0}
-#stdBar button:hover{background:var(--brand-3)}
-#stdBar button svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#stdTrack{position:relative;width:4px;height:112px;border-radius:999px;background:var(--brand-3)}
-#stdThumb{position:absolute;inset-inline-start:0;top:0;width:4px;height:40px;border-radius:999px;background:linear-gradient(180deg,var(--gold-2),var(--gold));transition:transform .08s linear}
-@media(min-width:1024px){#stdBar{display:flex}}
-@media(pointer:coarse){#stdBar{display:none!important}}
-html[data-theme=dark] #stdBar{background:rgba(18,33,31,.86);border-color:rgba(195,154,78,.35)}
-html[data-theme=dark] #stdTrack{background:rgba(255,255,255,.10)}
+/* زرار الرجوع لأول الصفحة — دايرة واحدة، مش كبسولة */
+#toTop{position:fixed;inset-inline-start:16px;bottom:26px;z-index:60;width:46px;height:46px;border-radius:50%;
+  display:none;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--brand);
+  box-shadow:var(--sh);cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .22s,transform .22s}
+#toTop.show{display:grid;opacity:1;transform:none}
+#toTop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(pointer:coarse){#toTop{inset-inline-start:12px;bottom:18px;width:42px;height:42px}}
+html[data-theme=dark] #toTop{background:#12211f;border-color:rgba(195,154,78,.35);color:var(--gold-2)}
 </style>
 <link rel="stylesheet" href="/sami-themes.css">
 <script>(function(){try{var v=JSON.parse(localStorage.getItem("sami.a11y.v2")||"{}");var p=v.palette||document.documentElement.getAttribute("data-color")||"bronze";document.documentElement.setAttribute("data-jqt",p);}catch(e){document.documentElement.setAttribute("data-jqt","bronze");}})();</script>
@@ -757,24 +754,18 @@ html[data-jqt] .hero-media img,html[data-jqt] .hero > img{filter:brightness(.48)
   </div>
 </header>
 
-<div id="stdBar" aria-label="شريط التنقّل">
-  <button type="button" id="stdUp" aria-label="لأعلى"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
-  <div id="stdTrack"><i id="stdThumb"></i></div>
+<button type="button" id="toTop" aria-label="ارجع لأول الصفحة">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+</button>
   <button type="button" id="stdDown" aria-label="لأسفل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 </div>
-<script>/* شريط التنقّل — نفس سلوك الهيدر المعياري */
-(function(){var bar=document.getElementById('stdBar'),thumb=document.getElementById('stdThumb'),track=document.getElementById('stdTrack');
-if(!bar||!thumb||!track)return;var raf=0;
-function upd(){raf=0;var d=document.documentElement,vh=window.innerHeight,sh=d.scrollHeight;
-if(sh<=vh+2){bar.style.visibility='hidden';return;}bar.style.visibility='visible';
-var trackH=track.clientHeight||112;var h=Math.max(40,Math.round(trackH*vh/sh));thumb.style.height=h+'px';
-var max=sh-vh,y=Math.min(max,Math.max(0,window.scrollY||d.scrollTop));
-thumb.style.transform='translateY('+Math.round(y/max*(trackH-h))+'px)';}
+<script>/* زرار واحد: ارجع لأول الصفحة — بدل الكبسولة اللي كانت شبه سكرول بار */
+(function(){var b=document.getElementById('toTop');if(!b)return;var raf=0;
+function upd(){raf=0;var y=window.scrollY||document.documentElement.scrollTop||0;
+b.classList.toggle('show', y>520);}
 function q(){if(!raf)raf=requestAnimationFrame(upd);}
-window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',q);window.addEventListener('load',q);
-setTimeout(q,300);setTimeout(q,1200);q();
-document.getElementById('stdUp').addEventListener('click',function(){window.scrollBy({top:-window.innerHeight*0.9,behavior:'smooth'});});
-document.getElementById('stdDown').addEventListener('click',function(){window.scrollBy({top:window.innerHeight*0.9,behavior:'smooth'});});
+window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',q);setTimeout(q,300);q();
+b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
 })();</script>
 <main class="wrap" id="app"></main>
 
@@ -1643,11 +1634,11 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     h+='<section class="lesson-subjects" aria-labelledby="pickhelp-t"><h3 id="pickhelp-t">'+esc(t("pickhelp_t"))+'</h3><ul style="margin:0;padding-inline-start:20px;line-height:1.9;font-size:1rem"><li>'+esc(t("pickhelp_1"))+'</li><li>'+esc(t("pickhelp_2"))+'</li><li>'+esc(t("pickhelp_3"))+'</li></ul><p style="margin:8px 0 0;font-size:.9rem;color:var(--mut);font-weight:700">'+esc(t("embed_note"))+'</p></section>';
     h+='<input id="shsheikhq" class="shq" type="search" placeholder="'+(L==="ar"?"ابحث باسم الشيخ أو التخصص…":"Search a scholar or a topic…")+'" aria-label="'+(L==="ar"?"بحث في الشيوخ":"Search scholars")+'" value="'+esc(shQuery)+'">';
     h+='<div class="ftlabel">'+esc(t("filter_topic"))+'</div><div class="topics" id="shtopics">';
-    h+='<button type="button" class="chip'+(shTopic?"":" on")+'" data-st="">'+esc(t("all_topics"))+'<span class="n">'+S.length+'</span></button>';
+    h+='<button type="button" class="chip'+(shTopic?"":" on")+'" data-st="">'+esc(t("all_topics"))+'<span class="n">'+arN(S.length)+'</span></button>';
     TOPICS.forEach(function(tp){
       var n = S.filter(function(sh){ return SERIES.some(function(x){return x.sid===sh.id && x.g===tp;}); }).length;
       if(!n) return;
-      h+='<button type="button" class="chip'+(tp===shTopic?" on":"")+'" data-st="'+esc(tp)+'">'+esc(topicName(tp))+'<span class="n">'+n+'</span></button>';
+      h+='<button type="button" class="chip'+(tp===shTopic?" on":"")+'" data-st="'+esc(tp)+'">'+esc(topicName(tp))+'<span class="n">'+arN(n)+'</span></button>';
     });
     h+='</div><div id="shgridwrap">'+sheikhGrid(shTopic, shQuery)+'</div>';
     return h;
@@ -1662,7 +1653,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     h+='<div class="topics" style="margin-bottom:18px">';
     TOPICS.forEach(function(tp){
       var n = SERIES.filter(function(x){return x.g===tp;}).length;
-      h += '<a class="chip" href="#/topic/'+encodeURIComponent(tp)+'">'+esc(topicName(tp))+'<span class="n">'+n+'</span></a>';
+      h += '<a class="chip" href="#/topic/'+encodeURIComponent(tp)+'">'+esc(topicName(tp))+'<span class="n">'+arN(n)+'</span></a>';
     });
     h+='</div><div class="rows">';
     SERIES.slice(0,40).forEach(function(x){ h += rowHtml(x); });
@@ -2495,11 +2486,12 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     var tag=node.tagName; if(tag==="SCRIPT"||tag==="STYLE"||tag==="TEXTAREA") return;
     for(var c=node.firstChild;c;c=c.nextSibling) fixDigitsIn(c);
   }
-  var FD_BUSY=false;
+  var FD_BUSY=false, FD_AGAIN=false;
   function fixDigits(){
-    if(FD_BUSY) return; FD_BUSY=true;
+    if(FD_BUSY){ FD_AGAIN=true; return; }
+    FD_BUSY=true;
     try{ fixDigitsIn(document.body); }catch(e){}
-    setTimeout(function(){ FD_BUSY=false; },0);
+    setTimeout(function(){ FD_BUSY=false; if(FD_AGAIN){ FD_AGAIN=false; fixDigits(); } },0);
   }
   try{
     fixDigits();
