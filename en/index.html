@@ -449,18 +449,21 @@ svg.ic-sm{width:18px;height:18px}
   background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-sm);overflow:hidden;
   transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
 .tcard::after{content:"";position:absolute;inset-inline-end:-30px;top:-30px;width:90px;height:90px;border-radius:50%;
-  background:radial-gradient(circle,color-mix(in srgb,var(--tcol,var(--brand)) 16%,transparent),transparent 70%);opacity:.5}
+  background:radial-gradient(circle,color-mix(in srgb,var(--brand) 10%,transparent),transparent 72%);opacity:.45}
 .tcard .ticon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
-  color:color-mix(in srgb,var(--tcol,var(--brand)) 82%,#000);
-  background:color-mix(in srgb,var(--tcol,var(--brand)) 13%,transparent);
-  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tcol,var(--brand)) 28%,transparent)}
+  color:var(--brand);background:var(--brand-3);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 22%,transparent)}
 .tcard .ticon .ic{width:23px;height:23px}
 .tcard{align-items:flex-start;text-align:start}
 .tcard b{font-size:.98rem;font-weight:900;color:var(--ink);line-height:1.4}
-.tcard small{font-size:.85rem;font-weight:800;color:var(--ink-2);letter-spacing:.01em}
+.tcard small{font-size:.85rem;font-weight:800;color:var(--ink-2);letter-spacing:.01em;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .tcard small b{color:var(--ink);font-weight:900;font-size:1.1em}
+.tcard .nbadge{display:inline-grid;place-items:center;min-inline-size:28px;height:24px;padding:0 8px;
+  border-radius:999px;background:var(--brand);color:#fff;font-weight:900;font-size:.86rem;
+  line-height:1;font-variant-numeric:tabular-nums;vertical-align:middle}
+[data-theme="dark"] .tcard .nbadge{color:#08110f;background:var(--brand-2)}
 .tcard:active{transform:scale(.985)}
-@media(hover:hover){.tcard:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:color-mix(in srgb,var(--tcol,var(--brand)) 40%,var(--line))}}
+@media(hover:hover){.tcard:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:color-mix(in srgb,var(--brand) 35%,var(--line))}}
 /* ---------- كروت الشيوخ ---------- */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp3)}
 @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
@@ -1044,10 +1047,10 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     /* ---- المواضيع ---- */
     h += '<h3 class="sec rise rise-1">' + icon('spark') + esc(t("by_topic")) + '</h3><div class="tgrid rise rise-2">';
     cats.filter(function(c){ return (counts[c.id]||0) > 0; }).forEach(function(c){
-      h += '<a class="tcard" style="--tcol:' + c.col + '" href="#/topic/' + c.id + '">'
+      h += '<a class="tcard" href="#/topic/' + c.id + '">'
         + '<span class="ticon">' + icon(c.icon) + '</span>'
         + '<b>' + esc(c.name) + '</b>'
-        + '<small>' + plSeriesHtml(counts[c.id]) + '</small></a>';
+        + '<small>' + plSeriesBadge(counts[c.id]) + '</small></a>';
     });
     h += '</div>';
     /* ---- سلسلة الأسبوع / اقتراح اليوم ---- */
@@ -2282,6 +2285,12 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   function arcBadge(sh){ return (sh && sh.src === 'archive') ? '<div class="arcnote">قناة أرشيفية — لم نتحقق من ارتباطها بجهة رسمية</div>' : ''; }
   function plSeries(n){ return (L === "ar") ? arPlural(n, 'سلسلة واحدة', 'سلسلتان', 'سلاسل', 'سلسلة') : arD(n) + ' ' + t("series"); }
   /* نفس السلسلة لكن الرقم بارز — الرقم العربي ٥ يشبه الدايرة ويُقرأ صفرًا لو كان صغيرًا */
+  function plSeriesBadge(n){ n = +n || 0;
+    if(L !== "ar") return '<span class="nbadge">' + arD(n) + '</span> ' + t("series");
+    if(n === 1) return 'سلسلة واحدة';
+    if(n === 2) return 'سلسلتان';
+    return '<span class="nbadge">' + arD(n) + '</span> ' + ((n >= 3 && n <= 10) ? 'سلاسل' : 'سلسلة');
+  }
   function plSeriesHtml(n){ n = +n || 0;
     if(L !== "ar") return '<b>' + arD(n) + '</b> ' + t("series");
     if(n === 1) return 'سلسلة واحدة';
