@@ -125,6 +125,10 @@ h3.sec::before{content:"";width:5px;height:22px;border-radius:3px;background:lin
 .playerbox .frame{position:relative;aspect-ratio:16/9;width:100%}
 .playerbox .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .playerbox .cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(150deg,#12303c,#07161e);cursor:pointer;padding:16px;text-align:center}
+.playerbox .cover .covimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.playerbox .cover::after{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(4,16,22,.22),rgba(4,16,22,.74))}
+.playerbox .cover .big,.playerbox .cover p{position:relative;z-index:2}
 .playerbox .cover .big{width:72px;height:72px;border-radius:50%;background:rgba(224,70,63,.96);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 26px rgba(0,0,0,.45)}
 .playerbox .cover .big svg{width:26px;height:26px;fill:#fff;margin-inline-start:3px}
 .playerbox .cover p{color:#cfe3ee;font-size:.86rem;font-weight:700}
@@ -2171,6 +2175,17 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
         var ix = s.e.findIndex(function(ep){return ep[0]===vid;});
         var item = SERIES.find(function(row){return row.sid===sid&&row.pid===pid;});
         if(ix>=0 && item) report.href=seriesReportUrl(item,vid,ix+1);
+      }
+      var covEl = document.getElementById("cover");
+      if(covEl && !covEl.querySelector("img") && s.e && s.e.length && s.e[0][0]){
+        var im = document.createElement("img");
+        im.className = "covimg"; im.alt = ""; im.loading = "eager"; im.decoding = "async";
+        im.onerror = function(){
+          if(this.dataset.hq !== "1" && s.e[0][0]){ this.dataset.hq = "1"; this.src = "https://i.ytimg.com/vi/" + s.e[0][0] + "/hqdefault.jpg"; }
+          else { this.remove(); }
+        };
+        im.src = "https://i.ytimg.com/vi/" + s.e[0][0] + "/maxresdefault.jpg";
+        covEl.insertBefore(im, covEl.firstChild);
       }
       box.innerHTML = epListHtml(sid, pid, s.e, vid || null);
       var c = document.getElementById("epcount");
