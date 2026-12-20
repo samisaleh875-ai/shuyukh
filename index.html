@@ -55,11 +55,13 @@ header.top{position:sticky;top:0;z-index:60;background:var(--card);background:co
 .brand p{font-size:.74rem;color:var(--mut);font-weight:600;line-height:1.4;margin-top:1px}
 .iconbtn{width:50px;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--txt);display:flex;align-items:center;justify-content:center;font-size:1.35rem;position:relative;flex:0 0 auto;text-decoration:none}
 .iconbtn svg{width:26px;height:26px;fill:currentColor;display:block}
-#dlBtn{background:linear-gradient(140deg,var(--teal2),#0b4f4a);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(13,148,136,.3)}
+#dlBtn{background:linear-gradient(140deg,var(--gold-2),var(--gold));color:#2A1F08;border-color:transparent;box-shadow:0 4px 12px rgba(195,154,78,.32)}
+#dlBtn svg{fill:currentColor}
+@media(max-width:560px){#shareBtn{display:none}}
 .iconbtn:active{transform:scale(.95)}
 .iconbtn .badge{position:absolute;top:-5px;inset-inline-start:-5px;background:var(--gold);color:#fff;font-size:.66rem;font-weight:800;min-width:19px;height:19px;border-radius:10px;display:none;align-items:center;justify-content:center;padding:0 4px}
 .iconbtn .badge.on{display:flex}
-.logo{order:0}.brand{order:1}#favBtn{order:2}#themeBtn{order:3}#colorBtn{order:4}#langBtn{order:5}#dlBtn{order:6}
+.logo{order:0}.brand{order:1}#favBtn{order:2}#themeBtn{order:3}#colorBtn{order:4}#langBtn{order:5}#dlBtn{order:6}#shareBtn{order:7}
 .search{margin:8px 0 10px;flex:1 1 100%;order:9}
 .search input{width:100%;padding:15px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font-family:inherit;font-size:1rem;font-weight:600;outline:none}
 .search input:focus{border-color:var(--teal2);box-shadow:0 0 0 4px rgba(13,148,136,.12)}
@@ -581,6 +583,7 @@ svg.ic-sm{width:18px;height:18px}
           <div class="search">
       <input id="q" type="search" autocomplete="off" placeholder="ابحث باسم شيخ أو عنوان سلسلة أو موضوع…" aria-label="بحث">
     </div>
+      <button class="iconbtn" id="shareBtn" type="button" aria-label="مشاركة الصفحة" title="مشاركة" onclick="if(window.__shareIt)window.__shareIt(document.title,location.href)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
       <a class="iconbtn" id="dlBtn" href="https://shuyukh-forms.samisaleh875.workers.dev/api/dl" aria-label="تحميل تطبيق أندرويد (APK)" title="تحميل تطبيق أندرويد (APK)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a1.2 1.2 0 0 1 1.2 1.2v8.1l2.6-2.6a1.2 1.2 0 0 1 1.7 1.7l-4.6 4.6a1.2 1.2 0 0 1-1.7 0L6.5 10.9a1.2 1.2 0 0 1 1.7-1.7l2.6 2.6V3.7A1.2 1.2 0 0 1 12 2.5zM4.5 18.2a1.2 1.2 0 0 1 1.2 1.2v.6h12.6v-.6a1.2 1.2 0 0 1 2.4 0v1.2a1.8 1.8 0 0 1-1.8 1.8H5.1a1.8 1.8 0 0 1-1.8-1.8v-1.2a1.2 1.2 0 0 1 1.2-1.2z"/></svg></a>
       <button class="iconbtn" id="langBtn" aria-label="اللغة"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="8.9" style="fill:none;stroke:currentColor"/><path d="M3.1 12h17.8" style="fill:none;stroke:currentColor"/><ellipse cx="12" cy="12" rx="4" ry="8.9" style="fill:none;stroke:currentColor"/><path d="M5.3 7.3c1.85 1 4.15 1.5 6.7 1.5s4.85-.5 6.7-1.5" style="fill:none;stroke:currentColor"/><path d="M5.3 16.7c1.85-1 4.15-1.5 6.7-1.5s4.85.5 6.7 1.5" style="fill:none;stroke:currentColor"/></svg></button>
             <button class="iconbtn" id="colorBtn" aria-label="ألوان الموقع" aria-haspopup="true" aria-expanded="false" aria-controls="colorPop" title="ألوان الموقع"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg></button>
@@ -597,6 +600,7 @@ svg.ic-sm{width:18px;height:18px}
         <a href="#/lessons" data-nav="lessons">الدروس</a>
         <a href="#/texts" data-nav="texts">المتون</a>
         <a href="#/favs" data-nav="favs" id="favsLink">★ المفضلة<span class="badge" id="favCount">0</span></a>
+        <button type="button" class="menuact" onclick="if(window.__shareIt)window.__shareIt(document.title,location.href)" aria-label="مشاركة الصفحة"><span>مشاركة الصفحة</span><span class="sw">↗</span></button>
         <button type="button" id="fontBtn" class="menuact" aria-label="حجم الخط"><span class="aa">Aa</span><span id="fontLvl" dir="ltr">100%</span></button>
         <button type="button" id="hcBtn" class="menuact" aria-pressed="false"><span>تباين عالي</span><span id="hcState" class="sw">مقفول</span></button>
         <button type="button" id="rlBtn" class="menuact" aria-pressed="false"><span>تظليل القراءة</span><span id="rlState" class="sw">مقفول</span></button>
@@ -1668,6 +1672,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     if(navigator.share){ navigator.share({title:title, text:title, url:url}).catch(function(){}); return; }
     window.open("https://wa.me/?text="+encodeURIComponent(title+"\n"+url), "_blank");
   }
+  try{ window.__shareIt = shareIt; }catch(e){}
   function dailyPick(){
     var d = new Date();
     return SERIES[Math.floor((d.getFullYear()*372 + d.getMonth()*31 + d.getDate())) % SERIES.length];
