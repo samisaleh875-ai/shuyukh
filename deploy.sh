@@ -15,4 +15,12 @@ if [ -f removed.txt ]; then
     grep -qF "${line%% *}" _redirects || printf '%s\n' "$line" >> _redirects
   done < removed.txt
 fi
-npx --yes wrangler@3 pages deploy . --project-name shuyukh --branch main --commit-dirty=true
+# مجلد نشر نظيف: ملفات الموقع فقط — مفيش .md ولا سكربتات بناء ولا ملفات جيت
+STAGE="$(mktemp -d)"
+rsync -a ./ "$STAGE"/ \
+  --exclude '.git' --exclude '.github' --exclude '*.md' \
+  --exclude 'deploy.sh' --exclude 'deploy-forms.sh' --exclude 'build-static.js' \
+  --exclude 'add-sheikh.js' --exclude 'node_modules' --exclude 'package*.json' \
+  --exclude 'SNAPSHOT.sha256' --exclude '.wrangler'
+npx --yes wrangler@3 pages deploy "$STAGE" --project-name shuyukh --branch main --commit-dirty=true
+rm -rf "$STAGE"

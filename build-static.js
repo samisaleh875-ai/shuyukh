@@ -464,6 +464,10 @@ function shell(opts) {
     + '<meta name="twitter:image" content="' + SITE + '/brand/shuyukh-v1/og.jpg">\n'
     + '<link rel="manifest" href="/manifest.webmanifest">\n'
     + '<link rel="stylesheet" href="/site.css">\n'
+    + '<link rel="stylesheet" href="/sami-themes.css">\n'
+    + '<script>(function(){try{var v=JSON.parse(localStorage.getItem("sami.a11y.v2")||"{}");'
+    + 'var p=v.palette||document.documentElement.getAttribute("data-color")||"bronze";'
+    + 'document.documentElement.setAttribute("data-jqt",p);}catch(e){document.documentElement.setAttribute("data-jqt","bronze");}})();</script>\n'
     + ld + '\n'
     + '<link rel="icon" type="image/png" sizes="16x16" href="/brand/shuyukh-v1/icon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/brand/shuyukh-v1/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shuyukh-v1/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/brand/shuyukh-v1/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/brand/shuyukh-v1/apple-touch-icon.png"><link rel="apple-touch-icon" sizes="152x152" href="/brand/shuyukh-v1/icon-152.png"><link rel="apple-touch-icon" sizes="120x120" href="/brand/shuyukh-v1/icon-120.png"><link rel="stylesheet" href="/brand/shuyukh-v1/header.css"></head>\n<body>\n'
     + headerHtml(opts.active)
@@ -473,6 +477,7 @@ function shell(opts) {
     + footerHtml()
     + countersScript()
     + '<script src="/sami-a11y.js" data-mount="shTools"></script>\n'
+    + '<script>(function(){function f(){var hs=document.querySelectorAll("sami-a11y");for(var i=0;i<hs.length;i++){var r=hs[i].shadowRoot;if(!r)continue;var t=r.querySelector("#toggle");if(t&&t.textContent.trim()!=="Aa"){t.textContent="Aa";t.style.fontSize="17px";t.style.fontWeight="800";t.style.letterSpacing=".3px";}}}f();[150,600,1500,3000].forEach(function(d){setTimeout(f,d);});})();</script>\n'
     + '</body>\n</html>\n';
 }
 

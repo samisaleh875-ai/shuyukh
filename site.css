@@ -442,7 +442,8 @@ svg.ic-sm{width:18px;height:18px}
 .tcard .ticon .ic{width:23px;height:23px}
 .tcard{align-items:flex-start;text-align:start}
 .tcard b{font-size:.98rem;font-weight:900;color:var(--ink);line-height:1.4}
-.tcard small{font-size:.78rem;font-weight:700;color:var(--ink-3)}
+.tcard small{font-size:.85rem;font-weight:800;color:var(--ink-2);letter-spacing:.01em}
+.tcard small b{color:var(--ink);font-weight:900;font-size:1.1em}
 .tcard:active{transform:scale(.985)}
 @media(hover:hover){.tcard:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:color-mix(in srgb,var(--tcol,var(--brand)) 40%,var(--line))}}
 /* ---------- كروت الشيوخ ---------- */
@@ -606,6 +607,25 @@ svg.ic-sm{width:18px;height:18px}
   .menu-tools .colorpop{position:static;inset:auto;transform:none;margin-top:8px;width:100%;box-shadow:none;border:1px solid var(--line)}
 }
 
+/* ===== حركة الطبقة الجديدة: ظهور عند التمرير ===== */
+@media(prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1);will-change:opacity,transform}
+  .reveal.in{opacity:1;transform:none;will-change:auto}
+  .tcard,.sheikh,.wkcard,.hstat,.bookcard{transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s,border-color .28s,opacity .55s cubic-bezier(.2,.7,.3,1)}
+}
+
+/* ===== جسر باليتات الكِت (data-jqt) إلى متغيّرات الموسوعة ===== */
+html[data-jqt]{
+  --page:var(--si-bg);--page-2:var(--si-bg2);--card:var(--si-card);--card2:var(--si-card);
+  --ink:var(--si-ink);--ink-2:var(--si-muted);--ink-3:var(--si-muted);
+  --line:var(--si-line);--line-2:var(--si-line);
+  --brand:var(--si-hd1);--brand-2:var(--si-hd2);--brand-3:var(--si-soft);--brand-4:var(--si-hd1);
+  --gold:var(--si-hd2);--gold-2:var(--si-soft);--gold-ink:var(--si-hd1);--goldbg:var(--si-soft);
+  --txt:var(--si-ink);--mut:var(--si-muted);--bg:var(--si-bg);--bg2:var(--si-bg2);
+}
+html[data-jqt] body{background-image:none!important;background-color:var(--si-bg)!important}
+html[data-jqt] .hero h1,html[data-jqt] .hero .hh{color:#fdf9ee!important;text-shadow:0 1px 6px rgba(0,0,0,.75)!important}
+
 
 
 /* الشريط المرسوم على اليمين (inline-start في RTL) — نسيب له مساحة على اليمين بس */
@@ -623,6 +643,11 @@ svg.ic-sm{width:18px;height:18px}
 @media(pointer:coarse){#stdBar{display:none!important}}
 html[data-theme=dark] #stdBar{background:rgba(18,33,31,.86);border-color:rgba(195,154,78,.35)}
 html[data-theme=dark] #stdTrack{background:rgba(255,255,255,.10)}
+
+
+/* عنوان الهيرو كريمي فوق الصورة المعتّمة — طلب سامي */
+html[data-jqt] .hero h1,html[data-jqt] .hero .hh{color:#fdf9ee!important;text-shadow:0 1px 6px rgba(0,0,0,.75)!important}
+html[data-jqt] .hero-media img,html[data-jqt] .hero > img{filter:brightness(.48) saturate(.92)!important}
 
 /* ---- صفحات ثابتة (مولّدة) ---- */
 a.row{text-decoration:none}

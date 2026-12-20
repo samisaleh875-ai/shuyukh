@@ -142,7 +142,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     var shadow = host.attachShadow({
       mode: 'open'
     });
-    shadow.innerHTML = "<style>\n      :host{all:initial;display:block;position:fixed;inset-block-start:var(--sami-a11y-top,max(12px,env(safe-area-inset-top)));inset-inline-end:var(--sami-a11y-edge,12px);z-index:2147483000;color-scheme:light;font:16px/1.4 system-ui,sans-serif;direction:".concat(english ? 'ltr' : 'rtl', "}\n      :host([data-side=\"start\"]){inset-inline-start:var(--sami-a11y-edge,12px);inset-inline-end:auto}:host([data-side=\"start\"]) section{inset-inline-start:0;inset-inline-end:auto}\n      button{font:inherit;box-sizing:border-box;min-inline-size:44px;min-block-size:44px;padding:7px 11px;color:#fff;background:#123a34;border:2px solid #fff;border-radius:9px;cursor:pointer}button:focus-visible{outline:3px solid #0759c4;outline-offset:2px}button:disabled{opacity:.65;cursor:default}\n      #toggle{font-weight:800;font-size:23px;box-shadow:0 1px 5px #0005;display:flex;align-items:center;justify-content:center}#toggle img{display:block;width:28px;height:28px;border-radius:8px;object-fit:cover}\n#toggle img{display:block;width:28px;height:28px;border-radius:8px;object-fit:cover}\n#toggle{box-shadow:0 0 0 2px var(--gold2,var(--accent,currentColor)),0 1px 5px #0005}\n#toggle:hover{filter:brightness(1.12)}\n#toggle:active{transform:scale(.95)}section{box-sizing:border-box;position:absolute;inset-inline-end:0;inset-block-start:calc(100% + 6px);inline-size:min(280px,calc(100vw - 28px));max-block-size:calc(100dvh - 82px);overflow:auto;padding:12px;background:#fff;color:#121212;border:2px solid #123a34;border-radius:10px;box-shadow:0 3px 14px #0005}section[hidden]{display:none}section button{margin-block:3px}output{display:inline-block;min-inline-size:64px;text-align:center;font-weight:bold}\n      #high,#reset,#close,#dark{display:block;inline-size:100%}#high[aria-pressed=\"true\"]{background:#000;color:#ffed59;border-color:#ffed59}\n      .grp{margin-block-start:10px;padding-block-start:8px;border-block-start:1px solid #d7d7d7}.grp[hidden]{display:none}.grp>strong{display:block;margin-block-end:6px}\n      #pals{display:grid;grid-template-columns:1fr 1fr;gap:6px}#pals button{margin:0;min-block-size:42px;font-size:14px}\n      #pals button[aria-pressed=\"true\"]{background:#000;color:#ffed59;border-color:#000}\n      #dark[aria-pressed=\"true\"]{background:#000;color:#ffed59;border-color:#000}\n    </style><button type=\"button\" id=\"toggle\" aria-label=\"\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0642\u0631\u0627\u0621\u0629 \u0648\u0627\u0644\u0623\u0644\u0648\u0627\u0646\" title=\"\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0642\u0631\u0627\u0621\u0629 \u0648\u0627\u0644\u0623\u0644\u0648\u0627\u0646\" aria-expanded=\"false\" aria-controls=\"tools\"><span aria-hidden=\"true\" style=\"font:700 15px/1 system-ui,sans-serif;letter-spacing:-1px\">Aa</span></button><section id=\"tools\" hidden aria-label=\"").concat(msg[0], "\"><strong>").concat(msg[0], "</strong><div><button type=\"button\" id=\"minus\" aria-label=\"").concat(msg[1], "\">\u2212</button><output aria-live=\"polite\"></output><button type=\"button\" id=\"plus\" aria-label=\"").concat(msg[2], "\">+</button></div><button type=\"button\" id=\"high\" aria-pressed=\"false\">").concat(msg[3], "</button><div class=\"grp\" id=\"palwrap\" hidden><strong>").concat(msg[6], "</strong><div id=\"pals\"></div></div><div class=\"grp\" id=\"darkwrap\" hidden><button type=\"button\" id=\"dark\" aria-pressed=\"false\">").concat(msg[7], "</button></div><button type=\"button\" id=\"reset\">").concat(msg[4], "</button><button type=\"button\" id=\"close\">").concat(msg[5], "</button></section>");
+    shadow.innerHTML = "<style>\n      :host{all:initial;display:block;position:fixed;inset-block-end:var(--sami-a11y-bottom,max(12px,env(safe-area-inset-bottom)));inset-block-start:auto;inset-inline-end:var(--sami-a11y-edge,12px);z-index:2147483000;color:var(--si-ink,#121212);color-scheme:light;font:16px/1.4 system-ui,sans-serif;direction:".concat(english ? 'ltr' : 'rtl', "}\n      :host([data-side=\"start\"]){inset-inline-start:var(--sami-a11y-edge,12px);inset-inline-end:auto}:host([data-side=\"start\"]) section{inset-inline-start:0;inset-inline-end:auto}:host([data-mounted]) section{inset-block-start:calc(100% + 6px)!important;inset-block-end:auto!important}\n      button{font:inherit;box-sizing:border-box;min-inline-size:44px;min-block-size:44px;padding:7px 11px;color:var(--si-card,#fff);background:var(--si-hd1,#123a34);border:2px solid var(--si-line,#fff);border-radius:9px;cursor:pointer}#toggle{font:900 17px/1 system-ui,Tahoma,sans-serif!important;color:var(--si-ink,#123a34)!important;background:var(--si-card,#fff)!important;border:2px solid var(--si-hd1,#123a34)!important;min-inline-size:44px;min-block-size:44px;border-radius:12px}button:focus-visible{outline:3px solid #0759c4;outline-offset:2px}button:disabled{opacity:.65;cursor:default}\n      #toggle{font-weight:800;font-size:23px;box-shadow:0 1px 5px #0005}section{box-sizing:border-box;position:absolute;inset-inline-end:0;inset-block-end:calc(100% + 6px);inset-block-start:auto;inline-size:min(280px,calc(100vw - 28px));max-block-size:calc(100dvh - 82px);overflow:auto;padding:12px;background:var(--si-card,#fff);color:var(--si-ink,#121212);border:2px solid var(--si-hd1,#123a34);border-radius:10px;box-shadow:0 3px 14px #0005}section[hidden]{display:none}section button{margin-block:3px}output{display:inline-block;min-inline-size:64px;text-align:center;font-weight:bold}\n      #high,#reset,#close,#dark{display:block;inline-size:100%}#high[aria-pressed=\"true\"]{background:#000;color:#ffed59;border-color:#ffed59}\n      .grp{margin-block-start:10px;padding-block-start:8px;border-block-start:1px solid var(--si-line,#d7d7d7)}.grp[hidden]{display:none}.grp>strong{display:block;margin-block-end:6px}\n      #pals{display:grid;grid-template-columns:1fr 1fr;gap:6px}#pals button{margin:0;min-block-size:42px;font-size:14px}\n      #pals button[aria-pressed=\"true\"]{background:#000;color:#ffed59;border-color:#000}\n      #dark[aria-pressed=\"true\"]{background:#000;color:#ffed59;border-color:#000}\n    </style><button type=\"button\" id=\"toggle\" aria-label=\"").concat(msg[0], "\" aria-expanded=\"false\" aria-controls=\"tools\">\u0623</button><section id=\"tools\" hidden aria-label=\"").concat(msg[0], "\"><strong>").concat(msg[0], "</strong><div><button type=\"button\" id=\"minus\" aria-label=\"").concat(msg[1], "\">\u2212</button><output aria-live=\"polite\"></output><button type=\"button\" id=\"plus\" aria-label=\"").concat(msg[2], "\">+</button></div><button type=\"button\" id=\"high\" aria-pressed=\"false\">").concat(msg[3], "</button><div class=\"grp\" id=\"palwrap\" hidden><strong>").concat(msg[6], "</strong><div id=\"pals\"></div></div><div class=\"grp\" id=\"darkwrap\" hidden><button type=\"button\" id=\"dark\" aria-pressed=\"false\">").concat(msg[7], "</button></div><button type=\"button\" id=\"reset\">").concat(msg[4], "</button><button type=\"button\" id=\"close\">").concat(msg[5], "</button></section>");
     var q = function q(s) {
       return shadow.querySelector(s);
     };
@@ -153,8 +153,57 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     if (mount) {
       host.style.position = 'relative';
       host.style.inset = 'auto';
+      host.setAttribute('data-mounted', '');
       mount.append(host);
     } else document.body.append(host);
+    // v2.4: keep the floating button clear of any other fixed/sticky UI (site header, install button…)
+    // by pushing it down in 12px steps until nothing overlaps it.
+    function avoidOverlap() {
+      if (mount) return;
+      try {
+        for (var pass = 0; pass < 3; pass++) {
+          var r = host.getBoundingClientRect();
+          if (!r.width) return;
+          var lift = 0;
+          var _iterator3 = _createForOfIteratorHelper(document.body.querySelectorAll('*')),
+            _step3;
+          try {
+            for (_iterator3.s(); !(_step3 = _iterator3.n()).done;) {
+              var el = _step3.value;
+              if (el === host || host.contains(el)) continue;
+              var cs = getComputedStyle(el);
+              if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+              if (cs.display === 'none' || cs.visibility === 'hidden' || cs.pointerEvents === 'none') continue;
+              var b = el.getBoundingClientRect();
+              if (b.width < 8 || b.height < 8 || b.height > 260) continue;
+              var hOverlap = b.right > r.left - 6 && b.left < r.right + 6;
+              var vOverlap = b.bottom > r.top - 6 && b.top < r.bottom + 6;
+              if (hOverlap && vOverlap && b.bottom >= r.bottom - 4) lift = Math.max(lift, innerHeight - b.top + 12);
+            }
+          } catch (err) {
+            _iterator3.e(err);
+          } finally {
+            _iterator3.f();
+          }
+          if (!lift) return;
+          host.style.setProperty('--sami-a11y-bottom', Math.round(lift) + 'px');
+        }
+      } catch (_) {}
+    }
+    avoidOverlap();
+    addEventListener('resize', function () {
+      avoidOverlap();
+    }, {
+      passive: true
+    });
+    addEventListener('orientationchange', function () {
+      setTimeout(avoidOverlap, 300);
+    }, {
+      passive: true
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+      setTimeout(avoidOverlap, 60);
+    });
     var previous = new Map();
     var excludes = 'sami-a11y,[data-sami-a11y-ignore],svg,math,script,style,template,noscript,iframe';
     var selector = 'body *';
@@ -168,20 +217,20 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       }
     };
     function restore() {
-      var _iterator3 = _createForOfIteratorHelper(previous),
-        _step3;
+      var _iterator4 = _createForOfIteratorHelper(previous),
+        _step4;
       try {
-        for (_iterator3.s(); !(_step3 = _iterator3.n()).done;) {
-          var _step3$value = _slicedToArray(_step3.value, 2),
-            el = _step3$value[0],
-            old = _step3$value[1];
+        for (_iterator4.s(); !(_step4 = _iterator4.n()).done;) {
+          var _step4$value = _slicedToArray(_step4.value, 2),
+            el = _step4$value[0],
+            old = _step4$value[1];
           if (!el.isConnected) continue;
           if (old.value) el.style.setProperty('font-size', old.value, old.priority);else el.style.removeProperty('font-size');
         }
       } catch (err) {
-        _iterator3.e(err);
+        _iterator4.e(err);
       } finally {
-        _iterator3.f();
+        _iterator4.f();
       }
       previous.clear();
     }
@@ -193,11 +242,11 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         return;
       }
       var edits = [];
-      var _iterator4 = _createForOfIteratorHelper(document.querySelectorAll(selector)),
-        _step4;
+      var _iterator5 = _createForOfIteratorHelper(document.querySelectorAll(selector)),
+        _step5;
       try {
-        for (_iterator4.s(); !(_step4 = _iterator4.n()).done;) {
-          var _el = _step4.value;
+        for (_iterator5.s(); !(_step5 = _iterator5.n()).done;) {
+          var _el = _step5.value;
           if (previous.has(_el)) continue;
           if (!(_el instanceof HTMLElement) || _el.closest(excludes)) continue;
           if (!_el.matches('input,textarea,select,button') && !Array.from(_el.childNodes).some(function (n) {
@@ -207,9 +256,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
           if (_px > 0) edits.push([_el, _px]);
         }
       } catch (err) {
-        _iterator4.e(err);
+        _iterator5.e(err);
       } finally {
-        _iterator4.f();
+        _iterator5.f();
       }
       for (var _i = 0, _edits = edits; _i < _edits.length; _i++) {
         var _edits$_i = _slicedToArray(_edits[_i], 2),
@@ -253,17 +302,17 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         dbtn.setAttribute('aria-pressed', String(dark));
         dbtn.textContent = dark ? msg[8] : msg[7];
       }
-      var _iterator5 = _createForOfIteratorHelper(shadow.querySelectorAll('#pals button')),
-        _step5;
+      var _iterator6 = _createForOfIteratorHelper(shadow.querySelectorAll('#pals button')),
+        _step6;
       try {
-        for (_iterator5.s(); !(_step5 = _iterator5.n()).done;) {
-          var b = _step5.value;
+        for (_iterator6.s(); !(_step6 = _iterator6.n()).done;) {
+          var b = _step6.value;
           b.setAttribute('aria-pressed', String(b.dataset.k === (document.documentElement.getAttribute('data-jqt') || PDEF)));
         }
       } catch (err) {
-        _iterator5.e(err);
+        _iterator6.e(err);
       } finally {
-        _iterator5.f();
+        _iterator6.f();
       }
       queue(true);
     }
@@ -309,13 +358,13 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         var wrap = q('#palwrap');
         wrap.hidden = false;
         var box = q('#pals');
-        var _iterator6 = _createForOfIteratorHelper(PALETTES),
-          _step6;
+        var _iterator7 = _createForOfIteratorHelper(PALETTES),
+          _step7;
         try {
           var _loop = function _loop() {
-            var _step6$value = _slicedToArray(_step6.value, 2),
-              k = _step6$value[0],
-              label = _step6$value[1];
+            var _step7$value = _slicedToArray(_step7.value, 2),
+              k = _step7$value[0],
+              label = _step7$value[1];
             var b = document.createElement('button');
             b.type = 'button';
             b.dataset.k = k;
@@ -326,13 +375,13 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
             };
             box.append(b);
           };
-          for (_iterator6.s(); !(_step6 = _iterator6.n()).done;) {
+          for (_iterator7.s(); !(_step7 = _iterator7.n()).done;) {
             _loop();
           }
         } catch (err) {
-          _iterator6.e(err);
+          _iterator7.e(err);
         } finally {
-          _iterator6.f();
+          _iterator7.f();
         }
       }
       if (caps.attr || caps.body) q('#darkwrap').hidden = false;
@@ -361,14 +410,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       read(false);
       refreshAppearance();
     });
-    var watchAppearance = new MutationObserver(function () {
-      var d = isDark() ? "dark" : "light";
-      if (appearance !== d) {
-        appearance = d;
-        persist();
-        render();
-      }
-    });
+    var watchAppearance = new MutationObserver(appearanceApply);
     watchAppearance.observe(root, {
       attributes: true,
       attributeFilter: ['data-theme', 'data-jqt', 'data-jqdark']

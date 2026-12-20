@@ -457,7 +457,8 @@ svg.ic-sm{width:18px;height:18px}
 .tcard .ticon .ic{width:23px;height:23px}
 .tcard{align-items:flex-start;text-align:start}
 .tcard b{font-size:.98rem;font-weight:900;color:var(--ink);line-height:1.4}
-.tcard small{font-size:.78rem;font-weight:700;color:var(--ink-3)}
+.tcard small{font-size:.85rem;font-weight:800;color:var(--ink-2);letter-spacing:.01em}
+.tcard small b{color:var(--ink);font-weight:900;font-size:1.1em}
 .tcard:active{transform:scale(.985)}
 @media(hover:hover){.tcard:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:color-mix(in srgb,var(--tcol,var(--brand)) 40%,var(--line))}}
 /* ---------- كروت الشيوخ ---------- */
@@ -621,6 +622,25 @@ svg.ic-sm{width:18px;height:18px}
   .menu-tools .colorpop{position:static;inset:auto;transform:none;margin-top:8px;width:100%;box-shadow:none;border:1px solid var(--line)}
 }
 
+/* ===== حركة الطبقة الجديدة: ظهور عند التمرير ===== */
+@media(prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1);will-change:opacity,transform}
+  .reveal.in{opacity:1;transform:none;will-change:auto}
+  .tcard,.sheikh,.wkcard,.hstat,.bookcard{transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s,border-color .28s,opacity .55s cubic-bezier(.2,.7,.3,1)}
+}
+
+/* ===== جسر باليتات الكِت (data-jqt) إلى متغيّرات الموسوعة ===== */
+html[data-jqt]{
+  --page:var(--si-bg);--page-2:var(--si-bg2);--card:var(--si-card);--card2:var(--si-card);
+  --ink:var(--si-ink);--ink-2:var(--si-muted);--ink-3:var(--si-muted);
+  --line:var(--si-line);--line-2:var(--si-line);
+  --brand:var(--si-hd1);--brand-2:var(--si-hd2);--brand-3:var(--si-soft);--brand-4:var(--si-hd1);
+  --gold:var(--si-hd2);--gold-2:var(--si-soft);--gold-ink:var(--si-hd1);--goldbg:var(--si-soft);
+  --txt:var(--si-ink);--mut:var(--si-muted);--bg:var(--si-bg);--bg2:var(--si-bg2);
+}
+html[data-jqt] body{background-image:none!important;background-color:var(--si-bg)!important}
+html[data-jqt] .hero h1,html[data-jqt] .hero .hh{color:#fdf9ee!important;text-shadow:0 1px 6px rgba(0,0,0,.75)!important}
+
 </style>
 <link rel="canonical" href="https://shuyukh.pages.dev/en/"><link rel="alternate" hreflang="ar" href="https://shuyukh.pages.dev/"><link rel="alternate" hreflang="en" href="https://shuyukh.pages.dev/en/"><link rel="alternate" hreflang="x-default" href="https://shuyukh.pages.dev/"><link rel="alternate" hreflang="ar" href="https://shuyukh.pages.dev/"><link rel="alternate" hreflang="en" href="https://shuyukh.pages.dev/en/"><link rel="alternate" hreflang="x-default" href="https://shuyukh.pages.dev/"><meta name="google-site-verification" content="frUmbP6bc0FECl_uMYOinpgCl_LzohXf8MRw045uj6A" />
 <style id="a11y-gutter">
@@ -639,6 +659,13 @@ svg.ic-sm{width:18px;height:18px}
 @media(pointer:coarse){#stdBar{display:none!important}}
 html[data-theme=dark] #stdBar{background:rgba(18,33,31,.86);border-color:rgba(195,154,78,.35)}
 html[data-theme=dark] #stdTrack{background:rgba(255,255,255,.10)}
+</style>
+<link rel="stylesheet" href="/sami-themes.css">
+<script>(function(){try{var v=JSON.parse(localStorage.getItem("sami.a11y.v2")||"{}");var p=v.palette||document.documentElement.getAttribute("data-color")||"bronze";document.documentElement.setAttribute("data-jqt",p);}catch(e){document.documentElement.setAttribute("data-jqt","bronze");}})();</script>
+<style id="jqt-site-wins">
+/* عنوان الهيرو كريمي فوق الصورة المعتّمة — طلب سامي */
+html[data-jqt] .hero h1,html[data-jqt] .hero .hh{color:#fdf9ee!important;text-shadow:0 1px 6px rgba(0,0,0,.75)!important}
+html[data-jqt] .hero-media img,html[data-jqt] .hero > img{filter:brightness(.48) saturate(.92)!important}
 </style>
 </head>
 <body>
@@ -1020,7 +1047,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
       h += '<a class="tcard" style="--tcol:' + c.col + '" href="#/topic/' + c.id + '">'
         + '<span class="ticon">' + icon(c.icon) + '</span>'
         + '<b>' + esc(c.name) + '</b>'
-        + '<small>' + esc(plSeries(counts[c.id])) + '</small></a>';
+        + '<small>' + plSeriesHtml(counts[c.id]) + '</small></a>';
     });
     h += '</div>';
     /* ---- سلسلة الأسبوع / اقتراح اليوم ---- */
@@ -1974,6 +2001,31 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     var t=null;
     window.addEventListener("resize", function(){ clearTimeout(t); t=setTimeout(apply,150); });
   })();
+  /* ظهور تدريجي عند التمرير — يحترم تقليل الحركة، ويفكّ أي عنصر داخل الشاشة فورًا */
+  (function(){
+    if(!("IntersectionObserver" in window)) return;
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var SEL=".sec,.tcard,.sheikh,.hstat,.wkcard,.row,.startcard,.bookcard,.chip";
+    var io=new IntersectionObserver(function(es){
+      for(var i=0;i<es.length;i++){ var e=es[i]; if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }
+    },{rootMargin:"0px 0px -6% 0px",threshold:0.05});
+    function scan(){
+      var n=document.querySelectorAll(SEL);
+      for(var i=0;i<n.length;i++){
+        var el=n[i];
+        if(el.__rv) continue;
+        el.__rv=1; el.classList.add("reveal"); io.observe(el);
+      }
+    }
+    function flush(){ /* أمان: أي حاجة جوّه الشاشة تظهر فورًا */
+      var n=document.querySelectorAll(".reveal:not(.in)");
+      for(var i=0;i<n.length;i++){ var r=n[i].getBoundingClientRect(); if(r.top<window.innerHeight*0.98&&r.bottom>0) n[i].classList.add("in"); }
+    }
+    scan(); flush();
+    setTimeout(function(){ scan(); flush(); }, 600);
+    new MutationObserver(function(){ scan(); }).observe(document.body,{childList:true,subtree:true});
+    window.addEventListener("scroll", function(){ if(!window.__rvf){ window.__rvf=1; requestAnimationFrame(function(){ window.__rvf=0; flush(); }); } }, {passive:true});
+  })();
   document.getElementById("themeBtn").addEventListener("click", function(){
     setTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
   });
@@ -2229,6 +2281,13 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   }
   function arcBadge(sh){ return (sh && sh.src === 'archive') ? '<div class="arcnote">قناة أرشيفية — لم نتحقق من ارتباطها بجهة رسمية</div>' : ''; }
   function plSeries(n){ return (L === "ar") ? arPlural(n, 'سلسلة واحدة', 'سلسلتان', 'سلاسل', 'سلسلة') : arD(n) + ' ' + t("series"); }
+  /* نفس السلسلة لكن الرقم بارز — الرقم العربي ٥ يشبه الدايرة ويُقرأ صفرًا لو كان صغيرًا */
+  function plSeriesHtml(n){ n = +n || 0;
+    if(L !== "ar") return '<b>' + arD(n) + '</b> ' + t("series");
+    if(n === 1) return 'سلسلة واحدة';
+    if(n === 2) return 'سلسلتان';
+    return '<b>' + arD(n) + '</b> ' + ((n >= 3 && n <= 10) ? 'سلاسل' : 'سلسلة');
+  }
   function plEps(n){ return (L === "ar") ? arPlural(n, 'حلقة واحدة', 'حلقتان', 'حلقات', 'حلقة') : arD(n) + ' ' + ((+n === 1) ? t("ep") : t("eps")); }
   function seriesWord(n){ n=+n||0; if(L!=="ar") return t("series"); return (n>=3&&n<=10)?'سلاسل':'سلسلة'; }
   function epsWord(n){ n=+n||0; if(L!=="ar") return (n===1)?t("ep"):t("eps"); return (n>=3&&n<=10)?'حلقات':'حلقة'; }
@@ -2374,5 +2433,6 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
 })();
 </script>
 <script src="/sami-a11y.js" data-mount="shTools"></script>
+<script>(function(){function f(){var hs=document.querySelectorAll("sami-a11y");for(var i=0;i<hs.length;i++){var r=hs[i].shadowRoot;if(!r)continue;var t=r.querySelector("#toggle");if(t&&t.textContent.trim()!=="Aa"){t.textContent="Aa";t.style.fontSize="17px";t.style.fontWeight="800";t.style.letterSpacing=".3px";}}}f();[150,600,1500,3000].forEach(function(d){setTimeout(f,d);});})();</script>
 </body>
   </html>
