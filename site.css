@@ -441,7 +441,8 @@ svg.ic-sm{width:18px;height:18px}
 .tcard .ticon .ic{width:23px;height:23px}
 .tcard{align-items:flex-start;text-align:start}
 .tcard b{font-size:.98rem;font-weight:900;color:var(--ink);line-height:1.4}
-.tcard small{font-size:.85rem;font-weight:800;color:var(--ink-2);letter-spacing:.01em;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.tcard{gap:var(--sp2)}
+.tcard small{margin-top:auto;font-size:.85rem;font-weight:800;color:var(--ink-2);letter-spacing:.01em;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .tcard small b{color:var(--ink);font-weight:900;font-size:1.1em}
 .tcard .nbadge{display:inline-grid;place-items:center;min-inline-size:28px;height:24px;padding:0 8px;
   border-radius:999px;background:var(--brand);color:#fff;font-weight:900;font-size:.86rem;
