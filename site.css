@@ -146,6 +146,7 @@ h3.sec::before{content:"";width:5px;height:22px;border-radius:3px;background:lin
 .sheikhhead .lat,.bsrc,.menuact .sw,.colorrow .lbl,.fform .hint,.inboxitem .h,.inboxitem .u,
 #seo-static div a span{font-size:.88rem;line-height:1.7}
 .iconbtn .badge{font-size:.76rem}
+@media(max-width:600px){.sec{margin-bottom:calc(var(--sp3) + 5px)}}
 .pskel{display:flex;flex-direction:column;gap:9px}
 .pskel i{display:block;height:44px;border-radius:15px;border:1px solid var(--line);background:linear-gradient(90deg,var(--card) 25%,rgba(15,60,70,.07) 37%,var(--card) 63%);background-size:400% 100%;animation:pshim 1.3s ease-in-out infinite}
 .pskelcap{text-align:center;font-weight:800;font-size:.85rem;color:var(--mut);margin-top:10px}
@@ -586,8 +587,9 @@ svg.ic-sm{width:18px;height:18px}
 /* ---------- صور الشيوخ (تُستخدم في الصفحات الثابتة أيضًا) ---------- */
 .ph{position:relative;overflow:hidden;background:var(--brand-3)}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph.medal{display:grid;place-items:center;color:var(--gold);background:radial-gradient(120% 120% at 30% 20%,color-mix(in srgb,var(--gold) 14%,var(--card)),var(--brand-3))}
-.ph.medal svg{width:50%;height:50%;opacity:.92}
+.ph.medal{display:grid;place-items:center;color:var(--brand);background:var(--card2);position:relative}
+.medal::before{content:"";position:absolute;inset:14%;border:1px solid var(--line);border-radius:6px;pointer-events:none}
+.ph.medal svg{width:30%;height:30%;opacity:.34}
 .sheikh .ph.medal::after{display:none}
 .sheikhhead .ph{width:92px;height:92px;border-radius:18px;flex:0 0 auto}
 .sheikhhead{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-sm)}
