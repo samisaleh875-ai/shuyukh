@@ -982,7 +982,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     + '<circle cx="32" cy="31.5" r="8.4"/><circle cx="32" cy="31.5" r="3.4"/></svg>';
   function avatar(sh){
     if(NO_PHOTO[sh.id]) return '<div class="ph medal">' + MEDAL_SVG + '</div>';
-    return '<div class="ph"><img src="/brand/shuyukh-v1/scholars/' + esc(sh.id) + '.jpg" alt="" loading="lazy" decoding="async"></div>';
+    return '<div class="ph"><img src="/brand/shuyukh-v1/scholars/' + esc(sh.id) + '.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'"></div>';
   }
   function statCard(href, n, label){
     return '<a class="hstat" href="' + href + '"><b data-count="' + n + '">' + arD(n) + '</b><span>' + esc(label) + '</span></a>';
@@ -1006,10 +1006,10 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
       + '<h1 class="hh">' + esc(t("site_name")) + '</h1>'
       + '<p class="hero-sub">' + esc(t("hero_p")) + '</p>'
       + '<div class="hstats">'
-      + statCard('#/sheikhs', S.length, t("sheikhs_h"))
-      + statCard('#/lessons', SERIES.length, t("lessons"))
-      + statCard('#/texts', TEXTS.length || 0, t("texts_t"))
-      + statCard('#/topic/core', cats.length, (L === "ar" ? 'موضوع' : 'topics'))
+      + statCard('#/sheikhs', S.length, L==="ar" ? countNoun(S.length,'شيخ','شيخان','شيوخ','شيخًا') : t("sheikhs_h"))
+      + statCard('#/lessons', SERIES.length, L==="ar" ? countNoun(SERIES.length,'سلسلة','سلسلتان','سلاسل','سلسلة') : t("lessons"))
+      + statCard('#/texts', TEXTS.length || 0, L==="ar" ? countNoun(TEXTS.length||0,'متن','متنان','متون','متنًا') : t("texts_t"))
+      + statCard('#/topic/core', cats.length, (L === "ar" ? countNoun(cats.length,'موضوع','موضوعان','موضوعات','موضوعًا') : 'topics'))
       + '</div>'
       + '<a class="hero-cta" href="#/start">' + esc(t("start_h")) + icon('arrow', 'ic-sm') + '</a>'
       + '</div></section>';
@@ -1085,7 +1085,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     h += '<div class="topics" style="margin-bottom:18px">';
     CATS.forEach(function(c){
       if(!counts[c.id]) return;
-      h += '<a class="chip'+(c.id===catId?" on":"")+'" href="#/topic/'+c.id+'">'+esc(c.name)+'<span class="n">'+arD(counts[c.id])+'</span></a>';
+      h += '<a class="chip'+(c.id===catId?" on":"")+'" href="#/topic/'+c.id+'">'+esc(c.name)+'<span class="n">'+arN(counts[c.id])+'</span></a>';
     });
     h += '</div><div class="rows">';
     list.forEach(function(x){ h += rowHtml(x); });
@@ -1173,7 +1173,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     });
     h+='</div><p><a class="btn" href="https://samisaleh875-ai.github.io/tafsir.html">'+(L==="ar"?'اقرأ القرآن والتفسير في جنة القرءان':'Read Quran commentary at Jannat Al-Quran')+'</a></p>';
     h+=startDate();
-    h+='<h3 class="sec">'+(L==="ar"?'المزيد من السلاسل المختارة':'More selected series')+' ('+arD(old.length)+')</h3><div class="rows" id="start-more">';
+    h+='<h3 class="sec">'+(L==="ar"?'المزيد من السلاسل المختارة':'More selected series')+' ('+arN(old.length)+')</h3><div class="rows" id="start-more">';
     old.forEach(function(o){
       var x=o.item;
       h+='<div class="row"><a class="play" href="#/series/'+esc(x.sid)+'/'+esc(x.pid)+'" aria-label="'+esc(t("play"))+'">'+playIcon()+'</a>'
@@ -1616,7 +1616,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     var els = root.querySelectorAll("[data-count]");
     Array.prototype.forEach.call(els, function(el){
       var n = parseInt(el.getAttribute("data-count"), 10) || 0;
-      el.textContent = arD(n);
+      el.textContent = arN(n);
     });
   }
 
@@ -2126,7 +2126,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
       h += '<div class="shstats">'
         + '<div class="cs"><b>'+arD(m.s)+'</b><span>'+esc(seriesWord(m.s))+'</span></div>'
         + '<div class="cs"><b>'+arD(m.e||0)+'</b><span>'+esc(epsWord(m.e||0))+'</span></div>'
-        + (nb? '<div class="cs"><b>'+nb+'</b><span>'+esc(t("books_h"))+'</span></div>' : '')
+        + (nb? '<div class="cs"><b>'+nb+'</b><span>'+esc(L==="ar" ? countNoun(+nb,'مؤلف','مؤلفان','مؤلفات','مؤلفًا') : t("books_h"))+'</span></div>' : '')
         + '</div>';
     }
     var profile = sh.profile;
@@ -2205,12 +2205,26 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   var YTL={loading:false,player:null,timer:null,pid:"",sid:"",vid:"",title:"",lastSave:0};
   function arD(x){ if(L!=="ar") return String(x); return String(x).replace(/[0-9]/g,function(d){return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".charAt(+d);}); }
   /* جمع عربي صحيح: ١ مفرد، ٢ مثنى، ٣-١٠ جمع قلة، ١١+ مفرد منصوب */
+  /* أرقام العدّ بفواصل آلاف عربية — للأعداد بس، مش للسنين ولا المواقيت */
+  function arN(n){
+    var s = String(Math.round(+n || 0));
+    if(s.length > 3) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, '\u066C');
+    return arD(s);
+  }
   function arPlural(n, one, two, few, many){
     n = +n || 0;
     if(n === 1) return one;
     if(n === 2) return two;
     if(n >= 3 && n <= 10) return arD(n) + ' ' + few;
     return arD(n) + ' ' + many;
+  }
+  /* كلمة العدد الصح للعربي: ١ مفرد، ٢ مثنى، ٣-١٠ جمع، ١١+ مفرد منصوب */
+  function countNoun(n, one, two, few, many){
+    n = +n || 0;
+    if(n === 1) return one;
+    if(n === 2) return two;
+    if(n >= 3 && n <= 10) return few;
+    return many;
   }
   function arcBadge(sh){ return (sh && sh.src === 'archive') ? '<div class="arcnote">قناة أرشيفية — لم نتحقق من ارتباطها بجهة رسمية</div>' : ''; }
   function plSeries(n){ return (L === "ar") ? arPlural(n, 'سلسلة واحدة', 'سلسلتان', 'سلاسل', 'سلسلة') : arD(n) + ' ' + t("series"); }
