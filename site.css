@@ -565,6 +565,47 @@ svg.ic-sm{width:18px;height:18px}
   *{scroll-behavior:auto}
 }
 
+/* ===== سلسلة الأسبوع — بطاقة غلاف ===== */
+.wkcard{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);align-items:stretch;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--card);box-shadow:var(--sh-sm);text-decoration:none;color:inherit;transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s,border-color .28s}
+.wkcard:hover,.wkcard:focus-visible{transform:translateY(-3px);box-shadow:var(--sh-lg);border-color:var(--line-gold)}
+.wk-media{position:relative;display:block;background:#0d1514;overflow:hidden}
+.wk-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.wkcard:hover .wk-media img{transform:scale(1.05)}
+.wk-media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.44));pointer-events:none}
+.wk-play{position:absolute;inset:0;display:grid;place-items:center;z-index:2}
+.wk-play svg{width:26px;height:26px;padding:15px;box-sizing:content-box;fill:#0f0d0a;background:rgba(255,255,255,.94);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .28s}
+.wkcard:hover .wk-play svg{transform:scale(1.08)}
+.wk-body{display:flex;flex-direction:column;justify-content:center;gap:var(--sp2);padding:clamp(16px,2.4vw,28px)}
+.wk-kick{display:inline-flex;align-items:center;align-self:flex-start;font-size:12px;font-weight:700;color:var(--gold-ink);background:var(--goldbg);border:1px solid var(--line-gold);padding:4px 11px;border-radius:999px}
+.wk-title{font-size:clamp(18px,2.1vw,24px);line-height:1.4;font-weight:800;color:var(--ink)}
+.wk-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;font-size:14px;color:var(--mut)}
+.wk-meta b{color:var(--ink);font-weight:700}
+.wk-meta i{font-style:normal;opacity:.5}
+.wk-btn{margin-top:var(--sp3);align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;background:var(--brand);color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 20px rgba(0,0,0,.16);transition:transform .22s,box-shadow .22s}
+.wkcard:hover .wk-btn{transform:translateX(-2px);box-shadow:0 12px 28px rgba(0,0,0,.22)}
+[data-theme="dark"] .wk-btn{color:#08110f;background:var(--brand-2)}
+@media(min-width:760px){.wk-media{min-height:232px}}
+@media(max-width:759px){
+  .wkcard{grid-template-columns:1fr}
+  .wk-media{aspect-ratio:16/9}
+  .wk-body{padding:16px}
+  .wk-btn{width:100%;justify-content:center}
+}
+/* ===== هيدر الموبايل: الاسم سطر كامل والأدوات في ☰ ===== */
+@media(max-width:759px){
+  .top-in{gap:var(--sp2)}
+  .top-in .logo{order:0;flex:0 0 auto}
+  .top-in .brand{order:1;flex:1 1 auto;min-width:0}
+  .top-in .brand h1{font-size:20px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top-in .brand p{display:none}
+  .top-in .tools{order:2;flex:0 0 auto;margin-inline-start:auto;gap:4px}
+  .top-in .search{order:3;flex:1 1 100%;margin:0}
+  .menu-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;margin-top:6px;border-top:1px solid var(--line)}
+  .menu-tools .iconbtn{background:var(--card2);border:1px solid var(--line);border-radius:var(--r-sm)}
+  .menu-tools .cw{position:relative}
+  .menu-tools .colorpop{position:static;inset:auto;transform:none;margin-top:8px;width:100%;box-shadow:none;border:1px solid var(--line)}
+}
+
 
 
 /* الشريط المرسوم على اليمين (inline-start في RTL) — نسيب له مساحة على اليمين بس */

@@ -580,6 +580,47 @@ svg.ic-sm{width:18px;height:18px}
   *{scroll-behavior:auto}
 }
 
+/* ===== سلسلة الأسبوع — بطاقة غلاف ===== */
+.wkcard{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);align-items:stretch;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--card);box-shadow:var(--sh-sm);text-decoration:none;color:inherit;transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s,border-color .28s}
+.wkcard:hover,.wkcard:focus-visible{transform:translateY(-3px);box-shadow:var(--sh-lg);border-color:var(--line-gold)}
+.wk-media{position:relative;display:block;background:#0d1514;overflow:hidden}
+.wk-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.wkcard:hover .wk-media img{transform:scale(1.05)}
+.wk-media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.44));pointer-events:none}
+.wk-play{position:absolute;inset:0;display:grid;place-items:center;z-index:2}
+.wk-play svg{width:26px;height:26px;padding:15px;box-sizing:content-box;fill:#0f0d0a;background:rgba(255,255,255,.94);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .28s}
+.wkcard:hover .wk-play svg{transform:scale(1.08)}
+.wk-body{display:flex;flex-direction:column;justify-content:center;gap:var(--sp2);padding:clamp(16px,2.4vw,28px)}
+.wk-kick{display:inline-flex;align-items:center;align-self:flex-start;font-size:12px;font-weight:700;color:var(--gold-ink);background:var(--goldbg);border:1px solid var(--line-gold);padding:4px 11px;border-radius:999px}
+.wk-title{font-size:clamp(18px,2.1vw,24px);line-height:1.4;font-weight:800;color:var(--ink)}
+.wk-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;font-size:14px;color:var(--mut)}
+.wk-meta b{color:var(--ink);font-weight:700}
+.wk-meta i{font-style:normal;opacity:.5}
+.wk-btn{margin-top:var(--sp3);align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;background:var(--brand);color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 20px rgba(0,0,0,.16);transition:transform .22s,box-shadow .22s}
+.wkcard:hover .wk-btn{transform:translateX(-2px);box-shadow:0 12px 28px rgba(0,0,0,.22)}
+[data-theme="dark"] .wk-btn{color:#08110f;background:var(--brand-2)}
+@media(min-width:760px){.wk-media{min-height:232px}}
+@media(max-width:759px){
+  .wkcard{grid-template-columns:1fr}
+  .wk-media{aspect-ratio:16/9}
+  .wk-body{padding:16px}
+  .wk-btn{width:100%;justify-content:center}
+}
+/* ===== هيدر الموبايل: الاسم سطر كامل والأدوات في ☰ ===== */
+@media(max-width:759px){
+  .top-in{gap:var(--sp2)}
+  .top-in .logo{order:0;flex:0 0 auto}
+  .top-in .brand{order:1;flex:1 1 auto;min-width:0}
+  .top-in .brand h1{font-size:20px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top-in .brand p{display:none}
+  .top-in .tools{order:2;flex:0 0 auto;margin-inline-start:auto;gap:4px}
+  .top-in .search{order:3;flex:1 1 100%;margin:0}
+  .menu-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;margin-top:6px;border-top:1px solid var(--line)}
+  .menu-tools .iconbtn{background:var(--card2);border:1px solid var(--line);border-radius:var(--r-sm)}
+  .menu-tools .cw{position:relative}
+  .menu-tools .colorpop{position:static;inset:auto;transform:none;margin-top:8px;width:100%;box-shadow:none;border:1px solid var(--line)}
+}
+
 </style>
 <link rel="canonical" href="https://shuyukh.pages.dev/en/"><link rel="alternate" hreflang="ar" href="https://shuyukh.pages.dev/"><link rel="alternate" hreflang="en" href="https://shuyukh.pages.dev/en/"><link rel="alternate" hreflang="x-default" href="https://shuyukh.pages.dev/"><link rel="alternate" hreflang="ar" href="https://shuyukh.pages.dev/"><link rel="alternate" hreflang="en" href="https://shuyukh.pages.dev/en/"><link rel="alternate" hreflang="x-default" href="https://shuyukh.pages.dev/"><meta name="google-site-verification" content="frUmbP6bc0FECl_uMYOinpgCl_LzohXf8MRw045uj6A" />
 <style id="a11y-gutter">
@@ -832,7 +873,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   function topicName(x){ return (L!=="ar" && TOPIC_EN[x]) ? TOPIC_EN[x] : x; }
   function t(k){ var d=T[L]||T.ar;
     if(k==="tagline") return d.hero_h + (L==="ar" ? " على يوتيوب" : " · YouTube");
-    if(k==="hero_p" || k==="note_rights" || k==="rights") return L==="ar" ? "تُعرض التسجيلات من مصادرها الخارجية على يوتيوب دون إعادة رفعها، وتبقى الحقوق لأصحابها." : "Recordings are shown from their sources on YouTube without re-uploading them. Rights remain with their owners.";
+    if(k==="hero_p" || k==="note_rights" || k==="rights") return L==="ar" ? "تُعرض التسجيلات من مصادرها الخارجية على يوتيوب دون إعادة رفعها، والحقوق محفوظة لأصحابها." : "Recordings are shown from their sources on YouTube without re-uploading them. Rights remain with their owners.";
     if(k==="foot1") return d.site_name || T.en.site_name;
     if(k==="cover") return d.play || T.en.play;
      if(d[k]!==undefined) return d[k]; if(T.en[k]!==undefined) return T.en[k]; return T.ar[k]; }
@@ -985,9 +1026,19 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     /* ---- سلسلة الأسبوع / اقتراح اليوم ---- */
     if(weekly){
       var firstHref = '#/series/' + encodeURIComponent(weekly.sid) + '/' + encodeURIComponent(weekly.pid) + '/' + encodeURIComponent(WEEK_FEATURE.first);
+      var thumbA = 'https://i.ytimg.com/vi/' + encodeURIComponent(WEEK_FEATURE.first) + '/maxresdefault.jpg';
+      var thumbB = 'https://i.ytimg.com/vi/' + encodeURIComponent(WEEK_FEATURE.first) + '/hqdefault.jpg';
+      var nEp = WEEK_FEATURE.count || 0;
+      var nf = new Intl.NumberFormat(L === "ar" ? "ar-EG-u-nu-arab" : "en", {useGrouping: false});
       h += '<h3 class="sec">' + icon('play') + (L === "ar" ? 'سلسلة الأسبوع' : 'Series of the week') + '</h3>';
-      h += '<a class="row" id="featured-series" href="' + esc(firstHref) + '"><span class="play">' + playIcon() + '</span>'
-        + '<span class="t"><b>' + esc(weekly.title) + '</b><small>' + esc(weekly.sname) + ' · ' + esc(topicName(weekly.g)) + '</small></span></a>';
+      h += '<a class="wkcard" id="featured-series" href="' + esc(firstHref) + '">'
+        + '<span class="wk-media"><img src="' + thumbA + '" data-fb="' + thumbB + '" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.getAttribute(&quot;data-fb&quot;)"><span class="wk-play">' + playIcon() + '</span></span>'
+        + '<span class="wk-body">'
+        + '<span class="wk-kick">' + (L === "ar" ? 'مختارة هذا الأسبوع' : 'Featured') + '</span>'
+        + '<span class="wk-title">' + esc(weekly.title) + '</span>'
+        + '<span class="wk-meta"><b>' + esc(weekly.sname) + '</b><i>·</i><span>' + esc(topicName(weekly.g)) + '</span>' + (nEp ? '<i>·</i><span>' + (L === "ar" ? nf.format(nEp) + ' حلقة' : nEp + ' episodes') + '</span>' : '') + '</span>'
+        + '<span class="wk-btn">' + (L === "ar" ? 'ابدأ السلسلة' : 'Start the series') + '</span>'
+        + '</span></a>';
     } else if(daily){
       h += '<h3 class="sec">' + icon('play') + esc(t("daily")) + '</h3>';
       h += '<a class="row" href="#/series/' + daily.sid + '/' + daily.pid + '"><span class="play">' + playIcon() + '</span>'
@@ -1898,6 +1949,31 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ moreMenu.classList.add("hide"); moreBtn.setAttribute("aria-expanded","false"); } });
     moreMenu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ moreMenu.classList.add("hide"); moreBtn.setAttribute("aria-expanded","false"); }); });
   }
+  /* أدوات الهيدر تنتقل إلى قائمة ☰ على الموبايل */
+  (function(){
+    var tools=document.getElementById("shTools"), menu=document.getElementById("moreMenu");
+    if(!tools||!menu) return;
+    var ids=["shareBtn","dlBtn","langBtn","themeBtn"];
+    var order=Array.prototype.slice.call(tools.children);
+    var wrap=document.createElement("div");
+    wrap.className="menu-tools"; wrap.id="menuTools";
+    wrap.setAttribute("role","group"); wrap.setAttribute("aria-label","أدوات الصفحة");
+    function apply(){
+      var mob=window.matchMedia("(max-width:759px)").matches, els=[];
+      ids.forEach(function(id){ var el=document.getElementById(id); if(el) els.push(el); });
+      var cw=tools.querySelector(".cw"); if(cw) els.push(cw);
+      if(mob){
+        if(!wrap.parentNode) menu.insertBefore(wrap, menu.firstChild);
+        els.forEach(function(el){ if(el.parentNode!==wrap) wrap.appendChild(el); });
+      } else {
+        order.forEach(function(el){ if(el.parentNode!==tools) tools.appendChild(el); });
+        if(wrap.parentNode) wrap.parentNode.removeChild(wrap);
+      }
+    }
+    apply();
+    var t=null;
+    window.addEventListener("resize", function(){ clearTimeout(t); t=setTimeout(apply,150); });
+  })();
   document.getElementById("themeBtn").addEventListener("click", function(){
     setTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
   });
