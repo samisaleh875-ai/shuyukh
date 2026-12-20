@@ -346,6 +346,17 @@ h2.sec{font-size:1.22rem}
 .si-bar{display:none!important}
 </style>
 <style id="sami-remove-duplicate-brand">header.top .top-in>.brand{display:none!important}</style>
+<style id="shuyukh-live-toolbar-fix">
+/* One visible toolbar only: use the branded standard header, not the legacy header. */
+header#stdHeader{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;width:100%!important;height:auto!important;clip:auto!important;clip-path:none!important;overflow:visible!important}
+header#stdHeader .stdhdr-right,header#stdHeader .stdhdr-left{display:flex!important;visibility:visible!important;opacity:1!important}
+header#stdHeader .stdhdr-left{align-items:center!important;gap:6px!important}
+header#stdHeader .stdhdr-left>.stdhdr-btn{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important;min-width:38px!important;padding:4px!important}
+header#stdHeader #stdColors img{display:block!important;width:28px!important;height:28px!important;object-fit:contain!important}
+header.top{display:none!important;visibility:hidden!important}
+#fontBtn{display:none!important}
+@media(max-width:430px){header#stdHeader .stdhdr-left{gap:3px!important}header#stdHeader .stdhdr-left>.stdhdr-btn{flex-basis:34px!important;width:34px!important;height:34px!important;min-width:34px!important}}
+</style>
 </head>
 <body>
 <style>/* ===== الهيدر المعياري — الأنماط =====
@@ -449,19 +460,18 @@ html[data-std-theme="sky"] .stdhdr{--std-brand:#17607e;background:#17607e!import
   </div>
 
   <nav class="stdhdr-left" aria-label="أدوات الموقع">
-    <button class="stdhdr-btn" id="stdIndex" type="button" aria-label="فهرس" title="فهرس">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
-    </button>
-    <!-- أيقونة الألوان = أيقونة الموقع اللي سامي بعتها — ممنوع التغيير -->
-    <button class="stdhdr-btn stdhdr-colors" id="stdColors" type="button" aria-label="الألوان" title="الألوان"><img src="/brand/shuyukh-v1/header.webp" alt="" aria-hidden="true" width="28" height="28" decoding="async" style="display:block;width:28px;height:28px;object-fit:contain;border-radius:7px"></button>
-    <button class="stdhdr-btn" id="stdLang" type="button" aria-label="اللغات" title="اللغات">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
-    </button>
+    <button class="stdhdr-btn stdhdr-colors" id="stdColors" type="button" aria-label="ألوان الموقع" title="ألوان الموقع"><img src="/brand/shuyukh-v1/header.webp" alt="" aria-hidden="true" width="28" height="28" decoding="async" style="display:block;width:28px;height:28px;object-fit:contain;border-radius:7px"></button>
     <button class="stdhdr-btn" id="stdShare" type="button" aria-label="مشاركة" title="مشاركة">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
     </button>
+    <button class="stdhdr-btn" id="stdLang" type="button" aria-label="اللغات" title="اللغات">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+    </button>
     <button class="stdhdr-btn" id="stdInstall" type="button" aria-label="تثبيت التطبيق" title="تثبيت التطبيق">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+    </button>
+    <button class="stdhdr-btn" id="stdIndex" type="button" aria-label="فهرس" title="فهرس">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
     </button>
   </nav>
 
