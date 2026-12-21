@@ -785,3 +785,6 @@ a.sheikh{text-decoration:none}
 .pagelinks{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 var(--sp4)}
 @media(max-width:760px){.legalgrid{grid-template-columns:1fr}.pagehead{margin-top:var(--sp4)}}
 
+
+/* زر التحميل: نفس شكل باقي أزرار الهيدر بدل الإطار الشفاف والتدرّج اللي مش ظاهر */
+#dlBtn{background:transparent!important;border-color:var(--line)!important;color:var(--txt)!important;box-shadow:none!important}
