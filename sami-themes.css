@@ -133,3 +133,8 @@ html[data-jqt] .hero *{text-shadow:0 1px 6px rgba(0,0,0,.75)!important}
 html[data-jqt="gold"] header,html[data-jqt="gold"] .site-header,html[data-jqt="gold"] .topbar,html[data-jqt="gold"] .navbar,html[data-jqt="gold"] #accessibility-slot,html[data-jqt="night"] header,html[data-jqt="night"] .site-header,html[data-jqt="night"] .topbar,html[data-jqt="night"] .navbar,html[data-jqt="night"] #accessibility-slot{color:#1b1408!important}
 html[data-jqt="gold"] header *,html[data-jqt="gold"] .site-header *,html[data-jqt="gold"] .topbar *,html[data-jqt="gold"] .navbar *,html[data-jqt="night"] header *,html[data-jqt="night"] .site-header *,html[data-jqt="night"] .topbar *,html[data-jqt="night"] .navbar *{color:#1b1408!important}
 html[data-jqt="gold"] header a,html[data-jqt="gold"] header button,html[data-jqt="gold"] .site-header a,html[data-jqt="night"] header a,html[data-jqt="night"] header button,html[data-jqt="night"] .site-header a{color:#1b1408!important}
+
+/* رأس الصفحة يتبع باليت الزائر نفسه — نصوص الرأس كانت كريمية ثابتة فتختفي على الباليت الفاتح */
+header.top{background:var(--bg)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+header.top,header.top a,header.top .brand,header.top .on,header.top .logo,header.top .nav a{color:var(--txt)!important}
+header.top .brand small,header.top .brand span{color:var(--mut)!important}

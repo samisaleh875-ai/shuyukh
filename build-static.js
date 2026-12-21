@@ -465,7 +465,7 @@ function shell(opts) {
     + '<meta name="twitter:image" content="' + SITE + '/brand/shuyukh-v1/og.jpg">\n'
     + '<link rel="manifest" href="/manifest.webmanifest">\n'
     + '<link rel="stylesheet" href="/site.css">\n'
-    + '<link rel="stylesheet" href="/sami-themes.css?v=20261222a">\n'
+    + '<link rel="stylesheet" href="/sami-themes.css?v=20261222b">\n'
     + '<script>(function(){try{var v=JSON.parse(localStorage.getItem("sami.a11y.v2")||"{}");'
     + 'var p=v.palette||document.documentElement.getAttribute("data-color")||"bronze";'
     + 'document.documentElement.setAttribute("data-jqt",p);}catch(e){document.documentElement.setAttribute("data-jqt","bronze");}})();</script>\n'
@@ -477,7 +477,7 @@ function shell(opts) {
     + '</main>\n'
     + footerHtml()
     + countersScript()
-    + '<script src="/sami-a11y.js?v=4.1" data-mount="shTools"></script><script src="/sami-theme-bridge.js?v=2" defer></script>\n'
+    + '<script src="/sami-a11y.js?v=4.1" data-mount="shTools"></script>\n'
     + '\n'
     + '</body>\n</html>\n';
 }
