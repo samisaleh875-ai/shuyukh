@@ -273,5 +273,5 @@
 <script>function arNum(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u066C").replace(/[0-9]/g,function(d){return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".charAt(+d);});}(function(){fetch("https://shuyukh-forms.samisaleh875.workers.dev/api/counter",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){var v=document.getElementById("c-visits-v2");if(v&&d&&typeof d.total==="number"){v.textContent=arNum(d.total);var w=v.closest(".cnt");if(w)w.hidden=false;}}).catch(function(){});fetch("https://shuyukh-forms.samisaleh875.workers.dev/api/dlc",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){var i=document.getElementById("c-installs");if(i&&d&&typeof d.total==="number"){i.textContent=arNum(d.total);var w=i.closest(".cnt");if(w)w.hidden=false;}}).catch(function(){});})();</script>
 <script src="/sami-a11y.js?v=2.3" data-mount="shTools"></script>
 
-</body>
+<link rel="stylesheet" href="/sami-apps-block.css"><script src="/sami-apps-block.js" defer></script></body>
 </html>
