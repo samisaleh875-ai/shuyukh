@@ -1,0 +1,25 @@
+/* ===== طبقة السمات فوق تصميم المواقع (٢١ ديسمبر ٢٠٢٦) =====
+   بتربط متغيرات المواقع (--si-* · --t-*) بمتغيرات حزمة الألوان (--sc-*)،
+   وبتضمن إن نص الهيدر يقرا في كل سمة. مفيش أي تغيير في التخطيط. */
+html[data-theme]{
+  --si-bg:var(--sc-bg); --si-bg2:var(--sc-panel2); --si-card:var(--sc-panel); --si-soft:var(--sc-panel2);
+  --si-line:var(--sc-line); --si-ink:var(--sc-ink); --si-muted:var(--sc-muted);
+  --si-hd1:var(--sc-panel2); --si-hd2:var(--sc-bg);
+  --t-bg1:var(--sc-bg); --t-bg2:var(--sc-panel2); --t-card:var(--sc-panel); --t-soft:var(--sc-panel2);
+  --t-ink:var(--sc-ink); --t-muted:var(--sc-muted); --t-line:var(--sc-line);
+  --t-accent:var(--sc-accent); --t-accent2:var(--sc-accent);
+  --bg:var(--sc-bg); --card:var(--sc-panel); --ink:var(--sc-ink); --muted:var(--sc-muted); --line:var(--sc-line);
+}
+html[data-theme] body{background:var(--sc-bg)!important;color:var(--sc-ink)!important}
+/* الهيدر: خلفية من السمات ونص بلون الحبر — بدل النص الكريمي اللي كان بيختفي على الفاتح */
+html[data-theme] header,html[data-theme] .site-header,html[data-theme] .topbar,
+html[data-theme] .navbar,html[data-theme] .top,html[data-theme] .sami-headbar{
+  background:var(--sc-panel2)!important;color:var(--sc-ink)!important;border-color:var(--sc-line)!important}
+html[data-theme] header a,html[data-theme] header button,html[data-theme] header span,html[data-theme] header h1,
+html[data-theme] header h2,html[data-theme] header p,html[data-theme] .site-header a,
+html[data-theme] .top a,html[data-theme] .top span,html[data-theme] .top button{color:var(--sc-ink)!important}
+html[data-theme] .card,html[data-theme] .box,html[data-theme] .panel,html[data-theme] article{
+  background:var(--sc-panel)!important;border-color:var(--sc-line)!important;color:var(--sc-ink)!important}
+html[data-theme] footer{background:var(--sc-panel2)!important;color:var(--sc-muted)!important;border-color:var(--sc-line)!important}
+/* زرار الألوان: مكانه في الهيدر، في نفس المكان في كل موقع */
+html[data-theme] .sc-wrap, .sc-wrap{margin-inline-start:8px;display:inline-flex;align-items:center;position:relative}
