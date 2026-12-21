@@ -410,7 +410,7 @@ function headerHtml(active) {
     + '      <form class="search" role="search" action="/search/" method="get"><input id="q" name="q" type="search" autocomplete="off" placeholder="ابحث باسم شيخ أو عنوان سلسلة أو موضوع…" aria-label="بحث"></form>\n'
     + '      <div class="tools" id="shTools">\n'
     + '      <button class="iconbtn" id="shareBtn" type="button" aria-label="مشاركة الصفحة" title="مشاركة">' + SHARE_SVG + '</button>\n'
-    + '      <a class="iconbtn" id="dlBtn" href="https://shuyukh-forms.samisaleh875.workers.dev/api/dl" aria-label="تحميل تطبيق أندرويد (APK)" title="تحميل تطبيق أندرويد (APK)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a1.2 1.2 0 0 1 1.2 1.2v8.1l2.6-2.6a1.2 1.2 0 0 1 1.7 1.7l-4.6 4.6a1.2 1.2 0 0 1-1.7 0L6.5 10.9a1.2 1.2 0 0 1 1.7-1.7l2.6 2.6V3.7A1.2 1.2 0 0 1 12 2.5zM4.5 18.2a1.2 1.2 0 0 1 1.2 1.2v.6h12.6v-.6a1.2 1.2 0 0 1 2.4 0v1.2a1.8 1.8 0 0 1-1.8 1.8H5.1a1.8 1.8 0 0 1-1.8-1.8v-1.2a1.2 1.2 0 0 1 1.2-1.2z"/></svg></a>\n'
+    + '      <a class="iconbtn" id="dlBtn" href="/app/shuyukh.apk" aria-label="تحميل تطبيق أندرويد (APK)" title="تحميل تطبيق أندرويد (APK)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a1.2 1.2 0 0 1 1.2 1.2v8.1l2.6-2.6a1.2 1.2 0 0 1 1.7 1.7l-4.6 4.6a1.2 1.2 0 0 1-1.7 0L6.5 10.9a1.2 1.2 0 0 1 1.7-1.7l2.6 2.6V3.7A1.2 1.2 0 0 1 12 2.5zM4.5 18.2a1.2 1.2 0 0 1 1.2 1.2v.6h12.6v-.6a1.2 1.2 0 0 1 2.4 0v1.2a1.8 1.8 0 0 1-1.8 1.8H5.1a1.8 1.8 0 0 1-1.8-1.8v-1.2a1.2 1.2 0 0 1 1.2-1.2z"/></svg></a>\n'
     + '      <button class="iconbtn" id="langBtn" type="button" aria-label="اللغة">' + LANG_SVG + '</button>\n'
     + '      <button class="iconbtn" id="themeBtn" type="button" aria-label="تبديل المظهر">' + MOON_SVG + '</button>\n'
     + '      </div>\n'
@@ -424,7 +424,7 @@ const C_DL = '<svg viewBox="0 0 24 24" aria-hidden="true" width="15" height="15"
 function footerHtml() {
   return '<footer>\n'
     + '  <div class="counters"><span class="cnt" hidden>' + C_EYE + ' <b id="c-visits-v2"></b> <span>زائر</span></span><span class="cnt" hidden>' + C_DL + ' <b id="c-installs"></b> <span>تحميل</span></span></div>\n'
-    + '  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">كل روابطي</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/app/contact.html" data-i18n="fl_contact">تواصل معي</a></div>\n'
+    + '  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">كل روابطي</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/methodology/">منهج الموسوعة</a><a href="/app/contact.html" data-i18n="fl_contact">تواصل معي</a></div>\n'
     + '  <div class="footnote">موسوعة الشيوخ — صدقة جارية</div>\n'
     + '  <div class="footnote" id="foot-rights">مصدر كل مادة موضح في الموسوعة، وحقوقها لأصحابها. الموقع مجاني وبلا إعلانات.</div>\n'
     + '  <div class="dedline">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</div>\n'
@@ -434,11 +434,10 @@ function footerHtml() {
 
 function countersScript() {
   return '<script>function arNum(n){return String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g,"\\u066C").replace(/[0-9]/g,function(d){return "\\u0660\\u0661\\u0662\\u0663\\u0664\\u0665\\u0666\\u0667\\u0668\\u0669".charAt(+d);});}'
-    + '(function(){fetch("' + WORKER + '/api/counter",{cache:"no-store"}).then(function(r){return r.json();})'
-    + '.then(function(d){var v=document.getElementById("c-visits-v2");if(v&&d&&typeof d.total==="number"){v.textContent=arNum(d.total);var w=v.closest(".cnt");if(w)w.hidden=false;}})'
-    + '.catch(function(){});'
-    + 'fetch("' + WORKER + '/api/dlc",{cache:"no-store"}).then(function(r){return r.json();})'
-    + '.then(function(d){var i=document.getElementById("c-installs");if(i&&d&&typeof d.total==="number"){i.textContent=arNum(d.total);var w=i.closest(".cnt");if(w)w.hidden=false;}})'
+    + '(function(){fetch("/counts.json",{cache:"no-store"}).then(function(r){return r.json();})'
+    + '.then(function(d){if(!d)return;'
+    + 'var v=document.getElementById("c-visits-v2");if(v&&typeof d.total==="number"&&d.total>0){v.textContent=arNum(d.total);var w=v.closest(".cnt");if(w)w.hidden=false;}'
+    + 'var i=document.getElementById("c-installs");if(i&&typeof d.dl==="number"&&d.dl>0){i.textContent=arNum(d.dl);var w2=i.closest(".cnt");if(w2)w2.hidden=false;}})'
     + '.catch(function(){});})();</script>\n';
 }
 function shell(opts) {
@@ -883,9 +882,22 @@ function sectionPage(sec) {
 
 /* ---------------- آخر الإضافات ---------------- */
 const LATEST = SERIES.slice().sort((a, b) => (b.added || '').localeCompare(a.added || '') || (b.order - a.order));
+/* آخر الإضافات متنوعة: آخر سلسلة لكل شيخ مختلف — عشان الموقع ما يبانش متوقف على شيخ واحد */
+function latestDiverse(n) {
+  const seen = new Set(), out = [];
+  for (const s of LATEST) {
+    if (seen.has(s.sid)) continue;
+    seen.add(s.sid);
+    out.push(s);
+    if (out.length >= n) break;
+  }
+  return out;
+}
 function latestPage() {
   const url = SITE + '/latest/';
-  const items = LATEST.slice(0, 100);
+  const _div = latestDiverse(40);
+  const _seen = new Set(_div.map(x => x.sid));
+  const items = _div.concat(LATEST.filter(x => !_seen.has(x.sid))).slice(0, 100);
   const title = 'موسوعة الشيوخ — آخر الإضافات';
   const desc = 'أحدث السلاسل المضافة لموسوعة الشيوخ (' + sl(SERIES.length) + ' إجمالًا)، مجانًا وبلا إعلانات.';
   let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/sheikh/">كل الشيوخ</a></div>\n';
@@ -1006,6 +1018,29 @@ function notFoundPage() {
 }
 
 /* ---------------- الكتابة ---------------- */
+
+/* ---------------- منهج الموسوعة ---------------- */
+function methodologyPage() {
+  const url = SITE + '/methodology/';
+  const title = 'منهج موسوعة الشيوخ — من نضمّن ومن لا نضمّن';
+  const desc = 'منهج واضح لموسوعة الشيوخ: نضمّن الدعاة والعلماء عبر قنواتهم الرسمية فقط، بتضمين مباشر دون رفع أو إعادة نشر، ونستبعد كل ما ليس له مصدر رسمي.';
+  let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/sheikh/">كل الشيوخ</a></div>\n';
+  body += '<h3 class="sec">منهج الموسوعة</h3>\n';
+  body += '<div class="note" style="font-size:1rem;line-height:2">'
+    + '<p><b>١. المصدر الرسمي فقط.</b> كل سلسلة في الموسوعة تُعرض بالتضمين من القناة الرسمية لصاحبها على يوتيوب أو من موقعه الرسمي. لا نرفع تسجيلًا ولا نعيد نشره ولا نستعمل قنوات معادة الرفع.</p>'
+    + '<p><b>٢. الحقوق لأصحابها.</b> الموسوعة لا تستضيف ملفات صوت أو صورة، ولا تفتح باب التحميل. المشاهدة والاستماع يحدثان على المصدر الأصلي، ويبقى الحق كاملًا لصاحبه.</p>'
+    + '<p><b>٣. من نضمّن.</b> الدعاة والعلماء الذين لهم مادة صوتية أو مرئية منشورة على قناتهم الرسمية، أو تراث علمي موثّق تُعرّفه كتبه وشروحه.</p>'
+    + '<p><b>٤. من لا نضمّن.</b> من لا مصدر رسمي له، أو من مادته محذوفة أو خاصة، أو من يظهر في قنوات غير رسمية أو معادة الرفع. ولا نضمّن محتوى يُنسب لغير صاحبه.</p>'
+    + '<p><b>٥. بلا تصنيف مذهبي.</b> الموسوعة تُعرض على المسلمين جميعًا: نذكر التخصص (تفسير، حديث، فقه، تزكية…) ولا نوسم أحدًا بمذهب، ولا نعرض خلافات. الباب هنا للعلم لا للخصومة.</p>'
+    + '<p><b>٦. التحقق الدوري.</b> نفحص الروابط دوريًا، ونعلّم كل حلقة لم تعد متاحة، ونستقبل بلاغات الزوار عن أي رابط لا يعمل.</p>'
+    + '<p><b>٧. مجاني وبلا إعلانات.</b> الموسوعة صدقة جارية، بلا إعلانات ولا اشتراكات ولا بيع بيانات.</p>'
+    + '</div>\n';
+  body += '<p style="font-size:16px;margin:14px 0 0"><a href="/suggest/" style="color:#0f766e;font-weight:800">اقترح شيخًا</a> · <a href="/report/" style="color:#0f766e;font-weight:800">بلّغ عن لينك مكسور</a> · <a href="/rights/" style="color:#0f766e;font-weight:800">حقوق المحتوى</a></p>\n';
+  const ld = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url: url, inLanguage: 'ar' },
+    breadcrumbs([['الرئيسية', '/'], ['منهج الموسوعة', '/methodology/']])];
+  return shell({ title, desc, canonical: url, body, ld, active: '' });
+}
+
 function writePage(rel, html) {
   const dir = path.join(ROOT, rel);
   fs.mkdirSync(dir, { recursive: true });
@@ -1027,6 +1062,7 @@ writePage('sections', sectionsIndexPage());
 for (const sec of SECS) writePage('section/' + sec.id, sectionPage(sec));
 writePage('books', booksPage());
 writePage('latest', latestPage());
+writePage('methodology', methodologyPage());
 writePage('suggest', formPage({
   type: 'suggest', path: '/suggest/', title: 'اقترح شيخ',
   intro: 'عارف شيخ أو داعية دروسه مفيدة ومحتواه على قناته الرسمية؟ اكتب اسمه ورابط قناته الرسمية، وهنراجعها ونضيفه للموسوعة.',
@@ -1085,7 +1121,7 @@ function homeBlock() {
     return '<a href="/section/' + sec.id + '/" style="display:inline-block;margin:0 0 8px 8px;padding:8px 14px;border:1.5px solid #d6e6ee;border-radius:999px;background:#fff;color:#0f766e;font-weight:800;font-size:15px;text-decoration:none">'
       + esc(sec.name) + ' <span style="color:#48606f;font-weight:700;font-size:13px">(' + num(st.sheikhs.length) + ')</span></a>';
   }).join('');
-  const latest = LATEST.slice(0, 8).map(s =>
+  const latest = latestDiverse(8).map(s =>
     '<li style="margin-bottom:6px"><a href="/series/' + s.slugEnc + '/" style="color:#0f766e;font-weight:700">' + esc(s.title) + '</a>'
     + ' <span style="color:#48606f;font-size:14px">— ' + esc(s.sname) + '</span></li>').join('');
   return '<p><a href="/#/start">ابدأ من هنا: ثلاثة مسارات مقترحة</a></p>'
