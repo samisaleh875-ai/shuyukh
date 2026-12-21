@@ -803,6 +803,21 @@
    "fiqh",
    "tafsir",
    "qiraat"
+  ],
+  "hamza_yusuf": [],
+  "abdulbasit": [],
+  "abdulhakim": [],
+  "elbeialy": [
+   "aqeedah",
+   "tazkiya"
+  ],
+  "amgad_samir": [
+   "tafsir",
+   "tazkiya",
+   "sira"
+  ],
+  "saeed_foudah": [
+   "aqeedah"
   ]
  }
 }
