@@ -1333,7 +1333,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   function epNorm(s){return String(s||"").replace(/[\u064B-\u0652]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase();}
   var EP_SHOWN = 80;
   var EP_CACHE = {};
-  function epLoad(i){ if(EP_CACHE[i]) return Promise.resolve(EP_CACHE[i]); return fetch("search/s"+i+".json").then(function(r){return r.json();}).then(function(d){ EP_CACHE[i]=d; return d; }); }
+  function epLoad(i){ if(EP_CACHE[i]) return Promise.resolve(EP_CACHE[i]); return fetch("search/v2/s"+i+".json").then(function(r){return r.json();}).then(function(d){ EP_CACHE[i]=d; return d; }); }
   function epRender(term, results, state, more){
     var box=document.getElementById("epres"); if(!box) return;
     var h="";
@@ -1381,7 +1381,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
       }).catch(function(){ next(i+1); });
     }
     if(!EP_PARTS){
-      fetch("search/index.json").then(function(r){return r.json();}).then(function(d){ EP_PARTS=d.parts||9; next(1); }).catch(function(){ EP_PARTS=9; next(1); });
+      fetch("search/v2/index.json").then(function(r){return r.json();}).then(function(d){ EP_PARTS=d.parts||9; next(1); }).catch(function(){ EP_PARTS=9; next(1); });
     } else { next(1); }
   }
   function vSearch(q){

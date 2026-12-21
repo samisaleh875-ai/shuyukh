@@ -297,10 +297,10 @@ ADDITIONS.updated = TODAY;
     acc += n;
   }
   if (cur.e.length) chunks.push(cur);
-  fs.mkdirSync(path.join(ROOT, 'search'), { recursive: true });
-  chunks.forEach((c, i) => fs.writeFileSync(path.join(ROOT, 'search', 's' + (i + 1) + '.json'), JSON.stringify(c)));
+  fs.mkdirSync(path.join(ROOT, 'search', 'v2'), { recursive: true });
+  chunks.forEach((c, i) => fs.writeFileSync(path.join(ROOT, 'search', 'v2', 's' + (i + 1) + '.json'), JSON.stringify(c)));
   console.log('فهرس بحث الحلقات: ' + chunks.length + ' أجزاء، ' + chunks.reduce((a, c) => a + c.e.length, 0) + ' حلقة، أكبر جزء ' + Math.max(...chunks.map(c => c.e.length)) + ' حلقة');
-  fs.writeFileSync(path.join(ROOT, 'search', 'index.json'), JSON.stringify({ parts: chunks.length, total: total }));
+  fs.writeFileSync(path.join(ROOT, 'search', 'v2', 'index.json'), JSON.stringify({ parts: chunks.length, total: total }));
 }
 
 /* ---------------- ستايل الموقع نفسه ---------------- */

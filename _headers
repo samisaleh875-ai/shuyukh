@@ -4,3 +4,6 @@
   Cache-Control: no-store, must-revalidate
 /
   Cache-Control: no-store, must-revalidate
+
+/search/*
+  Cache-Control: no-store
