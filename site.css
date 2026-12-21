@@ -788,3 +788,6 @@ a.sheikh{text-decoration:none}
 
 /* زر التحميل: نفس شكل باقي أزرار الهيدر بدل الإطار الشفاف والتدرّج اللي مش ظاهر */
 #dlBtn{background:transparent!important;border-color:var(--line)!important;color:var(--txt)!important;box-shadow:none!important}
+
+/* تباين ٢١ ديسمبر: سطر «صدقة جارية» كان 3.88 على #fffdf8 */
+.dedline{color:#8a6a3a!important}
