@@ -1,5 +1,5 @@
 /* jsonFirst: data files go network-first */
-const CACHE = "shuyukh-v8";
+const CACHE = "shuyukh-v9";
 const ASSETS = ["./","./index.html","./manifest.webmanifest","./brand/shuyukh-v1/icon-192.png","./brand/shuyukh-v1/icon-512.png","./brand/shuyukh-v1/apple-touch-icon.png","./brand/shuyukh-v1/icon-maskable-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -34,11 +34,12 @@ self.addEventListener("fetch", e => {
     );
     return;
   }
+  /* network-first for UI assets (CSS/JS/images) so deploys land immediately; cache is the offline fallback */
   e.respondWith(
-    caches.match(req).then(hit => hit || fetch(req).then(res => {
+    fetch(req).then(res => {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
       return res;
-    }).catch(() => hit))
+    }).catch(() => caches.match(req))
   );
 });
