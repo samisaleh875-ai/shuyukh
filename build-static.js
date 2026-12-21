@@ -284,22 +284,19 @@ ADDITIONS.updated = TODAY;
   const epsOf = new Map();
   for (const sr of SERIES) epsOf.set(sr.sid, (epsOf.get(sr.sid) || 0) + sr.episodes.length);
   const total = SERIES.reduce((a, sr) => a + sr.episodes.length, 0);
-  const target = Math.ceil(total / NCH);
+  /* تقسيم الفهرس بالسلاسل مش بالشيوخ: جزء واحد كبير كان بيخلي أول سحب ٢ ميجا على نت ضعيف */
+  const PER_PART = 1200;
   const chunks = [];
   let cur = { s: [], e: [] }, acc = 0;
-  for (const sh of SHEIKHS) {
-    const n = epsOf.get(sh.id) || 0;
-    if (acc > 0 && acc + n > target) { chunks.push(cur); cur = { s: [], e: [] }; acc = 0; }
-    cur.s.push(sh.id); acc += n;
-  }
-  chunks.push(cur);
-  const idxOf = new Map();
-  chunks.forEach((c, i) => c.s.forEach(id => idxOf.set(id, i)));
+  const seenIn = new Set();
   for (const sr of SERIES) {
-    const c = chunks[idxOf.get(sr.sid)];
-    if (!c) continue;
-    for (const e of sr.episodes) c.e.push([e[0], sr.sid, sr.pid, e[1]]);
+    const n = sr.episodes.length;
+    if (acc > 0 && acc + n > PER_PART) { chunks.push(cur); cur = { s: [], e: [] }; acc = 0; }
+    for (const e of sr.episodes) cur.e.push([e[0], sr.sid, sr.pid, e[1]]);
+    if (!seenIn.has(sr.sid)) { seenIn.add(sr.sid); cur.s.push(sr.sid); }
+    acc += n;
   }
+  if (cur.e.length) chunks.push(cur);
   fs.mkdirSync(path.join(ROOT, 'search'), { recursive: true });
   chunks.forEach((c, i) => fs.writeFileSync(path.join(ROOT, 'search', 's' + (i + 1) + '.json'), JSON.stringify(c)));
   console.log('فهرس بحث الحلقات: ' + chunks.length + ' أجزاء، ' + chunks.reduce((a, c) => a + c.e.length, 0) + ' حلقة، أكبر جزء ' + Math.max(...chunks.map(c => c.e.length)) + ' حلقة');
