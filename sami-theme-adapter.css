@@ -52,3 +52,21 @@ html[data-palette] body input::placeholder,html[data-palette] body textarea::pla
   color:var(--sc-muted)!important;opacity:1!important}
 html[data-palette] body header.top input,html[data-palette] body header.top textarea,html[data-palette] body header.top .shq{
   color:var(--sc-ink)!important;background:var(--sc-panel)!important;border-color:var(--sc-line)!important}
+
+/* قواعد التباين في وضع الباليت — مضاعفة السمة عشان تكسب قواعد السمة البرونزية بـ!important */
+html[data-palette][data-palette] body h1,html[data-palette][data-palette] body h2,
+html[data-palette][data-palette] body h3,html[data-palette][data-palette] body h4,
+html[data-palette][data-palette] body h5,html[data-palette][data-palette] body h6,
+html[data-palette][data-palette] body .facts h4,html[data-palette][data-palette] body .card h4{
+  color:var(--sc-ink)!important}
+html[data-palette][data-palette] body small,html[data-palette][data-palette] body .mut,
+html[data-palette][data-palette] body .muted,html[data-palette][data-palette] body .meta,
+html[data-palette][data-palette] body .sub{color:var(--sc-muted)!important}
+html[data-palette][data-palette] body header.top svg path,html[data-palette][data-palette] body header.top svg line,
+html[data-palette][data-palette] body header.top svg circle,html[data-palette][data-palette] body header.top svg rect,
+html[data-palette][data-palette] body header.top svg polyline,html[data-palette][data-palette] body header.top svg polygon{
+  stroke:var(--sc-ink)!important}
+html[data-palette][data-palette] body header.top svg[style*="fill:currentColor"],
+html[data-palette][data-palette] body header.top svg[style*="fill:currentColor"] path{
+  fill:var(--sc-ink)!important;stroke:none!important}
+html[data-palette][data-palette] body header.top .iconbtn{color:var(--sc-ink)!important}

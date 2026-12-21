@@ -4,7 +4,7 @@
   var KEY = 'sami:theme', OLD = 'sami.theme';
   var DARK = { night: 1, graphite: 1, plum: 1, forest: 1, ocean: 1 };
   var KNOWN = { night:1, graphite:1, plum:1, forest:1, sky:1, cream:1, mint:1, rose:1, ocean:1, sand:1, lavender:1, peach:1, slate:1, warmgray:1, coolgray:1, paper:1 };
-  var lastLight = 'sky';
+  var lastLight = 'sky', lockUntil = 0;
   function read() {
     try {
       var t = localStorage.getItem(KEY) || localStorage.getItem(OLD);
@@ -17,10 +17,28 @@
   document.addEventListener('sami:theme', function (e) {
     var t = e && e.detail && e.detail.theme;
     if (!t || !KNOWN[t]) return;
+    if (Date.now() < lockUntil) { set(cur() || t); return; }
     if (!DARK[t]) lastLight = t;
     set(t);
     try { localStorage.setItem(KEY, t); localStorage.removeItem(OLD); } catch (err) {}
   });
+  function save(t) { try { localStorage.setItem(KEY, t); localStorage.removeItem(OLD); } catch (e) {} }
+  /* زرار المظهر (القمر/الشمس) في الرأس: يبدّل بين باليت غامق وباليت فاتح */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (!t.closest('#themeBtn')) return;
+    var c = cur() || read();
+    if (!c) return;
+    var target;
+    if (DARK[c]) { target = lastLight || 'sky'; }
+    else { lastLight = c; target = 'night'; }
+    lockUntil = Date.now() + 900;
+    set(target); save(target);
+    /* نأكّد الاختيار بعد ما أي سكربت تاني يحاول يرجّعه */
+    setTimeout(function () { if (Date.now() < lockUntil) set(target); }, 80);
+    setTimeout(function () { if (Date.now() < lockUntil) set(target); }, 450);
+  }, true);
   try {
     new MutationObserver(function () {
       var a = document.documentElement.getAttribute('data-theme');
