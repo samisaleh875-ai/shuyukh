@@ -469,7 +469,7 @@ function shell(opts) {
     + '<link rel="stylesheet" href="/sami-themes.css?v=20261222b">\n'
     + '<link rel="stylesheet" href="/sami-color-icon.css?v=20261222c">\n'
     + '<link rel="stylesheet" href="/sami-theme-adapter.css?v=20261222f">\n'
-    + '<script src="/sami-theme-apply.js?v=20261222h"></script>\n'
+    + '<script src="/sami-theme-apply.js?v=20261222i"></script>\n'
     + '<script>(function(){try{var v=JSON.parse(localStorage.getItem("sami.a11y.v2")||"{}");'
     + 'var p=v.palette||document.documentElement.getAttribute("data-color")||"bronze";'
     + 'document.documentElement.setAttribute("data-jqt",p);}catch(e){document.documentElement.setAttribute("data-jqt","bronze");}})();</script>\n'

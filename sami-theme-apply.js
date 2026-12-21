@@ -48,6 +48,20 @@
       else if (a === 'light' && DARK[c]) { set(lastLight || 'sky'); }
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   } catch (e) {}
+  /* حارس الاختيار: لو أي سكربت تاني غيّر الباليت من غير ما الزائر يضغط، نرجّع اختياره */
+  try {
+    var guard = new MutationObserver(function () {
+      if (Date.now() < lockUntil) return;
+      var want = read();
+      if (!want) return;
+      if (document.documentElement.getAttribute('data-palette') !== want) {
+        document.documentElement.setAttribute('data-palette', want);
+      }
+    });
+    guard.observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette'] });
+    setTimeout(function () { set(read()); }, 200);
+    setTimeout(function () { set(read()); }, 900);
+  } catch (e) {}
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () { set(read()); });
   }
