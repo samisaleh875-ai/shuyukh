@@ -834,8 +834,8 @@ b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})
 </footer>
 <div class="toast" id="toast"></div>
 
-<script src="sheikhs-data.js?v=d062fa3c"></script>
-<script src="sections-data.js?v=d062fa3c"></script>
+<script src="sheikhs-data.js?v=10da84dd"></script>
+<script src="sections-data.js?v=10da84dd"></script>
 <script src="/episode-availability.js"></script>
 <script>
 const SHEIKHS = window.__SHEIKHS_DATA__||[];
@@ -1270,7 +1270,8 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   var START_PATHS = [
     {sid:"mashhour", pid:"PLlSEDIHaODT9kOwbKZM_y5ZlWm4z54emK", ar:"فهم القرآن", en:"Understand the Quran"},
     {sid:"ahmad_sayyed", pid:"PLZmiPrHYOIsSbCcEKVOxPFy7GjwN3nGd4", ar:"تعلّم الحديث", en:"Learn hadith"},
-    {sid:"samir", pid:"PLSUcSqxe9RhwE4iBpmeZWX1seiWpRG76T", ar:"تزكية النفس", en:"Spiritual growth"}
+    {sid:"samir", pid:"PLSUcSqxe9RhwE4iBpmeZWX1seiWpRG76T", ar:"تزكية النفس", en:"Spiritual growth"},
+    {sid:"hazmi", pid:"PLS4Urq5_pzn0m4_E4A7jTzOHsqKdC_jZ3", ar:"طالب علم", en:"Begin as a student"}
   ];
   function startSeries(sid,pid){ return SERIES.find(function(x){return x.sid===sid && x.pid===pid;}); }
   function availableStartPaths(){return START_PATHS.filter(function(x){return !!startSeries(x.sid,x.pid);});}
@@ -1287,6 +1288,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     var h='<a class="crumb" href="#/">'+esc(t("home"))+'</a><h2 class="sec">'+esc(t("start_h"))+'</h2>';
     h+='<p class="lead">'+(L==="ar"?'اختر ما تريد أن تبدأ به. لكل مسار سلسلة مقترحة.':'Choose a learning path. Each starts with one suggested series.')+'</p>';
     h+='<div class="starter-paths">';
+    h+='<a class="startcard starter-path" href="/ruhala/"><div><b>'+(L==="ar"?'الراحلون أولًا':'The departed first')+'</b><small>'+(L==="ar"?'تراث من رحلوا — دروسهم باقية':'Legacy of scholars who passed')+'</small></div><span class="sc" aria-hidden="true">›</span></a>';
     paths.forEach(function(path){
       var x=startSeries(path.sid,path.pid);
       h+='<a class="startcard starter-path" href="#/series/'+encodeURIComponent(x.sid)+'/'+encodeURIComponent(x.pid)+'"><div><b>'+esc(L==="ar"?path.ar:path.en)+'</b><small>'+esc(x.title)+' · '+esc(x.sname)+'</small></div><span class="sc" aria-hidden="true">›</span></a>';

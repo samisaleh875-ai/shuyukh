@@ -422,7 +422,7 @@ const C_DL = '<svg viewBox="0 0 24 24" aria-hidden="true" width="15" height="15"
 function footerHtml() {
   return '<footer>\n'
     + '  <div class="counters"><span class="cnt" hidden>' + C_EYE + ' <b id="c-visits-v2"></b> <span>زائر</span></span><span class="cnt" hidden>' + C_DL + ' <b id="c-installs"></b> <span>تحميل</span></span></div>\n'
-    + '  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">كل روابطي</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/methodology/">منهج الموسوعة</a><a href="/app/contact.html" data-i18n="fl_contact">تواصل معي</a></div>\n'
+    + '  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">كل روابطي</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/methodology/">منهج الموسوعة</a><a href="/manhaj/">منهج الإضافة والرفض</a><a href="/app/contact.html" data-i18n="fl_contact">تواصل معي</a></div>\n'
     + '  <div class="footnote">موسوعة الشيوخ — صدقة جارية</div>\n'
     + '  <div class="footnote" id="foot-rights">مصدر كل مادة موضح في الموسوعة، وحقوقها لأصحابها. الموقع مجاني وبلا إعلانات.</div>\n'
     + '  <div class="dedline">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</div>\n'
@@ -506,12 +506,30 @@ function countryOf(sh) {
   const f = (sh.facts || []).find(x => x[0] === 'البلد');
   return f ? String(f[1] || '').trim() : '';
 }
+function deceasedSet() {
+  if (!global.__DECEASED__) {
+    const m = new Map();
+    (typeof RUHALA !== 'undefined' ? RUHALA : []).forEach(r => m.set(r.id, r));
+    global.__DECEASED__ = m;
+  }
+  return global.__DECEASED__;
+}
+function isDeceased(id) { return deceasedSet().has(id); }
+function statusChips(sh) {
+  const out = [];
+  const d = deceasedSet().get(sh.id);
+  if (d) out.push('<span class="chip small st-dead">راحل' + (d.h ? ' · ' + esc(d.h) : '') + '</span>');
+  const c = countryOf(sh);
+  if (c && c !== 'غير موثقة' && c !== 'غير موثق') out.push('<span class="chip small">' + esc(c) + '</span>');
+  return out.length ? '<div class="stchips">' + out.join('') + '</div>' : '';
+}
 function sheikhCard(sh) {
   return '<a class="sheikh" href="/sheikh/' + sh.id + '/" data-sec="' + esc(secsOf(sh.id).join(' '))
     + '" data-country="' + esc(countryOf(sh)) + '" data-kind="' + (sh.kind === 'alim' ? 'alim' : 'dai')
+    + '" data-status="' + (isDeceased(sh.id) ? 'dead' : 'alive')
     + '" data-name="' + esc(sh.name + ' ' + (sh.tag || '') + ' ' + countryOf(sh)) + '">' + avatarHtml(sh)
     + '<div class="info"><h4>' + esc(sh.name) + '</h4>'
-    + (sh.tag ? '<div class="tag">' + esc(sh.tag) + '</div>' : '') + arcBadge(sh)
+    + (sh.tag ? '<div class="tag">' + esc(sh.tag) + '</div>' : '') + statusChips(sh) + arcBadge(sh)
     + secChipsHtml(sh.id, true)
     + '<div class="cnt">' + (sh.kind === 'alim' ? esc(ar(sh.era || '')) : (sl(sh._series.length) + ' • ' + pl(sh._eps))) + '</div>'
     + (sh.bio ? '<div class="bio">' + esc(sh.bio) + '</div>' : '')
@@ -613,9 +631,14 @@ function sheikhPage(sh) {
   }
   if (bio) body += '  <div class="bio">' + esc(bio) + '</div>\n';
   if (profile) body += scholarProfileLinks(profile);
-  if (Array.isArray(sh.facts) && sh.facts.length) {
+  const drec = deceasedSet().get(sh.id);
+  if (drec || (Array.isArray(sh.facts) && sh.facts.length)) {
     body += '  <div class="facts"><h4>' + (sh.kind === 'alim' ? 'بطاقة العالم' : 'بطاقة الشيخ') + '</h4><ul>';
-    for (const f of sh.facts) {
+    if (drec) {
+      body += '<li><span>الحالة</span> <b>راحل' + (drec.h ? ' — ت ' + esc(ar(drec.h)) : (drec.g ? ' — ت ' + esc(ar(drec.g)) : '')) + '</b>'
+        + (drec.src && drec.src.u ? ' <a class="bsrc" href="' + esc(drec.src.u) + '" target="_blank" rel="noopener">' + esc(drec.src.label || 'المصدر') + '</a>' : '') + '</li>';
+    }
+    for (const f of (Array.isArray(sh.facts) ? sh.facts : [])) {
       if (f[0] === 'الحالة') continue; /* ملاحظة تدقيق داخلية، مش للزوار */
       body += '<li><span>' + esc(ar(f[0])) + '</span> ' + (f[2]
         ? '<a class="bsrc" href="' + esc(f[2]) + '" target="_blank" rel="noopener">' + esc(/wikipedia\.org/.test(f[2]) ? 'ويكيبيديا — مصدر عام' : ar(f[1])) + '</a>'
@@ -740,12 +763,17 @@ function filterBar() {
   h += '</div><div class="frow"><span class="flabel">النوع</span><button class="fbtn on" data-f="kind" data-v="">الكل</button>'
     + '<button class="fbtn" data-f="kind" data-v="dai">داعية بسلاسل</button>'
     + '<button class="fbtn" data-f="kind" data-v="alim">بطاقة عالم</button></div>';
+  const nDead = SHEIKHS.filter(sh => isDeceased(sh.id)).length;
+  h += '<div class="frow"><span class="flabel">الحالة</span><button class="fbtn on" data-f="status" data-v="">الكل</button>'
+    + '<button class="fbtn" data-f="status" data-v="alive">حي <span class="fn">(' + num(SHEIKHS.length - nDead) + ')</span></button>'
+    + '<button class="fbtn" data-f="status" data-v="dead">راحل <span class="fn">(' + num(nDead) + ')</span></button></div>';
   if (countries.length) {
     h += '<div class="frow"><span class="flabel">البلد</span><select id="shcountry" aria-label="فلترة بالبلد"><option value="">كل البلدان</option>';
     countries.forEach(c => { h += '<option value="' + esc(c[0]) + '">' + esc(c[0]) + ' (' + num(c[1]) + ')</option>'; });
     h += '</select></div>';
   }
-  h += '<div class="fcount" id="shcount"></div></div>';
+  h += '<div class="fcount" id="shcount"></div>'
+    + '<div style="font-size:13px;color:#5b7280;margin-top:6px">شارة «راحل» تُعرض فقط لمن ثبتت وفاته من مصدر. اللي مالوش مصدر بيفضل بدون شارة.</div></div>';
   h += '<style>.shfilter{background:#fff;border:1px solid #d6e6ee;border-radius:14px;padding:12px;margin:0 0 16px}'
     + '.shfilter input{width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #d6e6ee;border-radius:10px;font:inherit;font-size:16px;margin-bottom:10px}'
     + '.frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}'
@@ -756,18 +784,20 @@ function filterBar() {
     + '#shcountry{font:inherit;font-size:15px;padding:8px 10px;border:1.5px solid #d6e6ee;border-radius:10px;background:#fff;color:#17303a}'
     + '.fcount{font-size:14px;color:#48606f;font-weight:700}'
     + '.sheikh.hide{display:none}'
+    + '.stchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.stchips .chip{font-size:12px;padding:3px 9px;border-radius:999px;background:#eef6f9;color:#0f5c63;border:1px solid #d6e6ee;font-weight:700}.stchips .st-dead{background:#fff4e6;color:#8a4b00;border-color:#f0d3a8}'
     + '.mobsel{display:none;width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px;border:1.5px solid #d6e6ee;border-radius:12px;background:#fff;color:#17303a;margin-bottom:10px;min-height:48px}'
     + '@media(max-width:560px){.frow.secs{display:none}.mobsel{display:block}.fbtn{font-size:16px;padding:10px 14px;min-height:46px}}'
     + '</style>';
   h += '<script>document.addEventListener("DOMContentLoaded",function(){var bar=document.getElementById("shfilter");if(!bar)return;var grid=document.getElementById("shgrid");if(!grid)return;'
     + 'var cards=[].slice.call(grid.querySelectorAll(".sheikh"));var q=document.getElementById("shq"),sel=document.getElementById("shcountry"),cnt=document.getElementById("shcount");'
-    + 'var st={sec:"",kind:""};function norm(s){return String(s||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/ابن/g,"بن").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[ؤئ]/g,"ء").toLowerCase();}'
+    + 'var st={sec:"",kind:"",status:""};function norm(s){return String(s||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/ابن/g,"بن").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[ؤئ]/g,"ء").toLowerCase();}'
     + 'function toks(s){return norm(s).split(/[^0-9a-z\u0600-\u06FF]+/).filter(Boolean).map(function(w){return w.replace(/^ال/,"");});}'
     + 'function rank(hay,q){var t=toks(q);if(!t.length)return 2;var ws=toks(hay);if(t.every(function(x){return ws.indexOf(x)>=0;}))return 2;if(t.every(function(x){return ws.some(function(w){return w.indexOf(x)===0;});}))return 1;return 0;}'
     + 'function apply(){var term=(q&&q.value)?q.value.trim():"",c=sel?norm(sel.value):"";var shown=0;var rows=[];'
     + 'cards.forEach(function(el){var ok=true;'
     + 'if(st.sec&&(" "+el.getAttribute("data-sec")+" ").indexOf(" "+st.sec+" ")<0)ok=false;'
     + 'if(st.kind&&el.getAttribute("data-kind")!==st.kind)ok=false;'
+    + 'if(st.status&&el.getAttribute("data-status")!==st.status)ok=false;'
     + 'if(c&&norm(el.getAttribute("data-country"))!==c)ok=false;'
     + 'var r=2;if(term){r=rank(el.getAttribute("data-name"),term);if(!r)ok=false;}rows.push({el:el,ok:ok,r:r});});'
     + 'var best=rows.some(function(x){return x.ok&&x.r===2;})?2:1;'
@@ -1042,6 +1072,40 @@ function methodologyPage() {
   return shell({ title, desc, canonical: url, body, ld, active: '' });
 }
 
+function manhajPage() {
+  const url = SITE + '/manhaj/';
+  const title = 'منهج الإضافة والرفض — موسوعة الشيوخ';
+  const desc = 'منهج موسوعة الشيوخ بالتفصيل: معايير إضافة الشيخ والسلسلة، ومعايير الرفض، وليه التضمين الرسمي فقط، وإزاي نتعامل مع حقوق القنوات.';
+  const sec = (t, inner) => '<h4 style="margin:18px 0 8px;font-size:1.12rem;color:#0f5c63">' + t + '</h4>' + inner;
+  let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/methodology/">→ منهج الموسوعة</a></div>\n';
+  body += '<h3 class="sec">منهج الإضافة والرفض</h3>\n';
+  body += '<div class="note" style="font-size:1rem;line-height:2">';
+  body += sec('١. معايير إضافة شيخ', '<ul style="margin:0;padding-inline-start:22px">'
+    + '<li>له مادة علمية منشورة (دروس أو خطب أو سلاسل) على <b>قناة رسمية</b> يملكها هو أو جهة معتمدة عنه.</li>'
+    + '<li>اسمه وتخصصه واضحان من القناة نفسها أو من موقعه الرسمي.</li>'
+    + '<li>السلسلة لها عنوان مستقل وقائمة تشغيل معروفة على القناة.</li>'
+    + '<li>البيانات (البلد، سنة الوفاة، التخصص) تُذكر فقط إذا ثبتت من مصدر، وإلا تُترك فارغة.</li></ul>');
+  body += sec('٢. معايير الرفض', '<ul style="margin:0;padding-inline-start:22px">'
+    + '<li>لا قناة رسمية، أو المادة موجودة فقط على قنوات معادة الرفع.</li>'
+    + '<li>قناة مجهولة الهوية أو منتحلة لاسم شيخ معروف.</li>'
+    + '<li>محتوى منسوب لغير صاحبه، أو مادة محذوفة/خاصة.</li>'
+    + '<li>مادة لا تخدم غرض الموسوعة (مقاطع جدل شخصي، أو محتوى لا علاقة له بالعلم الشرعي).</li>'
+    + '<li>أي رقم أو معلومة غير قابلة للتحقق: <b>نتركها فارغة ولا نخترعها</b>.</li></ul>');
+  body += sec('٣. ليه التضمين الرسمي فقط', '<p style="margin:0">لأن التضمين من القناة الأصلية: '
+    + '(أ) يحفظ الحق لصاحبه كاملًا، (ب) يجعل المشاهدة تُحتسب لصاحب القناة، (ج) يضمن أن المادة لم تُحرَّر أو تُقتطع، '
+    + '(د) يجعل التحديث تلقائيًا: لو حُذف الفيديو أو تغيّر، يظهر ذلك للمشاهد. الرفع وإعادة النشر يخالف كل ذلك.</p>');
+  body += sec('٤. حقوق القنوات', '<ul style="margin:0;padding-inline-start:22px">'
+    + '<li>الموسوعة لا تستضيف ملفات صوت أو صورة، ولا تفتح أي تحميل للمواد.</li>'
+    + '<li>كل مادة تُعرض بمشغّل يوتيوب الرسمي داخل الصفحة، والمصدر مذكور في كل صفحة سلسلة.</li>'
+    + '<li>أي صاحب حق يطلب إزالة مادته: نحذفها فورًا من الفهرس دون جدال، عبر صفحة «تواصل معي».</li>'
+    + '<li>حقوق التصميم والنصوص لهذا الموقع محفوظة لصاحبه، وحقوق المواد لأصحاب القنوات.</li></ul>');
+  body += '</div>\n';
+  body += '<p style="font-size:16px;margin:14px 0 0"><a href="/suggest/" style="color:#0f766e;font-weight:800">اقترح شيخًا</a> · <a href="/report/" style="color:#0f766e;font-weight:800">بلّغ عن لينك مكسور</a> · <a href="/rights/" style="color:#0f766e;font-weight:800">حقوق المحتوى</a></p>\n';
+  const ld = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url: url, inLanguage: 'ar' },
+    breadcrumbs([['الرئيسية', '/'], ['منهج الإضافة والرفض', '/manhaj/']])];
+  return shell({ title, desc, canonical: url, body, ld, active: '' });
+}
+
 function writePage(rel, html) {
   const dir = path.join(ROOT, rel);
   fs.mkdirSync(dir, { recursive: true });
@@ -1064,6 +1128,7 @@ for (const sec of SECS) writePage('section/' + sec.id, sectionPage(sec));
 writePage('books', booksPage());
 writePage('latest', latestPage());
 writePage('methodology', methodologyPage());
+writePage('manhaj', manhajPage());
 writePage('suggest', formPage({
   type: 'suggest', path: '/suggest/', title: 'اقترح شيخ',
   intro: 'عارف شيخ أو داعية دروسه مفيدة ومحتواه على قناته الرسمية؟ اكتب اسمه ورابط قناته الرسمية، وهنراجعها ونضيفه للموسوعة.',
@@ -1297,6 +1362,7 @@ urls.push({ loc: SITE + '/privacy/', pri: '0.2', cf: 'yearly' });
 urls.push({ loc: SITE + '/terms/', pri: '0.2', cf: 'yearly' });
 urls.push({ loc: SITE + '/rights/', pri: '0.2', cf: 'yearly' });
 urls.push({ loc: SITE + '/contact/', pri: '0.2', cf: 'yearly' });
+urls.push({ loc: SITE + '/manhaj/', pri: '0.5', cf: 'monthly' });
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + urls.map(u => '  <url><loc>' + u.loc.replace(/&/g, '&amp;') + '</loc><lastmod>' + TODAY + '</lastmod><changefreq>' + u.cf + '</changefreq><priority>' + u.pri + '</priority></url>').join('\n')
   + '\n</urlset>\n';
