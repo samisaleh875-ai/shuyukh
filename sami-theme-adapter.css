@@ -1,7 +1,7 @@
 /* ===== طبقة السمات فوق تصميم المواقع (٢١ ديسمبر ٢٠٢٦) =====
    بتربط متغيرات المواقع (--si-* · --t-*) بمتغيرات حزمة الألوان (--sc-*)،
    وبتضمن إن نص الهيدر يقرا في كل سمة. مفيش أي تغيير في التخطيط. */
-html[data-theme]{
+html[data-palette]{
   --si-bg:var(--sc-bg); --si-bg2:var(--sc-panel2); --si-card:var(--sc-panel); --si-soft:var(--sc-panel2);
   --si-line:var(--sc-line); --si-ink:var(--sc-ink); --si-muted:var(--sc-muted);
   --si-hd1:var(--sc-panel2); --si-hd2:var(--sc-bg);
@@ -9,17 +9,46 @@ html[data-theme]{
   --t-ink:var(--sc-ink); --t-muted:var(--sc-muted); --t-line:var(--sc-line);
   --t-accent:var(--sc-accent); --t-accent2:var(--sc-accent);
   --bg:var(--sc-bg); --card:var(--sc-panel); --ink:var(--sc-ink); --muted:var(--sc-muted); --line:var(--sc-line);
+  --txt:var(--sc-ink); --mut:var(--sc-muted); --bg2:var(--sc-panel2); --card2:var(--sc-panel);
+  --page:var(--sc-bg); --page-2:var(--sc-panel2); --ink-2:var(--sc-muted); --ink-3:var(--sc-muted);
+  --brand:var(--sc-accent); --brand-2:var(--sc-accent); --teal:var(--sc-accent); --gold:var(--sc-accent);
 }
-html[data-theme] body{background:var(--sc-bg)!important;color:var(--sc-ink)!important}
+html[data-palette] body{background:var(--sc-bg)!important;color:var(--sc-ink)!important}
 /* الهيدر: خلفية من السمات ونص بلون الحبر — بدل النص الكريمي اللي كان بيختفي على الفاتح */
-html[data-theme] header,html[data-theme] .site-header,html[data-theme] .topbar,
-html[data-theme] .navbar,html[data-theme] .top,html[data-theme] .sami-headbar{
+html[data-palette] header,html[data-palette] .site-header,html[data-palette] .topbar,
+html[data-palette] .navbar,html[data-palette] .top,html[data-palette] .sami-headbar{
   background:var(--sc-panel2)!important;color:var(--sc-ink)!important;border-color:var(--sc-line)!important}
-html[data-theme] header a,html[data-theme] header button,html[data-theme] header span,html[data-theme] header h1,
-html[data-theme] header h2,html[data-theme] header p,html[data-theme] .site-header a,
-html[data-theme] .top a,html[data-theme] .top span,html[data-theme] .top button{color:var(--sc-ink)!important}
-html[data-theme] .card,html[data-theme] .box,html[data-theme] .panel,html[data-theme] article{
+html[data-palette] header a,html[data-palette] header button,html[data-palette] header span,html[data-palette] header h1,
+html[data-palette] header h2,html[data-palette] header p,html[data-palette] .site-header a,
+html[data-palette] .top a,html[data-palette] .top span,html[data-palette] .top button{color:var(--sc-ink)!important}
+html[data-palette] .card,html[data-palette] .box,html[data-palette] .panel,html[data-palette] article{
   background:var(--sc-panel)!important;border-color:var(--sc-line)!important;color:var(--sc-ink)!important}
-html[data-theme] footer{background:var(--sc-panel2)!important;color:var(--sc-muted)!important;border-color:var(--sc-line)!important}
+html[data-palette] footer{background:var(--sc-panel2)!important;color:var(--sc-muted)!important;border-color:var(--sc-line)!important}
 /* زرار الألوان: مكانه في الهيدر، في نفس المكان في كل موقع */
-html[data-theme] .sc-wrap, .sc-wrap{margin-inline-start:8px;display:inline-flex;align-items:center;position:relative}
+html[data-palette] .sc-wrap, .sc-wrap{margin-inline-start:8px;display:inline-flex;align-items:center;position:relative}
+
+/* ===== رأس مقروء دائمًا (٢٢ ديسمبر) =====
+   الافتراضي: تدرّج الرأس من السمة البرونزية ونص كريمي عليه (تباين عالي).
+   لو الزائر اختار باليت: الرأس يتبع الباليت نفسه (سطح + حبر الباليت). */
+html body header.top{background:linear-gradient(165deg,var(--si-hd1,#8a5a30),var(--si-hd2,#906536))!important;
+  background-image:linear-gradient(165deg,var(--si-hd1,#8a5a30),var(--si-hd2,#906536))!important;
+  color:#fdf9ee!important;border-bottom:1px solid var(--si-line,#dfd3c0)!important}
+html body header.top a,html body header.top button,html body header.top span,html body header.top h1,
+html body header.top p{color:#fdf9ee!important}
+html body header.top .iconbtn{color:#fdf9ee!important;border-color:rgba(253,249,238,.35)!important}
+html[data-palette] body header.top{background:var(--sc-panel2)!important;background-image:none!important;
+  color:var(--sc-ink)!important;border-bottom:1px solid var(--sc-line)!important}
+html[data-palette] body header.top a,html[data-palette] body header.top button,html[data-palette] body header.top span,
+html[data-palette] body header.top h1,html[data-palette] body header.top p,html[data-palette] body header.top .iconbtn{
+  color:var(--sc-ink)!important;border-color:var(--sc-line)!important}
+html[data-palette] body{background-color:var(--sc-bg)!important;background-image:none!important;color:var(--sc-ink)!important}
+
+/* أيقونات الرأس والبحث: تاخد حبر الباليت (كانت كريمي ثابت فبتختفي على الفاتح) */
+html[data-palette] body header.top svg,html[data-palette] body header.top svg *{color:var(--sc-ink)!important}
+html[data-palette] body header.top .iconbtn{background:var(--sc-panel)!important;border-color:var(--sc-line)!important;color:var(--sc-ink)!important}
+html[data-palette] body input,html[data-palette] body textarea,html[data-palette] body select{
+  color:var(--sc-ink)!important;background:var(--sc-panel)!important;border-color:var(--sc-line)!important}
+html[data-palette] body input::placeholder,html[data-palette] body textarea::placeholder{
+  color:var(--sc-muted)!important;opacity:1!important}
+html[data-palette] body header.top input,html[data-palette] body header.top textarea,html[data-palette] body header.top .shq{
+  color:var(--sc-ink)!important;background:var(--sc-panel)!important;border-color:var(--sc-line)!important}
