@@ -7,3 +7,6 @@
 
 /search/*
   Cache-Control: no-store
+
+/*.json
+  Cache-Control: no-store
