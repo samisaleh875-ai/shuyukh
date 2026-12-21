@@ -938,11 +938,11 @@ function formPage(cfg) {
     + 'var d={type:' + JSON.stringify(cfg.type) + ',name:g("sname"),url:g("surl"),message:g("smsg"),contact:g("scontact"),hp:g("shp")};'
     + 'b.disabled=true;m.className="formmsg";m.textContent="";'
     + 'fetch(W,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)})'
-    + '.then(function(r){return r.json().then(function(j){return{s:r.status,j:j||{}};});})'
+    + '.then(function(r){return r.json().then(function(j){return{s:r.status,j:j||{}};}).catch(function(){return{s:r.status,j:{}};});})'
     + '.then(function(x){'
     + 'if(x.j.ok){f.reset();m.className="formmsg ok";m.textContent=' + JSON.stringify(cfg.thanks) + ';}'
-    + 'else{m.className="formmsg err";m.textContent=(x.j.error==="message")?"الرسالة قصيرة جدًا — اكتب سطرين للتوضيح.":"ماحصلش إرسال، جرّب تاني بعد شوية.";}'
-    + '}).catch(function(){m.className="formmsg err";m.textContent="ماحصلش إرسال — اتأكد من الاتصال وجرّب تاني.";})'
+    + 'else if(x.s===429||x.s>=500||x.s===0){m.className="formmsg err";m.textContent="الخدمة مشغولة دلوقتي — جرّب بعد شوية، أو ابعت على samisaleh875@gmail.com.";}'
+    + '}).catch(function(){m.className="formmsg err";m.textContent="ماحصلش إرسال دلوقتي — جرّب تاني بعد شوية، أو ابعت على samisaleh875@gmail.com.";})'
     + '.then(function(){b.disabled=false;});});})();';
   let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a></div>\n';
   body += '<h3 class="sec">' + esc(cfg.title) + '</h3>\n';
