@@ -63,3 +63,6 @@ header.top .tools>.sc-wrap{display:none!important}
 /* الأيقونات واللينكات سايبة زي تصميمها (أبيض على الهيدر الغامق) — بنصلح خانة البحث بس */
 html[data-jqt] body header.top .search input{color:#fdf9ee!important}
 html[data-jqt] body header.top .search input::placeholder{color:rgba(253,249,238,.88)!important}
+/* أيقونة التحميل: خلفيتها الذهبية على كل الصفحات (كانت غامقة على بني = 2.43:1) */
+html[data-jqt] body header.top #dlBtn{background:linear-gradient(140deg,#d9b46a,#b3893f)!important;color:#2a1f08!important;border-color:transparent!important}
+html[data-jqt] body header.top #dlBtn svg,html[data-jqt] body header.top #dlBtn svg *{fill:#2a1f08!important;stroke:#2a1f08!important}
