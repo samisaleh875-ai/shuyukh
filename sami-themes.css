@@ -37,7 +37,7 @@ html[data-jqt] header,html[data-jqt] header.top,html[data-jqt] .barwrap{
 html[data-jqt] header a,html[data-jqt] header button,html[data-jqt] header span{color:#fdf9ee!important}
 
 /* ===== تباين مضمون (18 ديسمبر): كل حاجة جوه الهيدر على التدرّج الداكن ===== */
-html[data-jqt] header *,html[data-jqt] .site-header *,html[data-jqt] header.top *{
+html[data-jqt] header *:not(.sc-wrap):not(.sc-wrap *):not(.sc-btn):not(.sc-wheel):not(.iconbtn):not(.iconbtn *),html[data-jqt] .site-header *:not(.sc-wrap):not(.sc-wrap *):not(.sc-btn):not(.sc-wheel):not(.iconbtn):not(.iconbtn *),html[data-jqt] header.top *:not(.sc-wrap):not(.sc-wrap *):not(.sc-btn):not(.sc-wheel):not(.iconbtn):not(.iconbtn *){
   background-color:transparent!important;background-image:none!important;color:#fdf9ee!important}
 html[data-jqt] header a,html[data-jqt] header button,html[data-jqt] header span,
 html[data-jqt] header p,html[data-jqt] header h1,html[data-jqt] header h2{color:#fdf9ee!important}
