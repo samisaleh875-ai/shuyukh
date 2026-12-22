@@ -47,11 +47,45 @@ html[data-jqt] .hero h1,html[data-jqt] .hero .hh{color:#fdf9ee!important;text-sh
 html[data-jqt] .hero-media img,html[data-jqt] .hero > img{filter:brightness(.48) saturate(.92)!important}
 .brand .brand-title{display:block;font-size:1.24rem;font-weight:900;letter-spacing:-.2px;line-height:1.3;color:#fdf9ee;text-shadow:0 1px 6px rgba(0,0,0,.75)}
 </style>
+<style id="shuyukh-header-controls-40">
+header.top .logo{
+  width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;
+  flex:0 0 40px!important;display:flex!important;align-items:center!important;justify-content:center!important
+}
+header.top .logo img,header.top .shuyukh-brand-mark{
+  width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;
+  min-height:40px!important;max-height:40px!important;object-fit:contain!important;display:block!important
+}
+header.top #shTools{
+  display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;
+  width:auto!important;min-width:0!important
+}
+header.top #shTools .iconbtn,header.top #shTools .sc-colorbtn{
+  box-sizing:border-box!important;width:40px!important;height:40px!important;
+  min-width:40px!important;min-height:40px!important;max-width:40px!important;max-height:40px!important;
+  flex:0 0 40px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important
+}
+header.top #shTools #langBtn,header.top #shTools #dlBtn{
+  display:inline-flex!important;visibility:visible!important;opacity:1!important
+}
+header.top #shTools svg{width:20px!important;height:20px!important}
+@media(max-width:600px){
+  header.top .logo,header.top .logo img,header.top .shuyukh-brand-mark{
+    width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important
+  }
+  header.top #shTools{gap:6px!important}
+  header.top #shTools .iconbtn,header.top #shTools .sc-colorbtn{
+    width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+    max-width:40px!important;max-height:40px!important;flex-basis:40px!important
+  }
+}
+</style>
+
 </head>
 <body>
 <header class="top">  <div class="wrap">
     <div class="top-in">
-      <a href="#/" class="logo" aria-label="الرئيسية"><img class="shuyukh-brand-mark" src="/brand/shuyukh-v1/header.webp" alt="" width="34" height="34" decoding="async">
+      <a href="#/" class="logo" aria-label="الرئيسية"><img class="shuyukh-brand-mark" src="/brand/shuyukh-v1/header.webp" alt="" width="40" height="40" decoding="async">
       </a>
       <a class="brand" href="#/" aria-label="الرئيسية">
         <span class="brand-title">موسوعة الشيوخ</span>
