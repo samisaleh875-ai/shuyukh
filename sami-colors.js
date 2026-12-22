@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var me = document.currentScript;
-  var KEY = 'sami.color';
+  var KEY = 'sami.color', LIGHT_KEY = 'sami.color.light';
   var site = (me && me.getAttribute('data-site')) || (location.hostname.split('.')[0] || '');
   var icon = (me && me.getAttribute('data-icon')) || ('/brand/' + site + '-v1/header.webp');
   var name = (me && me.getAttribute('data-name')) || document.title || site;
@@ -50,7 +50,10 @@
       if (id) { root.setAttribute(a, id); if (bd) bd.setAttribute(a, id); }
       else { root.removeAttribute(a); if (bd) bd.removeAttribute(a); }
     });
-    try { if (id) localStorage.setItem(KEY, id); else localStorage.removeItem(KEY); } catch (e) {}
+    try {
+      if (id) localStorage.setItem(KEY, id); else localStorage.removeItem(KEY);
+      if (id && id !== 'night' && id !== 'navy' && id !== 'charcoal') localStorage.setItem(LIGHT_KEY, id);
+    } catch (e) {}
   }
   var FS = [1, 1.15, 1.3], fsi = 0;
   try { var f0 = parseInt(localStorage.getItem('sami.font'), 10); if (f0 >= 0 && f0 < 3) fsi = f0; } catch (e) {}
@@ -100,7 +103,10 @@
     panel.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.fs !== undefined) { fsi = parseInt(b.dataset.fs, 10); applyFont(); }
-      else if (b.dataset.dn) apply(b.dataset.dn === 'night' ? 'night' : '');
+      else if (b.dataset.dn) {
+        if (b.dataset.dn === 'night') apply('night');
+        else { var light = ''; try { light = localStorage.getItem(LIGHT_KEY) || ''; } catch (e) {} apply(light && light !== 'night' && light !== 'navy' && light !== 'charcoal' ? light : 'bronze'); }
+      }
       else if (b.dataset.id) apply(b.dataset.id);
       else if (b.classList.contains('sc-reset')) apply('');
       sync();
