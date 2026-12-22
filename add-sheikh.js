@@ -53,9 +53,16 @@ const secData = JSON.parse(fs.readFileSync(secPath, 'utf8'));
 const validSections = new Set(secData.sections.map(s => s.id));
 
 /* 3) MANIFEST */
-const idxPath = path.join(ROOT, 'index.html');
-const idx = fs.readFileSync(idxPath, 'utf8');
-const mManifest = idx.match(/var MANIFEST = (\{.*?\});/s);
+/* MANIFEST بقى في sh-app.js بعد ما طلّعنا السكربت من index.html */
+let mManifest = null;
+for (const f of ['sh-app.js', 'index.html', 'app.js']) {
+  try {
+    const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    mManifest = src.match(/var MANIFEST = (\{.*?\});/s);
+    if (mManifest) break;
+  } catch (e) {}
+}
+if (!mManifest) { console.error('مش لاقي MANIFEST في sh-app.js ولا index.html'); process.exit(1); }
 const MANIFEST = JSON.parse(mManifest[1]);
 
 const problems = [];
