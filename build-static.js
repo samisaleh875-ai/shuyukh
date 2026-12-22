@@ -410,11 +410,9 @@ function headerHtml(active) {
     + '      <a class="brand" href="/" aria-label="الرئيسية"><h1>موسوعة الشيوخ</h1><p>خطب ودروس وسلاسل على يوتيوب</p></a>\n'
     + '      <form class="search" role="search" action="/search/" method="get"><input id="q" name="q" type="search" autocomplete="off" placeholder="ابحث باسم شيخ أو عنوان سلسلة أو موضوع…" aria-label="بحث"></form>\n'
     + '      <div class="tools" id="shTools">\n'
-    + '      <div class="sc-wrap" data-open="0"><button class="sc-btn" type="button" aria-label="تغيير الألوان" aria-expanded="false"><span class="sc-wheel"></span></button></div>\n'
     + '      <button class="iconbtn" id="shareBtn" type="button" aria-label="مشاركة الصفحة" title="مشاركة">' + SHARE_SVG + '</button>\n'
     + '      <a class="iconbtn" id="dlBtn" href="/app/shuyukh.apk" aria-label="تحميل تطبيق أندرويد (APK)" title="تحميل تطبيق أندرويد (APK)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a1.2 1.2 0 0 1 1.2 1.2v8.1l2.6-2.6a1.2 1.2 0 0 1 1.7 1.7l-4.6 4.6a1.2 1.2 0 0 1-1.7 0L6.5 10.9a1.2 1.2 0 0 1 1.7-1.7l2.6 2.6V3.7A1.2 1.2 0 0 1 12 2.5zM4.5 18.2a1.2 1.2 0 0 1 1.2 1.2v.6h12.6v-.6a1.2 1.2 0 0 1 2.4 0v1.2a1.8 1.8 0 0 1-1.8 1.8H5.1a1.8 1.8 0 0 1-1.8-1.8v-1.2a1.2 1.2 0 0 1 1.2-1.2z"/></svg></a>\n'
     + '      <button class="iconbtn" id="langBtn" type="button" aria-label="اللغة">' + LANG_SVG + '</button>\n'
-    + '      <button class="iconbtn" id="themeBtn" type="button" aria-label="تبديل المظهر">' + MOON_SVG + '</button>\n'
     + '      </div>\n'
     + '    <nav class="navrow" id="navrow">' + nav
     + '<button type="button" class="navmore" id="moreBtn" aria-expanded="false" aria-controls="moreMenu" aria-label="المزيد">☰</button>'
@@ -471,10 +469,6 @@ function shell(opts) {
     + '<link rel="stylesheet" href="/sami-themes.css?v=20261222b">\n'
     + '<link rel="stylesheet" href="/sami-color-icon.css?v=20261222c">\n'
     + '<link rel="stylesheet" href="/sami-theme-adapter.css?v=20261222f">\n'
-    + '<script src="/sami-theme-apply.js?v=20261222i"></script>\n'
-    + '<script>(function(){try{var v=JSON.parse(localStorage.getItem("sami.a11y.v2")||"{}");'
-    + 'var p=v.palette||document.documentElement.getAttribute("data-color")||"bronze";'
-    + 'document.documentElement.setAttribute("data-jqt",p);}catch(e){document.documentElement.setAttribute("data-jqt","bronze");}})();</script>\n'
     + ld + '\n'
     + '<link rel="icon" type="image/png" sizes="16x16" href="/brand/shuyukh-v1/icon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/brand/shuyukh-v1/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shuyukh-v1/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/brand/shuyukh-v1/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/brand/shuyukh-v1/apple-touch-icon.png"><link rel="apple-touch-icon" sizes="152x152" href="/brand/shuyukh-v1/icon-152.png"><link rel="apple-touch-icon" sizes="120x120" href="/brand/shuyukh-v1/icon-120.png"><link rel="stylesheet" href="/brand/shuyukh-v1/header.css"></head>\n<body>\n'
     + headerHtml(opts.active)
@@ -484,8 +478,8 @@ function shell(opts) {
     + footerHtml()
     + countersScript()
     + "<script>/*الوصف في خانة البحث يتقصّر على الشاشات الضيقة بدل ما يتقطع في النص*/(function(){var q=document.getElementById('q');if(!q)return;var L='ابحث باسم شيخ أو عنوان سلسلة أو موضوع…',M='ابحث باسم شيخ أو سلسلة…',S='ابحث باسم شيخ…';\nfunction fit(){var w=(q.clientWidth||0)-30;q.placeholder=(w>=320)?L:((w>=200)?M:S);}fit();window.addEventListener('resize',fit);setTimeout(fit,600);})();</script>" + '\n'
-    + '<script src="/sami-color-icon.js?v=20261223c" defer></script>\n'
     + '<script src="/sami-a11y.js?v=5.0" data-mount="shTools"></script>\n'
+    + '<script src="/sami-colors.js" data-site="shuyukh" data-icon="/brand/shuyukh-v1/header.webp" defer></script>'
     + '\n'
     + '</body>\n</html>\n';
 }
