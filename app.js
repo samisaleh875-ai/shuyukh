@@ -359,7 +359,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     var h = '';
     /* ---- الهيرو ---- */
     h += '<section class="hero rise">'
-      + '<div class="hero-media"><img src="/brand/shuyukh-v1/photos/interior.jpg" alt="" fetchpriority="high" decoding="async"></div>'
+      + '<div class="hero-media"><img src="/brand/shuyukh-v1/photos/interior-h1.jpg" alt="" fetchpriority="high" decoding="async"></div>'
       + '<div class="hero-veil"></div>'
       + '<div class="hero-in">'
       + '<span class="hero-arch">' + icon('mosque') + '</span>'
