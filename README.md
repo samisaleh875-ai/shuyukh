@@ -14,7 +14,7 @@ npx wrangler pages deploy . --project-name shuyukh --branch main
 محتاج توكن Cloudflare بصلاحية **Cloudflare Pages: Edit**. التوكن في خزنة سامي، ومش موجود في المستودع.
 اللينك `https://shuyukh.pages.dev` بيفضل زي ما هو لأنه مربوط باسم المشروع، مش بالنشرة.
 
-**مفيش نشر تلقائي مع كل push.** النشر قرار بيتاخد بالأمر اللي فوق.
+**النشر تلقائي مع كل push على `main`.** ملف `.github/workflows/deploy.yml` يشغّل النشر إلى Cloudflare Pages بعد كل تحديث للفرع، ويمكن تشغيله يدويًا من GitHub Actions عند الحاجة.
 
 
 ## الملفات
