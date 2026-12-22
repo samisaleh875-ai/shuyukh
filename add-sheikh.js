@@ -55,14 +55,22 @@ const validSections = new Set(secData.sections.map(s => s.id));
 /* 3) MANIFEST */
 /* MANIFEST بقى في sh-app.js بعد ما طلّعنا السكربت من index.html */
 let mManifest = null;
+let manifestPath = null;
+let manifestSource = null;
 for (const f of ['sh-app.js', 'index.html', 'app.js']) {
   try {
-    const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
-    mManifest = src.match(/var MANIFEST = (\{.*?\});/s);
-    if (mManifest) break;
+    const candidatePath = path.join(ROOT, f);
+    const src = fs.readFileSync(candidatePath, 'utf8');
+    const match = src.match(/var MANIFEST = (\{.*?\});/s);
+    if (match) {
+      mManifest = match;
+      manifestPath = candidatePath;
+      manifestSource = src;
+      break;
+    }
   } catch (e) {}
 }
-if (!mManifest) { console.error('مش لاقي MANIFEST في sh-app.js ولا index.html'); process.exit(1); }
+if (!mManifest || !manifestPath || !manifestSource) { console.error('مش لاقي MANIFEST في sh-app.js ولا index.html'); process.exit(1); }
 const MANIFEST = JSON.parse(mManifest[1]);
 
 const problems = [];
@@ -111,6 +119,6 @@ if (dry) {
 fs.writeFileSync(dataPath, 'window.__SHEIKHS_DATA__=' + JSON.stringify(SHEIKHS, null, 0) + ';');
 secData.sheikhs = SHEIKHS.reduce((acc, s) => { acc[s.id] = secData.sheikhs[s.id] || []; return acc; }, {});
 fs.writeFileSync(secPath, JSON.stringify(secData, null, 1));
-fs.writeFileSync(idxPath, idx.replace(mManifest[0], 'var MANIFEST = ' + JSON.stringify(MANIFEST) + ';'));
+fs.writeFileSync(manifestPath, manifestSource.replace(mManifest[0], 'var MANIFEST = ' + JSON.stringify(MANIFEST) + ';'));
 
 console.log('اتضاف ' + added + ' واتحدّث ' + updated + '. الخطوة الجاية: node build-static.js ثم ./deploy.sh');
