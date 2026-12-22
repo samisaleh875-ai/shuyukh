@@ -961,3 +961,8 @@ html[data-jqt] header .sc-btn,html[data-jqt] header .iconbtn{background-color:va
 }
 .ph.medal.init span{font-size:2.05rem;font-weight:900;line-height:1;letter-spacing:0;
   text-shadow:0 1px 2px rgba(0,0,0,.35);font-family:Cairo,system-ui,sans-serif}
+
+/* طلب سامي: مفيش دايرة ألوان ومفيش زر Aa عائم — أيقونة الموقع نفسها تفتح اللوحة */
+sami-a11y{display:none!important}
+.sc-btn{display:none!important}
+img.shuyukh-brand-mark{cursor:pointer}

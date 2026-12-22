@@ -38,6 +38,19 @@ window.__EPISODE_AVAILABILITY__={"1b0N7nIoFU0":"private","1ywUv9LTX-M":"private"
                      '<button class="sc-fsbtn" data-fs="up" aria-label="تكبير الخط">أ+</button>';
     menu.appendChild(foot);
     wrap.appendChild(menu); wrap.__scMenu = menu;
+    var anchor = document.querySelector('img.shuyukh-brand-mark');
+    if (anchor) {
+      wrap.__anchor = anchor;
+      var btnEl = wrap.querySelector('.sc-btn');
+      if (btnEl) btnEl.style.display = 'none';
+      anchor.style.cursor = 'pointer';
+      anchor.setAttribute('role','button');
+      anchor.setAttribute('tabindex','0');
+      anchor.setAttribute('aria-label','تغيير الألوان');
+      anchor.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault();
+        if (wrap.dataset.open === '1') close(wrap); else open(wrap); });
+      anchor.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); anchor.click(); } });
+    }
     btn.dataset.built = "1";
 
     var pct = 100;
@@ -71,7 +84,7 @@ window.__EPISODE_AVAILABILITY__={"1b0N7nIoFU0":"private","1ywUv9LTX-M":"private"
   }
   function place(w){
     var menu = w.__scMenu || w.querySelector(".sc-menu");
-    var btn = w.querySelector(".sc-btn");
+    var btn = w.__anchor || w.querySelector(".sc-btn");
     if (!menu || !btn) return;
     var b = btn.getBoundingClientRect();
     var vh = window.innerHeight || document.documentElement.clientHeight;
