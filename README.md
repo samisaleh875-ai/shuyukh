@@ -6,16 +6,13 @@
 
 ## النشر
 
-```bash
-export CLOUDFLARE_API_TOKEN=<توكن Pages>
-npx wrangler pages deploy . --project-name shuyukh --branch main
-```
+**النشر المعتمد تلقائي:** أي push إلى فرع main يشغّل GitHub Actions من الملف `.github/workflows/deploy.yml`، وبعد نجاح التحقق ينشر إلى Cloudflare Pages — المشروع `shuyukh` والفرع `main`.
 
-محتاج توكن Cloudflare بصلاحية **Cloudflare Pages: Edit**. التوكن في خزنة سامي، ومش موجود في المستودع.
-اللينك `https://shuyukh.pages.dev` بيفضل زي ما هو لأنه مربوط باسم المشروع، مش بالنشرة.
+يمكن تشغيل النشر يدويًا من تبويب Actions عبر `workflow_dispatch` عند الحاجة. لا تُعدّل ملفات الإنتاج مباشرة من لوحة Cloudflare؛ المستودع هو المصدر المعتمد.
 
-**مفيش نشر تلقائي مع كل push.** النشر قرار بيتاخد بالأمر اللي فوق.
+يستخدم الـworkflow الأسرار المحفوظة في GitHub Actions: `CLOUDFLARE_API_TOKEN` و`CLOUDFLARE_ACCOUNT_ID`.
 
+لا تضع أي توكن أو مفتاح في الملفات أو المحادثات.
 
 ## الملفات
 
