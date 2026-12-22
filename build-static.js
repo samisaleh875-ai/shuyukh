@@ -463,7 +463,7 @@ function shell(opts) {
     + '<link rel="manifest" href="/manifest.webmanifest">\n'
     + '<link rel="stylesheet" href="/site.css">\n'
     + '<link rel="stylesheet" href="/header-row.css?v=20261223g">\n'
-    + '<script src="/network-bar.js?v=20261222a" defer></script>\n'
+    + '<script src="/network-bar.js?v=20261222b" defer></script>\n'
     + '<link rel="stylesheet" href="/sami-themes.css?v=20261222b">\n'
     + '<link rel="stylesheet" href="/sami-color-icon.css?v=20261222c">\n'
     + '<link rel="stylesheet" href="/sami-theme-adapter.css?v=20261222f">\n'
