@@ -627,7 +627,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
       + '<button class="btn primary close" id="closeGuide">'+esc(t("close"))+'</button></div>';
     m.addEventListener("click", function(e){ if(e.target===m) m.remove(); });
     document.body.appendChild(m);
-    document.getElementById("closeGuide").addEventListener("click", function(){ m.remove(); });
+    (document.getElementById("closeGuide")||{addEventListener:function(){}}).addEventListener("click", function(){ m.remove(); });
   }
   window.addEventListener("appinstalled", function(){ countHit("installs"); toast(t("inst_btn")); });
 
@@ -1303,12 +1303,12 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     setTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
   });
   document.getElementById("langBtn").addEventListener("click", function(){
-    document.getElementById("langMenu").classList.toggle("hide");
+    (document.getElementById("langMenu")||{classList:{toggle:function(){},add:function(){},remove:function(){}}}).classList.toggle("hide");
   });
   document.querySelectorAll("#langMenu [data-lang]").forEach(function(b){
     b.addEventListener("click", function(){
       applyLang(b.getAttribute("data-lang"));
-      document.getElementById("langMenu").classList.add("hide");
+      (document.getElementById("langMenu")||{classList:{toggle:function(){},add:function(){},remove:function(){}}}).classList.add("hide");
     });
   });
   qEl.addEventListener("input", function(){ var qv=qEl.value.trim(); if(qv.length>=2 || (parse()[0]!=="sheikh" && parse()[0]!=="series")) render(); });
