@@ -1362,48 +1362,46 @@ function sheikhsIndexHtml(){
   const bio = sh => String(sh.bio || '').replace(/\s+/g, ' ').trim();
   const seriesCount = sh => { let n = 0; const g = sh.groups || {}; for (const k in g) n += (g[k] || []).length; return n; };
   const cards = SHEIKHS.map(sh =>
-    '<article class="card"><h2><a href="/sheikh/' + sh.id + '/">' + esc(sh.name) + '</a></h2>'
-    + '<p class="tag">' + esc(sh.tag || '') + '</p>'
-    + '<p>' + esc(bio(sh)) + '</p>'
-    + '<p class="meta">' + arG(seriesCount(sh)) + ' سلسلة</p>'
-    + (sh.ch ? '<a class="channel" href="' + esc(sh.ch) + '" rel="nofollow noopener" target="_blank">القناة أو المصدر الرسمي ↗</a>' : '')
+    '<article class="shx-card"><h2><a href="/sheikh/' + sh.id + '/">' + esc(sh.name) + '</a></h2>'
+    + '<p class="shx-tag">' + esc(sh.tag || '') + '</p>'
+    + '<p class="shx-bio">' + esc(bio(sh)) + '</p>'
+    + '<p class="shx-meta">' + arG(seriesCount(sh)) + ' سلسلة</p>'
+    + (sh.ch ? '<a class="shx-ch" href="' + esc(sh.ch) + '" rel="nofollow noopener" target="_blank">القناة أو المصدر الرسمي ↗</a>' : '')
     + '</article>').join('\n');
-  const itemList = SHEIKHS.map((sh, i) => '{"@type":"ListItem","position":' + (i + 1) + ',"item":{"@type":"Person","name":' + JSON.stringify(sh.name) + ',"url":"' + SITE + '/sheikh/' + sh.id + '/"}}').join(',');
-  const n = String(SHEIKHS.length);
-  return `<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>فهرس الشيوخ — __N__ شيخًا | موسوعة الشيوخ</title>
-<meta name="description" content="فهرس موسوعة الشيوخ: __N__ شيخًا وعالمًا وداعية، مع نبذة تعريفية وروابط القنوات والمصادر الرسمية والسلاسل العلمية.">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://shuyukh.pages.dev/sheikhs/"><link rel="icon" href="/brand/shuyukh-v1/icon-32.png">
-<meta property="og:type" content="website"><meta property="og:title" content="فهرس الشيوخ — موسوعة الشيوخ">
-<meta property="og:description" content="تصفح __N__ شيخًا وعالمًا وداعية مع السلاسل والقنوات الرسمية.">
-<meta property="og:url" content="https://shuyukh.pages.dev/sheikhs/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"فهرس شيوخ موسوعة الشيوخ","numberOfItems":__N__,"itemListElement":__ITEMLIST__}</script>
-<style>
-:root{color-scheme:light;--ink:#17303a;--mut:#526a75;--line:#d6e6ee;--card:#fff;--bg:#eef6f9;--teal:#0f766e;--gold:#b07d12}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 system-ui,"Segoe UI",Tahoma,sans-serif}
-header{background:#0b3440;color:#fff;padding:14px 16px}header .wrap,main{max-width:1120px;margin:auto}header a{color:#fff;text-decoration:none;font-weight:800}
-main{padding:24px 16px 48px}h1{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.4;margin:0 0 8px}h2{font-size:1.12rem;line-height:1.5;margin:0 0 6px}p{margin:6px 0}.lead{color:var(--mut);margin:0 0 18px}
-.search{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;background:#fff;margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 3px 12px rgba(15,60,80,.05)}
-.card h2 a{color:#0b5d58;text-decoration:none}.card h2 a:hover{text-decoration:underline}.tag{color:#72511a;font-weight:800}.meta{color:var(--mut);font-size:.95rem}.channel{display:inline-flex;margin-top:6px;color:var(--teal);font-weight:800;text-decoration:none;min-height:40px;align-items:center}
-.empty{display:none;padding:18px;text-align:center;color:var(--mut)}footer{text-align:center;color:var(--mut);padding:20px;font-size:.95rem}
-</style></head>
-<body><!--built:sheikhs-index--><header><div class="wrap"><a href="/">موسوعة الشيوخ</a> · <a href="/sections/">الأقسام العلمية</a></div></header>
-<main><h1>فهرس الشيوخ والعلماء</h1>
-<p class="lead">دليل ثابت قابل للفهرسة يضم __N__ شيخًا وعالمًا وداعية، مع نبذة موجزة وروابط الصفحات والقنوات الرسمية.</p>
-<input class="search" id="filter" type="search" placeholder="ابحث باسم الشيخ أو موضوعه…" aria-label="ابحث في فهرس الشيوخ">
-<section class="grid" id="list">__CARDS__</section><p class="empty" id="empty">لا توجد نتائج مطابقة.</p>
-<footer>المحتوى يُعرض من المصادر الرسمية لأصحابه · <a href="/#/">العودة إلى الموسوعة</a></footer></main>
-<script>(function(){var q=document.getElementById('filter'),cards=[].slice.call(document.querySelectorAll('.card')),empty=document.getElementById('empty');q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var ok=!v||c.textContent.toLowerCase().indexOf(v)>=0;c.hidden=!ok;if(ok)n++;});empty.style.display=n?'none':'block';});})();</script>
-</body></html>`
-    .replace('__CARDS__', cards)
-    .replace('__ITEMLIST__', itemList)
-    .split('__N__').join(n);
+  const ldList = SHEIKHS.map((sh, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Person', name: sh.name, url: SITE + '/sheikh/' + sh.id + '/' } }));
+  const n = SHEIKHS.length;
+  const SHX_CSS = '<style>'
+    + '.shx-h1{font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.35;margin:.2em 0 .35em;font-weight:900}'
+    + '.shx-lead{font-size:1.16rem;line-height:1.95;color:var(--mut);margin:0 0 1.1em;max-width:60ch}'
+    + '.shx-search{width:100%;min-height:56px;border:2px solid var(--line);border-radius:16px;padding:12px 16px;font:inherit;font-size:1.1rem;background:var(--card);color:var(--ink);margin:0 0 1.2em}'
+    + '.shx-search:focus{outline:3px solid var(--gold-2,#c9975a);outline-offset:2px}'
+    + '.shx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}'
+    + '.shx-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 4px 14px rgba(80,60,20,.06)}'
+    + '.shx-card h2{font-size:1.32rem;line-height:1.5;margin:0 0 6px;font-weight:900}'
+    + '.shx-card h2 a{color:var(--gold-ink,#7a5a12);text-decoration:none}'
+    + '.shx-card h2 a:hover{text-decoration:underline}'
+    + '.shx-tag{font-weight:900;color:var(--gold-ink,#7a5a12);margin:0 0 6px;font-size:1.05rem}'
+    + '.shx-bio{margin:0 0 10px;line-height:1.95;color:var(--ink)}'
+    + '.shx-meta{color:var(--mut);font-size:1.04rem;margin:0}'
+    + '.shx-ch{display:inline-flex;min-height:44px;align-items:center;margin-top:8px;color:var(--teal);font-weight:900;text-decoration:none}'
+    + '.shx-empty{text-align:center;color:var(--mut);padding:22px;font-size:1.1rem}'
+    + '</style>';
+  const body = SHX_CSS
+    + '<h1 class="shx-h1">فهرس الشيوخ والعلماء</h1>'
+    + '<p class="shx-lead">دليل ثابت قابل للفهرسة يضم ' + arG(n) + ' شيخًا وعالمًا وداعية، مع نبذة موجزة وروابط الصفحات والقنوات الرسمية.</p>'
+    + '<input class="shx-search" id="shxFilter" type="search" placeholder="ابحث باسم الشيخ أو موضوعه…" aria-label="ابحث في فهرس الشيوخ">'
+    + '<section class="shx-grid" id="shxList">' + cards + '</section>'
+    + '<p class="shx-empty" id="shxEmpty" hidden>لا توجد نتائج مطابقة.</p>'
+    + '<script>(function(){var q=document.getElementById("shxFilter"),cards=[].slice.call(document.querySelectorAll(".shx-card")),empty=document.getElementById("shxEmpty");if(!q)return;q.addEventListener("input",function(){var v=q.value.trim().toLowerCase(),k=0;cards.forEach(function(c){var ok=!v||c.textContent.toLowerCase().indexOf(v)>=0;c.hidden=!ok;if(ok)k++;});empty.hidden=!!k;});})();<\/script>';
+  return shell({
+    title: 'فهرس الشيوخ — ' + arG(n) + ' شيخًا | موسوعة الشيوخ',
+    desc: 'فهرس موسوعة الشيوخ: ' + arG(n) + ' شيخًا وعالمًا وداعية، مع نبذة تعريفية وروابط القنوات والمصادر الرسمية والسلاسل العلمية.',
+    canonical: SITE + '/sheikhs/',
+    active: '',
+    noShare: true,
+    body: body,
+    ld: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'فهرس شيوخ موسوعة الشيوخ', numberOfItems: n, itemListElement: ldList }]
+  });
 }
 
 /* ---------------- sitemap + robots + تحويلات ---------------- */
