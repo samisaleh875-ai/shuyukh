@@ -815,3 +815,7 @@ html[data-jqt] header .sc-btn,html[data-jqt] header .iconbtn{background-color:va
 sami-a11y{display:none!important}
 .sc-btn{display:none!important}
 img.shuyukh-brand-mark{cursor:pointer}
+
+/* عدّاد الحلقات الخامس: خمسة في صف واحد على الديسكتوب، وسطر كامل على الموبايل */
+@media(min-width:760px){.hstats{grid-template-columns:repeat(5,minmax(0,1fr))!important}.hstats .hstat:nth-child(5){grid-column:auto!important}}
+@media(max-width:759px){.hstats .hstat:nth-child(5){grid-column:1/-1!important}}

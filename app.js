@@ -408,12 +408,13 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     return '<div class="ph"><img src="/brand/shuyukh-v1/scholars/' + esc(sh.id) + '.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'"></div>';
   }
   function statCard(href, n, label){
-    return '<a class="hstat" href="' + href + '"><b data-count="' + n + '">' + arD(n) + '</b><span>' + esc(label) + '</span></a>';
+    return '<a class="hstat" href="' + href + '"><b data-count="' + n + '">' + arN(n) + '</b><span>' + esc(label) + '</span></a>';
   }
   function vHome(){
     var weekly = startSeries(WEEK_FEATURE.sid, WEEK_FEATURE.pid);
     if(unavailableNote(WEEK_FEATURE.first)) weekly = null;
     var daily = weekly || dailyPick();
+    var totalEps = (window.__SITE_COUNTS__ && +window.__SITE_COUNTS__.episodes) || 0;
     var counts = {};
     SERIES.forEach(function(x){ var c = catOf(x.g); counts[c] = (counts[c] || 0) + 1; });
     var cats = CATS.filter(function(c){ return counts[c.id]; })
@@ -431,8 +432,9 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
       + '<div class="hstats">'
       + statCard('#/sheikhs', S.length, L==="ar" ? countNoun(S.length,'شيخ','شيخان','شيوخ','شيخًا') : t("sheikhs_h"))
       + statCard('#/lessons', SERIES.length, L==="ar" ? countNoun(SERIES.length,'سلسلة','سلسلتان','سلاسل','سلسلة') : t("lessons"))
+      + (totalEps > 0 ? statCard('#/latest', totalEps, L==="ar" ? countNoun(totalEps,'حلقة','حلقتان','حلقات','حلقة') : t("eps")) : '')
       + statCard('#/texts', TEXTS.length || 0, L==="ar" ? countNoun(TEXTS.length||0,'متن','متنان','متون','متنًا') : t("texts_t"))
-      + statCard('#/topic/core', cats.length, (L === "ar" ? countNoun(cats.length,'موضوع','موضوعان','موضوعات','موضوعًا') : 'topics'))
+      + '<a class="hstat" href="#/topic/core"><span>' + (L === "ar" ? 'موضوعات' : 'topics') + '</span></a>'
       + '</div>'
       + '<div class="hero-acts">'
       + '<a class="hero-cta" href="#/start">' + esc(t("start_h")) + icon('arrow', 'ic-sm') + '</a>'
