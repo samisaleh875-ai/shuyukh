@@ -46,17 +46,6 @@
   var DARK = {night:1,navy:1,charcoal:1};
   var LIGHT_KEY = 'sami.color.lastLight';
   var lastLight = 'bronze';
-  var LAST_LIGHT_KEY = 'sami.color.lastLight';
-  var DARK_THEMES = { night:1, navy:1, charcoal:1 };
-  var lastLight = 'sky';
-  try {
-    var savedLight = localStorage.getItem(LAST_LIGHT_KEY);
-    if (savedLight && THEMES.some(function(t){return t.id===savedLight && !DARK_THEMES[savedLight];})) lastLight = savedLight;
-    else {
-      var currentSaved = localStorage.getItem(KEY);
-      if (currentSaved && !DARK_THEMES[currentSaved]) lastLight = currentSaved;
-    }
-  } catch (e) {}
   function apply(id) {
     var root = document.documentElement, bd = document.body;
     if (id && !DARK[id]) {
