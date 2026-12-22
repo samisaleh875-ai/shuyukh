@@ -23,6 +23,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/header-row.css?v=20261223g">
+<script src="/network-bar.js?v=20261222a" defer></script>
 <link rel="stylesheet" href="/sami-themes.css?v=20261222b">
 <link rel="stylesheet" href="/sami-color-icon.css?v=20261222c">
 <link rel="stylesheet" href="/sami-theme-adapter.css?v=20261222f">
@@ -45,6 +46,7 @@
     </div>
   </div>
 </header>
+<sami-net-bar current="shuyukh"></sami-net-bar>
 <script>(function(){var b=document.getElementById("moreBtn"),m=document.getElementById("moreMenu");if(!b||!m)return;function close(){m.classList.add("hide");b.setAttribute("aria-expanded","false")}b.addEventListener("click",function(e){e.stopPropagation();var open=m.classList.toggle("hide")===false;b.setAttribute("aria-expanded",open?"true":"false")});document.addEventListener("click",function(e){if(m.classList.contains("hide"))return;if(m.contains(e.target)||b.contains(e.target))return;close()});document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});m.querySelectorAll("a").forEach(function(a){a.addEventListener("click",close)});})();</script><script>(function(){var T=document.getElementById("themeBtn");function set(th){document.documentElement.setAttribute("data-theme",th);try{localStorage.setItem("sh_theme",th)}catch(e){}}var saved="";try{saved=localStorage.getItem("sh_theme")||""}catch(e){}if(saved)set(saved);if(T)T.addEventListener("click",function(){set(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark")});var G=document.getElementById("langBtn");if(G)G.addEventListener("click",function(){var p=location.pathname;location.href=(p.indexOf("/en/")===0?p.slice(3)||"/":"/en"+p)+location.hash});var S=document.getElementById("shareBtn");if(S)S.addEventListener("click",function(){var d={title:document.title,url:location.href};if(navigator.share){navigator.share(d).catch(function(){});return;}if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){alert("تم نسخ الرابط")});}});})();</script><main class="wrap staticwrap">
 <div class="crumbbar"><a class="crumb" href="/sheikh/saeed_foudah/">→ الشيخ سعيد فودة</a><a class="crumb" href="/sheikh/">كل الشيوخ</a></div>
 <h3 class="sec">ردود على الحداثيين والفلاسفة والمفكرين</h3>
@@ -78,11 +80,8 @@
 </main>
 <footer>
   <div class="counters"><span class="cnt" hidden><svg viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" style="vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M2.4 12S6.3 5.6 12 5.6 21.6 12 21.6 12 17.7 18.4 12 18.4 2.4 12 2.4 12Z"/><circle cx="12" cy="12" r="2.9"/></svg> <b id="c-visits-v2"></b> <span>زائر</span></span><span class="cnt" hidden><svg viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" style="vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M12 4v10.5M8 11l4 4 4-4M5 19.5h14"/></svg> <b id="c-installs"></b> <span>تحميل</span></span></div>
-  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">كل روابطي</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/methodology/">منهج الموسوعة</a><a href="/manhaj/">منهج الإضافة والرفض</a><a href="/app/contact.html" data-i18n="fl_contact">تواصل معي</a></div>
-  <div class="footnote">موسوعة الشيوخ — صدقة جارية</div>
+  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/methodology/">منهج الموسوعة</a><a href="/manhaj/">منهج الإضافة والرفض</a><a href="/app/contact.html" data-i18n="fl_contact">تواصل معي</a></div>
   <div class="footnote" id="foot-rights">مصدر كل مادة موضح في الموسوعة، وحقوقها لأصحابها. الموقع مجاني وبلا إعلانات.</div>
-  <div class="dedline">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</div>
-  <div class="footcopy">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</div>
 </footer>
 <script>function arNum(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u066C").replace(/[0-9]/g,function(d){return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".charAt(+d);});}(function(){fetch("/counts.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){if(!d)return;var v=document.getElementById("c-visits-v2");if(v&&typeof d.total==="number"&&d.total>0){v.textContent=arNum(d.total);var w=v.closest(".cnt");if(w)w.hidden=false;}var i=document.getElementById("c-installs");if(i&&typeof d.dl==="number"&&d.dl>0){i.textContent=arNum(d.dl);var w2=i.closest(".cnt");if(w2)w2.hidden=false;}}).catch(function(){});})();</script>
 <script>/*الوصف في خانة البحث يتقصّر على الشاشات الضيقة بدل ما يتقطع في النص*/(function(){var q=document.getElementById('q');if(!q)return;var L='ابحث باسم شيخ أو عنوان سلسلة أو موضوع…',M='ابحث باسم شيخ أو سلسلة…',S='ابحث باسم شيخ…';

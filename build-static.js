@@ -416,7 +416,7 @@ function headerHtml(active) {
     + '      </div>\n'
     + '    <nav class="navrow" id="navrow">' + nav
     + '<button type="button" class="navmore" id="moreBtn" aria-expanded="false" aria-controls="moreMenu" aria-label="المزيد">☰</button>'
-    + '<div class="moremenu hide" id="moreMenu">' + more + '</div></nav>\n    </div>\n  </div>\n</header>\n' + NAV_JS + HEADER_JS;
+    + '<div class="moremenu hide" id="moreMenu">' + more + '</div></nav>\n    </div>\n  </div>\n</header>\n<sami-net-bar current="shuyukh"></sami-net-bar>\n' + NAV_JS + HEADER_JS;
 }
 
 const C_EYE = '<svg viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" style="vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M2.4 12S6.3 5.6 12 5.6 21.6 12 21.6 12 17.7 18.4 12 18.4 2.4 12 2.4 12Z"/><circle cx="12" cy="12" r="2.9"/></svg>';
@@ -424,11 +424,8 @@ const C_DL = '<svg viewBox="0 0 24 24" aria-hidden="true" width="15" height="15"
 function footerHtml() {
   return '<footer>\n'
     + '  <div class="counters"><span class="cnt" hidden>' + C_EYE + ' <b id="c-visits-v2"></b> <span>زائر</span></span><span class="cnt" hidden>' + C_DL + ' <b id="c-installs"></b> <span>تحميل</span></span></div>\n'
-    + '  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">كل روابطي</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/methodology/">منهج الموسوعة</a><a href="/manhaj/">منهج الإضافة والرفض</a><a href="/app/contact.html" data-i18n="fl_contact">تواصل معي</a></div>\n'
-    + '  <div class="footnote">موسوعة الشيوخ — صدقة جارية</div>\n'
+    + '  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/methodology/">منهج الموسوعة</a><a href="/manhaj/">منهج الإضافة والرفض</a><a href="/app/contact.html" data-i18n="fl_contact">تواصل معي</a></div>\n'
     + '  <div class="footnote" id="foot-rights">مصدر كل مادة موضح في الموسوعة، وحقوقها لأصحابها. الموقع مجاني وبلا إعلانات.</div>\n'
-    + '  <div class="dedline">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</div>\n'
-    + '  <div class="footcopy">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</div>\n'
     + '</footer>\n';
 }
 
@@ -466,6 +463,7 @@ function shell(opts) {
     + '<link rel="manifest" href="/manifest.webmanifest">\n'
     + '<link rel="stylesheet" href="/site.css">\n'
     + '<link rel="stylesheet" href="/header-row.css?v=20261223g">\n'
+    + '<script src="/network-bar.js?v=20261222a" defer></script>\n'
     + '<link rel="stylesheet" href="/sami-themes.css?v=20261222b">\n'
     + '<link rel="stylesheet" href="/sami-color-icon.css?v=20261222c">\n'
     + '<link rel="stylesheet" href="/sami-theme-adapter.css?v=20261222f">\n'
