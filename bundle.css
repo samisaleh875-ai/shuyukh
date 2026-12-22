@@ -1009,3 +1009,18 @@ html[data-palette] body{
 html[data-palette] body .ep,html[data-palette] body .ep .ept2,html[data-palette] body .ep a{color:var(--sc-ink)!important}
 html[data-palette] body .ep .epi{color:var(--sc-accent)!important}
 html[data-theme="dark"] body{--bg:#070d15;--card:#161c23;--card2:#20252c;--txt:#e9f1f8;--mut:#9da4ac;--line:#3e4248}
+
+/* الربط النهائي: !important على المتغيرات نفسها عشان تغلب :root[data-color=bronze] */
+html[data-palette]{
+  --bg:var(--sc-bg)!important;--bg2:var(--sc-panel)!important;--card:var(--sc-panel)!important;
+  --card2:var(--sc-panel2)!important;--txt:var(--sc-ink)!important;--mut:var(--sc-muted)!important;
+  --line:var(--sc-line)!important;--teal:var(--sc-accent)!important;--teal2:var(--sc-accent)!important;
+  --gold:var(--sc-accent)!important;--goldbg:var(--sc-panel2)!important;
+}
+html[data-palette] body{
+  --bg:var(--sc-bg)!important;--bg2:var(--sc-panel)!important;--card:var(--sc-panel)!important;
+  --card2:var(--sc-panel2)!important;--txt:var(--sc-ink)!important;--mut:var(--sc-muted)!important;
+  --line:var(--sc-line)!important;--teal:var(--sc-accent)!important;--teal2:var(--sc-accent)!important;
+  --gold:var(--sc-accent)!important;--goldbg:var(--sc-panel2)!important;
+  background-color:var(--sc-bg)!important;color:var(--sc-ink)!important;
+}
