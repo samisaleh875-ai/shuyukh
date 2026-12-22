@@ -40,7 +40,9 @@ const SHEIKHS = JSON.parse(rawSheikhs.slice(rawSheikhs.indexOf('['), rawSheikhs.
 const SHEIKH_BY_ID = {};
 SHEIKHS.forEach(sh => { SHEIKH_BY_ID[sh.id] = sh; });
 const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const MANIFEST = JSON.parse(indexHtml.match(/var MANIFEST = (\{.*?\});/s)[1]);
+const appJsPath = path.join(ROOT, 'sh-app.js');
+const appJs = fs.existsSync(appJsPath) ? fs.readFileSync(appJsPath, 'utf8') : '';
+const MANIFEST = JSON.parse((indexHtml.match(/var MANIFEST = (\{.*?\});/s) || appJs.match(/var MANIFEST = (\{.*?\});/s))[1]);
 
 /* ---------------- أدوات نصية ---------------- */
 const esc = s => String(s == null ? '' : s)
@@ -304,7 +306,9 @@ ADDITIONS.updated = TODAY;
 }
 
 /* ---------------- ستايل الموقع نفسه ---------------- */
-const styles = [...indexHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
+const homeCssPath = path.join(ROOT, 'home.css');
+const homeCss = fs.existsSync(homeCssPath) ? fs.readFileSync(homeCssPath, 'utf8') : '';
+const styles = homeCss + '\n' + [...indexHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
 const extraCss = `
 /* ---- صفحات ثابتة (مولّدة) ---- */
 a.row{text-decoration:none}
@@ -478,7 +482,7 @@ function shell(opts) {
     + '</main>\n'
     + footerHtml()
     + countersScript()
-    + '<script src="/sami-a11y.js?v=4.1" data-mount="shTools"></script>\n'
+    + '<script src="/sami-a11y.js?v=5.0" data-mount="shTools"></script>\n'
     + '\n'
     + '</body>\n</html>\n';
 }
