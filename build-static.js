@@ -426,7 +426,7 @@ const C_DL = '<svg viewBox="0 0 24 24" aria-hidden="true" width="15" height="15"
 function footerHtml() {
   return '<footer>\n'
     + '  <div class="counters"><span class="cnt" hidden>' + C_EYE + ' <b id="c-visits-v2"></b> <span>زائر</span></span><span class="cnt" hidden>' + C_DL + ' <b id="c-installs"></b> <span>تحميل</span></span></div>\n'
-    + '  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">كل روابطي</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/methodology/">منهج الموسوعة</a><a href="/manhaj/">منهج الإضافة والرفض</a><a href="/app/contact.html" data-i18n="fl_contact">تواصل معي</a></div>\n'
+    + '  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="https://rawabti.pages.dev/" target="_blank" rel="noopener">كل روابطي</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/methodology/">منهج الموسوعة</a><a href="/manhaj/">منهج الإضافة والرفض</a><a href="https://sami-apps.pages.dev" target="_blank" rel="noopener">تطبيقاتي</a><a href="/app/contact.html" data-i18n="fl_contact">تواصل معي</a></div>\n'
     + '  <div class="footnote">موسوعة الشيوخ — صدقة جارية</div>\n'
     + '  <div class="footnote" id="foot-rights">مصدر كل مادة موضح في الموسوعة، وحقوقها لأصحابها. الموقع مجاني وبلا إعلانات.</div>\n'
     + '  <div class="dedline">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</div>\n'
