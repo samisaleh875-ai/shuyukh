@@ -28,6 +28,9 @@ header.top .tools>.sc-wrap{display:none!important}
   header.top .top-in>.navrow>*:first-child{margin-inline-start:0!important}
   header.top .top-in>.navrow>.moremenu{top:calc(100% + 8px)!important;margin:0!important}
   header.top .top-in>.search{order:4!important;flex:1 1 160px!important;min-width:120px!important;max-width:360px!important;margin:0 16px 0 0!important}
+}
+@media (min-width:1200px){
+  header.top .top-in>.search{max-width:400px!important}
   header.top .top-in>.search input{height:44px!important;min-height:44px!important;padding:8px 14px!important;font-size:.92rem!important}
   header.top .top-in>.tools{order:5!important;flex:0 0 auto!important;margin-inline-start:auto!important;gap:0!important}
   header.top .top-in>.tools>.iconbtn{width:44px!important;height:44px!important;min-width:44px!important;margin-inline-start:6px!important}
