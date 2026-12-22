@@ -483,6 +483,7 @@ function shell(opts) {
     + '</main>\n'
     + footerHtml()
     + countersScript()
+    + "<script>/*الوصف في خانة البحث يتقصّر على الشاشات الضيقة بدل ما يتقطع في النص*/(function(){var q=document.getElementById('q');if(!q)return;var L='ابحث باسم شيخ أو عنوان سلسلة أو موضوع…',M='ابحث باسم شيخ أو سلسلة…',S='ابحث باسم شيخ…';\nfunction fit(){var w=(q.clientWidth||0)-30;q.placeholder=(w>=320)?L:((w>=200)?M:S);}fit();window.addEventListener('resize',fit);setTimeout(fit,600);})();</script>" + '\n'
     + '<script src="/sami-color-icon.js?v=20261223c" defer></script>\n'
     + '<script src="/sami-a11y.js?v=5.0" data-mount="shTools"></script>\n'
     + '\n'

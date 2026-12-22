@@ -203,5 +203,7 @@ b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})
 
 
 <script>(function(){function go(){var d=document.createElement("script");d.src="/data.js?v=20261223b";d.onload=function(){var a=document.createElement("script");a.src="/app.js?v=20261223b";document.body.appendChild(a)};document.body.appendChild(d)}if(document.readyState==="complete"){setTimeout(go,0)}else{window.addEventListener("load",function(){setTimeout(go,0)},{once:true})}})();</script>
+<script>/*الوصف في خانة البحث يتقصّر على الشاشات الضيقة بدل ما يتقطع في النص*/(function(){var q=document.getElementById('q');if(!q)return;var L='ابحث باسم شيخ أو عنوان سلسلة أو موضوع…',M='ابحث باسم شيخ أو سلسلة…',S='ابحث باسم شيخ…';
+function fit(){var w=(q.clientWidth||0)-30;q.placeholder=(w>=320)?L:((w>=200)?M:S);}fit();window.addEventListener('resize',fit);setTimeout(fit,600);})();</script>
 </body>
   </html>
