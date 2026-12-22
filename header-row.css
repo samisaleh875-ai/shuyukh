@@ -71,19 +71,11 @@ html[data-jqt] body header.top #dlBtn svg,html[data-jqt] body header.top #dlBtn 
 header.top .top-in>.logo,header.top .top-in>.logo img{width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;flex:0 0 40px!important}
 header.top .top-in>.tools>.iconbtn,header.top .top-in>.tools>.sc-colorbtn{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;flex:0 0 40px!important}
 
-
-/* ٢٢ ديسمبر: أيقونة الألوان داخل الهيدر، لا زر عائم. */
-header.top .top-in>.logo{width:40px!important;height:40px!important;flex:0 0 40px!important}
-header.top .top-in>.logo img{width:40px!important;height:40px!important;min-width:40px!important}
-header.top .top-in>.tools>.iconbtn,header.top .top-in>.tools>.sc-colorbtn{
-  position:static!important;inset:auto!important;bottom:auto!important;inset-inline-start:auto!important;inset-inline-end:auto!important;
-  width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;flex:0 0 40px!important;
-  border-radius:11px!important;margin-inline-start:6px!important
+/* تدقيق: كل قواعد الثيم موجودة في SamiColors؛ الهيدر لا يستخدم أيقونة عائمة. */
+header.top .top-in>.tools>.sc-colorbtn{
+ position:static!important;inset:auto!important;bottom:auto!important;inset-inline-start:auto!important;inset-inline-end:auto!important;
+ width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;flex:0 0 40px!important;
+ border-radius:11px!important;margin-inline-start:6px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important
 }
-header.top .top-in>.tools>.sc-colorbtn{display:inline-flex!important;overflow:hidden!important;padding:0!important;
-  background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:none!important}
-header.top .top-in>.tools>.sc-colorbtn img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:10px!important}
-@media(max-width:759.9px){
-  header.top .top-in>.logo,header.top .top-in>.logo img{width:40px!important;height:40px!important;min-width:40px!important}
-  header.top .top-in>.tools>.iconbtn,header.top .top-in>.tools>.sc-colorbtn{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}
-}
+header.top .top-in>.tools>.sc-colorbtn svg{width:21px!important;height:21px!important}
+header.top .top-in>.logo,header.top .top-in>.logo img{width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;flex:0 0 40px!important}
