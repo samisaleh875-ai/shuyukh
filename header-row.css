@@ -58,3 +58,14 @@ header.top .tools>.sc-wrap{display:none!important}
   header.top .top-in>.tools>.sc-wrap{display:none!important}
   header.top .top-in>.navrow{order:9!important;flex:1 1 100%!important;flex-wrap:wrap!important;gap:8px!important;padding:8px 0 12px!important;margin:0!important}
 }
+
+/* ===== تباين الهيدر مع ودجت الألوان: نص غامق على خلفية فاتحة جوه الهيدر ===== */
+html[data-jqt] header.top .navrow>a,html[data-jqt] header.top .navrow>.navmore{
+  background:rgba(255,255,255,.94)!important;color:#1d2a24!important;border-color:rgba(0,0,0,.14)!important;
+}
+html[data-jqt] header.top .navrow>a.on{background:#fdf9ee!important;color:#0a4f5c!important;border-color:#fdf9ee!important}
+html[data-jqt] header.top .iconbtn{background:rgba(255,255,255,.94)!important;color:#1d2a24!important;border-color:rgba(0,0,0,.14)!important}
+html[data-jqt] header.top #dlBtn{background:linear-gradient(140deg,#d9b46a,#b3893f)!important;color:#2a1f08!important;border-color:transparent!important}
+html[data-jqt] header.top .search input{background:#ffffff!important;color:#1d2a24!important;border-color:rgba(0,0,0,.16)!important}
+html[data-jqt] header.top .search input::placeholder{color:#5f6f67!important}
+html[data-jqt] header.top .brand h1,html[data-jqt] header.top .brand .brand-title,html[data-jqt] header.top .brand p{color:#fdf9ee!important}
