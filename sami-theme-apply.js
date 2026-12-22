@@ -28,11 +28,14 @@
     var t = ev.target;
     if (!t || !t.closest) return;
     if (!t.closest('#themeBtn')) return;
-    var c = cur() || read();
-    if (!c) return;
+    var c = cur() || read() || 'sky';
     var target;
-    if (DARK[c]) { target = lastLight || 'sky'; }
-    else { lastLight = c; target = 'night'; }
+    if (DARK[c]) {
+      if (lastLight) { target = lastLight; }
+      else { document.documentElement.removeAttribute('data-palette'); try { localStorage.removeItem(KEY); } catch (e) {} target = null; }
+    }
+    else { lastLight = cur() || null; target = 'night'; }
+    if (!target) { lockUntil = Date.now() + 900; return; }
     lockUntil = Date.now() + 900;
     set(target); save(target);
     /* نأكّد الاختيار بعد ما أي سكربت تاني يحاول يرجّعه */

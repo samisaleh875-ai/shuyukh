@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr" data-theme="light" data-color="bronze">
 <head>
-<base href="/"><link rel="stylesheet" href="/bundle.css?v=20261222b"><script>/* GHMIRROR */if(/\.github\.io$/i.test(location.hostname)){location.replace("https://shuyukh.pages.dev"+(location.pathname.replace(/^\/shuyukh/,"")||"/")+location.search+location.hash);}</script>
+<base href="/"><link rel="stylesheet" href="/bundle.css?v=20261222c"><script>/* GHMIRROR */if(/\.github\.io$/i.test(location.hostname)){location.replace("https://shuyukh.pages.dev"+(location.pathname.replace(/^\/shuyukh/,"")||"/")+location.search+location.hash);}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Encyclopedia of Scholars — sermons, lessons and series</title>
@@ -78,11 +78,14 @@ html[data-jqt] .hero-media img,html[data-jqt] .hero > img{filter:brightness(.48)
     var t = ev.target;
     if (!t || !t.closest) return;
     if (!t.closest('#themeBtn')) return;
-    var c = cur() || read();
-    if (!c) return;
+    var c = cur() || read() || 'sky';
     var target;
-    if (DARK[c]) { target = lastLight || 'sky'; }
-    else { lastLight = c; target = 'night'; }
+    if (DARK[c]) {
+      if (lastLight) { target = lastLight; }
+      else { document.documentElement.removeAttribute('data-palette'); try { localStorage.removeItem(KEY); } catch (e) {} target = null; }
+    }
+    else { lastLight = cur() || null; target = 'night'; }
+    if (!target) { lockUntil = Date.now() + 900; return; }
     lockUntil = Date.now() + 900;
     set(target); save(target);
     /* نأكّد الاختيار بعد ما أي سكربت تاني يحاول يرجّعه */
@@ -194,12 +197,10 @@ b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})
 
 
 
-<script>
-const SHEIKHS = window.__SHEIKHS_DATA__||[];
-</script>
 
 
 
-<script src="/bundle.js?v=20261222b" defer></script>
+
+<script src="/bundle.js?v=20261222c" defer></script>
 </body>
   </html>
