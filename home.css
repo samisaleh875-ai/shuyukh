@@ -772,3 +772,14 @@ html[data-palette] body{
   --gold:var(--sc-accent)!important;--goldbg:var(--sc-panel2)!important;
   background-color:var(--sc-bg)!important;color:var(--sc-ink)!important;
 }
+
+/* sami-themes (data-jqt) بتعرّف متغيراتها — نربطها هي كمان بالباليت */
+html[data-jqt]{
+  --t-accent:var(--sc-accent)!important;--t-accent2:var(--sc-accent)!important;
+  --t-bg1:var(--sc-bg)!important;--t-bg2:var(--sc-panel)!important;
+  --t-card:var(--sc-panel)!important;--t-ink:var(--sc-ink)!important;
+  --t-muted:var(--sc-muted)!important;--t-line:var(--sc-line)!important;
+  --t-soft:var(--sc-panel2)!important;
+}
+html[data-jqt] body{background-color:var(--sc-bg)!important;color:var(--sc-ink)!important}
+html[data-palette][data-jqt] a.ep,html[data-palette][data-jqt] a.ep .ept2{color:var(--sc-ink)!important}
