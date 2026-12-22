@@ -22,6 +22,7 @@
 <meta name="twitter:image" content="https://shuyukh.pages.dev/brand/shuyukh-v1/og.jpg">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/header-row.css?v=20261223c">
 <link rel="stylesheet" href="/sami-themes.css?v=20261222b">
 <link rel="stylesheet" href="/sami-color-icon.css?v=20261222c">
 <link rel="stylesheet" href="/sami-theme-adapter.css?v=20261222f">
@@ -44,8 +45,8 @@
       <button class="iconbtn" id="langBtn" type="button" aria-label="اللغة"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="8.9"/><path d="M3.1 12h17.8"/><ellipse cx="12" cy="12" rx="4" ry="8.9"/><path d="M5.3 7.3c1.85 1 4.15 1.5 6.7 1.5s4.85-.5 6.7-1.5"/><path d="M5.3 16.7c1.85-1 4.15-1.5 6.7-1.5s4.85.5 6.7 1.5"/></svg></button>
       <button class="iconbtn" id="themeBtn" type="button" aria-label="تبديل المظهر"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;display:block;fill:currentColor"><path d="M20.5 15.2A9 9 0 1 1 8.8 3.5a7.2 7.2 0 0 0 11.7 11.7z"></path></svg></button>
       </div>
-    </div>
     <nav class="navrow" id="navrow"><a href="/">الرئيسية</a><a href="/sections/">الأقسام</a><a href="/#/tools">أدوات</a><button type="button" class="navmore" id="moreBtn" aria-expanded="false" aria-controls="moreMenu" aria-label="المزيد">☰</button><div class="moremenu hide" id="moreMenu"><a href="/#/sheikhs">الشيوخ</a><a href="/#/lessons">الدروس</a><a href="/#/texts">المتون</a></div></nav>
+    </div>
   </div>
 </header>
 <script>(function(){var b=document.getElementById("moreBtn"),m=document.getElementById("moreMenu");if(!b||!m)return;function close(){m.classList.add("hide");b.setAttribute("aria-expanded","false")}b.addEventListener("click",function(e){e.stopPropagation();var open=m.classList.toggle("hide")===false;b.setAttribute("aria-expanded",open?"true":"false")});document.addEventListener("click",function(e){if(m.classList.contains("hide"))return;if(m.contains(e.target)||b.contains(e.target))return;close()});document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});m.querySelectorAll("a").forEach(function(a){a.addEventListener("click",close)});})();</script><script>(function(){var T=document.getElementById("themeBtn");function set(th){document.documentElement.setAttribute("data-theme",th);try{localStorage.setItem("sh_theme",th)}catch(e){}}var saved="";try{saved=localStorage.getItem("sh_theme")||""}catch(e){}if(saved)set(saved);if(T)T.addEventListener("click",function(){set(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark")});var G=document.getElementById("langBtn");if(G)G.addEventListener("click",function(){var p=location.pathname;location.href=(p.indexOf("/en/")===0?p.slice(3)||"/":"/en"+p)+location.hash});var S=document.getElementById("shareBtn");if(S)S.addEventListener("click",function(){var d={title:document.title,url:location.href};if(navigator.share){navigator.share(d).catch(function(){});return;}if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){alert("تم نسخ الرابط")});}});})();</script><main class="wrap staticwrap">
@@ -115,6 +116,7 @@
   <div class="footcopy">© ٢٠٢٦ سامي صالح — جميع الحقوق محفوظة</div>
 </footer>
 <script>function arNum(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u066C").replace(/[0-9]/g,function(d){return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".charAt(+d);});}(function(){fetch("/counts.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){if(!d)return;var v=document.getElementById("c-visits-v2");if(v&&typeof d.total==="number"&&d.total>0){v.textContent=arNum(d.total);var w=v.closest(".cnt");if(w)w.hidden=false;}var i=document.getElementById("c-installs");if(i&&typeof d.dl==="number"&&d.dl>0){i.textContent=arNum(d.dl);var w2=i.closest(".cnt");if(w2)w2.hidden=false;}}).catch(function(){});})();</script>
+<script src="/sami-color-icon.js?v=20261223c" defer></script>
 <script src="/sami-a11y.js?v=5.0" data-mount="shTools"></script>
 
 </body>

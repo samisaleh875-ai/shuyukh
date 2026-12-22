@@ -416,9 +416,9 @@ function headerHtml(active) {
     + '      <button class="iconbtn" id="langBtn" type="button" aria-label="اللغة">' + LANG_SVG + '</button>\n'
     + '      <button class="iconbtn" id="themeBtn" type="button" aria-label="تبديل المظهر">' + MOON_SVG + '</button>\n'
     + '      </div>\n'
-    + '    </div>\n    <nav class="navrow" id="navrow">' + nav
+    + '    <nav class="navrow" id="navrow">' + nav
     + '<button type="button" class="navmore" id="moreBtn" aria-expanded="false" aria-controls="moreMenu" aria-label="المزيد">☰</button>'
-    + '<div class="moremenu hide" id="moreMenu">' + more + '</div></nav>\n  </div>\n</header>\n' + NAV_JS + HEADER_JS;
+    + '<div class="moremenu hide" id="moreMenu">' + more + '</div></nav>\n    </div>\n  </div>\n</header>\n' + NAV_JS + HEADER_JS;
 }
 
 const C_EYE = '<svg viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" style="vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M2.4 12S6.3 5.6 12 5.6 21.6 12 21.6 12 17.7 18.4 12 18.4 2.4 12 2.4 12Z"/><circle cx="12" cy="12" r="2.9"/></svg>';
@@ -467,6 +467,7 @@ function shell(opts) {
     + '<meta name="twitter:image" content="' + SITE + '/brand/shuyukh-v1/og.jpg">\n'
     + '<link rel="manifest" href="/manifest.webmanifest">\n'
     + '<link rel="stylesheet" href="/site.css">\n'
+    + '<link rel="stylesheet" href="/header-row.css?v=20261223c">\n'
     + '<link rel="stylesheet" href="/sami-themes.css?v=20261222b">\n'
     + '<link rel="stylesheet" href="/sami-color-icon.css?v=20261222c">\n'
     + '<link rel="stylesheet" href="/sami-theme-adapter.css?v=20261222f">\n'
@@ -482,6 +483,7 @@ function shell(opts) {
     + '</main>\n'
     + footerHtml()
     + countersScript()
+    + '<script src="/sami-color-icon.js?v=20261223c" defer></script>\n'
     + '<script src="/sami-a11y.js?v=5.0" data-mount="shTools"></script>\n'
     + '\n'
     + '</body>\n</html>\n';

@@ -1,0 +1,53 @@
+/* ===== header: one tidy row on desktop ===== */
+/* the colour-wheel wrapper is empty now (the wheel was removed) - it used to add a blank strip above the header row */
+header.top>.sc-wrap{display:none!important}
+/* base (mobile too): the links row is a full line after the search, as before */
+header.top .top-in>.navrow{order:10;flex:1 1 100%;margin:0}
+header.top .tools>.sc-wrap{display:none!important}
+/* ١٠٢٤ وأكبر: اللوجو + اللينكات + البحث + الأدوات في صف واحد، بمسافات ثابتة بالـmargin
+   (مش معتمدين على gap لأن المتصفحات القديمة مش بتدعمه) */
+@media (min-width:1024px){
+  header.top .top-in{
+    display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+    gap:0!important;min-height:0!important;padding-block:9px!important;row-gap:0!important;
+  }
+  header.top .top-in>.logo{order:1!important;flex:0 0 auto!important;margin-inline-end:9px!important;width:46px!important;height:46px!important}
+  header.top .top-in>.logo img{width:46px!important;height:46px!important}
+  header.top .top-in>.brand{order:2!important;flex:0 0 auto!important;max-width:34vw!important;min-width:0!important;margin-inline-end:16px!important}
+  header.top .top-in>.brand h1,header.top .top-in>.brand .brand-title{
+    font-size:1.1rem!important;line-height:1.2!important;white-space:nowrap!important;margin:0!important;
+  }
+  header.top .top-in>.brand p{display:none!important}
+  header.top .top-in>.navrow{
+    order:3!important;flex:0 0 auto!important;flex-wrap:nowrap!important;
+    gap:0!important;padding:0!important;margin:0 16px 0 0!important;
+  }
+  header.top .top-in>.navrow>a,header.top .top-in>.navrow>.navmore{
+    min-height:42px!important;padding:9px 13px!important;margin-inline-start:6px!important;
+  }
+  header.top .top-in>.navrow>*:first-child{margin-inline-start:0!important}
+  header.top .top-in>.navrow>.moremenu{top:calc(100% + 8px)!important;margin:0!important}
+  header.top .top-in>.search{order:4!important;flex:1 1 160px!important;min-width:120px!important;max-width:360px!important;margin:0 16px 0 0!important}
+  header.top .top-in>.search input{height:44px!important;min-height:44px!important;padding:8px 14px!important;font-size:.92rem!important}
+  header.top .top-in>.tools{order:5!important;flex:0 0 auto!important;margin-inline-start:auto!important;gap:0!important}
+  header.top .top-in>.tools>.iconbtn{width:44px!important;height:44px!important;min-width:44px!important;margin-inline-start:6px!important}
+  header.top .top-in>.tools>*:first-child{margin-inline-start:0!important}
+  header.top .top-in>.tools>.sc-wrap{display:none!important}
+  header.top .langmenu{
+    position:absolute!important;top:100%!important;inset-inline-end:110px!important;z-index:61!important;
+    padding:8px!important;border-radius:14px!important;border:1px solid var(--line)!important;
+    background:var(--card)!important;box-shadow:0 10px 28px rgba(15,60,60,.18)!important;
+  }
+}
+/* 760-1023: one top row + the links row under it with a clear gap */
+@media (min-width:760px) and (max-width:1023.9px){
+  header.top .top-in{flex-wrap:wrap!important;gap:10px!important;padding-block:10px 0!important;min-height:0!important}
+  header.top .top-in>.logo{order:1!important;flex:0 0 auto!important}
+  header.top .top-in>.brand{order:2!important;flex:1 1 auto!important;min-width:0!important;max-width:none!important}
+  header.top .top-in>.brand p{display:none!important}
+  header.top .top-in>.search{order:3!important;flex:1 1 200px!important;max-width:420px!important;margin:0!important}
+  header.top .top-in>.search input{height:44px!important;min-height:44px!important;padding:8px 14px!important}
+  header.top .top-in>.tools{order:4!important;flex:0 0 auto!important}
+  header.top .top-in>.tools>.sc-wrap{display:none!important}
+  header.top .top-in>.navrow{order:9!important;flex:1 1 100%!important;flex-wrap:wrap!important;gap:8px!important;padding:8px 0 12px!important;margin:0!important}
+}
