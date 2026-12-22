@@ -1299,10 +1299,10 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     new MutationObserver(function(){ scan(); }).observe(document.body,{childList:true,subtree:true});
     window.addEventListener("scroll", function(){ if(!window.__rvf){ window.__rvf=1; requestAnimationFrame(function(){ window.__rvf=0; flush(); }); } }, {passive:true});
   })();
-  document.getElementById("themeBtn").addEventListener("click", function(){
+  (document.getElementById("themeBtn")||{addEventListener:function(){}}).addEventListener("click", function(){
     setTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
   });
-  document.getElementById("langBtn").addEventListener("click", function(){
+  (document.getElementById("langBtn")||{addEventListener:function(){}}).addEventListener("click", function(){
     (document.getElementById("langMenu")||{classList:{toggle:function(){},add:function(){},remove:function(){}}}).classList.toggle("hide");
   });
   document.querySelectorAll("#langMenu [data-lang]").forEach(function(b){
