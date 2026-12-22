@@ -66,3 +66,7 @@ html[data-jqt] body header.top .search input::placeholder{color:rgba(253,249,238
 /* أيقونة التحميل: خلفيتها الذهبية على كل الصفحات (كانت غامقة على بني = 2.43:1) */
 html[data-jqt] body header.top #dlBtn{background:linear-gradient(140deg,#d9b46a,#b3893f)!important;color:#2a1f08!important;border-color:transparent!important}
 html[data-jqt] body header.top #dlBtn svg,html[data-jqt] body header.top #dlBtn svg *{fill:#2a1f08!important;stroke:#2a1f08!important}
+
+/* قياسات الهيدر الموحدة: أيقونة ٤٠×٤٠ وأزرار ٤٠×٤٠ على كل المقاسات */
+header.top .top-in>.logo,header.top .top-in>.logo img{width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;flex:0 0 40px!important}
+header.top .top-in>.tools>.iconbtn,header.top .top-in>.tools>.sc-colorbtn{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;flex:0 0 40px!important}
