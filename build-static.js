@@ -1287,7 +1287,7 @@ function legalShell(slug, title, desc, body) {
   });
 }
 function privacyPage() {
-  const body = '<p>موسوعة الشيوخ موقع مجاني بلا إعلانات، ومفيش فيه تسجيل حساب ولا شراء ولا اشتراك.</p>\n'
+  let body = '<p>موسوعة الشيوخ موقع مجاني بلا إعلانات، ومفيش فيه تسجيل حساب ولا شراء ولا اشتراك.</p>\n'
     + '<h4>اللي بنحتفظ بيه على جهازك</h4>\n'
     + '<p>المفضلة، والوضع الليلي، واللغة، وآخر موضع وقفت عنده — كلها بتتخزن في متصفحك (localStorage) ومش بتتبعت لأي سيرفر.</p>\n'
     + '<h4>العدّادات</h4>\n'
@@ -1300,10 +1300,11 @@ function privacyPage() {
     + '<p>الموقع مش بيستضيف ولا بيعيد رفع أي صوت أو فيديو، والحقوق لأصحاب القنوات. لو أنت صاحب محتوى وعايز حاجة تتشال، استخدم <a href="/app/contact.html">صفحة التواصل</a>.</p>\n'
     + '<h4>تغييرات</h4>\n'
     + '<p>لو السياسة اتغيرت، التغيير هيظهر في الصفحة دي.</p>';
+  body += '<h4>التواصل</h4>\n<p>لأي استفسار أو طلب إزالة، ابعت على <a href="mailto:samisaleh875@gmail.com">samisaleh875@gmail.com</a> أو من <a href="/app/contact.html">صفحة التواصل</a>.</p>\n';
   return legalShell('privacy', 'سياسة الخصوصية', 'سياسة خصوصية موسوعة الشيوخ: بلا إعلانات ولا تسجيل، والعدّادان رقمان كليان بلا بيانات شخصية.', body);
 }
 function termsPage() {
-  const body = '<p>باستخدامك موسوعة الشيوخ، أنت موافق على الشروط دي.</p>\n'
+  let body = '<p>باستخدامك موسوعة الشيوخ، أنت موافق على الشروط دي.</p>\n'
     + '<h4>المحتوى</h4>\n'
     + '<p>كل الخطب والدروس والتلاوات بتتعرض من القنوات الرسمية لأصحابها على يوتيوب، والموقع مش بيستضيف ولا بيعيد رفع أي مادة.</p>\n'
     + '<p>الحقوق الفكرية لأصحاب القنوات والمؤلفين، وإحنا بنعرض روابط وتضمين رسمي بس.</p>\n'
@@ -1316,6 +1317,7 @@ function termsPage() {
     + '<p>لو أنت صاحب حق وعايز مادة تتشال، ابعت من <a href="/app/contact.html">صفحة التواصل</a> وهنراجع الطلب ونشيل اللينك لو لازم.</p>\n'
     + '<h4>تغييرات</h4>\n'
     + '<p>ممكن نحدّث الشروط، والنسخة السارية هي اللي في الصفحة دي.</p>';
+  body += '<h4>التواصل</h4>\n<p>لأي استفسار أو طلب إزالة، ابعت على <a href="mailto:samisaleh875@gmail.com">samisaleh875@gmail.com</a> أو من <a href="/app/contact.html">صفحة التواصل</a>.</p>\n';
   return legalShell('terms', 'الشروط والأحكام', 'شروط استخدام موسوعة الشيوخ: محتوى من القنوات الرسمية، وعرض بروابط وتضمين رسمي بلا إعادة رفع.', body);
 }
 function contactPage() {
@@ -1355,6 +1357,57 @@ writePage('terms', termsPage());
 writePage('contact', contactPage());
 writePage('rights', rightsPage());
 
+
+/* ---------------- فهرس الشيوخ الثابت (قابل للزحف) — يتولد من البيانات ---------------- */
+function sheikhsIndexHtml(){
+  const arG = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '٬').replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
+  const bio = sh => String(sh.bio || '').replace(/\s+/g, ' ').trim();
+  const seriesCount = sh => { let n = 0; const g = sh.groups || {}; for (const k in g) n += (g[k] || []).length; return n; };
+  const cards = SHEIKHS.map(sh =>
+    '<article class="card"><h2><a href="/sheikh/' + sh.id + '/">' + esc(sh.name) + '</a></h2>'
+    + '<p class="tag">' + esc(sh.tag || '') + '</p>'
+    + '<p>' + esc(bio(sh)) + '</p>'
+    + '<p class="meta">' + arG(seriesCount(sh)) + ' سلسلة</p>'
+    + (sh.ch ? '<a class="channel" href="' + esc(sh.ch) + '" rel="nofollow noopener" target="_blank">القناة أو المصدر الرسمي ↗</a>' : '')
+    + '</article>').join('\n');
+  const itemList = SHEIKHS.map((sh, i) => '{"@type":"ListItem","position":' + (i + 1) + ',"item":{"@type":"Person","name":' + JSON.stringify(sh.name) + ',"url":"' + SITE + '/sheikh/' + sh.id + '/"}}').join(',');
+  const n = String(SHEIKHS.length);
+  return `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فهرس الشيوخ — __N__ شيخًا | موسوعة الشيوخ</title>
+<meta name="description" content="فهرس موسوعة الشيوخ: __N__ شيخًا وعالمًا وداعية، مع نبذة تعريفية وروابط القنوات والمصادر الرسمية والسلاسل العلمية.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://shuyukh.pages.dev/sheikhs/"><link rel="icon" href="/brand/shuyukh-v1/icon-32.png">
+<meta property="og:type" content="website"><meta property="og:title" content="فهرس الشيوخ — موسوعة الشيوخ">
+<meta property="og:description" content="تصفح __N__ شيخًا وعالمًا وداعية مع السلاسل والقنوات الرسمية.">
+<meta property="og:url" content="https://shuyukh.pages.dev/sheikhs/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"فهرس شيوخ موسوعة الشيوخ","numberOfItems":__N__,"itemListElement":__ITEMLIST__}</script>
+<style>
+:root{color-scheme:light;--ink:#17303a;--mut:#526a75;--line:#d6e6ee;--card:#fff;--bg:#eef6f9;--teal:#0f766e;--gold:#b07d12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 system-ui,"Segoe UI",Tahoma,sans-serif}
+header{background:#0b3440;color:#fff;padding:14px 16px}header .wrap,main{max-width:1120px;margin:auto}header a{color:#fff;text-decoration:none;font-weight:800}
+main{padding:24px 16px 48px}h1{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.4;margin:0 0 8px}h2{font-size:1.12rem;line-height:1.5;margin:0 0 6px}p{margin:6px 0}.lead{color:var(--mut);margin:0 0 18px}
+.search{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;background:#fff;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 3px 12px rgba(15,60,80,.05)}
+.card h2 a{color:#0b5d58;text-decoration:none}.card h2 a:hover{text-decoration:underline}.tag{color:#72511a;font-weight:800}.meta{color:var(--mut);font-size:.95rem}.channel{display:inline-flex;margin-top:6px;color:var(--teal);font-weight:800;text-decoration:none;min-height:40px;align-items:center}
+.empty{display:none;padding:18px;text-align:center;color:var(--mut)}footer{text-align:center;color:var(--mut);padding:20px;font-size:.95rem}
+</style></head>
+<body><header><div class="wrap"><a href="/">موسوعة الشيوخ</a> · <a href="/sections/">الأقسام العلمية</a></div></header>
+<main><h1>فهرس الشيوخ والعلماء</h1>
+<p class="lead">دليل ثابت قابل للفهرسة يضم __N__ شيخًا وعالمًا وداعية، مع نبذة موجزة وروابط الصفحات والقنوات الرسمية.</p>
+<input class="search" id="filter" type="search" placeholder="ابحث باسم الشيخ أو موضوعه…" aria-label="ابحث في فهرس الشيوخ">
+<section class="grid" id="list">__CARDS__</section><p class="empty" id="empty">لا توجد نتائج مطابقة.</p>
+<footer>المحتوى يُعرض من المصادر الرسمية لأصحابه · <a href="/#/">العودة إلى الموسوعة</a></footer></main>
+<script>(function(){var q=document.getElementById('filter'),cards=[].slice.call(document.querySelectorAll('.card')),empty=document.getElementById('empty');q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var ok=!v||c.textContent.toLowerCase().indexOf(v)>=0;c.hidden=!ok;if(ok)n++;});empty.style.display=n?'none':'block';});})();</script>
+</body></html>`
+    .replace('__CARDS__', cards)
+    .replace('__ITEMLIST__', itemList)
+    .split('__N__').join(n);
+}
+
 /* ---------------- sitemap + robots + تحويلات ---------------- */
 const urls = [];
 urls.push({ loc: SITE + '/', pri: '1.0', cf: 'weekly' });
@@ -1374,10 +1427,14 @@ urls.push({ loc: SITE + '/terms/', pri: '0.2', cf: 'yearly' });
 urls.push({ loc: SITE + '/rights/', pri: '0.2', cf: 'yearly' });
 urls.push({ loc: SITE + '/contact/', pri: '0.2', cf: 'yearly' });
 urls.push({ loc: SITE + '/manhaj/', pri: '0.5', cf: 'monthly' });
+urls.push({ loc: SITE + '/sheikhs/', pri: '0.9', cf: 'weekly' });
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + urls.map(u => '  <url><loc>' + u.loc.replace(/&/g, '&amp;') + '</loc><lastmod>' + TODAY + '</lastmod><changefreq>' + u.cf + '</changefreq><priority>' + u.pri + '</priority></url>').join('\n')
   + '\n</urlset>\n';
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap);
+fs.mkdirSync(path.join(ROOT, 'sheikhs'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'sheikhs/index.html'), sheikhsIndexHtml());
+console.log('فهرس الشيوخ الثابت: ' + SHEIKHS.length + ' شيخًا');
 /* فهرس سطر واحد يشاور على sitemap.xml بس — مفيش تقسيم ولا أطفال 404 */
 const sitemapIndex = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + '  <sitemap><loc>' + SITE + '/sitemap.xml</loc><lastmod>' + TODAY + '</lastmod></sitemap>\n'
@@ -1401,7 +1458,6 @@ try {
     ['texts',   'المتون',        '#/texts'],
     ['search',  'البحث',         '#/sheikhs'],
     ['tools',   'أدوات',         '#/tools'],
-    ['sheikhs', 'الشيوخ',        '#/sheikhs'],
     ['lessons', 'الدروس',        '#/lessons'],
     ['favs',    'المفضلة',       '#/favs'],
     ['start',   'ابدأ من هنا',   '#/start']
