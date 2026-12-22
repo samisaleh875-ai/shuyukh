@@ -718,3 +718,31 @@ html[data-jqt] .hero h1,html[data-jqt] .hero .hh{color:#fdf9ee!important;text-sh
 .epd:not(:empty){flex:0 0 auto;font-size:.87rem;font-weight:700;color:inherit;background:transparent;border:1.5px solid currentColor;border-radius:999px;padding:1px 9px;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.2px;line-height:1.45;opacity:.9}
 .ept2{flex:1 1 auto;min-width:0}
 @media (max-width:430px){.ep{flex-wrap:wrap}.ep .ept2{flex:1 1 100%;order:2}.ep .epi{order:1}.ep .epd{order:3;margin-inline-start:auto}}
+
+/* ===== ربط متغيرات الصفحة القديمة بالباليت =====
+   كل مكوّن بيستخدم --bg/--txt/--card/--line بقى بياخد قيم الباليت نفسها */
+html[data-palette]{
+  --bg:var(--sc-bg);
+  --bg2:var(--sc-panel);
+  --card:var(--sc-panel);
+  --card2:var(--sc-panel2);
+  --txt:var(--sc-ink);
+  --mut:var(--sc-muted);
+  --line:var(--sc-line);
+  --teal:var(--sc-accent);
+  --teal2:var(--sc-accent);
+  --gold:var(--sc-accent);
+  --goldbg:var(--sc-panel2);
+  --shadow:0 6px 20px rgba(0,0,0,.35);
+}
+html[data-palette] body{background-color:var(--sc-bg)!important;color:var(--sc-ink)!important}
+html[data-palette] .ep,html[data-palette] .ep .ept2{color:var(--sc-ink)!important}
+html[data-palette] .ep{border-bottom-color:var(--sc-line)!important;background:transparent!important}
+html[data-palette] .ep .epd{color:inherit!important;border-color:currentColor!important;background:transparent!important}
+html[data-palette] .ep .epi{color:var(--sc-accent)!important}
+html[data-palette] .epgroup,html[data-palette] .eplist,html[data-palette] .wrap,html[data-palette] main{background-color:transparent!important;color:var(--sc-ink)!important}
+html[data-palette] .series,html[data-palette] .srow,html[data-palette] .chip,html[data-palette] .pill,html[data-palette] .badge{background:var(--sc-panel)!important;border-color:var(--sc-line)!important;color:var(--sc-ink)!important}
+html[data-palette] h1,html[data-palette] h2,html[data-palette] h3,html[data-palette] h4,html[data-palette] p,html[data-palette] li,html[data-palette] a{color:inherit}
+/* الوضع الليلي من زر Aa يغلب الباليت */
+html[data-theme="dark"]{--bg:#070d15;--bg2:#12181f;--card:#161c23;--card2:#20252c;--txt:#e9f1f8;--mut:#9da4ac;--line:#3e4248;--teal:#50c4ff;--gold:#e5c05a;--goldbg:#1b2a1f}
+html[data-theme="dark"] body{background-color:#070d15!important;color:#e9f1f8!important}
