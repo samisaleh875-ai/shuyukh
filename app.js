@@ -37,7 +37,7 @@ window.__EPISODE_AVAILABILITY__={"1b0N7nIoFU0":"private","1ywUv9LTX-M":"private"
                      '<span class="sc-fsval" data-fsval>١٠٠٪</span>' +
                      '<button class="sc-fsbtn" data-fs="up" aria-label="تكبير الخط">أ+</button>';
     menu.appendChild(foot);
-    wrap.appendChild(menu);
+    wrap.appendChild(menu); wrap.__scMenu = menu;
     btn.dataset.built = "1";
 
     var pct = 100;
@@ -64,13 +64,50 @@ window.__EPISODE_AVAILABILITY__={"1b0N7nIoFU0":"private","1ywUv9LTX-M":"private"
       if (wrap.dataset.open === "1") close(wrap); else open(wrap);
     });
     document.addEventListener("click", function(e){
-      if (wrap.dataset.open === "1" && !wrap.contains(e.target)) close(wrap);
+      if (wrap.dataset.open === "1" && !wrap.contains(e.target) && !(wrap.__scMenu && wrap.__scMenu.contains(e.target))) close(wrap);
     });
     document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(wrap); });
     sync(wrap);
   }
-  function open(w){ w.dataset.open="1"; w.querySelector(".sc-menu").hidden=false; w.querySelector(".sc-btn").setAttribute("aria-expanded","true"); }
-  function close(w){ w.dataset.open="0"; w.querySelector(".sc-menu").hidden=true; w.querySelector(".sc-btn").setAttribute("aria-expanded","false"); }
+  function place(w){
+    var menu = w.__scMenu || w.querySelector(".sc-menu");
+    var btn = w.querySelector(".sc-btn");
+    if (!menu || !btn) return;
+    var b = btn.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var vw = window.innerWidth || document.documentElement.clientWidth;
+    menu.style.position = "fixed";
+    menu.style.width = Math.min(236, vw - 16) + "px";
+    menu.style.right = "auto";
+    var h = menu.offsetHeight || 400;
+    var wd = menu.offsetWidth || 236;
+    var below = vh - b.bottom - 8, above = b.top - 8;
+    var top = (below >= h || below >= above) ? (b.bottom + 8) : (b.top - h - 8);
+    top = Math.max(8, Math.min(vh - h - 8, top));
+    var left = Math.min(Math.max(8, b.right - wd), vw - wd - 8);
+    menu.style.top = Math.round(top) + "px";
+    menu.style.bottom = "auto";
+    menu.style.left = Math.round(left) + "px";
+  }
+  function open(w){
+    var menu = w.querySelector(".sc-menu");
+    w.dataset.open = "1";
+    if (menu.parentElement !== document.body) { w.__scHome = w; document.body.appendChild(menu); }
+    menu.hidden = false;
+    w.querySelector(".sc-btn").setAttribute("aria-expanded","true");
+    place(w);
+    if (!window.__scPlaceBound) {
+      window.__scPlaceBound = 1;
+      window.addEventListener("resize", function(){ document.querySelectorAll('.sc-wrap[data-open="1"]').forEach(place); });
+      window.addEventListener("scroll", function(){ document.querySelectorAll('.sc-wrap[data-open="1"]').forEach(place); }, {passive:true});
+    }
+  }
+  function close(w){
+    var menu = w.__scMenu || w.querySelector(".sc-menu");
+    w.dataset.open = "0";
+    if (menu) { menu.hidden = true; if (menu.parentElement === document.body) w.appendChild(menu); }
+    w.querySelector(".sc-btn").setAttribute("aria-expanded","false");
+  }
   function sync(w){
     var cur = get();
     w.querySelectorAll(".sc-sw").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.k === cur ? "true":"false"); });
