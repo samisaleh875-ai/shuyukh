@@ -998,3 +998,14 @@ html[data-palette] h1,html[data-palette] h2,html[data-palette] h3,html[data-pale
 /* الوضع الليلي من زر Aa يغلب الباليت */
 html[data-theme="dark"]{--bg:#070d15;--bg2:#12181f;--card:#161c23;--card2:#20252c;--txt:#e9f1f8;--mut:#9da4ac;--line:#3e4248;--teal:#50c4ff;--gold:#e5c05a;--goldbg:#1b2a1f}
 html[data-theme="dark"] body{background-color:#070d15!important;color:#e9f1f8!important}
+
+/* نفس الربط على body — لأن الثيم القديم بيعرّف المتغيرات على body فبيغلب html */
+html[data-palette] body{
+  --bg:var(--sc-bg);--bg2:var(--sc-panel);--card:var(--sc-panel);--card2:var(--sc-panel2);
+  --txt:var(--sc-ink);--mut:var(--sc-muted);--line:var(--sc-line);--teal:var(--sc-accent);
+  --teal2:var(--sc-accent);--gold:var(--sc-accent);--goldbg:var(--sc-panel2);
+  background-color:var(--sc-bg)!important;color:var(--sc-ink)!important;
+}
+html[data-palette] body .ep,html[data-palette] body .ep .ept2,html[data-palette] body .ep a{color:var(--sc-ink)!important}
+html[data-palette] body .ep .epi{color:var(--sc-accent)!important}
+html[data-theme="dark"] body{--bg:#070d15;--card:#161c23;--card2:#20252c;--txt:#e9f1f8;--mut:#9da4ac;--line:#3e4248}
