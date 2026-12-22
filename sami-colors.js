@@ -21,7 +21,7 @@
   var CSS = ''
     + '.sc-colorbtn{position:relative!important;inset:auto!important;bottom:auto!important;z-index:30!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;border-radius:11px!important;border:1px solid rgba(255,255,255,.38)!important;background:rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:none!important;padding:0!important;overflow:hidden!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;flex:0 0 40px!important}'
     + '.sc-colorbtn:hover{background:rgba(255,255,255,.28)!important}'
-    + '.sc-colorbtn svg{width:22px!important;height:22px!important;display:block!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}'
+    + '.sc-colorbtn img{width:25px!important;height:25px!important;display:block!important;object-fit:contain!important;border-radius:6px!important}'
     + '.sc-panel{position:fixed!important;z-index:2147483001!important;top:72px!important;left:12px!important;right:auto!important;bottom:auto!important;width:min(340px,calc(100vw - 24px))!important;max-height:calc(100vh - 96px)!important;overflow:auto!important;background:#fff!important;color:#14202b!important;border:1px solid #dcd6c8!important;border-radius:18px!important;box-shadow:0 14px 40px rgba(0,0,0,.32)!important;padding:14px!important;font-family:inherit!important;direction:rtl!important;text-align:right!important}'
     + '.sc-panel[hidden]{display:none!important}'
     + '.sc-head{display:flex!important;align-items:center!important;gap:12px!important;margin:0 0 12px!important;padding:0 0 12px!important;border-bottom:1px solid #ece5d6!important}'
@@ -86,7 +86,7 @@
     btn.type = 'button'; btn.id = 'sc-colorbtn'; btn.className = 'sc-colorbtn iconbtn';
     btn.setAttribute('aria-label', 'ألوان الموقع'); btn.setAttribute('title', 'ألوان الموقع');
     btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
-    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-4.9 0-8.8 3.1-8.8 7.1 0 3.4 2.8 5.6 6.2 5.6h1.1c.9 0 1.5.7 1.5 1.4 0 .9-.7 1.3-.7 2.2 0 1 .8 1.7 1.9 1.7 4.5 0 7.6-3.6 7.6-8.2 0-5.5-4-9.8-8.8-9.8Z"/><circle cx="8.1" cy="9.4" r="1.5" fill="#b3893f" stroke="none"/><circle cx="12" cy="7.6" r="1.5" fill="#0d6b52" stroke="none"/><circle cx="15.9" cy="9.4" r="1.5" fill="#a8763f" stroke="none"/><circle cx="7.9" cy="13.4" r="1.5" fill="#1b6d8c" stroke="none"/></svg>';
+    btn.innerHTML = '<img src="' + icon + '" alt="" aria-hidden="true">';
     tools.insertBefore(btn, tools.firstChild);
 
     var panel = document.createElement('div');
