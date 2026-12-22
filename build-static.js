@@ -478,9 +478,8 @@ function shell(opts) {
     + footerHtml()
     + countersScript()
     + "<script>/*الوصف في خانة البحث يتقصّر على الشاشات الضيقة بدل ما يتقطع في النص*/(function(){var q=document.getElementById('q');if(!q)return;var L='ابحث باسم شيخ أو عنوان سلسلة أو موضوع…',M='ابحث باسم شيخ أو سلسلة…',S='ابحث باسم شيخ…';\nfunction fit(){var w=(q.clientWidth||0)-30;q.placeholder=(w>=320)?L:((w>=200)?M:S);}fit();window.addEventListener('resize',fit);setTimeout(fit,600);})();</script>" + '\n'
-    + '<script src="/sami-a11y.js?v=5.0" data-mount="shTools"></script>\n'
     + "<script>/*اللون الافتراضي قبل ما ودجت الألوان يحمّل اختيار الزائر*/(function(){try{var d=document.documentElement;if(!d.getAttribute('data-jqt'))d.setAttribute('data-jqt','bronze');}catch(e){}})();</script>" + '\n'
-    + '<script src="/sami-colors.js?v=20261223h" data-site="shuyukh" data-icon="/brand/shuyukh-v1/header.webp" defer></script>'
+    + '<script src="/sami-colors.js?v=20261223i" data-site="shuyukh" data-icon="/brand/shuyukh-v1/header.webp" data-name="موسوعة الشيوخ" defer></script>'
     + '\n'
     + '</body>\n</html>\n';
 }
