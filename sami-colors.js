@@ -30,6 +30,19 @@
   var hasSheet = !!document.querySelector('link[href*="sami-themes"]');
   st.textContent = CSS + UI;
   (document.head || document.documentElement).appendChild(st);
+
+  var EXTRA = '.sc-colorbtn{width:56px!important;height:56px!important;min-width:56px!important;border:2px solid rgba(255,255,255,.9)!important;box-shadow:0 4px 16px rgba(0,0,0,.28)!important}'
+   + '@media(max-width:640px){.sc-colorbtn{width:52px!important;height:52px!important;min-width:52px!important}}'
+   + '.sc-colorbtn img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}'
+   + '.sc-panel{max-width:300px!important;grid-template-columns:repeat(4,1fr)!important;max-height:calc(100vh - 170px)!important;overflow:auto!important}'
+   + '.sc-head{grid-column:1/-1;display:flex!important;align-items:center;gap:10px;padding:2px 0 10px;border-bottom:1px solid #e7e7e7;margin-bottom:4px}'
+   + '.sc-head img{width:72px!important;height:72px!important;border-radius:16px;object-fit:cover;flex:0 0 auto}'
+   + '.sc-head b{font-size:1.18rem!important;font-weight:900;line-height:1.25;color:#111}'
+   + '.sc-mode{grid-column:1/-1;display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}'
+   + '.sc-mode .sc-modebtn{font:inherit;font-weight:800;font-size:1rem;padding:11px 8px;border-radius:10px;border:1.5px solid #cfcfcf;background:#f4f4f4;color:#111;cursor:pointer}'
+   + '.sc-mode .sc-modebtn[aria-pressed="true"]{background:#0a4f5c;border-color:#0a4f5c;color:#fff}';
+  var st2 = document.createElement('style'); st2.textContent = EXTRA;
+  (document.head || document.documentElement).appendChild(st2);
   if (saved) apply(saved);
   var ME = document.currentScript;
   function mount() {
@@ -44,15 +57,39 @@
     btn.appendChild(img);
     var panel = document.createElement('div');
     panel.className = 'sc-panel'; panel.hidden = true; panel.setAttribute('role', 'group'); panel.setAttribute('aria-label', 'اختر لون الموقع');
+
+    var head = document.createElement('div'); head.className = 'sc-head';
+    var headImg = document.createElement('img'); headImg.src = icon; headImg.alt = '';
+    var headTxt = document.createElement('b'); headTxt.textContent = 'موسوعة الشيوخ';
+    head.appendChild(headImg); head.appendChild(headTxt); panel.appendChild(head);
+    var mode = document.createElement('div'); mode.className = 'sc-mode';
+    var bDay = document.createElement('button'); bDay.type = 'button'; bDay.className = 'sc-modebtn'; bDay.dataset.mode = 'day'; bDay.textContent = 'نهاري';
+    var bNight = document.createElement('button'); bNight.type = 'button'; bNight.className = 'sc-modebtn'; bNight.dataset.mode = 'night'; bNight.textContent = 'ليلي';
+    mode.appendChild(bDay); mode.appendChild(bNight); panel.appendChild(mode);
+    var DARK = {night: 1, navy: 1, charcoal: 1};
+    function lastLight() { try { return localStorage.getItem('sami.color.light') || 'bronze'; } catch (e) { return 'bronze'; } }
+    function rememberLight(id) { if (id && !DARK[id]) { try { localStorage.setItem('sami.color.light', id); } catch (e) {} } }
+    function setMode(m) {
+      var cur = document.documentElement.getAttribute('data-jqt') || '';
+      if (m === 'night') { rememberLight(cur); apply('night'); } else { apply(lastLight()); }
+      sync();
+    }
+    bDay.addEventListener('click', function () { setMode('day'); });
+    bNight.addEventListener('click', function () { setMode('night'); });
     THEMES.forEach(function (t) {
       var b = document.createElement('button'); b.type = 'button'; b.dataset.id = t.id;
       b.innerHTML = '<span class="sw" style="background:' + t.dot + '"></span><span>' + t.name + '</span>';
-      b.addEventListener('click', function () { apply(t.id); sync(); });
+      b.addEventListener('click', function () { rememberLight(t.id); apply(t.id); sync(); });
       panel.appendChild(b);
     });
     function sync() {
       var cur = document.documentElement.getAttribute('data-jqt') || '';
       panel.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.id === cur ? 'true' : 'false'); });
+
+      var isDark = !!DARK[cur];
+      mode.querySelectorAll('.sc-modebtn').forEach(function (b) {
+        b.setAttribute('aria-pressed', (b.dataset.mode === 'night' ? isDark : !isDark) ? 'true' : 'false');
+      });
     }
     btn.addEventListener('click', function () { panel.hidden = !panel.hidden; if (!panel.hidden) sync(); });
     document.body.appendChild(btn); document.body.appendChild(panel);
