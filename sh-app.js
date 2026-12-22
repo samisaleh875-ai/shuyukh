@@ -252,8 +252,20 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   var MEDAL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">'
     + '<path d="M3 20.4h18"/><path d="M6.2 20.4v-6a5.8 5.8 0 0 1 11.6 0v6"/><path d="M12 8.6V5.4"/>'
     + '<path d="M9.6 20.4v-3.4a2.4 2.4 0 0 1 4.8 0v3.4"/><path d="M2.6 20.4v-4.2"/><path d="M21.4 20.4v-4.2"/></svg>';
+  function hueOf(str){
+    var h=0, t=String(str||'');
+    for(var i=0;i<t.length;i++){ h=(h*31 + t.charCodeAt(i)) % 360; }
+    return h;
+  }
+  function initialOf(sh){
+    var nm=String(sh.name||'').replace(/^(الشيخ|الشيخة|الدكتور|الدكتورة|فضيلة|د\.)\s+/,'').trim();
+    return nm.charAt(0) || 'ش';
+  }
   function avatar(sh){
-    if(NO_PHOTO[sh.id]) return '<div class="ph medal">' + MEDAL_SVG + '</div>';
+    if(NO_PHOTO[sh.id]) {
+      var hh=hueOf(sh.id || sh.name);
+      return '<div class="ph medal init" style="--ih:'+hh+'"><span>'+esc(initialOf(sh))+'</span></div>';
+    }
     return '<div class="ph"><img src="/brand/shuyukh-v1/scholars/' + esc(sh.id) + '.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'"></div>';
   }
   function statCard(href, n, label){
