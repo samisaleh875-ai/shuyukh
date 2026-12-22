@@ -1024,3 +1024,14 @@ html[data-palette] body{
   --gold:var(--sc-accent)!important;--goldbg:var(--sc-panel2)!important;
   background-color:var(--sc-bg)!important;color:var(--sc-ink)!important;
 }
+
+/* زر Aa (data-theme=dark) يغلب أي باليت: الوضع الليلي دايمًا غامق ومقروء */
+html[data-theme="dark"],html[data-palette][data-theme="dark"]{
+  --bg:#070d15!important;--bg2:#12181f!important;--card:#161c23!important;--card2:#20252c!important;
+  --txt:#e9f1f8!important;--mut:#9da4ac!important;--line:#3e4248!important;
+  --teal:#50c4ff!important;--teal2:#50c4ff!important;--gold:#e5c05a!important;--goldbg:#1b2a1f!important;
+  --t-accent:#50c4ff!important;--t-ink:#e9f1f8!important;--t-bg1:#070d15!important;--t-card:#161c23!important;--t-line:#3e4248!important;--t-muted:#9da4ac!important;
+}
+html[data-theme="dark"] body,html[data-palette][data-theme="dark"] body{background-color:#070d15!important;color:#e9f1f8!important}
+html[data-theme="dark"] .ep,html[data-theme="dark"] .ep .ept2,html[data-theme="dark"] .ep a{color:#e9f1f8!important}
+html[data-theme="dark"] .ep .epi{color:#50c4ff!important}
