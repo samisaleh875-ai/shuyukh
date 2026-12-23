@@ -86,7 +86,7 @@
     btn.type = 'button'; btn.id = 'sc-colorbtn'; btn.className = 'sc-colorbtn iconbtn';
     btn.setAttribute('aria-label', 'ألوان الموقع'); btn.setAttribute('title', 'ألوان الموقع');
     btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
-    btn.innerHTML = '<img src="' + icon + '" alt="" aria-hidden="true">';
+    btn.innerHTML = '<img src="' + PALETTE + '" alt="" aria-hidden="true">';
     tools.insertBefore(btn, tools.firstChild);
 
     var panel = document.createElement('div');
