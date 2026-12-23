@@ -847,6 +847,15 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
 
   function shNorm(s){return String(s||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/ابن/g,"بن").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[ؤئ]/g,"ء").toLowerCase();}
   function shToks(s){return shNorm(s).split(/[^0-9a-z\u0600-\u06FF]+/).filter(Boolean).map(function(w){return w.replace(/^ال/,"");});}
+    function shRank2(sh,q){
+    var toks=shToks(q); if(!toks.length) return 3;
+    var nm=shToks(sh.name||"");
+    var qs=toks.join(" ");
+    if(nm.join(" ")===qs) return 5;
+    if(toks.every(function(t){return nm.indexOf(t)>=0;})) return 4;
+    if(toks.every(function(t){return nm.some(function(w){return w.indexOf(t)===0;});})) return 3;
+    return shRank((sh.name||"")+" "+(sh.tag||"")+" "+(sh.era||"")+" "+(shBio(sh)||""), q);
+  }
   function shRank(hay,q){
     var toks=shToks(q); if(!toks.length) return 2;
     var ws=shToks(hay);
@@ -863,8 +872,8 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
       return SERIES.some(function(x){return x.sid===sh.id && x.g===ft;});
     });
     if(qq){
-      var scored=list.map(function(sh){return {sh:sh, r:shRank(sh.name+" "+(sh.tag||"")+" "+(sh.era||"")+" "+(shBio(sh)||""), qq)};}).filter(function(o){return o.r>0;});
-      if(scored.some(function(o){return o.r===2;})) scored=scored.filter(function(o){return o.r===2;});
+      var scored=list.map(function(sh){return {sh:sh, r:shRank2(sh,qq)};}).filter(function(o){return o.r>0;});
+      scored.sort(function(a,b){return b.r-a.r;});
       list=scored.map(function(o){return o.sh;});
     }
     list.forEach(function(sh){
