@@ -6,6 +6,7 @@
   var me = document.currentScript;
   var KEY = 'sami.color';
   var site = (me && me.getAttribute('data-site')) || (location.hostname.split('.')[0] || '');
+  var PALETTE = "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9a227' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 0 18c1.2 0 2-.9 2-2 0-1-.7-1.6-1.4-2.2-.5-.5-.6-1.2-.2-1.8.4-.6 1-1 1.8-1H16a5 5 0 0 0 5-5c0-3.3-4-6-9-6Z'/%3E%3Ccircle cx='8' cy='10' r='1.1' fill='%23c9a227' stroke='none'/%3E%3Ccircle cx='12' cy='7.5' r='1.1' fill='%23c9a227' stroke='none'/%3E%3Ccircle cx='16' cy='10' r='1.1' fill='%23c9a227' stroke='none'/%3E%3C/svg%3E";
   var icon = (me && me.getAttribute('data-icon')) || ('/brand/' + site + '-v1/header.webp');
   var name = (me && me.getAttribute('data-name')) || document.title || site;
   var THEMES = [
@@ -86,7 +87,7 @@
     btn.type = 'button'; btn.id = 'sc-colorbtn'; btn.className = 'sc-colorbtn iconbtn';
     btn.setAttribute('aria-label', 'ألوان الموقع'); btn.setAttribute('title', 'ألوان الموقع');
     btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
-    btn.innerHTML = '<img src="' + icon + '" alt="" aria-hidden="true">';
+    btn.innerHTML = '<img src="' + PALETTE + '" alt="" aria-hidden="true">';
     tools.insertBefore(btn, tools.firstChild);
 
     var panel = document.createElement('div');
