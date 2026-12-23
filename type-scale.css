@@ -1,7 +1,7 @@
 /* مقياس النص — نفس مقاسات جَنَّة: ١٦٫٥px للنص، ٢٦px لعنوان الصفحة */
-p, li { font-size: 1rem; line-height: 1.85; }
-.bio p, .bio li, article p, article li { font-size: 1rem; line-height: 1.9; }
-h1 { font-size: 1.6rem; line-height: 1.35; }
-h1.hh { font-size: 2.1rem; }
-h1.sec { font-size: 1.6rem; }
-@media (max-width:420px){ h1 { font-size: 1.55rem; } }
+p, li, .hero-verse, .sheikhhead p { font-size: 1rem !important; line-height: 1.85; }
+.bio p, .bio li, article p, article li { font-size: 1rem !important; line-height: 1.9; }
+h1 { font-size: 1.6rem !important; line-height: 1.35; }
+.sheikhhead h1, h1.sec, .pagehead h1 { font-size: 1.6rem !important; }
+h1.hh { font-size: 2.1rem !important; }
+@media (max-width:420px){ h1 { font-size: 1.55rem !important; } h1.hh { font-size: 2rem !important; } }
