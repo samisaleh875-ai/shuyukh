@@ -558,13 +558,8 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   function vSearch(q){
     var term = q.trim().toLowerCase();
     var h = '<h3 class="sec">'+esc(t("results"))+' «'+esc(q.trim())+'»</h3>';
-    var shs = S.filter(function(sh){
-      var hay = sh.name+" "+sh.tag+" "+sh.bio;
-      if(ENX.n && ENX.n[sh.id]) hay += " "+ENX.n[sh.id];
-      if(ENX.b && ENX.b[sh.id]) hay += " "+ENX.b[sh.id];
-      if(ENX.t && ENX.t[sh.tag]) hay += " "+ENX.t[sh.tag];
-      return shMatch(hay, term);
-    });
+    var shs = S.map(function(sh){ return {sh:sh, r:shRank2(sh, term)}; }).filter(function(o){ return o.r>0; })
+      .sort(function(a,b){ return b.r-a.r; }).map(function(o){ return o.sh; });
     var srs = SERIES.filter(function(x){ return shMatch(x.title+" "+x.g+" "+x.sname, term); });
     if(shs.length){
       h += '<h3 class="sec">'+esc(t("sheikhs_h"))+'</h3><div class="grid">';
