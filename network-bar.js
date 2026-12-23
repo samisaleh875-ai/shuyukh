@@ -21,7 +21,7 @@
     },
     {
       id: "quran", name: "القرآن والقبلة", short: "القرآن", desc: "المصحف والمواقيت",
-      url: "https://raspy-flower-e4bf.samisaleh875.workers.dev/",
+      url: "https://quran-qibla.pages.dev/",
       icon: '<circle cx="12" cy="12" r="8.6"/><path d="M15.3 8.7l-1.9 4.6-4.7 1.9 1.9-4.6z"/>'
     },
     {
@@ -35,7 +35,7 @@
     "samisaleh875-ai.github.io": "jannat",
     "jannat-alquran.github.io": "jannat",
     "shuyukh.pages.dev": "shuyukh",
-    "raspy-flower-e4bf.samisaleh875.workers.dev": "quran",
+    "quran-qibla.pages.dev": "quran",
     "miraj-7ng.pages.dev": "miraj"
   };
 
