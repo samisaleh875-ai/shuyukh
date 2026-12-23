@@ -646,7 +646,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   }
   function vSearch(q){
     var term = q.trim().toLowerCase();
-    var h = '<h3 class="sec">'+esc(t("results"))+' «'+esc(q.trim())+'»</h3>';
+    var h = '<h1 class="sec page-h1">'+esc(t("results"))+' «'+esc(q.trim())+'»</h1>';
     var shs = S.map(function(sh){ return {sh:sh, r:shRank2(sh, term)}; }).filter(function(o){ return o.r>0; })
       .sort(function(a,b){ return b.r-a.r; }).map(function(o){ return o.sh; });
     var srs = SERIES.filter(function(x){ return shMatch(x.title+" "+x.g+" "+x.sname, term); });

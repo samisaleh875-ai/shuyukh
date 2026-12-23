@@ -48,3 +48,4 @@ body.q-open > .search .q-close{ display:inline-flex !important; align-items:cent
   width:44px !important; height:44px !important; min-width:44px; border-radius:12px;
   border:1.5px solid rgba(255,255,255,.45); background:rgba(255,255,255,.12); color:#fff; }
 .tcard-desc{ display:block; font-style:normal; font-size:13.5px; line-height:1.55; opacity:.82; margin:2px 0 4px; }
+h1.page-h1{ font-size:1.45rem !important; margin:10px 0 8px !important; line-height:1.35 !important; }
