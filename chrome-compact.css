@@ -60,3 +60,6 @@ h1.page-h1{ font-size:1.45rem !important; margin:10px 0 8px !important; line-hei
 @media (max-width: 520px){
   li > a, li > button{ display:inline-flex !important; align-items:center; min-height:44px !important; padding-top:6px !important; padding-bottom:6px !important; }
 }
+@media (max-width: 520px){
+  p > a:only-child{ display:inline-flex !important; align-items:center; min-height:44px !important; padding-top:6px !important; padding-bottom:6px !important; }
+}
