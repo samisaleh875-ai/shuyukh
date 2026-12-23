@@ -1240,8 +1240,8 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   }
 
   /* ---------------- counters (free, no personal data) ---------------- */
-  var CAPI = "/counts.json";
-  function paintCount(id, n){ var el=document.getElementById(id); if(!el || typeof n!=="number") return; var w=el.closest(".cnt"); if(w){ if(n<10){ w.hidden=true; el.textContent=""; return; } w.hidden=false; } if(L!=="ar"){ el.textContent=String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); return; } el.textContent=String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u066C").replace(/[0-9]/g,function(d){return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".charAt(+d);}); }
+  var CAPI = "https://sami-counters.samisaleh875.workers.dev/api/count?site=shuyukh&type=view";
+  function paintCount(id, n){ var el=document.getElementById(id); if(!el || typeof n!=="number") return; var w=el.closest(".cnt"); if(w){ if(!(n>0)){ w.hidden=true; el.textContent=""; return; } w.hidden=false; } if(L!=="ar"){ el.textContent=String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); return; } el.textContent=String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u066C").replace(/[0-9]/g,function(d){return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".charAt(+d);}); }
   function paintAll(d){ if(!d) return; paintCount("c-visits-v2", d.total||0); paintCount("c-installs", d.dl||0); }
   function paintDl(){ fetch("/counts.json", {cache:"no-store"}).then(function(r){return r.json();}).then(function(d){ if(d && typeof d.dl==="number") paintCount("c-installs", d.dl); }).catch(function(){}); }
   function counters(){
@@ -1261,14 +1261,27 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
         .then(function(d){ paintAll(d); })
         .catch(function(){});
     }
+    function hit(){
+      try{
+        if(sessionStorage.getItem("sh_hit")) return;
+        sessionStorage.setItem("sh_hit","1");
+      }catch(e){ return; }
+      var v="";
+      try{ v=localStorage.getItem("sh_vid_v1")||""; if(!v){ v="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,9); localStorage.setItem("sh_vid_v1",v); } }catch(e){}
+      fetch(url+"&n=1&vid="+encodeURIComponent(v), { method:"POST", mode:"cors", keepalive:true })
+        .then(function(r){ return r.json(); })
+        .then(function(d){ paintAll(d); })
+        .catch(function(){});
+    }
     fetch(url, { cache: "no-store" })
       .then(function(r){ return r.json(); })
       .then(function(d){
         if(d && (typeof d.total === "number" || typeof d.dl === "number")) paintAll(d);
         else paintFromStats();
         try{ localStorage.setItem(V_KEY, today); }catch(e){}
+        hit();
       })
-      .catch(paintFromStats);
+      .catch(function(){ paintFromStats(); hit(); });
   }
 
   /* ---------------- language, theme, boot ---------------- */
