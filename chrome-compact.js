@@ -28,7 +28,9 @@
     close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><path d="M6 6l12 12M18 6 6 18"></path></svg>';
     search.appendChild(close);
 
+    var home = search.parentNode;
     function open() {
+      document.body.appendChild(search);
       document.body.classList.add('q-open');
       btn.setAttribute('aria-expanded', 'true');
       var q = document.getElementById('q');
@@ -36,6 +38,7 @@
     }
     function shut() {
       document.body.classList.remove('q-open');
+      if (home && search.parentNode === document.body) home.insertBefore(search, btn);
       btn.setAttribute('aria-expanded', 'false');
     }
     btn.addEventListener('click', function () {

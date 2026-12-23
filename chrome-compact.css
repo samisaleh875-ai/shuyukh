@@ -40,3 +40,10 @@ section.hero{ padding-top: 0 !important; margin-top: 0 !important; }
 header.top .navrow{ min-height: 0 !important; padding: 0 !important; }
 header.top .navrow > a, header.top .navrow > button, header.top .navmore{
   height: 34px !important; min-height: 34px !important; line-height: 34px !important; padding: 0 14px !important; font-size: 15px !important; }
+/* الخانة بتتنقل لـbody وقت الفتح عشان تبقى شريط كامل فوق الصفحة */
+body.q-open > .search{ display:flex !important; position:fixed !important; top:0; right:0; left:0; z-index:9999;
+  padding:12px 14px; gap:10px; align-items:center; background:#4a3416; box-shadow:0 8px 22px rgba(0,0,0,.45); }
+body.q-open > .search input{ height:54px !important; font-size:17px !important; flex:1 1 auto; border-radius:14px !important; }
+body.q-open > .search .q-close{ display:inline-flex !important; align-items:center; justify-content:center;
+  width:44px !important; height:44px !important; min-width:44px; border-radius:12px;
+  border:1.5px solid rgba(255,255,255,.45); background:rgba(255,255,255,.12); color:#fff; }
