@@ -475,7 +475,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     var n = SERIES.filter(function(x){return x.sid===sh.id;}).length;
     var h = '<a class="crumb" href="#/">'+esc(t("all_sheikhs"))+'</a>';
     h += '<section class="sheikhhead"><div class="top">'+avatar(sh)+'<div><h2>'+esc(sh.name)+'</h2><div class="tag">'+esc(sh.tag)+' • '+esc(plSeries(n))+'</div>'+arcBadge(sh)+'</div></div>';
-    h += '<div class="bio">'+esc(sh.bio)+'</div>';
+    h += '<h4 class="group-h">'+(L==="ar"?"السيرة":"Biography")+'</h4><div class="bio">'+esc(sh.bio)+'</div>';
     if(L!=="ar") h += '<div class="lnote">'+esc(t("lang_note"))+'</div>';
     h += '<div class="links">'+(sh.ch?('<a class="btn primary" href="'+esc(sh.ch)+'" target="_blank" rel="noopener">'+ytIcon()+' '+esc(sh.src==="archive"?"أرشيف المحاضرات على يوتيوب":t("channel"))+'</a>'):'');
     h += shareBtns(sh.name, location.origin+location.pathname+'#/sheikh/'+sh.id) + '</div>';
@@ -495,6 +495,10 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
       });
       h += '</div></div>';
     });
+    if(sh.ch){
+      var srcName = (sh.src==="archive") ? (sh.srcName||(L==="ar"?"أرشيف المحاضرات":"Lecture archive")) : (L==="ar"?"القناة الرسمية على يوتيوب":"Official YouTube channel");
+      h += '<div class="group sources"><h4>'+(L==="ar"?"المصادر":"Sources")+'</h4><div class="rows"><div class="row"><div class="ri"><a href="'+esc(sh.ch)+'" target="_blank" rel="noopener">'+esc(srcName)+'</a>'+(sh.books&&sh.books.length?' <span class="chip small">'+(L==="ar"?"الكتب: ويكيبيديا العربية":"Books: Arabic Wikipedia")+'</span>':'')+'</div></div></div></div>';
+    }
     return h;
   }
 
