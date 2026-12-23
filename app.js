@@ -348,23 +348,23 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   }
   /* ===== تصنيفات المواضيع (تجميع التسميات المتشابهة) ===== */
   var CATS = [
-    { id:'core',    name:'الدروس والسلاسل العلمية', icon:'science', col:'#14532D',
+    { id:'core',    name:'الدروس والسلاسل العلمية', icon:'science', col:'#14532D', desc:'دروس ومحاضرات وسلاسل علمية كاملة',
       labels:['دروس ومحاضرات','محاضرات ودروس','شروح ودروس','محاضرات ولقاءات','سلاسل علمية','سلاسل','سلاسل وبرامج','المكتبة الكاملة'] },
-    { id:'quran',   name:'القرآن والتفسير',          icon:'quran',   col:'#0F766E',
+    { id:'quran',   name:'القرآن والتفسير',          icon:'quran',   col:'#0F766E', desc:'تفسير السور وعلوم القرآن والتدبر',
       labels:['تفسير وقرآن','تفسير وتدبر','تفسير وعلوم القرآن','لمسات بيانية','تفسير السور','تدبر وقرآن','سور مفصلة'] },
-    { id:'programs',name:'الخطب والبرامج',           icon:'khutba',  col:'#B07D12',
+    { id:'programs',name:'الخطب والبرامج',           icon:'khutba',  col:'#B07D12', desc:'خطب الجمعة والبرامج الإيمانية والدورات',
       labels:['خطب الجمعة','خطب ومقالات','برامج إيمانية','برامج','برامج ودورات'] },
-    { id:'tazkiya', name:'الرقائق والتزكية',          icon:'tazkiya', col:'#9B3F63',
+    { id:'tazkiya', name:'الرقائق والتزكية',          icon:'tazkiya', col:'#9B3F63', desc:'رقائق وتزكية وتربية وأخلاق',
       labels:['رقائق وتزكية','مهارات وخواطر','تربية وأخلاق'] },
-    { id:'aqeedah', name:'العقيدة والرد على الشبهات', icon:'aqeedah', col:'#1D4ED8',
+    { id:'aqeedah', name:'العقيدة والرد على الشبهات', icon:'aqeedah', col:'#1D4ED8', desc:'مسائل العقيدة والرد على الشبهات',
       labels:['عقيدة ورد الشبهات'] },
-    { id:'fiqh',    name:'الفقه والفتاوى',            icon:'fiqh',    col:'#8A5A30',
+    { id:'fiqh',    name:'الفقه والفتاوى',            icon:'fiqh',    col:'#8A5A30', desc:'فقه وفتاوى ومعاملات',
       labels:['فتاوى','فتاوى وأسئلة','فقه','فقه ومعاملات','فقه وفتوى'] },
-    { id:'seerah',  name:'السيرة والتاريخ',           icon:'seerah',  col:'#0D4463',
+    { id:'seerah',  name:'السيرة والتاريخ',           icon:'seerah',  col:'#0D4463', desc:'السيرة النبوية والتاريخ الإسلامي',
       labels:['سيرة وتاريخ','سيرة'] },
-    { id:'tilawa',  name:'التلاوات والتسجيلات',       icon:'tilawa',  col:'#0B6B5A',
+    { id:'tilawa',  name:'التلاوات والتسجيلات',       icon:'tilawa',  col:'#0B6B5A', desc:'تلاوات وتسجيلات وحفلات قرآنية',
       labels:['تلاوات وتسجيلات','المصحف المجود','المصحف المرتل','تسجيلات وحفلات'] },
-    { id:'family',  name:'الأسرة والتربية',           icon:'family',  col:'#6B4E8E',
+    { id:'family',  name:'الأسرة والتربية',           icon:'family',  col:'#6B4E8E', desc:'الأسرة والتربية',
       labels:['الأسرة والتربية'] }
   ];
   var CAT_BY_LABEL = {};
@@ -447,6 +447,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
       h += '<a class="tcard" href="#/topic/' + c.id + '">'
         + '<span class="ticon">' + icon(c.icon) + '</span>'
         + '<b>' + esc(c.name) + '</b>'
+        + '<i class="tcard-desc">' + esc(c.desc || '') + '</i>'
         + '<small>' + plSeriesBadge(counts[c.id]) + '</small></a>';
     });
     h += '</div>';
@@ -1733,6 +1734,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   function plSeries(n){ return (L === "ar") ? arPlural(n, 'سلسلة واحدة', 'سلسلتان', 'سلاسل', 'سلسلة') : arD(n) + ' ' + t("series"); }
   /* نفس السلسلة لكن الرقم بارز — الرقم العربي ٥ يشبه الدايرة ويُقرأ صفرًا لو كان صغيرًا */
   function plSeriesBadge(n){ n = +n || 0;
+    if(n === 0) return '';
     if(L !== "ar") return '<span class="nbadge">' + arD(n) + '</span> ' + t("series");
     if(n === 1) return 'سلسلة واحدة';
     if(n === 2) return 'سلسلتان';
