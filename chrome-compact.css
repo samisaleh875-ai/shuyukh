@@ -1,16 +1,21 @@
-/* أول شاشة: هيدر أصغر وشريط المواقع واحد في كل الصفحات */
+/* أول شاشة: هيدر أصغر + محتوى الهيرو يبدأ من فوق بدل ما يكون متوسّط */
 header.top .wrap{ padding-top: 4px !important; padding-bottom: 4px !important; }
 header.top #tagline{ display: none !important; }
 header.top .brand-title{ font-size: 1.02rem !important; line-height: 1.2 !important; }
-header.top .top-in{ gap: 8px !important; row-gap: 6px !important; }
-header.top .search input, header.top #q{ height: 40px !important; padding: 6px 14px !important; font-size: 15px !important; }
+header.top .top-in{ gap: 8px !important; row-gap: 4px !important; }
+header.top .search input, header.top #q{ height: 38px !important; padding: 6px 14px !important; font-size: 15px !important; }
 header.top .navrow{ margin-top: 4px !important; gap: 6px !important; }
-header.top .navrow a, header.top .navrow button{ height: 36px !important; line-height: 36px !important; padding: 0 14px !important; font-size: 15px !important; }
+header.top .navrow a, header.top .navrow button{ height: 34px !important; line-height: 34px !important; padding: 0 14px !important; font-size: 15px !important; }
 sami-net-bar, .sami-net-bar{ display: none !important; }
-main.wrap{ margin-top: 6px !important; }
+main.wrap{ margin-top: 4px !important; }
+/* الهيرو: المحتوى يبدأ من أعلى */
+section.hero .hero-in{ align-items: start !important; align-content: start !important; padding-top: 6px !important; }
 section.hero{ padding-top: 0 !important; margin-top: 0 !important; }
-section.hero .hero-in{ padding-top: 8px !important; }
-section.hero .hero-arch{ margin-bottom: 0 !important; }
-section.hero h1.hh{ margin: 0 0 4px !important; }
+/* على الموبايل: الآية تختفي، والأيقونة جنب العنوان مش فوقه */
+@media (max-width: 520px){
+  section.hero .hero-verse{ display: none !important; }
+  section.hero .hero-arch{ display: none !important; }
+  section.hero h1.hh{ margin: 0 0 6px !important; }
+}
 .crumbbar{ padding: 4px 0 !important; min-height: 0 !important; }
 .sheikhhead{ padding-top: 4px !important; }
