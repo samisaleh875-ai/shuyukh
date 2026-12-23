@@ -1,0 +1,18 @@
+/* أول شاشة: هيدر أصغر وشريط المواقع واحد في كل الصفحات */
+header.top .wrap{ padding-top: 6px !important; padding-bottom: 6px !important; }
+header.top #tagline{ display: none !important; }
+header.top .brand-title{ font-size: 1.05rem !important; }
+header.top .search input, header.top #q{ height: 44px !important; padding: 8px 14px !important; font-size: 15px !important; }
+header.top .navrow{ margin-top: 6px !important; gap: 8px !important; }
+header.top .navrow a, header.top .navrow button{ height: 40px !important; padding: 6px 16px !important; line-height: 26px !important; font-size: 15px !important; }
+/* شريط المواقع المشترك: مخفي من الصفحات الفرعية — الشكل يبقى زي الرئيسية */
+sami-net-bar, .sami-net-bar{ display: none !important; }
+/* المسافة بين الهيدر والمحتوى */
+main.wrap{ margin-top: 8px !important; }
+section.hero{ padding-top: 6px !important; }
+section.hero .hero-in{ padding-top: 10px !important; }
+section.hero .hero-arch{ margin-bottom: 2px !important; }
+section.hero .hero-verse{ margin: 2px 0 6px !important; }
+section.hero h1.hh{ margin: 2px 0 6px !important; }
+.crumbbar{ padding: 6px 0 !important; min-height: 0 !important; }
+.sheikhhead{ padding-top: 6px !important; }
