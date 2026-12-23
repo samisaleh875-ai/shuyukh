@@ -27,9 +27,12 @@
   function read() {
     var u = W + '/api/count?site=' + encodeURIComponent(key) + '&r=' + Date.now();
     fetch(u, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
-      if (!j || !j.ok) return;
-      vEl.textContent = num(j.total);
-      dEl.textContent = num(j.dl != null ? j.dl : j.downloads);
+      if (!j) return;
+      var v = (j.total != null ? j.total : (j.views != null ? j.views : null));
+      var d = (j.dlTotal != null ? j.dlTotal : (j.downloads != null ? j.downloads : (j.dl != null ? j.dl : null)));
+      if (v == null) return;
+      vEl.textContent = num(v);
+      dEl.textContent = (d == null ? '—' : num(d));
       wrap.style.display = 'inline-block';
     }).catch(function () { /* فشل = «—» ومخفي، مفيش صفر كاذب */ });
   }
