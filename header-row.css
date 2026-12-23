@@ -15,7 +15,7 @@ header.top .tools>.sc-wrap{display:none!important}
   header.top .top-in>.logo{order:1!important;flex:0 0 auto!important;margin-inline-end:9px!important;width:46px!important;height:46px!important}
   header.top .top-in>.logo img{width:46px!important;height:46px!important}
   header.top .top-in>.brand{order:2!important;flex:0 0 auto!important;max-width:34vw!important;min-width:0!important;margin-inline-end:16px!important}
-  header.top .top-in>.brand h1,header.top .top-in>.brand .brand-title{
+  header.top .top-in>.brand h1,.brand .brand-name,header.top .top-in>.brand .brand-title{
     font-size:1.1rem!important;line-height:1.2!important;white-space:nowrap!important;margin:0!important;
   }
   header.top .top-in>.brand p{display:none!important}

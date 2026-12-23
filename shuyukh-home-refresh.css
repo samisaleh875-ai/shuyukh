@@ -11,7 +11,7 @@ body{background:radial-gradient(1000px 480px at 88% -10%,#e6eee8 0%,transparent 
 header.top{background:rgba(251,250,245,.94)!important;border-bottom:1px solid #d9c9a9!important;box-shadow:0 5px 24px rgba(26,54,50,.07)!important}
 .top-in{min-height:76px!important;gap:14px!important}
 .logo{width:50px!important;height:50px!important;border-radius:15px!important;background:linear-gradient(145deg,#247b70,#0b3e3b)!important;box-shadow:0 7px 18px #174e4430!important}
-.brand h1{color:#153b39!important;font-size:1.42rem!important;letter-spacing:-.35px!important}
+.brand h1,.brand .brand-name{color:#153b39!important;font-size:1.42rem!important;letter-spacing:-.35px!important}
 .brand p{color:#6a746d!important;font-size:.8rem!important}
 .search{max-width:520px!important}
 .search input{min-height:50px!important;border:1px solid #d9c9a9!important;border-radius:15px!important;background:#fffefa!important;box-shadow:inset 0 1px 2px #203b3010!important}
@@ -100,7 +100,7 @@ footer a{color:#f0d59e!important}
 @media(max-width:620px){
  .wrap{padding-inline:12px!important}
  .top-in{min-height:66px!important;gap:8px!important}
- .brand h1{font-size:1.12rem!important}
+ .brand h1,.brand .brand-name{font-size:1.12rem!important}
  .brand p{display:none!important}
  .iconbtn{width:39px!important;height:39px!important}
  .search{order:8!important;max-width:none!important;margin:2px 0 5px!important}

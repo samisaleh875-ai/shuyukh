@@ -407,7 +407,7 @@ function headerHtml(active) {
   const more = NAV_MORE.map(([href, k, label]) => '<a href="' + href + '">' + label + '</a>').join('');
   return NAV_CSS + '<header class="top">\n  <div class="wrap">\n    <div class="top-in">\n'
     + '      <a href="/" class="logo" aria-label="الرئيسية"><img class="shuyukh-brand-mark" src="/brand/shuyukh-v1/header.webp" alt="" width="34" height="34" decoding="async"></a>\n'
-    + '      <a class="brand" href="/" aria-label="الرئيسية"><h1>موسوعة الشيوخ</h1><p>خطب ودروس وسلاسل على يوتيوب</p></a>\n'
+    + '      <a class="brand" href="/" aria-label="الرئيسية"><span class="brand-name">موسوعة الشيوخ</span><p>خطب ودروس وسلاسل على يوتيوب</p></a>\n'
     + '      <form class="search" role="search" action="/search/" method="get"><input id="q" name="q" type="search" autocomplete="off" placeholder="ابحث باسم شيخ أو عنوان سلسلة أو موضوع…" aria-label="بحث"></form>\n'
     + '      <div class="tools" id="shTools">\n'
     + '      <button class="iconbtn" id="shareBtn" type="button" aria-label="مشاركة الصفحة" title="مشاركة">' + SHARE_SVG + '</button>\n'

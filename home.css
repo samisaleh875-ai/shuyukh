@@ -91,7 +91,7 @@ h3.sec::before{content:"";width:5px;height:22px;border-radius:3px;background:lin
 .sheikhhead{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin:18px 0 8px}
 .sheikhhead .top{display:flex;gap:14px;align-items:center}
 .sheikhhead .avatar{width:66px;height:66px;font-size:1.7rem}
-.sheikhhead h2{font-size:1.35rem;font-weight:900;line-height:1.35}
+.sheikhhead h2,.sheikhhead h1{font-size:1.35rem;font-weight:900;line-height:1.35}
 .sheikhhead .tag{font-size:.88rem;color:#8a5c00;font-weight:800}
 .sheikhhead .bio{margin-top:12px;font-size:.95rem;font-weight:600;color:var(--txt);line-height:1.95}
 .links{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
