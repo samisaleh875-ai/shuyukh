@@ -19,3 +19,20 @@ section.hero{ padding-top: 0 !important; margin-top: 0 !important; }
 }
 .crumbbar{ padding: 4px 0 !important; min-height: 0 !important; }
 .sheikhhead{ padding-top: 4px !important; }
+/* بحث الموبايل: أيقونة ٤٤×٤٤ + خانة كبيرة عند الفتح */
+.q-toggle{ display:none; }
+.q-backdrop{ display:none; }
+.q-close{ display:none; }
+@media (max-width: 520px){
+  header.top .search{ display:none !important; }
+  .q-toggle{ display:inline-flex !important; align-items:center; justify-content:center;
+    width:44px !important; height:44px !important; min-width:44px !important; flex:0 0 44px;
+    border-radius:12px; border:1.5px solid rgba(255,255,255,.45); background:rgba(255,255,255,.10); color:inherit; }
+  body.q-open .q-backdrop{ display:block; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:9998; }
+  body.q-open header.top .search{ display:flex !important; position:fixed; top:0; right:0; left:0; z-index:9999;
+    padding:10px 12px; gap:10px; align-items:center; background:#4a3416; box-shadow:0 6px 18px rgba(0,0,0,.35); }
+  body.q-open header.top .search input, body.q-open header.top #q{ height:54px !important; font-size:17px !important; flex:1 1 auto; border-radius:14px !important; }
+  body.q-open .q-close{ display:inline-flex !important; align-items:center; justify-content:center;
+    width:44px !important; height:44px !important; min-width:44px; border-radius:12px;
+    border:1.5px solid rgba(255,255,255,.45); background:rgba(255,255,255,.12); color:#fff; }
+}
