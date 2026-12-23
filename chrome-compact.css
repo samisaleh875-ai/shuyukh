@@ -49,3 +49,10 @@ body.q-open > .search .q-close{ display:inline-flex !important; align-items:cent
   border:1.5px solid rgba(255,255,255,.45); background:rgba(255,255,255,.12); color:#fff; }
 .tcard-desc{ display:block; font-style:normal; font-size:13.5px; line-height:1.55; opacity:.82; margin:2px 0 4px; }
 h1.page-h1{ font-size:1.45rem !important; margin:10px 0 8px !important; line-height:1.35 !important; }
+/* أهداف اللمس: اللينكات الأساسية ٤٤px */
+@media (max-width: 520px){
+  header.top .navrow > a, header.top .navrow > button, header.top .navmore{
+    height: 44px !important; min-height: 44px !important; line-height: 44px !important; }
+  footer a, .footlinks a, .links a, .crumbs a, .crumbbar a, .secchip{
+    display: inline-flex !important; align-items: center; min-height: 44px !important; padding-top: 8px !important; padding-bottom: 8px !important; }
+}
