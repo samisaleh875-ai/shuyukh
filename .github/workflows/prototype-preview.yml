@@ -1,0 +1,56 @@
+name: prototype-preview
+on:
+  push:
+    branches:
+      - prototype-digital-rebuild-20261225
+permissions:
+  contents: read
+jobs:
+  build-and-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build all static pages
+        run: node build-static.js
+      - name: Verify prototype assets and page generation
+        run: |
+          set -euo pipefail
+          test -s prototype.css
+          test -s prototype.js
+          grep -q 'prototype.css' index.html
+          grep -q 'prototype.js' index.html
+          grep -q 'prototype.css' sheikh/samir/index.html
+          node --check prototype.js
+          echo "Prototype assets and generated scholar pages are present."
+      - name: Prepare clean Cloudflare Pages directory
+        run: |
+          set -euo pipefail
+          mkdir -p .prototype-stage
+          rsync -a ./ .prototype-stage/ \
+            --exclude '.git' --exclude '.github' --exclude '.prototype-stage' \
+            --exclude '*.md' --exclude 'deploy.sh' --exclude 'deploy-forms.sh' \
+            --exclude 'build-static.js' --exclude 'add-sheikh.js' \
+            --exclude 'node_modules' --exclude 'package*.json' \
+            --exclude 'SNAPSHOT.sha256' --exclude '.wrangler'
+      - name: Upload review build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: shuyukh-prototype-review
+          path: .prototype-stage/
+          retention-days: 14
+      - name: Deploy isolated Cloudflare Pages preview
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: b78b62cb0dfd886b0eea19e52f3c6f06
+        run: |
+          npx --yes wrangler@3 pages deploy .prototype-stage \
+            --project-name shuyukh \
+            --branch prototype-digital-rebuild-20261225 \
+            --commit-dirty=true
+      - name: Preview deployment unavailable without token
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN == '' }}
+        run: echo "Build artifact created. Configure CLOUDFLARE_API_TOKEN to publish the isolated Pages branch preview."
