@@ -26,8 +26,8 @@ const WORKER = 'https://shuyukh-forms.samisaleh875.workers.dev';
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const availability = JSON.parse(fs.readFileSync(path.join(ROOT, 'episode-availability.json'), 'utf8'));
-const unavailable = Object.fromEntries(Object.entries(availability.unavailable).filter(([id, reason]) => /^[a-zA-Z0-9_-]{11}$/.test(id) && ['private','recording'].includes(reason)));
-const availabilityLabel = reason => reason === 'private' ? 'فيديو خاص على يوتيوب' : 'تسجيل البث غير متاح على يوتيوب';
+const unavailable = Object.fromEntries(Object.entries(availability.unavailable).filter(([id, reason]) => /^[a-zA-Z0-9_-]{11}$/.test(id) && ['private','removed','recording'].includes(reason)));
+const availabilityLabel = reason => reason === 'private' ? 'فيديو خاص على يوتيوب' : (reason === 'removed' ? 'الفيديو مش متاح على يوتيوب' : 'تسجيل البث غير متاح على يوتيوب');
 const checkTime = typeof availability.checked === 'string' ? Date.parse(availability.checked + 'T00:00:00Z') : NaN;
 const checked = Number.isFinite(checkTime) && new Date(checkTime).toISOString().slice(0, 10) === availability.checked && availability.checked <= TODAY ? availability.checked : '';
 const availabilityJs = 'window.__EPISODE_AVAILABILITY__=' + JSON.stringify(unavailable) + ';window.__EPISODE_CHECK_DATE__=' + JSON.stringify(checked) + ';';
@@ -242,6 +242,7 @@ if (!ADDITIONS.order) ADDITIONS.order = 0;
 
 /* ---------------- فهرسة السلاسل ---------------- */
 const SERIES = [];
+let hiddenTotal = 0;
 const USED_SLUGS = new Set();
 for (const sh of SHEIKHS) {
   sh._series = [];
@@ -260,7 +261,9 @@ for (const sh of SHEIKHS) {
       USED_SLUGS.add(slug);
       const ep = eps[pid] || null;
       const rawEps = ep ? (ep.e || []) : [];
-      const episodes = rawEps.map(e => [e[0], cleanTitle(e[1], sh.name), e[2] || '', e[3] || '']);
+      const hidden = rawEps.filter(e => unavailable[e[0]]).length;
+      const episodes = rawEps.filter(e => !unavailable[e[0]]).map(e => [e[0], cleanTitle(e[1], sh.name), e[2] || '', e[3] || '']);
+      if (hidden) { sh._hidden = (sh._hidden || 0) + hidden; hiddenTotal += hidden; }
       if (!ADDITIONS.series[pid]) {
         ADDITIONS.order++;
         ADDITIONS.series[pid] = { added: TODAY, order: ADDITIONS.order };
@@ -1066,7 +1069,7 @@ function methodologyPage() {
     + '<p><b>٣. من نضمّن.</b> الدعاة والعلماء الذين لهم مادة صوتية أو مرئية منشورة على قناتهم الرسمية، أو تراث علمي موثّق تُعرّفه كتبه وشروحه.</p>'
     + '<p><b>٤. من لا نضمّن.</b> من لا مصدر رسمي له، أو من مادته محذوفة أو خاصة، أو من يظهر في قنوات غير رسمية أو معادة الرفع. ولا نضمّن محتوى يُنسب لغير صاحبه.</p>'
     + '<p><b>٥. بلا تصنيف مذهبي.</b> الموسوعة تُعرض على المسلمين جميعًا: نذكر التخصص (تفسير، حديث، فقه، تزكية…) ولا نوسم أحدًا بمذهب، ولا نعرض خلافات. الباب هنا للعلم لا للخصومة.</p>'
-    + '<p><b>٦. التحقق الدوري.</b> نفحص الروابط دوريًا، ونعلّم كل حلقة لم تعد متاحة، ونستقبل بلاغات الزوار عن أي رابط لا يعمل.</p>'
+    + '<p><b>٦. التحقق الدوري.</b> نفحص روابط الحلقات على يوتيوب كل أسبوع، وأي حلقة اتشالت أو بقت خاصة بنشيلها من العرض فورًا — مفيش زرار بيوعد بحلقة مش موجودة. بنستقبل كمان بلاغات الزوار عن أي رابط لا يعمل.</p>'
     + '<p><b>٧. مجاني وبلا إعلانات.</b> الموسوعة صدقة جارية، بلا إعلانات ولا اشتراكات ولا بيع بيانات.</p>'
     + '</div>\n';
   body += '<p style="font-size:16px;margin:14px 0 0"><a href="/suggest/" style="color:#0f766e;font-weight:800">اقترح شيخًا</a> · <a href="/report/" style="color:#0f766e;font-weight:800">بلّغ عن لينك مكسور</a> · <a href="/rights/" style="color:#0f766e;font-weight:800">حقوق المحتوى</a></p>\n';
@@ -1488,7 +1491,7 @@ console.log('صفحات السلاسل: ' + nSeries);
 console.log('أقسام: ' + SECS.length);
 console.log('روابط sitemap: ' + urls.length);
 console.log('تحويلات قديمة: ' + SERIES.length);
-console.log('إجمالي الحلقات المفهرسة: ' + SERIES.reduce((a, s) => a + s.epCount, 0));
+console.log('إجمالي الحلقات المفهرسة: ' + SERIES.reduce((a, s) => a + s.epCount, 0) + ' — مخفية لعدم التوفر: ' + hiddenTotal + ' (فحص ' + checked + ')');
 
 /* ---------------- حرس الأرقام: أي عدّاد عام لازم يطابق البيانات ---------------- */
 {

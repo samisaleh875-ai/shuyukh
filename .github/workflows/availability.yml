@@ -1,0 +1,62 @@
+name: availability-check
+# فحص أسبوعي لتوفّر كل حلقات يوتيوب على موسوعة الشيوخ.
+# بيشغّل الفحص، بيعيد بناء الموقع، بي commits النتيجة، وبعدين بيطلب من
+# deploy-shuyukh ينشر (لأن push بـ GITHUB_TOKEN مش بيفعّل النشر التلقائي).
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: availability-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: فحص توفّر الحلقات على يوتيوب
+        run: python3 tools/check-availability.py
+
+      - name: إعادة بناء الموقع
+        run: node build-static.js
+
+      - name: حفظ النتيجة في المستودع
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "availability-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "مفيش تغيير في توفّر الحلقات"
+            echo "changed=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "فحص أسبوعي لتوفّر الحلقات على يوتيوب"
+          git pull --rebase --autostash origin main
+          git push
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+
+      - name: نشر الموقع
+        if: steps.commit.outputs.changed == 'yes'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          sleep 5
+          gh workflow run deploy-github-pages --ref main
