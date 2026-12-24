@@ -1,0 +1,63 @@
+name: deploy-github-pages
+# نقل موسوعة الشيوخ من كلاود فلير إلى GitHub Pages.
+# الموقع بيتنشر تحت https://samisaleh875-ai.github.io/shuyukh/
+# كل المسارات المطلقة جوه الصفحات بتتحوّل لـ/shuyukh/... عشان التنقّل يشتغل تحت المسار الفرعي.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: shuyukh-gh-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: تجهيز شجرة النشر (إعادة كتابة المسارات المطلقة)
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          rsync -a ./ out/ --exclude '.git' --exclude '.github' --exclude 'out' --exclude '.deploy'
+          python3 - <<'PY'
+          import glob, re, os
+          n = 0
+          for f in glob.glob('out/**/*', recursive=True):
+              if not f.lower().endswith(('.html', '.css', '.js')):
+                  continue
+              try:
+                  s = open(f, encoding='utf-8').read()
+              except Exception:
+                  continue
+              o = s
+              s = re.sub(r'(href|src|action)="/(?!/)', r'\1="/shuyukh/', s)
+              s = re.sub(r'url\(/(?!/)', 'url(/shuyukh/', s)
+              if s != o:
+                  open(f, 'w', encoding='utf-8').write(s)
+                  n += 1
+          print('ملفات اتعادت كتابتها:', n)
+          PY
+          echo "ملفات: $(find out -type f | wc -l)"
+          test -f out/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
