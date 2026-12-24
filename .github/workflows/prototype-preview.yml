@@ -5,6 +5,9 @@ on:
       - prototype-digital-rebuild-20261225
 permissions:
   contents: read
+concurrency:
+  group: shuyukh-prototype-preview
+  cancel-in-progress: true
 jobs:
   build-and-preview:
     runs-on: ubuntu-latest
