@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-color="bronze">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,follow">
+<title>خطة طالب العلم — موسوعة الشيوخ</title>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/prototype.css?v=1">
+<link rel="icon" href="/brand/shuyukh-v1/icon-32.png">
+</head>
+<body data-prototype-tool="study-plan">
+<main class="wrap px-tool-page">
+  <nav class="px-tool-nav"><a href="/">موسوعة الشيوخ</a><span>←</span><a href="/#/">الرئيسية</a></nav>
+  <header class="px-tool-hero">
+    <span class="px-kicker">أداة تنظيم شخصية</span>
+    <h1>خطة طالب العلم</h1>
+    <p>رتّب موضوعاتك ومهام القراءة والمراجعة في قائمة واحدة. تُحفظ التغييرات على هذا الجهاز فقط.</p>
+  </header>
+  <section class="px-tool-panel">
+    <div class="px-tool-topline"><div><h2>تقدّم الخطة</h2><p id="planProgressText">جارٍ تحميل الخطة…</p></div><strong id="planProgressPct">٠٪</strong></div>
+    <div class="px-progress"><span id="planProgressBar"></span></div>
+    <div class="px-tool-controls">
+      <input id="planTaskInput" class="px-input" type="text" maxlength="120" placeholder="أضف مهمة أو موضوعًا جديدًا">
+      <select id="planCategory" class="px-input" aria-label="تصنيف المهمة">
+        <option value="العقيدة">العقيدة</option><option value="الفقه">الفقه</option><option value="الحديث">الحديث</option><option value="التفسير">التفسير</option><option value="اللغة">اللغة</option><option value="السيرة">السيرة</option><option value="عام">عام</option>
+      </select>
+      <button id="planAddBtn" class="px-action" type="button">إضافة للمخطط</button>
+    </div>
+    <div class="px-task-list" id="planTaskList" aria-live="polite"></div>
+    <div class="px-tool-footer"><button id="planResetBtn" class="px-quiet" type="button">إعادة ضبط القائمة الافتراضية</button><span>يمكنك تعديل الخطة وحذف المهام في أي وقت.</span></div>
+  </section>
+  <p class="px-privacy-note">البيانات محفوظة محليًا في متصفحك ولا تُرسل إلى خادم الموسوعة.</p>
+</main>
+<script src="/prototype-tools.js?v=1"></script>
+</body>
+</html>
