@@ -53,7 +53,7 @@ jobs:
               s = re.sub(r"(['\"`])/(?!/|shuyukh/)", r"\1/shuyukh/", s)
               s = re.sub(r'url\(/(?!/)', 'url(/shuyukh/', s)
               # GHMIRROR: الشرط يشتغل على المرايا (*.pages.dev) بس — كان بيحوّل github.io لنفسه = حلقة تحميل.
-              s = s.replace(r'if(/\.github\.io$/i.test(location.hostname))', r'if(/\.pages\.dev$/i.test(location.hostname))')
+              s = s.replace('.github.io$/i.test(location.hostname)', '.pages.dev$/i.test(location.hostname)')
               # 3) canonical واحد بس: لو أكتر من واحد نشيل الزيادة
               tags = re.findall(r'<link[^>]+rel=["\']canonical["\'][^>]*>', s, re.I)
               if len(tags) > 1:
