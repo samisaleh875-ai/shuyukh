@@ -1399,7 +1399,7 @@ function sheikhsIndexHtml(){
     + '<input class="shx-search" id="shxFilter" type="search" placeholder="ابحث باسم الشيخ أو موضوعه…" aria-label="ابحث في فهرس الشيوخ">'
     + '<section class="shx-grid" id="shxList">' + cards + '</section>'
     + '<p class="shx-empty" id="shxEmpty" hidden>لا توجد نتائج مطابقة.</p>'
-    + '<script>(function(){function nrm(x){return String(x||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627").replace(/\u0649/g,"\u064A").replace(/\u0629/g,"\u0647").replace(/[\u0624\u0626]/g,"\u0621").replace(/\u0627\u0644/g,"").replace(/\s+/g,"").toLowerCase();}var q=document.getElementById("shxFilter"),cards=[].slice.call(document.querySelectorAll(".shx-card")),empty=document.getElementById("shxEmpty");if(!q)return;cards.forEach(function(c){c._n=nrm(c.textContent);});q.addEventListener("input",function(){var v=nrm(q.value),k=0;cards.forEach(function(c){var ok=!v||c._n.indexOf(v)>=0;c.hidden=!ok;if(ok)k++;});empty.hidden=!!k;});})();<\/script>';
+    + '<script>(function(){var q=document.getElementById("shxFilter"),cards=[].slice.call(document.querySelectorAll(".shx-card")),empty=document.getElementById("shxEmpty");if(!q)return;q.addEventListener("input",function(){var v=q.value.trim().toLowerCase(),k=0;cards.forEach(function(c){var ok=!v||c.textContent.toLowerCase().indexOf(v)>=0;c.hidden=!ok;if(ok)k++;});empty.hidden=!!k;});})();<\/script>';
   return shell({
     title: 'فهرس الشيوخ — ' + arG(n) + ' شيخًا | موسوعة الشيوخ',
     desc: 'فهرس موسوعة الشيوخ: ' + arG(n) + ' شيخًا وعالمًا وداعية، مع نبذة تعريفية وروابط القنوات والمصادر الرسمية والسلاسل العلمية.',
