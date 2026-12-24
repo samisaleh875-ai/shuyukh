@@ -30,6 +30,7 @@ jobs:
           grep -q 'prototype.js' index.html
           grep -q 'prototype.css' sheikh/samir/index.html
           node --check prototype.js
+          node --check prototype-tools.js
           echo "Prototype assets and generated scholar pages are present."
       - name: Prepare clean Cloudflare Pages directory
         run: |
@@ -68,6 +69,8 @@ jobs:
           curl -fsSL --retry 4 --retry-all-errors "$BASE/prototype.js?v=1" -o /dev/null
           curl -fsSL --retry 4 --retry-all-errors "$BASE/sections/" -o /dev/null
           curl -fsSL --retry 4 --retry-all-errors "$BASE/books/" -o /dev/null
+          curl -fsSL --retry 4 --retry-all-errors "$BASE/tools/study-plan/" -o /dev/null
+          curl -fsSL --retry 4 --retry-all-errors "$BASE/tools/notes/" -o /dev/null
           curl -fsSL --retry 4 --retry-all-errors "$BASE/sheikh/samir/" -o /dev/null
           echo "Cloudflare preview root, design assets, sections, books and scholar routes return successfully."
       - name: Preview deployment unavailable without token
