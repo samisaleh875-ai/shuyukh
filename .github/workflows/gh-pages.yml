@@ -52,10 +52,8 @@ jobs:
               # أي مسار مطلق جوه نصوص JS
               s = re.sub(r"(['\"`])/(?!/|shuyukh/)", r"\1/shuyukh/", s)
               s = re.sub(r'url\(/(?!/)', 'url(/shuyukh/', s)
-              # GHMIRROR: كان بيحوّل github.io → pages.dev (حلقة لا نهائية). المفروض العكس: المرايا بس.
-              s = s.replace(
-                  r'if(/\.github\.io$/i.test(location.hostname)){location.replace("https://shuyukh.pages.dev"',
-                  r'if(/\.pages\.dev$/i.test(location.hostname)){location.replace("https://samisaleh875-ai.github.io/shuyukh"')
+              # GHMIRROR: الشرط يشتغل على المرايا (*.pages.dev) بس — كان بيحوّل github.io لنفسه = حلقة تحميل.
+              s = s.replace(r'if(/\.github\.io$/i.test(location.hostname))', r'if(/\.pages\.dev$/i.test(location.hostname))')
               # 3) canonical واحد بس: لو أكتر من واحد نشيل الزيادة
               tags = re.findall(r'<link[^>]+rel=["\']canonical["\'][^>]*>', s, re.I)
               if len(tags) > 1:
