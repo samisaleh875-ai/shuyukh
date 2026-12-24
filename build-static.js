@@ -62,6 +62,8 @@ const pl = n => plural(n, 'حلقة واحدة', 'حلقتان', 'حلقات', '
 const sl = n => plural(n, 'سلسلة واحدة', 'سلسلتان', 'سلاسل', 'سلسلة');
 const shl = n => plural(n, 'شيخ واحد', 'شيخان', 'شيوخ', 'شيخًا');
 const slWord = n => (n >= 3 && n <= 10) ? 'سلاسل' : 'سلسلة';
+const NOTE_SEC = () => 'الأرقام جوه كل قسم خاصة بالقسم لوحده: السلسلة بتتحسب في كل قسم يدخله الشيخ، فمجموع أرقام الأقسام أكبر من عدد سلاسل الموسوعة. الرقم الكلي هو ' + num(SERIES.length) + ' سلسلة عند ' + num(SHEIKHS.length) + ' عالمًا وداعية، زي ما هو مكتوب على الرئيسية.';
+const NOTE_ONE = () => 'عدد السلاسل هنا للقسم ده بس؛ السلسلة بتظهر في أكتر من قسم، فمجموع الأقسام أكبر من الرقم الكلي للموسوعة (' + num(SERIES.length) + ' سلسلة).';
 const plWord = n => (n >= 3 && n <= 10) ? 'حلقات' : 'حلقة';
 
 /* ---------- تنظيف عناوين الحلقات من بقايا يوتيوب ---------- */
@@ -843,6 +845,7 @@ function sectionsIndexPage() {
   const desc = 'أقسام موسوعة الشيوخ: ' + SECS.map(s => s.name).join('، ') + '. لكل قسم فهرس بالشيوخ والسلاسل، مجانًا وبلا إعلانات.';
   let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/sheikh/">كل الشيوخ</a></div>\n';
   body += '<h3 class="sec">أقسام الموسوعة (' + num(SECS.length) + ')</h3>\n';
+  body += '<p class="secsum">'+esc(NOTE_SEC())+'</p>\n';
   body += '<div class="grid">\n';
   for (const sec of SECS) {
     const st = sectionStats(sec.id);
@@ -876,7 +879,8 @@ function sectionPage(sec) {
     + (onlyAlim ? '' : '<div class="cs"><b>' + num(st.series) + '</b><span>' + slWord(st.series) + '</span></div>'
       + '<div class="cs"><b>' + num(st.eps) + '</b><span>' + plWord(st.eps) + '</span></div>')
     + '</div>\n';
-  body += '<h3 class="sec">' + (onlyAlim ? 'علماء القسم' : 'شيوخ القسم') + '</h3>\n<div class="grid">\n';
+  body += '<p class="secsum">'+esc(NOTE_ONE())+'</p>\n';
+body += '<h3 class="sec">' + (onlyAlim ? 'علماء القسم' : 'شيوخ القسم') + '</h3>\n<div class="grid">\n';
   for (const sh of st.sheikhs) body += sheikhCard(sh) + '\n';
   body += '</div>\n';
   if (!onlyAlim) {
