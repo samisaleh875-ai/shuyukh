@@ -48,7 +48,9 @@ jobs:
                   s = s.replace(OLD, NEW)
                   n_dom += 1
               # 2) المسارات المطلقة جوه الصفحة تبقى تحت /shuyukh/
-              s = re.sub(r'(href|src|action)="/(?!/)', r'\1="/shuyukh/', s)
+              s = re.sub(r'(href|src|action|content|data-[a-z-]+)="/(?!/|shuyukh/)', r'\1="/shuyukh/', s)
+              # أي مسار مطلق جوه نصوص JS
+              s = re.sub(r"(['\"`])/(?!/|shuyukh/)", r"\1/shuyukh/", s)
               s = re.sub(r'url\(/(?!/)', 'url(/shuyukh/', s)
               # 3) canonical واحد بس: لو أكتر من واحد نشيل الزيادة
               tags = re.findall(r'<link[^>]+rel=["\']canonical["\'][^>]*>', s, re.I)
