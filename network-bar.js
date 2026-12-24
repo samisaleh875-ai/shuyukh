@@ -16,7 +16,7 @@
     },
     {
       id: "shuyukh", name: "موسوعة الشيوخ", short: "الشيوخ", desc: "خطب ودروس وسلاسل",
-      url: "https://shuyukh.pages.dev/",
+      url: "https://samisaleh875-ai.github.io/shuyukh/",
       icon: '<rect x="9" y="2.8" width="6" height="10.2" rx="3"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0M12 17.4V21M8.8 21h6.4"/>'
     },
     {
@@ -26,7 +26,7 @@
     },
     {
       id: "miraj", name: "مِعراج", short: "مِعراج", desc: "مكتبة المعرفة",
-      url: "https://miraj-7ng.pages.dev/",
+      url: "https://samisaleh875-ai.github.io/miraj/",
       icon: '<path d="M3.6 20.6V9.1L12 3.4l8.4 5.7v11.5"/><path d="M7.6 20.6v-6.1a4.4 4.4 0 0 1 8.8 0v6.1"/><path d="M2.4 20.6h19.2"/>'
     }
   ];
@@ -34,9 +34,9 @@
   var HOSTS = {
     "samisaleh875-ai.github.io": "jannat",
     "jannat-alquran.github.io": "jannat",
-    "shuyukh.pages.dev": "shuyukh",
+    "samisaleh875-ai.github.io/shuyukh": "shuyukh",
     "quran-qibla.pages.dev": "quran",
-    "miraj-7ng.pages.dev": "miraj"
+    "samisaleh875-ai.github.io/miraj": "miraj"
   };
 
   var CSS = [

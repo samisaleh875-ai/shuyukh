@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * مولد الصفحات الثابتة لموقع «موسوعة الشيوخ» (shuyukh.pages.dev)
+ * مولد الصفحات الثابتة لموقع «موسوعة الشيوخ» (samisaleh875-ai.github.io/shuyukh)
  * ---------------------------------------------------------------
  * يقرأ: sheikhs-data.js + sections.json + MANIFEST من index.html + ملفات e*.json
  * ينتج:
@@ -21,7 +21,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = __dirname;
-const SITE = 'https://shuyukh.pages.dev';
+const SITE = 'https://samisaleh875-ai.github.io/shuyukh';
 const WORKER = 'https://shuyukh-forms.samisaleh875.workers.dev';
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -443,7 +443,7 @@ function shell(opts) {
   const ld = (opts.ld || []).filter(Boolean)
     .map(o => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>').join('\n');
   return '<!DOCTYPE html>\n<html lang="ar" dir="rtl" data-theme="light" data-color="bronze">\n<head>\n'
-    + '<script>/* GHMIRROR */if(/\.github\.io$/i.test(location.hostname)){location.replace("https://shuyukh.pages.dev"+(location.pathname.replace(/^\\/shuyukh/,"")||"/")+location.search+location.hash);}</script>\n'
+    + '<script>/* GHMIRROR */if(/\.github\.io$/i.test(location.hostname)){location.replace("https://samisaleh875-ai.github.io/shuyukh"+(location.pathname.replace(/^\\/shuyukh/,"")||"/")+location.search+location.hash);}</script>\n'
     + '<meta charset="utf-8">\n'
     + '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
     + '<title>' + esc(opts.title) + '</title>\n'
@@ -1150,7 +1150,7 @@ writePage('report', formPage({
   button: 'ابعت البلاغ',
   thanks: 'وصلنا البلاغ، شكرًا لك. هنراجع اللينك ونصلّحه.',
   fields: [
-    { name: 'surl', label: 'الرابط اللي فيه مشكلة', ph: 'https://shuyukh.pages.dev/series/…', required: true },
+    { name: 'surl', label: 'الرابط اللي فيه مشكلة', ph: 'https://samisaleh875-ai.github.io/shuyukh/series/…', required: true },
     { name: 'sname', label: 'اسمك (اختياري)' },
     { name: 'smsg', label: 'إيه المشكلة؟', type: 'textarea', ph: 'مثال: اللينك بيرجع صفحة مش موجودة / الحلقة اتمسحت من القناة', required: true },
     { name: 'scontact', label: 'وسيلة تواصل (اختياري)' }
@@ -1236,8 +1236,8 @@ function homeBlock() {
   const enHtml = arHtml
     .replace('<html lang="ar" dir="rtl"', '<html lang="en" dir="ltr"')
     .replace('<head>', '<head>\n<base href="/">', 1)
-    .replace('<link rel="canonical" href="https://shuyukh.pages.dev/">',
-      '<link rel="canonical" href="https://shuyukh.pages.dev/en/"><link rel="alternate" hreflang="ar" href="https://shuyukh.pages.dev/"><link rel="alternate" hreflang="en" href="https://shuyukh.pages.dev/en/"><link rel="alternate" hreflang="x-default" href="https://shuyukh.pages.dev/">')
+    .replace('<link rel="canonical" href="https://samisaleh875-ai.github.io/shuyukh/">',
+      '<link rel="canonical" href="https://samisaleh875-ai.github.io/shuyukh/en/"><link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/shuyukh/"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/shuyukh/en/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/shuyukh/">')
     .replace('<title>موسوعة الشيوخ — خطب ودروس وسلاسل على يوتيوب</title>', '<title>Encyclopedia of Scholars — sermons, lessons and series</title>');
   fs.mkdirSync(path.join(ROOT, 'en'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'en', 'index.html'), enHtml);
@@ -1246,8 +1246,8 @@ function homeBlock() {
   /* مرجع اللغة في النسخة العربية */
   let idxNow = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   if (!idxNow.includes('hreflang="en"')) {
-    idxNow = idxNow.replace('<link rel="canonical" href="https://shuyukh.pages.dev/">',
-      '<link rel="canonical" href="https://shuyukh.pages.dev/"><link rel="alternate" hreflang="ar" href="https://shuyukh.pages.dev/"><link rel="alternate" hreflang="en" href="https://shuyukh.pages.dev/en/"><link rel="alternate" hreflang="x-default" href="https://shuyukh.pages.dev/">');
+    idxNow = idxNow.replace('<link rel="canonical" href="https://samisaleh875-ai.github.io/shuyukh/">',
+      '<link rel="canonical" href="https://samisaleh875-ai.github.io/shuyukh/"><link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/shuyukh/"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/shuyukh/en/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/shuyukh/">');
     fs.writeFileSync(path.join(ROOT, 'index.html'), idxNow);
   }
 }
