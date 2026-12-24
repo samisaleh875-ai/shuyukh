@@ -30,22 +30,47 @@ jobs:
           mkdir -p out
           rsync -a ./ out/ --exclude '.git' --exclude '.github' --exclude 'out' --exclude '.deploy'
           python3 - <<'PY'
-          import glob, re, os
-          n = 0
-          for f in glob.glob('out/**/*', recursive=True):
-              if not f.lower().endswith(('.html', '.css', '.js')):
-                  continue
+          import glob, re, urllib.parse
+          NEW = 'https://samisaleh875-ai.github.io/shuyukh'
+          OLD = 'https://shuyukh.pages.dev'
+          n_dom = n_dup = n_add = 0
+          noindex = 0
+          total = 0
+          for f in glob.glob('out/**/*.html', recursive=True):
               try:
                   s = open(f, encoding='utf-8').read()
               except Exception:
                   continue
               o = s
+              total += 1
+              # 1) كل لينك مطلق قديم (canonical / og:url / أي رابط) يروح للينك النهائي
+              if OLD in s:
+                  s = s.replace(OLD, NEW)
+                  n_dom += 1
+              # 2) المسارات المطلقة جوه الصفحة تبقى تحت /shuyukh/
               s = re.sub(r'(href|src|action)="/(?!/)', r'\1="/shuyukh/', s)
               s = re.sub(r'url\(/(?!/)', 'url(/shuyukh/', s)
+              # 3) canonical واحد بس: لو أكتر من واحد نشيل الزيادة
+              tags = re.findall(r'<link[^>]+rel=["\']canonical["\'][^>]*>', s, re.I)
+              if len(tags) > 1:
+                  for t in tags[1:]:
+                      s = s.replace(t, '', 1)
+                  n_dup += 1
+              # 4) لو مفيش canonical وصفحة قابلة للفهرسة نضيف واحد بيشاور على نفسها
+              robots = re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\']([^"\']*)', s, re.I)
+              is_noindex = bool(robots and 'noindex' in robots.group(1).lower())
+              if is_noindex:
+                  noindex += 1
+              if not tags and not is_noindex and '</head>' in s:
+                  rel = f.replace('out/', '', 1)
+                  if rel.endswith('index.html'):
+                      rel = rel[:-len('index.html')]
+                  url = NEW + '/' + urllib.parse.quote(rel, safe='/')
+                  s = s.replace('</head>', '<link rel="canonical" href="%s">\n</head>' % url, 1)
+                  n_add += 1
               if s != o:
                   open(f, 'w', encoding='utf-8').write(s)
-                  n += 1
-          print('ملفات اتعادت كتابتها:', n)
+          print('صفحات:', total, '| اتصلح فيها الدومين:', n_dom, '| canonical مكرر اتشال:', n_dup, '| canonical اتضاف:', n_add, '| noindex (سيبناه):', noindex)
           PY
           echo "ملفات: $(find out -type f | wc -l)"
           test -f out/index.html
