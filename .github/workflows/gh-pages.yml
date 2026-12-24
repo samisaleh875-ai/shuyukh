@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p out
-          rsync -a ./ out/ --exclude '.git' --exclude '.github' --exclude 'out' --exclude '.deploy'
+          rsync -a ./ out/ --exclude '.git' --exclude '.github' --exclude 'out' --exclude '.deploy' --exclude '*.md' --exclude '*.tar.gz' --exclude '*.tgz'
           python3 - <<'PY'
           import glob, re, urllib.parse
           NEW = 'https://samisaleh875-ai.github.io/shuyukh'
