@@ -34,9 +34,9 @@ jobs:
       - name: Prepare clean Cloudflare Pages directory
         run: |
           set -euo pipefail
-          mkdir -p .prototype-stage
-          rsync -a ./ .prototype-stage/ \
-            --exclude '.git' --exclude '.github' --exclude '.prototype-stage' \
+          mkdir -p prototype-stage
+          rsync -a ./ prototype-stage/ \
+            --exclude '.git' --exclude '.github' --exclude 'prototype-stage' \
             --exclude '*.md' --exclude 'deploy.sh' --exclude 'deploy-forms.sh' \
             --exclude 'build-static.js' --exclude 'add-sheikh.js' \
             --exclude 'node_modules' --exclude 'package*.json' \
@@ -45,7 +45,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: shuyukh-prototype-review
-          path: .prototype-stage/
+          path: prototype-stage/
           retention-days: 14
       - name: Deploy isolated Cloudflare Pages preview
         if: ${{ steps.cloudflare-token.outputs.available == 'true' }}
@@ -53,10 +53,23 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: b78b62cb0dfd886b0eea19e52f3c6f06
         run: |
-          npx --yes wrangler@3 pages deploy .prototype-stage \
+          npx --yes wrangler@3 pages deploy prototype-stage \
             --project-name shuyukh \
             --branch prototype-digital-rebuild-20261225 \
             --commit-dirty=true
+      - name: Verify isolated preview routes and assets
+        if: ${{ steps.cloudflare-token.outputs.available == 'true' }}
+        run: |
+          set -euo pipefail
+          BASE="https://prototype-digital-rebuild-20-73e0.shuyukh.pages.dev"
+          curl -fsSL --retry 6 --retry-all-errors --retry-delay 3 "$BASE/" -o /tmp/shuyukh-home.html
+          grep -q 'prototype.css' /tmp/shuyukh-home.html
+          curl -fsSL --retry 4 --retry-all-errors "$BASE/prototype.css?v=1" -o /dev/null
+          curl -fsSL --retry 4 --retry-all-errors "$BASE/prototype.js?v=1" -o /dev/null
+          curl -fsSL --retry 4 --retry-all-errors "$BASE/sections/" -o /dev/null
+          curl -fsSL --retry 4 --retry-all-errors "$BASE/books/" -o /dev/null
+          curl -fsSL --retry 4 --retry-all-errors "$BASE/sheikh/samir/" -o /dev/null
+          echo "Cloudflare preview root, design assets, sections, books and scholar routes return successfully."
       - name: Preview deployment unavailable without token
         if: ${{ steps.cloudflare-token.outputs.available != 'true' }}
         run: echo "Build artifact created. Configure CLOUDFLARE_API_TOKEN to publish the isolated Pages branch preview."
