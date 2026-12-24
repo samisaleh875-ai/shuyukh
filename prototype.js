@@ -83,7 +83,8 @@
           '<a class="px-tool" href="#/tools"><i>☾</i><span>التقويم الهجري</span></a>'+
           '<a class="px-tool" href="#/tools"><i>٪</i><span>حاسبة الزكاة</span></a>'+
           '<a class="px-tool" href="#/tools"><i>۞</i><span>المسبحة الإلكترونية</span></a>'+
-          '<a class="px-tool" href="#/start"><i>↗</i><span>مسارات طالب العلم</span></a>'+
+          '<a class="px-tool" href="/tools/study-plan/"><i>↗</i><span>خطة طالب العلم</span></a>'+
+          '<a class="px-tool" href="/tools/notes/"><i>✎</i><span>دفتر الفوائد</span></a>'+
           '<a class="px-tool" href="#/favs"><i>☆</i><span>المفضلة والمتابعة</span></a>'+
           '<a class="px-tool" href="#/texts"><i>▤</i><span>المتون العلمية</span></a>'+
           '<a class="px-tool" href="/suggest/"><i>＋</i><span>اقترح شيخًا أو مصدرًا</span></a>'+
