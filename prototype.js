@@ -1,117 +1,104 @@
-/* موسوعة الشيوخ — الصفحة الرئيسية التجريبية v1 */
+/* SHUYUKH DIGITAL EXPERIENCE v2 — photo-led, data-backed homepage */
 (function(){
-  'use strict';
-  var app=document.getElementById('app');
-  if(!app) return;
-  var sections=[
-    {id:'aqeedah',name:'العقيدة',desc:'التوحيد وأصول الاعتقاد والرد على الشبهات',icon:'◈',color:'#5877b8'},
-    {id:'fiqh',name:'الفقه',desc:'العبادات والمعاملات والفقه المذهبي وأصوله',icon:'⚖',color:'#a77c48'},
-    {id:'hadith',name:'الحديث',desc:'شرح السنة والأحاديث وعلوم الحديث',icon:'▤',color:'#387d78'},
-    {id:'tafsir',name:'التفسير',desc:'تفسير القرآن وتدبره وعلومه',icon:'۞',color:'#4b8c71'},
-    {id:'tazkiya',name:'التزكية والرقائق',desc:'أعمال القلوب والتربية الإيمانية والسلوك',icon:'✧',color:'#a45e78'},
-    {id:'lugha',name:'اللغة',desc:'علوم العربية والنحو والبلاغة',icon:'أ',color:'#7a6aa5'},
-    {id:'fatwa',name:'الفتوى',desc:'أسئلة الناس وأجوبة الفقهاء',icon:'؟',color:'#98713c'},
-    {id:'qiraat',name:'القراءات',desc:'التلاوات والقراءات والمصاحف المسموعة',icon:'♫',color:'#347c91'},
-    {id:'usra',name:'الأسرة',desc:'الزواج وتربية الأبناء وأحكام الأسرة',icon:'⌂',color:'#a16b8d'},
-    {id:'sira',name:'السيرة والدعوة',desc:'السيرة النبوية والتاريخ الإسلامي والدعوة والخطابة',icon:'✥',color:'#557e9d'}
-  ];
-  var planned=[
-    {name:'علماء إفريقيا',desc:'تراجم العلماء ومصادرهم من غرب إفريقيا والسودان الغربي',icon:'◉'},
-    {name:'علماء آسيا والهند',desc:'مدارس العلم في شبه القارة وآسيا الوسطى',icon:'◎'},
-    {name:'الأندلس والمغرب',desc:'أعلام الأندلس والمغرب وتراثهم العلمي',icon:'⌘'},
-    {name:'العالمات',desc:'الفقيهات والمحدثات والعالمات عبر العصور',icon:'✿'}
-  ];
-  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function ar(n){return new Intl.NumberFormat('ar-EG').format(Number(n)||0);}
-  function home(){return !location.hash || location.hash==='#' || location.hash==='#/';}
-  function listPlaylists(data){
-    var out=[];
-    (data||[]).forEach(function(sh){
-      Object.keys(sh.groups||{}).forEach(function(group){
-        (sh.groups[group]||[]).forEach(function(row){
-          if(row&&row[0]&&row[1]&&out.length<6) out.push({title:row[0],id:row[1],name:sh.name});
-        });
-      });
-      if(out.length>=6) return;
-    });
-    return out.slice(0,6);
-  }
-  function render(){
-    if(!home()||!window.__SHEIKHS_DATA__) return;
-    var data=window.__SHEIKHS_DATA__||[];
-    var secMap=window.__SEC_SHEIKH__||{};
-    var channelCount=data.filter(function(s){return !!s.ch;}).length;
-    var playlistCount=data.reduce(function(n,s){return n+Object.keys(s.groups||{}).reduce(function(m,k){return m+((s.groups[k]||[]).length);},0);},0);
-    var sectionCards=sections.map(function(s){
-      var n=data.filter(function(sh){return (secMap[sh.id]||[]).indexOf(s.id)>=0;}).length;
-      return '<a class="px-card" href="/section/'+s.id+'/" style="--px-accent:'+s.color+'"><span class="px-card-icon">'+s.icon+'</span><strong>'+esc(s.name)+'</strong><small>'+esc(s.desc)+'</small><em>'+ar(n)+' ملفًا في الفهرس ←</em></a>';
-    }).join('');
-    var plannedCards=planned.map(function(s){
-      return '<div class="px-card is-planned"><span class="px-card-icon">'+s.icon+'</span><strong>'+esc(s.name)+'</strong><small>'+esc(s.desc)+'</small><em>مسار بحث وتوثيق</em></div>';
-    }).join('');
-    var featured=data.filter(function(s){return s.ch;}).slice(0,8).map(function(s){
-      var initial=(s.name||'ش').replace(/^(الشيخ|الدكتور|د.|أ.د.)\s*/,'').trim().charAt(0)||'ش';
-      return '<a class="px-person" href="#/sheikh/'+encodeURIComponent(s.id)+'"><i class="px-person-mark">'+esc(initial)+'</i><span><b>'+esc(s.name)+'</b><small>'+esc(s.tag||'ملف تعريفي')+'</small></span></a>';
-    }).join('');
-    var playlists=listPlaylists(data.slice(0,16)).map(function(p){
-      return '<a href="https://www.youtube.com/playlist?list='+encodeURIComponent(p.id)+'" target="_blank" rel="noopener noreferrer"><span>'+esc(p.title)+'<small>'+esc(p.name)+'</small></span><b aria-hidden="true">↗</b></a>';
-    }).join('');
-    app.innerHTML=
-      '<div class="px-home" data-prototype-home="1">'+
-        '<section class="px-hero">'+
-          '<span class="px-kicker">مكتبة علمية رقمية · مصادر موثقة</span>'+
-          '<h1>موسوعة الشيوخ</h1>'+
-          '<p>بوابة معرفية تجمع تراجم العلماء والدعاة، والسلاسل العلمية، والدروس والكتب والمتون في تجربة عربية واضحة وسهلة التصفح. كل تسجيل يُعرض من مصدره الأصلي، مع حفظ الحقوق لأصحابه.</p>'+
-          '<form class="px-search" id="pxSearch"><input id="pxSearchInput" type="search" placeholder="ابحث باسم شيخ أو علم أو سلسلة…" aria-label="البحث في الموسوعة"><button type="submit">ابحث الآن</button></form>'+
-          '<div class="px-hero-actions"><a class="px-primary" href="#/start">ابدأ رحلتك العلمية <span>←</span></a><a class="px-secondary" href="#/sheikhs">تصفّح فهرس الشيوخ</a></div>'+
-          '<div class="px-metrics">'+
-            '<div class="px-metric"><b>'+ar(data.length)+'</b><span>ملفًا في فهرس الشيوخ والعلماء</span></div>'+
-            '<div class="px-metric"><b>'+ar(playlistCount)+'</b><span>سجل سلسلة في قاعدة البيانات</span></div>'+
-            '<div class="px-metric"><b>'+ar(sections.length)+'</b><span>قسمًا علميًا منشورًا</span></div>'+
-            '<div class="px-metric"><b>'+ar(channelCount)+'</b><span>ملفًا مرتبطًا بقناة</span></div>'+
-          '</div>'+
-        '</section>'+
-        '<section class="px-section"><div class="px-section-head"><div><h2>تصفّح العلوم والأقسام</h2><p>بطاقات واضحة لكل مجال، مع عدد الملفات المرتبطة به من قاعدة البيانات.</p></div><a class="px-link" href="/sections/">دليل الأقسام الكامل ←</a></div><div class="px-section-grid">'+sectionCards+'</div></section>'+
-        '<section class="px-section"><div class="px-section-head"><div><h2>مسارات علمية قيد التوسّع</h2><p>أقسام نجهّزها بعد استكمال التراجم والمصادر والتحقق من بياناتها.</p></div></div><div class="px-section-grid">'+plannedCards+'</div></section>'+
-        '<section class="px-section"><div class="px-section-head"><div><h2>أعلام في الموسوعة</h2><p>نماذج من الملفات المرتبطة بقنوات مسجلة في قاعدة البيانات.</p></div><a class="px-link" href="#/sheikhs">جميع الأسماء ←</a></div><div class="px-feature-grid">'+featured+'</div></section>'+
-        '<section class="px-section px-split">'+
-          '<div class="px-panel"><h3>سلاسل من مكتبة الموسوعة</h3><div class="px-list">'+(playlists||'<p class="px-note">تُحمّل السلاسل بعد تجهيز بيانات المكتبة.</p>')+'</div><p class="px-note" style="margin-top:12px">تُفتح قوائم التشغيل على يوتيوب من روابطها الأصلية. لا نعيد رفع الفيديو أو الصوت إلى خوادم الموسوعة.</p></div>'+
-          '<div class="px-panel"><h3>مكتبة الكتب والمتون</h3><p class="px-note">كتب مرجعية مرتبطة بصفحات الناشرين، ومتُون علمية متاحة للقراءة والمراجعة.</p><div class="px-list" style="margin-top:12px"><a href="/books/"><span>الكتب المرجعية<small>بيانات الناشر ورابط المصدر</small></span><b>↗</b></a><a href="#/texts"><span>المتون العلمية<small>قراءة النصوص ومتابعة الحفظ</small></span><b>←</b></a><a href="/rights/"><span>المصادر وحقوق المحتوى<small>سياسة التوثيق والنشر</small></span><b>↗</b></a></div><div id="pxBooks" class="px-book-grid" style="margin-top:12px"></div></div>'+
-        '</section>'+
-        '<section class="px-section"><div class="px-section-head"><div><h2>مركز الأدوات والمسارات</h2><p>أدوات مساعدة للتعلم والتنظيم، مع الاحتفاظ بالأدوات الحالية وتطويرها تدريجيًا.</p></div><a class="px-link" href="#/tools">كل الأدوات ←</a></div><div class="px-tools-grid">'+
-          '<a class="px-tool" href="#/tools"><i>◷</i><span>مواقيت الصلاة</span></a>'+
-          '<a class="px-tool" href="#/tools"><i>☾</i><span>التقويم الهجري</span></a>'+
-          '<a class="px-tool" href="#/tools"><i>٪</i><span>حاسبة الزكاة</span></a>'+
-          '<a class="px-tool" href="#/tools"><i>۞</i><span>المسبحة الإلكترونية</span></a>'+
-          '<a class="px-tool" href="/tools/study-plan/"><i>↗</i><span>خطة طالب العلم</span></a>'+
-          '<a class="px-tool" href="/tools/notes/"><i>✎</i><span>دفتر الفوائد</span></a>'+
-          '<a class="px-tool" href="#/favs"><i>☆</i><span>المفضلة والمتابعة</span></a>'+
-          '<a class="px-tool" href="#/texts"><i>▤</i><span>المتون العلمية</span></a>'+
-          '<a class="px-tool" href="/suggest/"><i>＋</i><span>اقترح شيخًا أو مصدرًا</span></a>'+
-        '</div></section>'+
-        '<section class="px-section"><div class="px-note">منهج الموسوعة: لا نضيف قناة أو مادة مرئية قبل التحقق من نسبتها لصاحبها. نُظهر نقص البيانات بوضوح، ونحافظ على روابط المصادر وحقوق أصحاب المحتوى.</div></section>'+
-      '</div>';
-    var form=document.getElementById('pxSearch');
-    if(form) form.addEventListener('submit',function(e){
-      e.preventDefault();
-      var val=(document.getElementById('pxSearchInput').value||'').trim();
-      if(!val) return;
-      var q=document.getElementById('q');
-      if(q){q.value=val;q.dispatchEvent(new Event('input',{bubbles:true}));}
-      else location.hash='#/sheikhs';
-    });
-    fetch('/books.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('books');return r.json();}).then(function(d){
-      var box=document.getElementById('pxBooks'); if(!box||!Array.isArray(d.items))return;
-      box.innerHTML=d.items.slice(0,3).map(function(b){
-        return '<article class="px-book"><b>'+esc(b.title)+'</b><small>'+esc(b.author)+' · '+esc(b.publisher)+'</small><a href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">صفحة الكتاب لدى الناشر ↗</a></article>';
-      }).join('');
-    }).catch(function(){});
-  }
-  var queued=false;
-  function schedule(){if(queued)return;queued=true;setTimeout(function(){queued=false;if(home()&&!app.querySelector('[data-prototype-home]'))render();},30);}
-  var observer=new MutationObserver(schedule);
-  observer.observe(app,{childList:true});
-  window.addEventListener('hashchange',function(){if(home())schedule();});
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule);else schedule();
-  setTimeout(schedule,150);
+'use strict';
+var app=document.getElementById('app'); if(!app)return;
+var S=window.__SHEIKHS_DATA__||[], MAP=window.__SEC_SHEIKH__||{}, SEC=(window.__SECTIONS__&&window.__SECTIONS__.sections)||[];
+var PHOTO='/brand/shuyukh-v1/scholars/';
+var cats=[
+{id:'aqeedah',name:'العقيدة',en:'AQEEDAH',desc:'أصول الاعتقاد والتوحيد وبناء اليقين',cover:['ibnbaz','fawzan','badr_abdulrazzaq','ahmad_sayyed'],glyph:'◈'},
+{id:'fiqh',name:'الفقه',en:'FIQH',desc:'فقه العبادات والمعاملات وأصول الفقه',cover:['uthaymeen','kamali','ali_gomaa','deddo'],glyph:'⚖'},
+{id:'hadith',name:'الحديث وعلومه',en:'HADITH',desc:'السنة النبوية وشروح الحديث ومصطلحه',cover:['huwaini','adwy','jibrin','hassan'],glyph:'▤'},
+{id:'tafsir',name:'التفسير وعلوم القرآن',en:'TAFSIR',desc:'التفسير والتدبر وعلوم القرآن الكريم',cover:['sharawi','abdelkafy','samir','nabuls'],glyph:'۞'},
+{id:'tazkiya',name:'التزكية والرقائق',en:'TAZKIYAH',desc:'أعمال القلوب والسلوك والتربية الإيمانية',cover:['shouman','yaqoub','habib_omar','bin_mesfr'],glyph:'✧'},
+{id:'lugha',name:'اللغة العربية',en:'ARABIC',desc:'النحو والبلاغة واللغة وأدبها',cover:['deddo','samarrai','shams_alddin','yousri'],glyph:'أ'},
+{id:'fatwa',name:'الفتاوى',en:'FATWA',desc:'الأسئلة الشرعية وأجوبة أهل العلم',cover:['ibnbaz','uthaymeen','ali_gomaa','karima'],glyph:'؟'},
+{id:'qiraat',name:'القراءات والتلاوات',en:'QIRAAT',desc:'القراء والتلاوات والروايات القرآنية',cover:['sudais','afasy','muaiqly','saad_ghamdi'],glyph:'♫'},
+{id:'usra',name:'الأسرة والمجتمع',en:'FAMILY',desc:'الأسرة والتربية والعلاقات الاجتماعية',cover:['saydah','hosny','jasem','hulaibi'],glyph:'⌂'},
+{id:'sira',name:'السيرة والتاريخ',en:'SEERAH',desc:'السيرة النبوية والتاريخ والدعوة',cover:['huwaini','hassan','kishk','sergany'],glyph:'✥'}
+];
+var featured=['samir','huwaini','shouman','sharawi','hassan','uthaymeen','kamali','abdelkafy','ibnbaz','fawzan','yaqoub','masry'];
+var spotlight=[
+{sid:'samir',title:'عقيدتنا',pid:'PLSUcSqxe9RhyDlHYURbQ8gdwaqKLHSHip',tag:'مسار علمي'},
+{sid:'huwaini',title:'مدرسة الحياة',pid:'PLDEC3C061AEEDAFBE',tag:'علوم الحديث'},
+{sid:'shouman',title:'سلاسل تربوية',pid:'',tag:'تزكية ورقائق'},
+{sid:'sharawi',title:'خواطر قرآنية',pid:'',tag:'تفسير وتدبر'}
+];
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function ar(n){return new Intl.NumberFormat('ar-EG').format(Number(n)||0);}
+function scholar(id){return S.find(function(x){return x.id===id;});}
+function img(id,cls,alt){var sh=scholar(id);return '<img class="'+(cls||'')+'" src="'+PHOTO+encodeURIComponent(id)+'.jpg" alt="'+esc(alt||(sh&&sh.name)||'صورة عالم')+'" loading="lazy" decoding="async" onerror="this.closest(\'.dx-photo\')&&this.closest(\'.dx-photo\').classList.add(\'no-photo\')">';}
+function sectionCount(id){return Object.keys(MAP).filter(function(k){return (MAP[k]||[]).includes(id);}).length;}
+function portraitCard(id){var sh=scholar(id);if(!sh)return '';return '<a class="dx-scholar" href="#/sheikh/'+encodeURIComponent(id)+'"><div class="dx-scholar-photo dx-photo">'+img(id,'','صورة '+sh.name)+'<span class="dx-photo-shade"></span><span class="dx-open">↗</span></div><div class="dx-scholar-info"><b>'+esc(sh.name)+'</b><small>'+esc(sh.tag||'ملف علمي')+'</small><span class="dx-scholar-meta">'+(sh.ch?'قناة مرتبطة':'ترجمة علمية')+'</span></div></a>';}
+function sectionCard(c,i){
+ var ids=c.cover.filter(function(id){return !!scholar(id);});
+ var lead=ids[0]||'';
+ var collage=ids.slice(0,4).map(function(id,j){return '<span class="dx-collage-img dx-photo">'+img(id,'','عالم في قسم '+c.name)+'</span>';}).join('');
+ var n=sectionCount(c.id);
+ return '<a class="dx-category" href="/section/'+c.id+'/" style="--dx-index:'+i+'"><div class="dx-category-visual"><div class="dx-category-collage">'+collage+'</div><span class="dx-category-glyph">'+c.glyph+'</span><span class="dx-category-count">'+ar(n)+' ملفًا</span><span class="dx-category-number">'+String(i+1).padStart(2,'0')+'</span></div><div class="dx-category-copy"><span class="dx-category-en">'+c.en+'</span><h3>'+c.name+'</h3><p>'+c.desc+'</p><span class="dx-category-link">اكتشف القسم <b>←</b></span></div></a>';
+}
+function playlistCards(){
+ var out=[];
+ S.forEach(function(sh){
+  if(out.length>=6)return;
+  Object.keys(sh.groups||{}).forEach(function(g){
+   (sh.groups[g]||[]).forEach(function(p){
+    if(out.length>=6||!p||!p[0]||!p[1])return;
+    out.push({name:sh.name,title:p[0],pid:p[1],id:sh.id,group:g});
+   });
+  });
+ });
+ return out.map(function(p,i){
+  var s=scholar(p.id);
+  return '<a class="dx-series" href="https://www.youtube.com/playlist?list='+encodeURIComponent(p.pid)+'" target="_blank" rel="noopener noreferrer"><span class="dx-series-index">'+String(i+1).padStart(2,'0')+'</span><span class="dx-series-portrait dx-photo">'+img(p.id,'','صورة '+p.name)+'</span><span class="dx-series-copy"><small>'+esc(p.group)+' · '+esc(p.name)+'</small><b>'+esc(p.title)+'</b><em>فتح السلسلة ↗</em></span><span class="dx-series-play">▶</span></a>';
+ }).join('');
+}
+function render(){
+ if(location.hash&&location.hash!=='#'&&location.hash!=='#/')return;
+ var channels=S.filter(function(x){return !!x.ch;}).length;
+ var series=S.reduce(function(n,x){return n+Object.keys(x.groups||{}).reduce(function(m,k){return m+(x.groups[k]||[]).length;},0);},0);
+ var people=featured.map(portraitCard).join('');
+ var cards=cats.map(sectionCard).join('');
+ var seriesHtml=playlistCards();
+ var lead=scholar('samir'),second=scholar('huwaini'),third=scholar('sharawi');
+ app.innerHTML=
+ '<div class="dx-home" data-digital-home="2">'+
+ '<section class="dx-hero">'+
+  '<div class="dx-hero-bg"></div><div class="dx-hero-grid">'+
+   '<div class="dx-hero-content"><span class="dx-eyebrow"><i></i> موسوعة معرفية رقمية</span><h1>العلم أقرب.<br><em>والطريق أوضح.</em></h1><p>اكتشف العلماء، وتتبّع السلاسل والدروس، وانتقل بين علوم الشريعة في مكتبة واحدة صُممت لتكون حيّة وسهلة الاستكشاف.</p>'+
+    '<form class="dx-search" id="dxSearch"><span>⌕</span><input id="dxQuery" type="search" placeholder="ابحث عن شيخ، درس، سلسلة أو علم…" aria-label="ابحث في الموسوعة"><button type="submit">اكتشف <b>←</b></button></form>'+
+    '<div class="dx-hero-actions"><a class="dx-btn-gold" href="#/sheikhs">استكشف الشيوخ <b>←</b></a><a class="dx-btn-glass" href="/sections/">دليل العلوم</a></div>'+
+    '<div class="dx-live"><span class="dx-live-dot"></span><span>مكتبة مفتوحة للاستكشاف</span><i></i><span>محتوى مرتبط بمصادره الأصلية</span></div>'+
+   '</div>'+
+   '<div class="dx-hero-art"><div class="dx-art-orbit dx-orbit-a"></div><div class="dx-art-orbit dx-orbit-b"></div><div class="dx-art-main"><div class="dx-art-main-image dx-photo">'+img('samir','','الشيخ سمير مصطفى')+'</div><div class="dx-art-main-caption"><small>شخصية من الموسوعة</small><b>'+esc(lead?lead.name:'')+'</b><span>'+esc(lead?lead.tag:'')+'</span></div></div>'+
+    '<div class="dx-float-card dx-float-top"><span class="dx-float-icon">۞</span><span><b>'+ar(S.length)+'+</b><small>ملف علمي</small></span></div>'+
+    '<div class="dx-float-card dx-float-bottom"><div class="dx-mini-portraits">'+['huwaini','sharawi','uthaymeen'].map(function(id){return '<span class="dx-photo">'+img(id,'','عالم من الموسوعة')+'</span>';}).join('')+'</div><span><b>وجوه من العلم</b><small>تراجم وسلاسل ومصادر</small></span></div>'+
+    '<span class="dx-art-seal">SHUYUKH<br><b>ENCYCLOPEDIA</b></span>'+
+   '</div></div>'+
+   '<div class="dx-hero-bottom"><span>منصة للمعرفة والبحث</span><span>01 / 04</span></div>'+
+ '</section>'+
+ '<section class="dx-stats"><div class="dx-stat-intro"><span>الموسوعة بالأرقام</span><b>مساحة علمية تتسع للاكتشاف</b></div>'+
+  '<div class="dx-stat"><b data-dx-count="'+S.length+'">'+ar(S.length)+'</b><span>ملف عالم وداعية</span></div><div class="dx-stat"><b data-dx-count="'+series+'">'+ar(series)+'</b><span>سلسلة وقائمة علمية</span></div><div class="dx-stat"><b data-dx-count="'+channels+'">'+ar(channels)+'</b><span>قناة مرتبطة بالملفات</span></div><div class="dx-stat"><b data-dx-count="'+cats.length+'">'+ar(cats.length)+'</b><span>مجالات علمية</span></div>'+
+ '</section>'+
+ '<section class="dx-section dx-sections"><div class="dx-section-head"><div><span class="dx-overline">EXPLORE THE KNOWLEDGE</span><h2>تصفّح <em>العلوم</em></h2><p>كل علم بوابة، وكل بوابة تقودك إلى أعلامه وسلاسله.</p></div><a href="/sections/" class="dx-text-link">كل الأقسام <b>←</b></a></div><div class="dx-category-grid">'+cards+'</div></section>'+
+ '<section class="dx-feature-band"><div class="dx-feature-head"><div><span class="dx-overline">PEOPLE OF KNOWLEDGE</span><h2>وجوه <em>من الموسوعة</em></h2><p>ملفات العلماء والدعاة وصورهم وموضوعاتهم.</p></div><a class="dx-text-link" href="#/sheikhs">استكشف الفهرس ←</a></div><div class="dx-people-rail">'+people+'</div></section>'+
+ '<section class="dx-section dx-library"><div class="dx-section-head"><div><span class="dx-overline">LISTEN & LEARN</span><h2>سلاسل تستحق <em>البداية</em></h2><p>انتقل مباشرة إلى قوائم التشغيل من مصادرها الأصلية.</p></div><a href="#/series" class="dx-text-link">مكتبة السلاسل ←</a></div><div class="dx-series-grid">'+seriesHtml+'</div></section>'+
+ '<section class="dx-journey"><div class="dx-journey-copy"><span class="dx-overline">YOUR LEARNING JOURNEY</span><h2>ابدأ من حيث أنت.<br><em>وتقدّم بخطوات واضحة.</em></h2><p>اكتشف مسارات التعلم، ونظّم قراءتك، واجمع فوائدك العلمية في مساحة واحدة.</p><div class="dx-journey-links"><a href="/tools/study-plan/">خطتي العلمية <b>↗</b></a><a href="/tools/notes/">دفتر الفوائد <b>↗</b></a><a href="#/texts">المتون العلمية <b>←</b></a></div></div><div class="dx-journey-visual"><div class="dx-journey-ring"></div><div class="dx-journey-core">اقرأ<br><b>·</b><br>تعلّم</div><span class="dx-journey-node n1">01 · اكتشف</span><span class="dx-journey-node n2">02 · استمع</span><span class="dx-journey-node n3">03 · دوّن</span><span class="dx-journey-node n4">04 · راجع</span></div></section>'+
+ '<section class="dx-footer-cta"><span class="dx-overline">A LIVING KNOWLEDGE LIBRARY</span><h2>رحلتك العلمية تبدأ <em>من هنا.</em></h2><a href="#/sheikhs">ادخل إلى فهرس الشيوخ <b>←</b></a></section>'+
+ '</div>';
+ var form=document.getElementById('dxSearch');
+ if(form)form.addEventListener('submit',function(e){e.preventDefault();var val=(document.getElementById('dxQuery').value||'').trim();if(!val)return;var q=document.getElementById('q');if(q){q.value=val;q.dispatchEvent(new Event('input',{bubbles:true}));}else location.hash='#/sheikhs';});
+ animateCounts();
+}
+function animateCounts(){
+ var els=app.querySelectorAll('[data-dx-count]');
+ if(!('IntersectionObserver'in window)){return;}
+ var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,target=Number(el.getAttribute('data-dx-count'))||0,start=0,dur=1000,t0=0;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur),ease=1-Math.pow(1-p,3);el.textContent=ar(Math.round(start+(target-start)*ease));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);io.unobserve(el);});},{threshold:.35});
+ els.forEach(function(e){io.observe(e);});
+}
+var queued=false;
+function schedule(){if(queued)return;queued=true;setTimeout(function(){queued=false;if((!location.hash||location.hash==='#'||location.hash==='#/')&&!app.querySelector('[data-digital-home]'))render();},60);}
+var observer=new MutationObserver(schedule);observer.observe(app,{childList:true});
+window.addEventListener('hashchange',function(){if(!location.hash||location.hash==='#/'||location.hash==='#')schedule();});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule);else schedule();
+setTimeout(schedule,200);
 })();
