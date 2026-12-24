@@ -1,10 +1,9 @@
 name: deploy-shuyukh
 # أي push على main → فحص أول، وبعدين نشر إنتاج على مشروع Cloudflare Pages: sanad
 on:
-  push:
-    branches: [main]
+  # ٢٤ ديسمبر ٢٠٢٦ — قرار المالك: صفر نشر تلقائي على كلاودفلير.
+  # الورك فلو يدوي بس (workflow_dispatch). مفيش تشغيل على push.
   workflow_dispatch:
-
 permissions:
   contents: read
 
