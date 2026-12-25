@@ -1,45 +1,16 @@
-/* jsonFirst: data files go network-first */
-const CACHE = "shuyukh-v9";
-const ASSETS = ["./","./index.html","./manifest.webmanifest","./brand/shuyukh-v1/icon-192.png","./brand/shuyukh-v1/icon-512.png","./brand/shuyukh-v1/apple-touch-icon.png","./brand/shuyukh-v1/icon-maskable-512.png"];
-self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
-});
-self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
-});
-self.addEventListener("fetch", e => {
-  const req = e.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
-  if (url.origin !== location.origin) return;
-  if (req.mode === "navigate") {
-    e.respondWith(
-      fetch(req).then(res => {
-        if (url.pathname === "/" || url.pathname.endsWith("/index.html")) {
-          const copy = res.clone();
-          caches.open(CACHE).then(c => c.put("./index.html", copy)).catch(() => {});
-        }
-        return res;
-      }).catch(() => caches.match("./index.html"))
-    );
-    return;
-  }
-  if (/\.json(\?|$)/.test(url.pathname)) {
-    e.respondWith(
-      fetch(req).then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
-        return res;
-      }).catch(() => caches.match(req))
-    );
-    return;
-  }
-  /* network-first for UI assets (CSS/JS/images) so deploys land immediately; cache is the offline fallback */
-  e.respondWith(
-    fetch(req).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
-      return res;
-    }).catch(() => caches.match(req))
-  );
+/* service worker بيلغي نفسه: التحديث يظهر على طول بدون كاش.
+   مفيش fetch handler خالص — بعد التفعيل بيمسح الكاشات ويسجّل إلغاء نفسه. */
+self.addEventListener('install', function () { self.skipWaiting(); });
+self.addEventListener('activate', function (e) {
+  e.waitUntil((async function () {
+    try {
+      var ks = await caches.keys();
+      await Promise.all(ks.map(function (k) { return caches.delete(k); }));
+    } catch (err) {}
+    try { await self.registration.unregister(); } catch (err) {}
+    try {
+      var cs = await self.clients.matchAll({ type: 'window' });
+      cs.forEach(function (c) { try { c.navigate(c.url); } catch (e) {} });
+    } catch (err) {}
+  })());
 });
