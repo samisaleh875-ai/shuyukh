@@ -34,9 +34,8 @@ if (!fs.existsSync(englishPath)) {
         fail('تقرير data-audit.json غير موجود بعد البناء');
       } else {
         const audit = JSON.parse(fs.readFileSync(auditPath, 'utf8'));
-        for (const key of ['scholars', 'series']) {
-          if (counts[key] !== audit[key]) fail('عداد الإنجليزية ' + key + ' لا يطابق تقرير البناء');
-        }
+        if (counts.sheikhs !== audit.scholars) fail('عداد الإنجليزية sheikhs لا يطابق عدد العلماء في تقرير البناء');
+        if (counts.series !== audit.series) fail('عداد الإنجليزية series لا يطابق تقرير البناء');
         if (counts.episodes !== audit.episodesIndexed) fail('عداد حلقات الإنجليزية لا يطابق إجمالي الحلقات المتاحة');
       }
     } catch (error) {
