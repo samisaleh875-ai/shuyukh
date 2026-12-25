@@ -185,7 +185,7 @@ body:has(.dx-home){background:#f2f4f1}
 .dx-home{--dx-paper:#f2f4f1;--dx-dark:#081724;color:var(--dx-ink);padding:0 0 44px;overflow:hidden}
 .dx-home *{box-sizing:border-box}
 .dx-home a{text-decoration:none}
-.dx-hero{position:relative;isolation:isolate;overflow:hidden;min-height:610px;margin:0 calc((1220px - min(100vw,1220px))/2) 0;background:var(--dx-night);color:#fff;border-radius:0 0 34px 34px}
+.dx-hero{position:relative;isolation:isolate;overflow:hidden;min-height:610px;margin:0 calc((min(100vw,1220px) - 100vw)/2) 0;max-width:none;background:var(--dx-night);color:#fff;border-radius:0 0 34px 34px}
 .dx-hero-bg{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(4,14,23,.97) 0%,rgba(6,22,33,.9) 43%,rgba(7,22,32,.54) 100%),url('/brand/shuyukh-v1/photos/interior.jpg') center/cover no-repeat;transform:scale(1.035);animation:dx-bg-drift 22s ease-in-out infinite alternate}
 .dx-hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 72% 46%,rgba(213,180,119,.15),transparent 28%),linear-gradient(180deg,transparent 65%,rgba(4,13,21,.7))}
 @keyframes dx-bg-drift{from{transform:scale(1.035) translateX(0)}to{transform:scale(1.09) translateX(-1.5%)}}
