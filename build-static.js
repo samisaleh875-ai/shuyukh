@@ -1179,9 +1179,14 @@ fs.writeFileSync(path.join(ROOT, '404.html'), notFoundPage());
 /* خريطة الأقسام لموقع SPA */
 const secNames = {};
 SECS.forEach(s => { secNames[s.id] = s.name; });
+const photoDir = path.join(ROOT, 'brand', 'shuyukh-v1', 'scholars');
+const scholarPhotos = fs.existsSync(photoDir)
+  ? fs.readdirSync(photoDir).filter(n => /\.(jpg|jpeg|png|webp)$/i.test(n)).map(n => n.replace(/\.(jpg|jpeg|png|webp)$/i, ''))
+  : [];
 fs.writeFileSync(path.join(ROOT, 'sections-data.js'),
   'window.__SEC_NAMES__=' + JSON.stringify(secNames) + ';\n'
-  + 'window.__SEC_SHEIKH__=' + JSON.stringify(SHEIKH_SECS) + ';\n');
+  + 'window.__SEC_SHEIKH__=' + JSON.stringify(SHEIKH_SECS) + ';\n'
+  + 'window.__SCHOLAR_PHOTOS__=' + JSON.stringify(scholarPhotos) + ';\n');
 
 /* صفحة صندوق الرسايل — محمية بمفتاح، مش في الريبو */
 writePage('inbox', inboxPage());
