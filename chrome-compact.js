@@ -80,11 +80,7 @@
 /* التحديث يظهر على طول: service worker + فحص نسخة (القيمة في الـHTML احتياطي) */
 (function () {
   'use strict';
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/shuyukh/sw.js', { scope: '/shuyukh/' }).catch(function () {});
-    });
-  }
+  /* مفيش service worker — اتشال بقرار ٢٥ ديسمبر: التحديث يظهر على طول */
   fetch('/shuyukh/version.json?v=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (v) {
