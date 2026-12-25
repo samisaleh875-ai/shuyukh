@@ -126,7 +126,7 @@ for (const group of ['sheikh', 'series']) {
     if (group === 'series') {
       const pageFile = path.join(dir, route.split('/')[2], 'index.html');
       const page = fs.readFileSync(pageFile, 'utf8');
-      if (/الحلقات\\s*<span>\\((?:0|٠)\\)<\\/span>/.test(page)) {
+      if (/الحلقات\s*<span>\((?:0|٠)\)<\/span>/.test(page)) {
         fail('سلسلة بلا حلقات متاحة يجب ألا تظهر في الفهرس: ' + route);
       }
     }
@@ -139,7 +139,7 @@ if (fs.existsSync(auditFile)) {
     .filter(entry => entry.isDirectory() && fs.existsSync(path.join(process.cwd(), 'series', entry.name, 'index.html')))
     .filter(entry => {
       const page = fs.readFileSync(path.join(process.cwd(), 'series', entry.name, 'index.html'), 'utf8');
-      return !/<meta\\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(page);
+      return !/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(page);
     }).length;
   if (audit.series !== publicSeries) fail('عدد السلاسل في تقرير التدقيق لا يطابق صفحات السلاسل العامة');
   if (!Number.isInteger(audit.emptySeriesExcluded) || audit.emptySeriesExcluded < 0) {
