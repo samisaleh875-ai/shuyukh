@@ -26,6 +26,9 @@
     wrap.style.display = 'inline-block';
   }
   function mount() {
+    /* لو الصفحة فيها سطر العدّاد الرسمي (#c-visits-v2) اللي app.js بيرسمه من counters.json،
+       نسيب الشغل له — عدّاد واحد بس في الصفحة */
+    if (document.getElementById('c-visits-v2')) return;
     vEl = wrap.querySelector('.sc-v'); dEl = wrap.querySelector('.sc-d');
     var f = document.querySelector('footer');
     var host = document.querySelector('[data-sami-counters]') || f;
