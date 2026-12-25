@@ -46,7 +46,7 @@ for (const file of htmlFiles) {
     if (!value || ignored.test(value) || value.startsWith('//')) continue;
     let resolved;
     try { resolved = value.startsWith('/') && !value.startsWith('//') && !value.startsWith(BASE)
-      ? new URL(BASE + value.replace(/^\\/+/, ''), HOST)
+      ? new URL(BASE + value.replace(/^\/+/, ''), HOST)
       : new URL(value, baseUrl); }
     catch { failures.push(relFile + ': URL غير صالح ' + value); continue; }
     const target = localTarget(resolved);
@@ -63,7 +63,7 @@ for (const file of htmlFiles) {
       if (!value || ignored.test(value) || value.startsWith('//')) continue;
       let resolved;
       try { resolved = value.startsWith('/') && !value.startsWith('//') && !value.startsWith(BASE)
-        ? new URL(BASE + value.replace(/^\\/+/, ''), HOST)
+        ? new URL(BASE + value.replace(/^\/+/, ''), HOST)
         : new URL(value, baseUrl); }
       catch { failures.push(relFile + ': srcset غير صالح ' + value); continue; }
       const target = localTarget(resolved);
