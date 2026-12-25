@@ -1474,21 +1474,21 @@ function writeStaticRedirect(oldPath, targetPath) {
     try { return decodeURIComponent(x); } catch (e) { return x; }
   });
   const target = targetPath.split('/').filter(Boolean).join('/');
-  if (!oldSegments.length || oldSegments.some(x => x === '.' || x === '..' || x.includes('/') || x.includes('\\\\'))) return false;
+  if (!oldSegments.length || !target || oldSegments.some(x => x === '.' || x === '..' || x.includes('/') || x.includes('\\'))) return false;
   const dir = path.join(ROOT, ...oldSegments);
   const out = path.join(dir, 'index.html');
   if (fs.existsSync(out)) return false;
   fs.mkdirSync(dir, { recursive: true });
   const relative = path.posix.relative('/' + oldSegments.join('/'), '/' + target);
   const href = (relative || '.') + (relative && !relative.endsWith('/') ? '/' : '');
-  const canonical = SITE + '/' + target.replace(/^\\/+|\\/+$/g, '') + '/';
-  const html = '<!doctype html>\\n<html lang="ar" dir="rtl">\\n<head>\\n'
-    + '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\\n'
-    + '<meta name="robots" content="noindex,follow"><link rel="canonical" href="' + canonical + '">\\n'
-    + '<title>تم نقل الصفحة — موسوعة الشيوخ</title><meta http-equiv="refresh" content="0;url=' + href + '">\\n'
-    + '<script>location.replace(' + JSON.stringify(href) + '+location.search+location.hash);</script>\\n'
+  const canonical = SITE + '/' + target.replace(/^\/+|\/+$/g, '') + '/';
+  const html = '<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n'
+    + '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
+    + '<meta name="robots" content="noindex,follow"><link rel="canonical" href="' + canonical + '">\n'
+    + '<title>تم نقل الصفحة — موسوعة الشيوخ</title><meta http-equiv="refresh" content="0;url=' + href + '">\n'
+    + '<script>location.replace(' + JSON.stringify(href) + '+location.search+location.hash);</script>\n'
     + '</head><body><main><h1>تم نقل هذه الصفحة</h1><p>الرابط انتقل إلى عنوان جديد داخل موسوعة الشيوخ.</p>'
-    + '<a href="' + href + '">افتح الصفحة الجديدة</a></main></body></html>\\n';
+    + '<a href="' + href + '">افتح الصفحة الجديدة</a></main></body></html>\n';
   fs.writeFileSync(out, html);
   return true;
 }
@@ -1500,8 +1500,8 @@ for (const s of SERIES) {
 }
 try {
   const removed = fs.readFileSync(path.join(ROOT, 'removed.txt'), 'utf8');
-  for (const line of removed.split(/\\r?\\n/)) {
-    const parts = line.trim().split(/\\s+/);
+  for (const line of removed.split(/\r?\n/)) {
+    const parts = line.trim().split(/\s+/);
     if (parts.length < 2) continue;
     if (writeStaticRedirect(parts[0], parts[1])) redirectPages++;
   }
