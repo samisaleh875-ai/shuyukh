@@ -1022,10 +1022,10 @@ function formPage(cfg) {
 /* ---------------- صفحة قراءة الرسايل (اختيارية) ---------------- */
 function inboxPage() {
   const url = SITE + '/inbox/';
-  const body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a></div>\\n'
-    + '<h3 class="sec">صندوق الرسائل</h3>\\n'
-    + '<p class="secsum">لا يوجد صندوق استقبال آلي على الاستضافة الثابتة. تُجهّز نماذج الموقع رسالة بريد إلكتروني على جهاز المرسل، ولا تُسجَّل الرسالة إلا بعد إرسالها من تطبيق البريد.</p>\\n'
-    + '<p class="note"><a href="mailto:samisaleh875@gmail.com">فتح البريد الإلكتروني</a></p>\\n';
+  const body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a></div>\n'
+    + '<h3 class="sec">صندوق الرسائل</h3>\n'
+    + '<p class="secsum">لا يوجد صندوق استقبال آلي على الاستضافة الثابتة. تُجهّز نماذج الموقع رسالة بريد إلكتروني على جهاز المرسل، ولا تُسجَّل الرسالة إلا بعد إرسالها من تطبيق البريد.</p>\n'
+    + '<p class="note"><a href="mailto:samisaleh875@gmail.com">فتح البريد الإلكتروني</a></p>\n';
   return shell({ title: 'موسوعة الشيوخ — صندوق الرسائل', desc: 'معلومات عن استقبال رسائل الموسوعة.', canonical: url, body, ld: [], active: '', robots: 'noindex,nofollow', noShare: true });
 }
 
