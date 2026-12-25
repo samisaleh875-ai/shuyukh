@@ -69,7 +69,9 @@ html[data-palette="paper"]{
   --sc-ink:#1c1c1a; --sc-muted:#575755; --sc-ok:#14633d; --sc-bad:#981f1c; --sc-accent:#2f5d69;
 }
 html[data-palette]{
+  --sc-surface:rgba(0,0,0,.055);
   --sc-surface: color-mix(in srgb, var(--sc-ink) 7%, transparent);
+  --sc-hair:rgba(0,0,0,.16);
   --sc-hair: color-mix(in srgb, var(--sc-ink) 20%, transparent);
 }
 .sc-wrap{position:relative;display:inline-flex}

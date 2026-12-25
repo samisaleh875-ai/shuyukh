@@ -32,11 +32,11 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
 
 /* ---------- header ---------- */
-header.top{position:sticky;top:0;z-index:60;background:var(--card);background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:60;background:var(--card);background:var(--card);background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 
 .top-in{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
 
-.logo{width:46px;height:46px;border-radius:14px;flex:0 0 auto;background:linear-gradient(140deg,var(--teal2),#0b4f4a 70%);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px color-mix(in srgb,var(--teal2) 28%,transparent)}
+.logo{width:46px;height:46px;border-radius:14px;flex:0 0 auto;background:linear-gradient(140deg,var(--teal2),#0b4f4a 70%);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px var(--teal2);box-shadow:0 6px 16px color-mix(in srgb,var(--teal2) 28%,transparent)}
 
 .logo svg{width:26px;height:26px}
 
@@ -72,7 +72,7 @@ header.top{position:sticky;top:0;z-index:60;background:var(--card);background:co
 
 .search input{width:100%;padding:15px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font-family:inherit;font-size:1rem;font-weight:600;outline:none}
 
-.search input:focus{border-color:var(--teal2);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal2) 12%,transparent)}
+.search input:focus{border-color:var(--teal2);box-shadow:0 0 0 4px transparent;box-shadow:0 0 0 4px color-mix(in srgb,var(--teal2) 12%,transparent)}
 
 .search input::placeholder{color:var(--mut);font-weight:500}
 
@@ -412,6 +412,7 @@ svg.ic-sm{width:18px;height:18px}
 
 #seo-static div a{display:inline-flex!important;align-items:center;gap:6px!important;margin:0 0 8px 8px!important;
   padding:7px 13px!important;border-radius:999px!important;background:var(--brand-3)!important;
+  border:1px solid transparent!important;font-size:.84rem!important;font-weight:800!important};
   border:1px solid color-mix(in srgb,var(--brand) 18%,transparent)!important;font-size:.84rem!important;font-weight:800!important}
 
 #seo-static div a span{color:var(--ink-3)!important;font-weight:700!important;font-size:.76rem!important}
@@ -840,7 +841,9 @@ html[data-palette="paper"]{
 }
 
 html[data-palette]{
+  --sc-surface:rgba(0,0,0,.055);
   --sc-surface: color-mix(in srgb, var(--sc-ink) 7%, transparent);
+  --sc-hair:rgba(0,0,0,.16);
   --sc-hair: color-mix(in srgb, var(--sc-ink) 20%, transparent);
 }
 
