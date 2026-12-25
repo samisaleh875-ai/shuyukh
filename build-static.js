@@ -1249,12 +1249,19 @@ function homeBlock() {
   const visibleSections = (() => { try { const sj = JSON.parse(fs.readFileSync(path.join(ROOT, 'sections.json'), 'utf8')); return (sj.sections || []).length; } catch (e) { return 0; } })();
   const siteCounts = '<script>window.__SITE_COUNTS__={"sheikhs":' + SHEIKHS.length + ',"series":' + SERIES.length + ',"episodes":' + totalEps + ',"sections":' + visibleSections + '};</script>';
   const synced = indexHtml
-    .replace(/<script>window\.__SITE_COUNTS__=[\s\S]*?<\/script>/, siteCounts)
-    .replace('</head>', siteCounts + '\n</head>')
-    .replace(/<div class="hstats">[\s\S]*?<\/div>/, '<div class="hstats">' + heroStats + '</div>')
+    // امسح كل النسخ القديمة أولًا؛ بعض الصفحات تراكم فيها تعريف العداد مرات كثيرة.
+    .replace(/<script>window\\.__SITE_COUNTS__=[\\s\\S]*?<\\/script>\\s*/g, '')
+    .replace('</head>', siteCounts + '\\n</head>')
+    .replace(/<div class="hstats">[\\s\\S]*?<\\/div>/, '<div class="hstats">' + heroStats + '</div>')
     .replace(/(يوتيوب: )[^<]*?(عالمًا وداعية و)[^<]*?(سلسلة، مجانية)/, '$1' + nSh + ' $2' + nSe + ' $3')
     .replace(/(مكتبة مرتّبة لأبرز الدعاة والعلماء: )[^<]*?(حلقة،)/, '$1' + nSh + ' عالمًا وداعية و' + nSe + ' سلسلة و' + nEp + ' $2')
-    .replace(/تصفّح كل الشيوخ \([^)]*\)/, 'تصفّح كل الشيوخ (' + nSh + ')');
+    .replace(/تصفّح كل الشيوخ \\([^)]*\\)/, 'تصفّح كل الشيوخ (' + nSh + ')');
+  const countTags = synced.match(/<script>window\\.__SITE_COUNTS__=[\\s\\S]*?<\\/script>/g) || [];
+  if (countTags.length !== 1) throw new Error('عدادات الموقع: يجب أن يوجد تعريف واحد فقط لـ __SITE_COUNTS__، الموجود: ' + countTags.length);
+  const countPayload = JSON.parse(countTags[0].slice('<script>window.__SITE_COUNTS__='.length, -'</script>'.length).replace(/;$/, ''));
+  if (countPayload.sheikhs !== SHEIKHS.length || countPayload.series !== SERIES.length || countPayload.episodes !== totalEps || countPayload.sections !== visibleSections) {
+    throw new Error('عدادات الموقع لا تطابق البيانات المصدرية: ' + JSON.stringify(countPayload));
+  }
   if (re.test(synced)) {
     const updated = synced.replace(re, '<!--AUTO:HOME:START-->' + homeBlock() + '<!--AUTO:HOME:END-->');
     fs.writeFileSync(path.join(ROOT, 'index.html'), updated);
