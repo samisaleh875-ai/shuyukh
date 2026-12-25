@@ -220,14 +220,14 @@
   "source": "صورة القناة الرسمية على يوتيوب"
  },
  "qaradawi": {
-  "photo": "scholars/qaradawi.jpg",
-  "class": "youtube",
-  "source": "صورة القناة الرسمية على يوتيوب"
+  "photo": "",
+  "class": "none",
+  "source": "لا يوجد ملف صورة معتمد لهذا المعرّف حاليًا؛ تظهر الميدالية البديلة حتى إضافة صورة موثقة."
  },
  "haitham_talaat": {
-  "photo": "scholars/haitham_talaat.jpg",
-  "class": "youtube",
-  "source": "صورة القناة الرسمية على يوتيوب"
+  "photo": "",
+  "class": "none",
+  "source": "لا يوجد ملف صورة معتمد لهذا المعرّف حاليًا؛ تظهر الميدالية البديلة حتى إضافة صورة موثقة."
  },
  "awadi": {
   "photo": "scholars/awadi.jpg",
@@ -325,9 +325,9 @@
   "source": "صورة القناة الرسمية على يوتيوب"
  },
  "yasser_dosari": {
-  "photo": "scholars/yasser_dosari.jpg",
-  "class": "youtube",
-  "source": "صورة القناة الرسمية على يوتيوب"
+  "photo": "",
+  "class": "none",
+  "source": "لا يوجد ملف صورة معتمد لهذا المعرّف حاليًا؛ تظهر الميدالية البديلة حتى إضافة صورة موثقة."
  },
  "ayed_qarni": {
   "photo": "scholars/ayed_qarni.jpg",
@@ -345,9 +345,9 @@
   "source": "صورة القناة الرسمية على يوتيوب"
  },
  "juhani": {
-  "photo": "scholars/juhani.jpg",
-  "class": "youtube",
-  "source": "صورة القناة الرسمية على يوتيوب"
+  "photo": "",
+  "class": "none",
+  "source": "لا يوجد ملف صورة معتمد لهذا المعرّف حاليًا؛ تظهر الميدالية البديلة حتى إضافة صورة موثقة."
  },
  "kandari": {
   "photo": "scholars/kandari.jpg",
@@ -360,9 +360,9 @@
   "source": "صورة القناة الرسمية على يوتيوب"
  },
  "zakir_naik": {
-  "photo": "scholars/zakir_naik.jpg",
-  "class": "youtube",
-  "source": "صورة القناة الرسمية على يوتيوب"
+  "photo": "",
+  "class": "none",
+  "source": "لا يوجد ملف صورة معتمد لهذا المعرّف حاليًا؛ تظهر الميدالية البديلة حتى إضافة صورة موثقة."
  },
  "abu_shady": {
   "photo": "scholars/abu_shady.jpg",
@@ -420,9 +420,9 @@
   "source": "صورة القناة الرسمية على يوتيوب"
  },
  "alawadhy": {
-  "photo": "scholars/alawadhy.jpg",
-  "class": "youtube",
-  "source": "صورة القناة الرسمية على يوتيوب"
+  "photo": "",
+  "class": "none",
+  "source": "لا يوجد ملف صورة معتمد لهذا المعرّف حاليًا؛ تظهر الميدالية البديلة حتى إضافة صورة موثقة."
  },
  "ghaleez": {
   "photo": "scholars/ghaleez.jpg",
@@ -455,9 +455,9 @@
   "source": "صورة القناة الرسمية على يوتيوب"
  },
  "swaid": {
-  "photo": "scholars/swaid.jpg",
-  "class": "youtube",
-  "source": "صورة القناة الرسمية على يوتيوب"
+  "photo": "",
+  "class": "none",
+  "source": "لا يوجد ملف صورة معتمد لهذا المعرّف حاليًا؛ تظهر الميدالية البديلة حتى إضافة صورة موثقة."
  },
  "rifat": {
   "photo": "scholars/rifat.jpg",
@@ -1153,5 +1153,25 @@
   "photo": "",
   "class": "none",
   "source": "لا صورة موثّقة؛ البطاقة على الميدالية"
+ },
+ "elbeialy": {
+  "photo": "",
+  "class": "none",
+  "source": "لا توجد صورة شخصية موثقة ضمن ملفات الموسوعة حاليًا؛ تظهر الميدالية البديلة."
+ },
+ "amgad_samir": {
+  "photo": "",
+  "class": "none",
+  "source": "لا توجد صورة شخصية موثقة ضمن ملفات الموسوعة حاليًا؛ تظهر الميدالية البديلة."
+ },
+ "saeed_foudah": {
+  "photo": "",
+  "class": "none",
+  "source": "لا توجد صورة شخصية موثقة ضمن ملفات الموسوعة حاليًا؛ تظهر الميدالية البديلة."
+ },
+ "jami": {
+  "photo": "",
+  "class": "none",
+  "source": "لا توجد صورة شخصية موثقة ضمن ملفات الموسوعة حاليًا؛ تظهر الميدالية البديلة."
  }
 }
