@@ -63,7 +63,7 @@ function sectionCard(c,i){
  var lead=ids[0]||'';
  var collage=ids.slice(0,4).map(function(id,j){return '<span class="dx-collage-img dx-photo">'+img(id,'','عالم في قسم '+c.name)+'</span>';}).join('');
  var n=sectionCount(c.id);
- return '<a class="dx-category" href="/section/'+c.id+'/" style="--dx-index:'+i+'"><div class="dx-category-visual"><div class="dx-category-collage">'+collage+'</div><span class="dx-category-glyph">'+c.glyph+'</span><span class="dx-category-count">'+ar(n)+' ملفًا</span><span class="dx-category-number">'+String(i+1).padStart(2,'0')+'</span></div><div class="dx-category-copy"><span class="dx-category-en">'+c.en+'</span><h3>'+c.name+'</h3><p>'+c.desc+'</p><span class="dx-category-link">اكتشف القسم <b>←</b></span></div></a>';
+ return '<a class="dx-category" href="/section/'+c.id+'/" style="--dx-index:'+i+'"><div class="dx-category-visual"><div class="dx-category-collage">'+collage+'</div><span class="dx-category-glyph">' +sectionIcon(c.id)+'</span><span class="dx-category-count">'+ar(n)+' ملفًا</span><span class="dx-category-number">'+String(i+1).padStart(2,'0')+'</span></div><div class="dx-category-copy"><span class="dx-category-en">'+c.en+'</span><h3>'+c.name+'</h3><p>'+c.desc+'</p><span class="dx-category-link">اكتشف القسم <b>←</b></span></div></a>';
 }
 function playlistCards(){
  var out=[];
