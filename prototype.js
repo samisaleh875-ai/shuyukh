@@ -15,6 +15,11 @@ var cats=[
 {id:'qiraat',name:'القراءات والتلاوات',en:'QIRAAT',desc:'القراء والتلاوات والروايات القرآنية',cover:['sudais','afasy','muaiqly','saad_ghamdi'],glyph:'♫'},
 {id:'usra',name:'الأسرة والمجتمع',en:'FAMILY',desc:'الأسرة والتربية والعلاقات الاجتماعية',cover:['saydah','hosny','jasem','hulaibi'],glyph:'⌂'},
 {id:'sira',name:'السيرة والتاريخ',en:'SEERAH',desc:'السيرة النبوية والتاريخ والدعوة',cover:['huwaini','hassan','kishk','sergany'],glyph:'✥'}
+,{id:'ifriqiya',name:'علماء إفريقيا',en:'AFRICAN SCHOLARS',desc:'تراجم علماء غرب إفريقيا والسودان الغربي والمغرب الإسلامي',cover:['ibnabdis','kharshi'],glyph:'◇'}
+,{id:'asia',name:'علماء آسيا والهند',en:'ASIAN SCHOLARS',desc:'تراجم علماء شبه القارة الهندية وآسيا الوسطى وخراسان',cover:[],glyph:'⌖'}
+,{id:'andalus',name:'الأندلس والمغرب',en:'ANDALUS & MAGHREB',desc:'تراجم أعلام الأندلس والمغرب الأقصى',cover:['iyad'],glyph:'✥'}
+,{id:'alimat',name:'العالمات',en:'WOMEN SCHOLARS',desc:'تراجم العالمات والمحدثات والفقيهات عبر العصور',cover:['fihriyya'],glyph:'✧'}
+
 ];
 var featured=['ibnbaz','huwaini','shouman','sharawi','hassan','uthaymeen','kamali','abdelkafy','ibnbaz','fawzan','yaqoub','masry'];
 var spotlight=[
