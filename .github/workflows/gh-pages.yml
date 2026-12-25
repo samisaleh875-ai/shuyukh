@@ -26,6 +26,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: فحص JavaScript قبل البناء
+        run: |
+          node --check prototype.js
+          node --check sami-colors.js
+          node --check app.js
+          node --check build-static.js
       - name: توليد الصفحات والفهارس من أحدث البيانات
         run: |
           set -euo pipefail
