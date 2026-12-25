@@ -345,3 +345,48 @@ body:has(.dx-home){background:#f2f4f1}
 }
 @media(max-width:390px){.dx-category-grid{grid-template-columns:1fr 1fr}.dx-category-visual{height:126px}.dx-scholar-photo{height:160px}.dx-hero-actions>*{flex:1;justify-content:center}.dx-search{gap:6px;padding-inline:9px}.dx-search button{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){.dx-home *, .dx-home *:before,.dx-home *:after{animation:none!important;transition:none!important}}
+
+
+/* SHUYUKH HOME REFINEMENT — clean grid, no overlapping hero ornaments */
+.dx-home{overflow:clip}
+.dx-hero{min-height:0;height:auto;margin:0 auto;border-radius:0 0 30px 30px}
+.dx-hero-grid{min-height:0;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:clamp(28px,5vw,72px);padding:64px clamp(22px,4vw,54px) 48px;align-items:center}
+.dx-hero-content{width:100%;max-width:620px;min-width:0}
+.dx-hero h1{font-size:clamp(2.8rem,5vw,4.7rem);line-height:1.22;letter-spacing:-1.4px;margin:20px 0 16px}
+.dx-hero-content>p{max-width:54ch;font-size:1.04rem;line-height:2;margin-bottom:22px}
+.dx-hero-art{width:100%;min-width:0;min-height:0;display:block;position:relative}
+.dx-art-panel{width:100%;max-width:510px;margin-inline:auto;padding:18px;border:1px solid rgba(230,203,151,.3);border-radius:24px;background:linear-gradient(150deg,rgba(19,48,63,.96),rgba(7,23,35,.97));box-shadow:0 24px 65px rgba(0,0,0,.28)}
+.dx-art-panel-head,.dx-art-panel-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#d8e2e2}
+.dx-art-panel-head{padding:2px 2px 15px;border-bottom:1px solid rgba(255,255,255,.12)}
+.dx-art-panel-head span{font-size:1rem;font-weight:900;color:#f1ddb2}
+.dx-art-panel-head b{font-size:.72rem;font-weight:700;color:#aebfc2}
+.dx-art-gallery{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(90px,.65fr);gap:10px;height:310px;padding:14px 0}
+.dx-art-gallery .dx-photo{border-radius:15px;min-width:0;min-height:0;background:#102b3b}
+.dx-art-gallery img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.dx-gallery-main{overflow:hidden}
+.dx-gallery-side{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;min-height:0}
+.dx-art-panel-foot{padding-top:13px;border-top:1px solid rgba(255,255,255,.12);font-size:.72rem;color:#b8c9ca}
+.dx-art-panel-foot b{font-size:1.15rem;color:#f1ddb2;margin-inline-end:4px}
+.dx-hero-bottom{padding:0 clamp(22px,4vw,54px) 20px}
+.dx-stats{margin:0 auto;max-width:1180px;border-radius:0 0 22px 22px}
+.dx-section,.dx-feature-band{scroll-margin-top:90px}
+.dx-photo.no-photo:after{content:"";background:linear-gradient(135deg,#18394a,#0c1f2c)}
+@media(max-width:1050px){.dx-hero-grid{grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);gap:24px}.dx-art-gallery{height:275px}.dx-hero h1{font-size:clamp(2.55rem,5.2vw,4rem)}}
+@media(max-width:760px){
+ .dx-hero{border-radius:0 0 22px 22px}
+ .dx-hero-grid{grid-template-columns:minmax(0,1fr);gap:26px;padding:34px 18px 26px}
+ .dx-hero-content{max-width:none}
+ .dx-hero h1{font-size:clamp(2.35rem,9.5vw,3.5rem);line-height:1.25;letter-spacing:-.8px;margin:17px 0 12px}
+ .dx-hero-content>p{font-size:.94rem;line-height:1.9;margin-bottom:18px}
+ .dx-search{width:100%;max-width:none;flex-wrap:nowrap}
+ .dx-search input{font-size:.84rem}
+ .dx-search button{min-height:44px;padding-inline:12px;white-space:nowrap;font-size:.83rem}
+ .dx-hero-art{width:100%;margin:0}
+ .dx-art-panel{max-width:none;padding:13px;border-radius:19px}
+ .dx-art-gallery{height:230px;grid-template-columns:minmax(0,1.2fr) minmax(78px,.8fr);gap:8px;padding:11px 0}
+ .dx-gallery-side{gap:8px}
+ .dx-art-panel-head span{font-size:.88rem}.dx-art-panel-head b{font-size:.65rem}
+ .dx-art-panel-foot{font-size:.65rem}
+ .dx-hero-bottom{padding:0 18px 17px}
+}
+@media(max-width:390px){.dx-art-gallery{height:195px}.dx-art-panel-foot{gap:6px;flex-wrap:wrap}.dx-hero-actions{display:grid;grid-template-columns:1fr 1fr}}
