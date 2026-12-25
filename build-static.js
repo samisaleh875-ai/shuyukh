@@ -328,12 +328,12 @@ const extraCss = `
 /* ---- تصفية فهرس الكتب ---- */
 .book-filter-label{display:block;margin:12px 0 6px;font-weight:850;color:var(--ink)}
 .book-filter{display:block;width:100%;min-height:48px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);font:inherit;font-size:1rem}
-.book-filter:focus{border-color:var(--teal);outline:2px solid color-mix(in srgb,var(--teal) 22%,transparent)}
+.book-filter:focus{border-color:var(--teal);outline:2px solid var(--teal);outline:2px solid color-mix(in srgb,var(--teal) 22%,transparent)}
 /* ---- أدوات فهرس الكتب ---- */
 .book-tools{margin:18px 0 16px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
 .book-search-label{display:block;margin-bottom:7px;font-weight:900;color:var(--ink)}
 .book-search{display:block;width:100%;min-height:52px;padding:11px 14px;border:1.5px solid var(--line);border-radius:13px;background:var(--card2);color:var(--ink);font:inherit;font-size:1rem;outline-offset:3px}
-.book-search:focus{border-color:var(--teal);outline:2px solid color-mix(in srgb,var(--teal) 22%,transparent)}
+.book-search:focus{border-color:var(--teal);outline:2px solid var(--teal);outline:2px solid color-mix(in srgb,var(--teal) 22%,transparent)}
 .book-results{margin:7px 2px 0;color:var(--mut);font-size:.88rem;font-weight:800}
 .book-card[hidden],.book-empty[hidden]{display:none!important}
 .book-empty{padding:20px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--mut);font-weight:800}
@@ -373,13 +373,13 @@ a.sheikh{text-decoration:none}
 .legalcard p{font-size:.93rem;line-height:1.95;color:var(--ink-2);font-weight:600;margin:0 0 9px}
 .legalcard p:last-child{margin-bottom:0}
 .legalcard b{color:var(--ink);font-weight:900}
-.legalcard a{color:var(--brand);font-weight:800;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--brand) 32%,transparent)}
+.legalcard a{color:var(--brand);font-weight:800;text-decoration:none;border-bottom:1px solid var(--brand);border-bottom:1px solid color-mix(in srgb,var(--brand) 32%,transparent)}
 .legalcard ul{margin:8px 0 0;padding-inline-start:18px;font-size:.87rem;line-height:1.95;color:var(--ink-2);font-weight:600}
 .legalcard li{margin-bottom:7px}
 .legalcard li:last-child{margin-bottom:0}
 .legalgrid.single{grid-template-columns:1fr;max-width:860px}
 .legalcard .fname{display:inline-block;direction:ltr;unicode-bidi:isolate;font-weight:800;color:var(--ink);letter-spacing:.2px}
-.legalnote{margin:var(--sp4) 0 var(--sp3);padding:9px 14px;border-inline-start:3px solid color-mix(in srgb,var(--gold) 70%,transparent);font-size:.85rem;font-weight:700;color:var(--ink-3);line-height:1.85}
+.legalnote{margin:var(--sp4) 0 var(--sp3);padding:9px 14px;border-inline-start:3px solid var(--gold);border-inline-start:3px solid color-mix(in srgb,var(--gold) 70%,transparent);font-size:.85rem;font-weight:700;color:var(--ink-3);line-height:1.85}
 .pagelinks{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 var(--sp4)}
 @media(max-width:760px){.legalgrid{grid-template-columns:1fr}.pagehead{margin-top:var(--sp4)}}
 
