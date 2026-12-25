@@ -504,6 +504,16 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
     return h;
   }
 
+  var SERIES_CATALOG_ITEMS=[], SERIES_CATALOG_SHOWN=60;
+  function seriesCatalogMarkup(){
+    var items=SERIES_CATALOG_ITEMS, shown=items.slice(0,SERIES_CATALOG_SHOWN), h='<div class="rows">';
+    shown.forEach(function(x){h+=rowHtml(x);});
+    h+='</div>';
+    if(items.length>SERIES_CATALOG_SHOWN){
+      h+='<div class="books-catalog-more"><span>'+(L==="ar"?'عرض '+arN(SERIES_CATALOG_SHOWN)+' من '+arN(items.length):'Showing '+SERIES_CATALOG_SHOWN+' of '+items.length)+'</span><button class="btn" id="seriesMore" type="button">'+(L==="ar"?'عرض المزيد':'Show more')+'</button></div>';
+    }
+    return h;
+  }
   function vTopic(catId){
     var cat = CAT_BY_ID[catId];
     var list = cat ? SERIES.filter(function(x){ return catOf(x.g) === catId; }) : SERIES.filter(function(x){ return x.g === catId; });
@@ -517,9 +527,9 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
       if(!counts[c.id]) return;
       h += '<a class="chip'+(c.id===catId?" on":"")+'" href="#/topic/'+c.id+'">'+esc(c.name)+'<span class="n">'+arN(counts[c.id])+'</span></a>';
     });
-    h += '</div><div class="rows">';
-    list.forEach(function(x){ h += rowHtml(x); });
     h += '</div>';
+    SERIES_CATALOG_ITEMS=list; SERIES_CATALOG_SHOWN=60;
+    h += '<div id="seriesCatalogResults">'+seriesCatalogMarkup()+'</div>';
     return h;
   }
 
@@ -1114,9 +1124,9 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
       var n = SERIES.filter(function(x){return x.g===tp;}).length;
       h += '<a class="chip" href="#/topic/'+encodeURIComponent(tp)+'">'+esc(topicName(tp))+'<span class="n">'+arN(n)+'</span></a>';
     });
-    h+='</div><div class="rows">';
-    SERIES.slice(0,40).forEach(function(x){ h += rowHtml(x); });
     h+='</div>';
+    SERIES_CATALOG_ITEMS=SERIES; SERIES_CATALOG_SHOWN=60;
+    h+='<div id="seriesCatalogResults">'+seriesCatalogMarkup()+'</div>';
     return h;
   }
 
@@ -1213,6 +1223,8 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
         });
       });
     });
+    var seriesMore=document.getElementById("seriesMore");
+    if(seriesMore){seriesMore.addEventListener("click",function(){SERIES_CATALOG_SHOWN+=60;var box=document.getElementById("seriesCatalogResults");if(box)box.innerHTML=seriesCatalogMarkup();});}
     var bq=app.querySelector("#booksSearch");
     if(bq){bq.addEventListener("input",function(){BOOKS_SHOWN=60;var box=document.getElementById("booksResults");if(box)box.innerHTML=booksResultsMarkup(bq.value);});}
     app.querySelectorAll("[data-book-cat]").forEach(function(btn){
