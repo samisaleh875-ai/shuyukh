@@ -87,7 +87,7 @@
     btn.type = 'button'; btn.id = 'sc-colorbtn'; btn.className = 'sc-colorbtn iconbtn';
     btn.setAttribute('aria-label', 'ألوان الموقع'); btn.setAttribute('title', 'ألوان الموقع');
     btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
-    btn.innerHTML = '<img src="' + icon + '" alt="" aria-hidden="true">';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.4a2.2 2.2 0 0 0 1.4-3.9c-.6-.5-.8-1.2-.5-1.9.3-.6.9-1 1.6-1H18a3 3 0 0 0 3-3C21 6.6 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="11" cy="7.5" r="1"/><circle cx="16" cy="8.5" r="1"/></svg>';
     var langBtn = document.getElementById('langBtn');
     if (langBtn && langBtn.parentNode === tools) tools.insertBefore(btn, langBtn.nextSibling);
     else tools.appendChild(btn);
