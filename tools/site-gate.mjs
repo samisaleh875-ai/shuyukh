@@ -150,6 +150,37 @@ function numbersCheck() {
     if (out.sections !== null && out.cards > 0 && out.sections !== out.cards) {
       out.problems.push('\u0639\u062f\u062f \u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0645\u0643\u062a\u0648\u0628 ' + out.sections + ' \u2260 \u0639\u062f\u062f \u0627\u0644\u0643\u0631\u0648\u062a ' + out.cards);
     }
+    // أرقام الواجهة الرقمية لازم تطابق مصدر البيانات المعتمد، لا عدد القوائم الخام.
+    const dxHome = document.querySelector('[data-digital-home]');
+    if (dxHome) {
+      const official = window.__SITE_COUNTS__;
+      const expected = [
+        ['scholars', 'sheikhs'],
+        ['series', 'series'],
+        ['episodes', 'episodes'],
+        ['sections', 'sections']
+      ];
+      if (!official) {
+        out.problems.push('أرقام الواجهة الرقمية بلا مصدر __SITE_COUNTS__ معتمد');
+      } else {
+        expected.forEach(([metric, key]) => {
+          const node = dxHome.querySelector('[data-dx-metric="' + metric + '"]');
+          const want = Number(official[key]);
+          if (!node) {
+            out.problems.push('مؤشر الواجهة الرقمية مفقود: ' + metric);
+            return;
+          }
+          const got = f(node.textContent);
+          if (!Number.isFinite(want) || got !== want) {
+            out.problems.push('مؤشر الواجهة الرقمية (' + metric + '): المعروض ' + got + ' بدل العدد المعتمد ' + want);
+          }
+        });
+      }
+      const finalLink = dxHome.querySelector('.dx-footer-cta a');
+      if (finalLink && !String(finalLink.textContent || '').trim()) {
+        out.problems.push('زر ختام الرحلة العلمية بلا تسمية ظاهرة');
+      }
+    }
     // مقارنة counts.json بتتعمل بس لو الصفحة فيها كارت أرقام فعلاً —
     // وإلا الطلب نفسه بيعمل ٤٠٤ وهمي في الكونسول.
     const hasNumbers = !!(numEl || document.querySelector('[data-count]'));
