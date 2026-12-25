@@ -76,7 +76,7 @@ footer{border-color:var(--line);background:var(--card);background:var(--card);ba
 .px-card{position:relative;display:flex;flex-direction:column;min-width:0;min-height:172px;padding:17px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(150deg,var(--card),var(--card2));color:var(--txt);box-shadow:0 8px 24px rgba(15,39,48,.045);overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
 .px-card:before{content:"";position:absolute;inset-inline-end:-28px;top:-34px;width:100px;height:100px;border-radius:50%;background:transparent;background:color-mix(in srgb,var(--px-accent,var(--gold)) 11%,transparent)}
 .px-card:hover{transform:translateY(-4px);border-color:var(--px-accent,var(--gold));box-shadow:0 16px 32px rgba(15,39,48,.1)}
-.px-card-icon{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:transparent);background:color-mix(in srgb,var(--px-accent,var(--teal)) 12%,var(--card));color:var(--px-accent,var(--teal));font-size:1.35rem;font-weight:900}
+.px-card-icon{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:transparent;background:color-mix(in srgb,var(--px-accent,var(--teal)) 12%,var(--card));color:var(--px-accent,var(--teal));font-size:1.35rem;font-weight:900}
 .px-card strong{position:relative;margin-top:14px;font-size:1.03rem;font-weight:900}
 .px-card small{position:relative;margin-top:4px;color:var(--mut);font-size:.82rem;line-height:1.7}
 .px-card em{position:relative;margin-top:auto;padding-top:12px;color:var(--px-accent,var(--teal));font-size:.78rem;font-style:normal;font-weight:900}
