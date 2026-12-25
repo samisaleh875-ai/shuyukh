@@ -123,6 +123,27 @@ for (const group of ['sheikh', 'series']) {
     .map(entry => '/' + group + '/' + entry.name + '/');
   for (const route of expected) {
     if (!paths.has(route)) fail('صفحة مولدة غير مدرجة في sitemap: ' + route);
+    if (group === 'series') {
+      const pageFile = path.join(dir, route.split('/')[2], 'index.html');
+      const page = fs.readFileSync(pageFile, 'utf8');
+      if (/الحلقات\s*<span>\((?:0|٠)\)<\/span>/.test(page)) {
+        fail('سلسلة بلا حلقات متاحة يجب ألا تظهر في الفهرس: ' + route);
+      }
+    }
+  }
+}
+const auditFile = path.join(process.cwd(), 'data-audit.json');
+if (fs.existsSync(auditFile)) {
+  const audit = JSON.parse(fs.readFileSync(auditFile, 'utf8'));
+  const publicSeries = fs.readdirSync(path.join(process.cwd(), 'series'), { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && fs.existsSync(path.join(process.cwd(), 'series', entry.name, 'index.html')))
+    .filter(entry => {
+      const page = fs.readFileSync(path.join(process.cwd(), 'series', entry.name, 'index.html'), 'utf8');
+      return !/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(page);
+    }).length;
+  if (audit.series !== publicSeries) fail('عدد السلاسل في تقرير التدقيق لا يطابق صفحات السلاسل العامة');
+  if (!Number.isInteger(audit.emptySeriesExcluded) || audit.emptySeriesExcluded < 0) {
+    fail('تقرير التدقيق لا يسجل عدد السلاسل المستبعدة لعدم وجود حلقات متاحة');
   }
 }
 

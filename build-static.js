@@ -247,6 +247,7 @@ if (!ADDITIONS.order) ADDITIONS.order = 0;
 
 /* ---------------- فهرسة السلاسل ---------------- */
 const SERIES = [];
+const EMPTY_SERIES = [];
 let hiddenTotal = 0;
 const USED_SLUGS = new Set();
 for (const sh of SHEIKHS) {
@@ -269,6 +270,10 @@ for (const sh of SHEIKHS) {
       const hidden = rawEps.filter(e => unavailable[e[0]]).length;
       const episodes = rawEps.filter(e => !unavailable[e[0]]).map(e => [e[0], cleanTitle(e[1], sh.name), e[2] || '', e[3] || '']);
       if (hidden) { sh._hidden = (sh._hidden || 0) + hidden; hiddenTotal += hidden; }
+      if (!episodes.length) {
+        EMPTY_SERIES.push({ sid: sh.id, pid, title, slug, oldSlug: oldSlugOfPid(pid) });
+        continue;
+      }
       if (!ADDITIONS.series[pid]) {
         ADDITIONS.order++;
         ADDITIONS.series[pid] = { added: TODAY, order: ADDITIONS.order };
@@ -1456,7 +1461,7 @@ const sitemapIndex = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmln
 fs.writeFileSync(path.join(ROOT, 'sitemap-index.xml'), sitemapIndex);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n');
 /* GitHub Pages لا يقرأ ملفات قواعد التحويل الخاصة بمضيفات أخرى؛ ننشئ صفحات تحويل HTML فعلية. */
-function writeStaticRedirect(oldPath, targetPath) {
+function writeStaticRedirect(oldPath, targetPath, force = false) {
   const oldSegments = oldPath.split('/').filter(Boolean).map(x => {
     try { return decodeURIComponent(x); } catch (e) { return x; }
   });
@@ -1464,7 +1469,7 @@ function writeStaticRedirect(oldPath, targetPath) {
   if (!oldSegments.length || !target || oldSegments.some(x => x === '.' || x === '..' || x.includes('/') || x.includes('\\'))) return false;
   const dir = path.join(ROOT, ...oldSegments);
   const out = path.join(dir, 'index.html');
-  if (fs.existsSync(out)) return false;
+  if (fs.existsSync(out) && !force) return false;
   fs.mkdirSync(dir, { recursive: true });
   const relative = path.posix.relative('/' + oldSegments.join('/'), '/' + target);
   const href = (relative || '.') + (relative && !relative.endsWith('/') ? '/' : '');
@@ -1480,19 +1485,25 @@ function writeStaticRedirect(oldPath, targetPath) {
   return true;
 }
 let redirectPages = 0;
-for (const s of SERIES) {
-  const old = String(s.oldSlug || '').trim();
-  if (!old || old === s.slugEnc || !/^[A-Za-z0-9._-]+$/.test(old)) continue;
-  if (writeStaticRedirect('/series/' + old + '/', '/series/' + s.slugEnc + '/')) redirectPages++;
-}
+/* التحويلات اليدوية القديمة لها الأولوية على أي اسم سلسلة قديم متشابه. */
 try {
   const removed = fs.readFileSync(path.join(ROOT, 'removed.txt'), 'utf8');
   for (const line of removed.split(/\r?\n/)) {
     const parts = line.trim().split(/\s+/);
     if (parts.length < 2) continue;
-    if (writeStaticRedirect(parts[0], parts[1])) redirectPages++;
+    if (writeStaticRedirect(parts[0], parts[1], true)) redirectPages++;
   }
 } catch (e) {}
+for (const s of EMPTY_SERIES) {
+  if (writeStaticRedirect('/series/' + s.slug + '/', '/sheikh/' + s.sid + '/', true)) redirectPages++;
+  const old = String(s.oldSlug || '').trim();
+  if (old && /^[A-Za-z0-9._-]+$/.test(old) && writeStaticRedirect('/series/' + old + '/', '/sheikh/' + s.sid + '/', true)) redirectPages++;
+}
+for (const s of SERIES) {
+  const old = String(s.oldSlug || '').trim();
+  if (!old || old === s.slugEnc || !/^[A-Za-z0-9._-]+$/.test(old)) continue;
+  if (writeStaticRedirect('/series/' + old + '/', '/series/' + s.slugEnc + '/')) redirectPages++;
+}
 console.log('صفحات التحويل الثابتة المتوافقة مع GitHub Pages: ' + redirectPages);
 
 /* ---------------- صفحات مسارات التطبيق (كانت بترجع 404 لو اتكتبت مباشرة) ---------------- */
@@ -1575,7 +1586,7 @@ console.log('صفحات التحويل الثابتة المتوافقة مع Gi
   const duplicateBooks = BOOKS.map(b => b.id).filter((id, i, a) => a.indexOf(id) !== i);
   const invalidBooks = BOOKS.filter(b => !/^https:\/\//i.test(b.url || '') || !(b.sections || []).every(id => SEC_BY_ID[id]));
   const report = {
-    generated: TODAY, scholars: SHEIKHS.length, series: SERIES.length,
+    generated: TODAY, scholars: SHEIKHS.length, series: SERIES.length, emptySeriesExcluded: EMPTY_SERIES.length,
     episodesIndexed: SERIES.reduce((a, s) => a + s.epCount, 0),
     sections: SECS.length, sectionsWithScholars: SECS.filter(sec => sectionStats(sec.id).sheikhs.length > 0).length,
     books: BOOKS.length, scholarPortraitFiles: photoIds.length,
@@ -1610,7 +1621,7 @@ console.log('صفحات الشيوخ: ' + nSheikh);
 console.log('صفحات السلاسل: ' + nSeries);
 console.log('أقسام: ' + SECS.length);
 console.log('روابط sitemap: ' + urls.length);
-console.log('تحويلات قديمة: ' + SERIES.length);
+console.log('صفحات التحويل الثابتة: ' + redirectPages);
 console.log('إجمالي الحلقات المفهرسة: ' + SERIES.reduce((a, s) => a + s.epCount, 0) + ' — مخفية لعدم التوفر: ' + hiddenTotal + ' (فحص ' + checked + ')');
 
 /* ---------------- حرس الأرقام: أي عدّاد عام لازم يطابق البيانات ---------------- */
