@@ -135,7 +135,7 @@ for (const formPath of ['suggest/index.html', 'report/index.html', 'app/contact.
   }
   const form = fs.readFileSync(formPath, 'utf8');
   if (!form.includes('mailto:samisaleh875@gmail.com')) fail('النموذج لا يجهز رسالة البريد: ' + formPath);
-  if (/workers\\.dev|fetch\\s*\\(/i.test(form)) fail('النموذج يعتمد على خدمة إرسال خارجية أو fetch: ' + formPath);
+  if (/workers\.dev|fetch\s*\(/i.test(form)) fail('النموذج يعتمد على خدمة إرسال خارجية أو fetch: ' + formPath);
   if (!form.includes('اضغط إرسال داخل تطبيق البريد')) fail('النموذج لا يوضح أن الإرسال النهائي يتم من تطبيق البريد: ' + formPath);
 }
 
