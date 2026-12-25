@@ -216,10 +216,11 @@ function booksPage() {
   let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/sections/">الأقسام</a></div>\n';
   body += '<h3 class="sec">كتب مرجعية (' + num(BOOKS.length) + ')</h3>\n';
   body += '<p class="secsum">' + esc('الكتب هنا للتعريف فقط، وكل بطاقة بتوصل لصفحة الكتاب عند ناشره — مفيش أي نسخة مرفوعة على الموقع.') + '</p>\n';
-  body += '<div class="book-tools"><label class="book-search-label" for="bookSearch">ابحث في الكتب</label><input id="bookSearch" type="search" class="book-search" placeholder="اكتب اسم الكتاب أو المؤلف أو الناشر…" autocomplete="off"><p id="bookResults" class="book-results" role="status" aria-live="polite">عرض ' + num(BOOKS.length) + ' كتابًا</p></div>\n';
+  const bookTags = [...new Set(BOOKS.map(b => b.tag).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ar'));
+  body += '<div class="book-tools"><label class="book-search-label" for="bookSearch">ابحث في الكتب</label><input id="bookSearch" type="search" class="book-search" placeholder="اكتب اسم الكتاب أو المؤلف أو الناشر…" autocomplete="off"><label class="book-filter-label" for="bookTagFilter">تصفية حسب المجال</label><select id="bookTagFilter" class="book-filter"><option value="">كل المجالات</option>' + bookTags.map(tag => '<option value="' + esc(tag) + '">' + esc(tag) + '</option>').join('') + '</select><p id="bookResults" class="book-results" role="status" aria-live="polite">عرض ' + num(BOOKS.length) + ' كتابًا</p></div>\n';
   body += '<div class="grid" id="bookGrid">\n';
   for (const b of BOOKS) {
-    body += '<a class="sheikh book-card" data-search="' + esc([b.title,b.author,b.publisher,b.tag,b.bio].join(' ')) + '" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">'
+    body += '<a class="sheikh book-card" data-search="' + esc([b.title,b.author,b.publisher,b.tag,b.bio].join(' ')) + '" data-tag="' + esc(b.tag || '') + '" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">'
       + '<div class="avatar" style="background:linear-gradient(135deg,#7c2d12,#3b0a06)">' + esc(b.title.charAt(0)) + '</div>'
       + '<div class="info"><h4>' + esc(b.title) + '</h4>'
       + '<div class="tag">' + esc(b.author) + ' — ' + esc(b.publisher) + '</div>'
@@ -229,7 +230,7 @@ function booksPage() {
   }
   body += '</div>\n';
   body += '<p id="bookEmpty" class="book-empty" hidden>لا توجد كتب تطابق عبارة البحث. جرّب كلمة أخرى.</p>\n';
-  body += '<script>(function(){var input=document.getElementById("bookSearch"),cards=[].slice.call(document.querySelectorAll(".book-card")),count=document.getElementById("bookResults"),empty=document.getElementById("bookEmpty");if(!input)return;function filter(){var q=input.value.trim().toLocaleLowerCase(),shown=0;cards.forEach(function(card){var hit=!q||card.getAttribute("data-search").toLocaleLowerCase().indexOf(q)>-1;card.hidden=!hit;if(hit)shown++;});count.textContent="عرض "+shown.toLocaleString("ar-EG")+" من "+cards.length.toLocaleString("ar-EG")+" كتابًا";empty.hidden=shown!==0;}input.addEventListener("input",filter);})();</script>\n';
+  body += '<script>(function(){var input=document.getElementById("bookSearch"),select=document.getElementById("bookTagFilter"),cards=[].slice.call(document.querySelectorAll(".book-card")),count=document.getElementById("bookResults"),empty=document.getElementById("bookEmpty");if(!input||!select)return;function filter(){var q=input.value.trim().toLocaleLowerCase(),tag=select.value,shown=0;cards.forEach(function(card){var textHit=!q||card.getAttribute("data-search").toLocaleLowerCase().indexOf(q)>-1,tagHit=!tag||card.getAttribute("data-tag")===tag,hit=textHit&&tagHit;card.hidden=!hit;if(hit)shown++;});count.textContent="عرض "+shown.toLocaleString("ar-EG")+" من "+cards.length.toLocaleString("ar-EG")+" كتابًا";empty.hidden=shown!==0;}input.addEventListener("input",filter);select.addEventListener("change",filter);})();</script>\n';
   body += '<div class="note">' + esc(RIGHTS) + '</div>\n';
   const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url: url, inLanguage: 'ar' },
     breadcrumbs([['الرئيسية', '/'], ['كتب مرجعية', '/books/']])];
@@ -320,6 +321,10 @@ const homeCssPath = path.join(ROOT, 'home.css');
 const homeCss = fs.existsSync(homeCssPath) ? fs.readFileSync(homeCssPath, 'utf8') : '';
 const styles = homeCss + '\n' + [...indexHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
 const extraCss = `
+/* ---- تصفية فهرس الكتب ---- */
+.book-filter-label{display:block;margin:12px 0 6px;font-weight:850;color:var(--ink)}
+.book-filter{display:block;width:100%;min-height:48px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);font:inherit;font-size:1rem}
+.book-filter:focus{border-color:var(--teal);outline:2px solid color-mix(in srgb,var(--teal) 22%,transparent)}
 /* ---- أدوات فهرس الكتب ---- */
 .book-tools{margin:18px 0 16px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
 .book-search-label{display:block;margin-bottom:7px;font-weight:900;color:var(--ink)}
