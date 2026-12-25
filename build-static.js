@@ -1505,15 +1505,15 @@ fs.writeFileSync(path.join(ROOT, '_redirects'), redirects);
     (linked || []).filter(id => !SEC_BY_ID[id]).map(id => ({ scholar: sid, section: id })));
   const photoDir = path.join(ROOT, 'brand', 'shuyukh-v1', 'scholars');
   const photoIds = fs.existsSync(photoDir)
-    ? fs.readdirSync(photoDir).filter(n => /\\.(jpg|jpeg|png|webp)$/i.test(n)).map(n => n.replace(/\\.(jpg|jpeg|png|webp)$/i, ''))
+    ? fs.readdirSync(photoDir).filter(n => /\.(jpg|jpeg|png|webp)$/i.test(n)).map(n => n.replace(/\.(jpg|jpeg|png|webp)$/i, ''))
     : [];
   const photoSet = new Set(photoIds);
   const missingChannels = SHEIKHS.filter(sh => !sh.ch).length;
-  const malformedChannels = SHEIKHS.filter(sh => sh.ch && !/^https:\\/\\/(www\\.)?youtube\\.com\\//i.test(sh.ch)).length;
+  const malformedChannels = SHEIKHS.filter(sh => sh.ch && !/^https:\/\/(www\.)?youtube\.com\//i.test(sh.ch)).length;
   const missingPhotos = SHEIKHS.filter(sh => !photoSet.has(sh.id)).length;
   const emptyBios = SHEIKHS.filter(sh => !String(sh.bio || '').trim()).length;
   const duplicateBooks = BOOKS.map(b => b.id).filter((id, i, a) => a.indexOf(id) !== i);
-  const invalidBooks = BOOKS.filter(b => !/^https:\\/\\//i.test(b.url || '') || !(b.sections || []).every(id => SEC_BY_ID[id]));
+  const invalidBooks = BOOKS.filter(b => !/^https:\/\//i.test(b.url || '') || !(b.sections || []).every(id => SEC_BY_ID[id]));
   const report = {
     generated: TODAY, scholars: SHEIKHS.length, series: SERIES.length,
     episodesIndexed: SERIES.reduce((a, s) => a + s.epCount, 0),
@@ -1525,7 +1525,7 @@ fs.writeFileSync(path.join(ROOT, '_redirects'), redirects);
     unknownSectionLinks: unknownSectionLinks.length, duplicateBookIds: duplicateBooks.length,
     invalidBookRecords: invalidBooks.length
   };
-  fs.writeFileSync(path.join(ROOT, 'data-audit.json'), JSON.stringify(report, null, 2) + '\\n');
+  fs.writeFileSync(path.join(ROOT, 'data-audit.json'), JSON.stringify(report, null, 2) + '\n');
   const blockers = [
     duplicateIds.length && 'معرّفات علماء مكررة',
     duplicateSections.length && 'معرّفات أقسام مكررة',
