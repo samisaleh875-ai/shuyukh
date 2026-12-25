@@ -426,34 +426,6 @@ html[dir="ltr"] .shq{background-position:left 15px center;padding:14px 16px 14px
 
 .lnote{background:transparent;background:color-mix(in srgb,var(--teal2) 8%,transparent);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem;font-weight:800;color:var(--mut);margin:10px 0}
 
-[data-color="bronze"]{
-  --brand:#5A3E22; --brand-2:#8A6A3C; --brand-3:#F6ECDD; --brand-4:#452F19;
-  --gold:#C9A25F; --gold-2:#EBDAB6; --gold-ink:#6E4C17;
-  --page:#FBF6EC; --page-2:#F4EBDC;
-  --line:rgba(90,62,34,.15); --line-2:rgba(90,62,34,.08); --line-gold:rgba(201,162,95,.45);
-}
-
-[data-color="gold"]{
-  --brand:#7A5A18; --brand-2:#A98430; --brand-3:#FBF1DA; --brand-4:#5C4412;
-  --gold:#C39A4E; --gold-2:#E7D3A1; --gold-ink:#6B4C12;
-  --page:#FDF8EC; --page-2:#F6EDD8;
-  --line:rgba(122,90,24,.16); --line-2:rgba(122,90,24,.08); --line-gold:rgba(195,154,78,.45);
-}
-
-[data-color="emerald"]{
-  --brand:#0B3D2E; --brand-2:#1A5C3F; --brand-3:#EAF3EE; --brand-4:#072B20;
-  --gold:#C59A3C; --gold-2:#E8D9A8; --gold-ink:#7D5A17;
-  --page:#FDFBF7; --page-2:#F6F1E6;
-  --line:rgba(11,61,46,.14); --line-2:rgba(11,61,46,.07); --line-gold:rgba(197,154,60,.42);
-}
-
-[data-color="sky"]{
-  --brand:#0D4463; --brand-2:#1B7DA6; --brand-3:#E2F0F8; --brand-4:#0A3850;
-  --gold:#C79A52; --gold-2:#EADBB6; --gold-ink:#77551A;
-  --page:#FAF7F1; --page-2:#F2ECE0;
-  --line:rgba(13,68,99,.14); --line-2:rgba(13,68,99,.08); --line-gold:rgba(199,154,82,.42);
-}
-
 /* ---------- عناوين الأقسام ---------- */
 .sec{display:flex;align-items:center;gap:var(--sp3);font-size:1.18rem;font-weight:900;color:var(--ink);margin:var(--sp6) 0 var(--sp3);letter-spacing:-.2px}
 
