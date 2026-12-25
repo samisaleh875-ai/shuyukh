@@ -997,7 +997,7 @@ function formPage(cfg) {
     + 'if(g("surl"))lines.push("الرابط: "+g("surl"));'
     + 'if(g("smsg"))lines.push("التفاصيل: "+g("smsg"));'
     + 'if(g("scontact"))lines.push("وسيلة التواصل: "+g("scontact"));'
-    + 'var href="mailto:samisaleh875@gmail.com?subject="+encodeURIComponent(' + JSON.stringify("موسوعة الشيوخ — " + cfg.title)+"&body="+encodeURIComponent(lines.join("\\n"));'
+    + 'var href="mailto:samisaleh875@gmail.com?subject="+encodeURIComponent(' + JSON.stringify("موسوعة الشيوخ — " + cfg.title) + ')+ "&body="+encodeURIComponent(lines.join("\\n"));'
     + 'var link=document.createElement("a");link.href=href;link.textContent="اضغط هنا لفتح تطبيق البريد";'
     + 'm.className="formmsg ok";m.textContent="جهزنا رسالتك. "+ " ";m.appendChild(link);'
     + 'var note=document.createElement("span");note.textContent="، ثم اضغط إرسال داخل تطبيق البريد لإتمام الإرسال.";m.appendChild(note);'
