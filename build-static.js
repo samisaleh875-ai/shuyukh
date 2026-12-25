@@ -1296,7 +1296,7 @@ function homeBlock() {
     .replace('<html lang="ar" dir="rtl"', '<html lang="en" dir="ltr"')
     .replace('<head>', '<head>\n<base href="/">', 1)
     .replace('<link rel="canonical" href="https://samisaleh875-ai.github.io/shuyukh/">',
-      '<link rel="canonical" href="https://samisaleh875-ai.github.io/shuyukh/en/"><link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/shuyukh/"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/shuyukh/en/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/shuyukh/">')
+      '<link rel="canonical" href="https://samisaleh875-ai.github.io/shuyukh/en/">')
     .replace('<title>موسوعة الشيوخ — خطب ودروس وسلاسل على يوتيوب</title>', '<title>Encyclopedia of Scholars — sermons, lessons and series</title>');
   fs.mkdirSync(path.join(ROOT, 'en'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'en', 'index.html'), enHtml);
