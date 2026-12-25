@@ -32,11 +32,11 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
 
 /* ---------- header ---------- */
-header.top{position:sticky;top:0;z-index:60;background:var(--card);background:var(--card);background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:60;background:var(--card);background:var(--card);background:var(--card);background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 
 .top-in{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
 
-.logo{width:46px;height:46px;border-radius:14px;flex:0 0 auto;background:linear-gradient(140deg,var(--teal2),#0b4f4a 70%);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px var(--teal2);box-shadow:0 6px 16px color-mix(in srgb,var(--teal2) 28%,transparent)}
+.logo{width:46px;height:46px;border-radius:14px;flex:0 0 auto;background:linear-gradient(140deg,var(--teal2),#0b4f4a 70%);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px var(--teal2);box-shadow:0 6px 16px var(--teal2);box-shadow:0 6px 16px color-mix(in srgb,var(--teal2) 28%,transparent)}
 
 .logo svg{width:26px;height:26px}
 
@@ -72,7 +72,7 @@ header.top{position:sticky;top:0;z-index:60;background:var(--card);background:va
 
 .search input{width:100%;padding:15px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font-family:inherit;font-size:1rem;font-weight:600;outline:none}
 
-.search input:focus{border-color:var(--teal2);box-shadow:0 0 0 4px transparent;box-shadow:0 0 0 4px color-mix(in srgb,var(--teal2) 12%,transparent)}
+.search input:focus{border-color:var(--teal2);box-shadow:0 0 0 4px transparent;box-shadow:0 0 0 4px transparent;box-shadow:0 0 0 4px color-mix(in srgb,var(--teal2) 12%,transparent)}
 
 .search input::placeholder{color:var(--mut);font-weight:500}
 
@@ -297,7 +297,9 @@ html.hc .top{border-bottom:2px solid #000}
 }
 
 body{
-  background:
+  background:radial-gradient(900px 420px at 88% -10%,var(--brand-3) 0%,transparent 62%),
+    radial-gradient(700px 380px at 6% 4%,var(--gold-2) 0%,transparent 60%),
+    var(--page);background:
     radial-gradient(900px 420px at 88% -10%,color-mix(in srgb,var(--brand-3) 70%,transparent) 0%,transparent 62%),
     radial-gradient(700px 380px at 6% 4%,color-mix(in srgb,var(--gold-2) 34%,transparent) 0%,transparent 60%),
     var(--page);
