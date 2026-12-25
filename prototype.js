@@ -16,7 +16,7 @@ var cats=[
 {id:'usra',name:'الأسرة والمجتمع',en:'FAMILY',desc:'الأسرة والتربية والعلاقات الاجتماعية',cover:['saydah','hosny','jasem','hulaibi'],glyph:'⌂'},
 {id:'sira',name:'السيرة والتاريخ',en:'SEERAH',desc:'السيرة النبوية والتاريخ والدعوة',cover:['huwaini','hassan','kishk','sergany'],glyph:'✥'}
 ];
-var featured=['samir','huwaini','shouman','sharawi','hassan','uthaymeen','kamali','abdelkafy','ibnbaz','fawzan','yaqoub','masry'];
+var featured=['ibnbaz','huwaini','shouman','sharawi','hassan','uthaymeen','kamali','abdelkafy','ibnbaz','fawzan','yaqoub','masry'];
 var spotlight=[
 {sid:'samir',title:'عقيدتنا',pid:'PLSUcSqxe9RhyDlHYURbQ8gdwaqKLHSHip',tag:'مسار علمي'},
 {sid:'huwaini',title:'مدرسة الحياة',pid:'PLDEC3C061AEEDAFBE',tag:'علوم الحديث'},
@@ -59,7 +59,7 @@ function render(){
  var people=featured.map(portraitCard).join('');
  var cards=cats.map(sectionCard).join('');
  var seriesHtml=playlistCards();
- var lead=scholar('samir'),second=scholar('huwaini'),third=scholar('sharawi');
+ var lead=scholar('ibnbaz'),second=scholar('huwaini'),third=scholar('sharawi');
  app.innerHTML=
  '<div class="dx-home" data-digital-home="2">'+
  '<section class="dx-hero">'+
@@ -69,11 +69,7 @@ function render(){
     '<div class="dx-hero-actions"><a class="dx-btn-gold" href="#/sheikhs">استكشف الشيوخ <b>←</b></a><a class="dx-btn-glass" href="/sections/">دليل العلوم</a></div>'+
     '<div class="dx-live"><span class="dx-live-dot"></span><span>مكتبة مفتوحة للاستكشاف</span><i></i><span>محتوى مرتبط بمصادره الأصلية</span></div>'+
    '</div>'+
-   '<div class="dx-hero-art"><div class="dx-art-orbit dx-orbit-a"></div><div class="dx-art-orbit dx-orbit-b"></div><div class="dx-art-main"><div class="dx-art-main-image dx-photo">'+img('samir','','الشيخ سمير مصطفى')+'</div><div class="dx-art-main-caption"><small>شخصية من الموسوعة</small><b>'+esc(lead?lead.name:'')+'</b><span>'+esc(lead?lead.tag:'')+'</span></div></div>'+
-    '<div class="dx-float-card dx-float-top"><span class="dx-float-icon">۞</span><span><b>'+ar(S.length)+'+</b><small>ملف علمي</small></span></div>'+
-    '<div class="dx-float-card dx-float-bottom"><div class="dx-mini-portraits">'+['huwaini','sharawi','uthaymeen'].map(function(id){return '<span class="dx-photo">'+img(id,'','عالم من الموسوعة')+'</span>';}).join('')+'</div><span><b>وجوه من العلم</b><small>تراجم وسلاسل ومصادر</small></span></div>'+
-    '<span class="dx-art-seal">SHUYUKH<br><b>ENCYCLOPEDIA</b></span>'+
-   '</div></div>'+
+   '<div class="dx-hero-art"><div class="dx-art-panel"><div class="dx-art-panel-head"><span>أعلام من الموسوعة</span><b>ملفات علمية موثقة</b></div><div class="dx-art-gallery"><div class="dx-gallery-main dx-photo">'+img('ibnbaz','','الشيخ عبدالعزيز بن باز')+'</div><div class="dx-gallery-side"><div class="dx-photo">'+img('uthaymeen','','الشيخ محمد بن صالح العثيمين')+'</div><div class="dx-photo">'+img('fawzan','','الشيخ صالح الفوزان')+'</div><div class="dx-photo">'+img('sharawi','','الشيخ محمد متولي الشعراوي')+'</div></div></div><div class="dx-art-panel-foot"><span><b>'+ar(S.length)+'</b> ملف عالم وداعية</span><span>تراجم · سلاسل · دروس</span></div></div></div></div>'+
    '<div class="dx-hero-bottom"><span>منصة للمعرفة والبحث</span><span>01 / 04</span></div>'+
  '</section>'+
  '<section class="dx-stats"><div class="dx-stat-intro"><span>الموسوعة بالأرقام</span><b>مساحة علمية تتسع للاكتشاف</b></div>'+
