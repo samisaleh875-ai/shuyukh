@@ -1,5 +1,5 @@
 /* SHUYUKH DESIGN SYSTEM V4 — single source of truth for all visual tokens and chrome. */
-:root{
+html[data-sh-mode="dark"]{
  color-scheme:dark;
  --bg:#071827;--bg2:#0b2234;--surface:#102b40;--surface2:#17384d;
  --text:#f1f5f4;--muted:#b6c6cc;--line:rgba(180,205,213,.19);
