@@ -89,7 +89,7 @@ jobs:
                   n_add += 1
               if s != o:
                   open(f, 'w', encoding='utf-8').write(s)
-          print('صفحات HTML:', total, '| canonical مكرر اتشال:', n_dup, '| canonical مكرر اتشال:', n_dup, '| canonical اتضاف:', n_add, '| noindex (سيبناه):', noindex)
+          print('صفحات HTML:', total, '| canonical مكرر اتشال:', n_dup, '| canonical اتضاف:', n_add, '| noindex (سيبناه):', noindex)
           PY
           echo "ملفات: $(find out -type f | wc -l)"
           test -f out/index.html
