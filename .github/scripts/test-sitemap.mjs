@@ -18,6 +18,39 @@ if (!fs.existsSync(sitemapPath) || !fs.existsSync(indexPath)) {
   process.exit();
 }
 
+const englishPath = path.join(process.cwd(), 'en', 'index.html');
+const auditPath = path.join(process.cwd(), 'data-audit.json');
+if (!fs.existsSync(englishPath)) {
+  fail('صفحة اللغة الإنجليزية غير موجودة');
+} else {
+  const english = fs.readFileSync(englishPath, 'utf8');
+  const countScripts = [...english.matchAll(/<script>\\s*window\\.__SITE_COUNTS__\\s*=\\s*(\\{[^<]*?\\})\\s*;<\\/script>/g)];
+  if (countScripts.length !== 1) {
+    fail('صفحة الإنجليزية يجب أن تحتوي تعريفًا واحدًا فقط لعدادات الموقع؛ الموجود: ' + countScripts.length);
+  } else {
+    try {
+      const counts = JSON.parse(countScripts[0][1]);
+      if (!fs.existsSync(auditPath)) {
+        fail('تقرير data-audit.json غير موجود بعد البناء');
+      } else {
+        const audit = JSON.parse(fs.readFileSync(auditPath, 'utf8'));
+        for (const key of ['scholars', 'series']) {
+          if (counts[key] !== audit[key]) fail('عداد الإنجليزية ' + key + ' لا يطابق تقرير البناء');
+        }
+        if (counts.episodes !== audit.episodesIndexed) fail('عداد حلقات الإنجليزية لا يطابق إجمالي الحلقات المتاحة');
+      }
+    } catch (error) {
+      fail('تعذر تحليل عدادات الإنجليزية: ' + error.message);
+    }
+  }
+  const alternateTags = [...english.matchAll(/<link\\b[^>]*\\brel=["']alternate["'][^>]*>/g)].map(match => match[0]);
+  const languages = alternateTags.map(tag => (tag.match(/\\bhreflang=["']([^"']+)["']/i) || [])[1]).filter(Boolean);
+  if (alternateTags.length !== 3 || new Set(languages).size !== 3 ||
+      !['ar', 'en', 'x-default'].every(language => languages.includes(language))) {
+    fail('روابط hreflang يجب أن تكون ثلاثة فريدة: ar وen وx-default');
+  }
+}
+
 const xml = fs.readFileSync(sitemapPath, 'utf8');
 const indexXml = fs.readFileSync(indexPath, 'utf8');
 const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match =>
