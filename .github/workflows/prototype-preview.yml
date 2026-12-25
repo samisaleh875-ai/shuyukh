@@ -1,107 +1,40 @@
-name: prototype-preview
+name: site-build-validation
 on:
   push:
     branches:
-      - prototype-digital-rebuild-20261225
       - main
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: shuyukh-pages-${{ github.ref }}
+  group: shuyukh-site-validation
   cancel-in-progress: true
 jobs:
-  build-and-preview:
+  build-and-validate:
     runs-on: ubuntu-latest
     steps:
-      - id: cloudflare-token
-        name: Check optional Cloudflare preview credential
-        env:
-          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          if [ -n "$CF_TOKEN" ]; then echo "available=true" >> "$GITHUB_OUTPUT"; else echo "available=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Build all static pages
         run: node build-static.js
-      - name: Verify prototype assets and page generation
+      - name: Validate source and generated routes
         run: |
           set -euo pipefail
-          test -s prototype.css
-          test -s prototype.js
-          grep -q 'prototype.css' index.html
-          grep -q 'prototype.js' index.html
-          grep -q 'prototype.css' sheikh/samir/index.html
           node --check prototype.js
           node --check prototype-tools.js
-          echo "Prototype assets and generated scholar pages are present."
-      - name: Prepare clean Cloudflare Pages directory
-        run: |
-          set -euo pipefail
-          mkdir -p prototype-stage
-          rsync -a ./ prototype-stage/ \
-            --exclude '.git' --exclude '.github' --exclude 'prototype-stage' \
-            --exclude '*.md' --exclude 'deploy.sh' --exclude 'deploy-forms.sh' \
-            --exclude 'build-static.js' --exclude 'add-sheikh.js' \
-            --exclude 'node_modules' --exclude 'package*.json' \
-            --exclude 'SNAPSHOT.sha256' --exclude '.wrangler'
-      - name: Upload review build artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: shuyukh-prototype-review
-          path: prototype-stage/
-          retention-days: 14
-      - name: Deploy production Cloudflare Pages site
-        if: ${{ github.ref == 'refs/heads/main' && steps.cloudflare-token.outputs.available == 'true' }}
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: b78b62cb0dfd886b0eea19e52f3c6f06
-        run: |
-          npx --yes wrangler@3 pages deploy prototype-stage \
-            --project-name shuyukh \
-            --branch main \
-            --commit-dirty=true
-      - name: Verify production Cloudflare Pages routes and assets
-        if: ${{ github.ref == 'refs/heads/main' && steps.cloudflare-token.outputs.available == 'true' }}
-        run: |
-          set -euo pipefail
-          BASE="https://shuyukh.pages.dev"
-          curl -fsSL --retry 8 --retry-all-errors --retry-delay 4 "$BASE/" -o /tmp/shuyukh-production.html
-          grep -q 'prototype.css?v=3' /tmp/shuyukh-production.html
-          curl -fsSL --retry 5 --retry-all-errors "$BASE/prototype.css?v=3" -o /dev/null
-          curl -fsSL --retry 5 --retry-all-errors "$BASE/prototype.js?v=2" -o /dev/null
-          curl -fsSL --retry 5 --retry-all-errors "$BASE/sections/" -o /dev/null
-          curl -fsSL --retry 5 --retry-all-errors "$BASE/books/" -o /dev/null
-          curl -fsSL --retry 5 --retry-all-errors "$BASE/tools/study-plan/" -o /dev/null
-          curl -fsSL --retry 5 --retry-all-errors "$BASE/tools/notes/" -o /dev/null
-          curl -fsSL --retry 5 --retry-all-errors "$BASE/sheikh/samir/" -o /dev/null
-          echo "Production Cloudflare Pages root, CSS/JS and key routes return successfully."
-      - name: Deploy isolated Cloudflare Pages preview
-        if: ${{ github.ref == 'refs/heads/prototype-digital-rebuild-20261225' && steps.cloudflare-token.outputs.available == 'true' }}
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: b78b62cb0dfd886b0eea19e52f3c6f06
-        run: |
-          npx --yes wrangler@3 pages deploy prototype-stage \
-            --project-name shuyukh \
-            --branch prototype-digital-rebuild-20261225 \
-            --commit-dirty=true
-      - name: Verify isolated preview routes and assets
-        if: ${{ github.ref == 'refs/heads/prototype-digital-rebuild-20261225' && steps.cloudflare-token.outputs.available == 'true' }}
-        run: |
-          set -euo pipefail
-          BASE="https://prototype-digital-rebuild-20-73e0.shuyukh.pages.dev"
-          curl -fsSL --retry 6 --retry-all-errors --retry-delay 3 "$BASE/" -o /tmp/shuyukh-home.html
-          grep -q 'prototype.css' /tmp/shuyukh-home.html
-          curl -fsSL --retry 4 --retry-all-errors "$BASE/prototype.css?v=3" -o /dev/null
-          curl -fsSL --retry 4 --retry-all-errors "$BASE/prototype.js?v=2" -o /dev/null
-          curl -fsSL --retry 4 --retry-all-errors "$BASE/sections/" -o /dev/null
-          curl -fsSL --retry 4 --retry-all-errors "$BASE/books/" -o /dev/null
-          curl -fsSL --retry 4 --retry-all-errors "$BASE/tools/study-plan/" -o /dev/null
-          curl -fsSL --retry 4 --retry-all-errors "$BASE/tools/notes/" -o /dev/null
-          curl -fsSL --retry 4 --retry-all-errors "$BASE/sheikh/samir/" -o /dev/null
-          echo "Cloudflare preview root, design assets, sections, books and scholar routes return successfully."
-      - name: Preview deployment unavailable without token
-        if: ${{ steps.cloudflare-token.outputs.available != 'true' }}
-        run: echo "Build artifact created. Configure CLOUDFLARE_API_TOKEN to publish the isolated Pages branch preview."
+          node --check build-static.js
+          test -s prototype.css
+          test -s prototype.js
+          test -s sections.json
+          test -s sheikhs-data.js
+          test -s sections/index.html
+          test -s books/index.html
+          test -s tools/study-plan/index.html
+          test -s tools/notes/index.html
+          test -s sheikh/samir/index.html
+          for section in aqeedah fiqh hadith tafsir tazkiya lugha fatwa qiraat usra sira ifriqiya asia andalus alimat; do
+            test -s "section/$section/index.html"
+          done
+          echo "Static build, scripts, 14 section routes and core pages are valid."
