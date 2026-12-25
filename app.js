@@ -1060,25 +1060,35 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
     });
     return out;
   }
+  var BOOKS_SHOWN=60, BOOKS_CATEGORY="";
   function booksResultsMarkup(term){
     var q=String(term||"").trim(), rows=allBooks();
+    if(BOOKS_CATEGORY) rows=rows.filter(function(b){return b.category===BOOKS_CATEGORY;});
     if(q){var nq=epNorm(q);rows=rows.filter(function(b){return epNorm(b.title+" "+b.category+" "+b.scholar).indexOf(nq)>=0;});}
-    var total=rows.length, shown=rows.slice(0,120), h="";
+    var total=rows.length, shown=rows.slice(0,BOOKS_SHOWN), h="";
     if(!total)return '<div class="empty"><b>لا توجد نتائج مطابقة</b><p>جرّب اسم كتاب أو شيخ أو تخصص مختلف.</p></div>';
-    h+='<div class="books-catalog-list">';
+    h+='<p class="books-catalog-count" role="status">نتائج البحث: <b>'+arN(total)+'</b> كتاب</p><div class="books-catalog-list">';
     shown.forEach(function(b){
       h+='<article class="books-catalog-item"><div class="books-catalog-copy"><b>'+esc(b.title)+'</b><span>'+esc(b.scholar)+'</span></div><div class="books-catalog-meta"><span class="chip small">'+esc(b.category)+'</span><a href="#/sheikh/'+encodeURIComponent(b.sid)+'">ملف الشيخ ←</a></div></article>';
     });
     h+='</div>';
-    if(total>shown.length)h+='<p class="books-catalog-more">نعرض أول '+arN(shown.length)+' من '+arN(total)+' نتيجة. ضيّق البحث للوصول إلى نتائج أدق.</p>';
+    if(total>shown.length)h+='<div class="books-catalog-more"><span>عرض '+arN(shown.length)+' من '+arN(total)+'</span><button type="button" class="btn" id="booksMore">عرض المزيد</button></div>';
     return h;
   }
+  function booksCategoryMarkup(){
+    var counts={};
+    allBooks().forEach(function(b){counts[b.category]=(counts[b.category]||0)+1;});
+    var cats=Object.keys(counts).sort(function(x,y){return counts[y]-counts[x];});
+    var h='<div class="books-catalog-filters" aria-label="تصفية حسب التخصص"><button type="button" class="chip'+(!BOOKS_CATEGORY?' on':'')+'" data-book-cat="">كل التخصصات <span class="n">'+arN(allBooks().length)+'</span></button>';
+    cats.forEach(function(cat){h+='<button type="button" class="chip'+(BOOKS_CATEGORY===cat?' on':'')+'" data-book-cat="'+esc(cat)+'">'+esc(cat)+' <span class="n">'+arN(counts[cat])+'</span></button>';});
+    return h+'</div>';
+  }
   function vBooks(){
-    var total=allBooks().length;
+    var total=allBooks().length; BOOKS_SHOWN=60; BOOKS_CATEGORY="";
     var h='<a class="crumb" href="#/">'+esc(t("home"))+'</a>';
     h+='<section class="books-catalog-head"><span>مكتبة المؤلفات</span><h1 class="sec">كتب ومؤلفات العلماء</h1><p>فهرس قابل للبحث يجمع المؤلفات المسجلة في ملفات الشيوخ، مع إظهار اسم المؤلف والتخصص دون نسبة كتاب إلى شيخ غير مسجل في بيانات الموسوعة.</p><strong>'+arN(total)+' كتابًا مسجلًا</strong></section>';
     h+='<label class="books-catalog-search" for="booksSearch">ابحث باسم الكتاب أو العالم أو التخصص</label><input id="booksSearch" class="shq" type="search" autocomplete="off" placeholder="مثال: التفسير، ابن باز، أصول الفقه…" aria-label="البحث في الكتب">';
-    h+='<div id="booksResults" aria-live="polite">'+booksResultsMarkup("")+'</div>';
+    h+=booksCategoryMarkup()+'<div id="booksResults" aria-live="polite">'+booksResultsMarkup("")+'</div>';
     return h;
   }
 
@@ -1194,7 +1204,16 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
       });
     });
     var bq=app.querySelector("#booksSearch");
-    if(bq){bq.addEventListener("input",function(){var box=document.getElementById("booksResults");if(box)box.innerHTML=booksResultsMarkup(bq.value);});}
+    if(bq){bq.addEventListener("input",function(){BOOKS_SHOWN=60;var box=document.getElementById("booksResults");if(box)box.innerHTML=booksResultsMarkup(bq.value);});}
+    app.querySelectorAll("[data-book-cat]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        BOOKS_CATEGORY=btn.getAttribute("data-book-cat")||"";BOOKS_SHOWN=60;
+        app.querySelectorAll("[data-book-cat]").forEach(function(x){x.classList.toggle("on",(x.getAttribute("data-book-cat")||"")===BOOKS_CATEGORY);});
+        var box=document.getElementById("booksResults");if(box)box.innerHTML=booksResultsMarkup(bq?bq.value:"");
+      });
+    });
+    var booksMore=document.getElementById("booksMore");
+    if(booksMore){booksMore.addEventListener("click",function(){BOOKS_SHOWN+=60;var box=document.getElementById("booksResults");if(box)box.innerHTML=booksResultsMarkup(bq?bq.value:"");});}
     var sq = app.querySelector("#shsheikhq");
     if(sq){
       sq.addEventListener("input", function(){
