@@ -34,7 +34,7 @@ function ar(n){return new Intl.NumberFormat('ar-EG').format(Number(n)||0);}
 function scholar(id){return S.find(function(x){return x.id===id;});}
 function img(id,cls,alt){
  var sh=scholar(id),label=alt||(sh&&sh.name)||'عالم';
- if(!PHOTO_IDS.has(id))return '<span class="dx-photo-fallback" role="img" aria-label="لا تتوفر صورة موثقة لـ '+esc(label)+'">'+esc(String(label).trim().charAt(0)||'ع')+'</span>';
+ if(!PHOTO_IDS.has(id))return '<span class="dx-photo-fallback" role="img" aria-label="لا تتوفر صورة فوتوغرافية موثقة لـ '+esc(label)+'"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><circle cx="32" cy="32" r="26"/><path d="M32 13 38 25 51 27 41.5 36.5 44 50 32 43.5 20 50 22.5 36.5 13 27 26 25Z"/></svg></span>';
  return '<img class="'+(cls||'')+'" src="'+PHOTO+encodeURIComponent(id)+'.jpg" alt="'+esc(label)+'" loading="lazy" decoding="async">';
 }
 function sectionCount(id){return Object.keys(MAP).filter(function(k){return (MAP[k]||[]).includes(id);}).length;}
