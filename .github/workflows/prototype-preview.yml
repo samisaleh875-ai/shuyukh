@@ -29,6 +29,7 @@ jobs:
           node --check prototype-tools.js
           node --check build-static.js
           node .github/scripts/test-worker-origin.mjs
+          node .github/scripts/test-sitemap.mjs
           test -s prototype.css
           test -s prototype.js
           test -s sections.json
@@ -41,4 +42,4 @@ jobs:
           for section in aqeedah fiqh hadith tafsir tazkiya lugha fatwa qiraat usra sira ifriqiya asia andalus alimat; do
             test -s "section/$section/index.html"
           done
-          echo "Static build, scripts, 14 section routes and core pages are valid."
+          echo "Static build, scripts, sitemap integrity, 14 section routes and core pages are valid."
