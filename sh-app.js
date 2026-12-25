@@ -1329,7 +1329,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   qEl.addEventListener("keydown", function(e){ if(e.key==="Enter"){ qEl.blur(); if(parse().length) location.hash="#/"; else render(); } });
   window.addEventListener("hashchange", function(){ if(qEl.value.trim().length<2) render(); else { qEl.value=""; render(); } });
   window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt=e; var ib=document.getElementById("installBtn"); if(ib) ib.classList.remove("hide"); });
-  if("serviceWorker" in navigator){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
+  /* Service Worker disabled: no offline cache is used by this static site. */
   paintFavCount();
   counters();
   paintDl();
