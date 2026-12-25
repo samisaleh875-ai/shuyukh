@@ -44,7 +44,7 @@
 
   var DARK = {night:1};
   var ALLOWED = {bronze:1,gold:1,emerald:1,sky:1,night:1};
-  var LEGACY = {sand:'bronze',olive:'emerald',rose:'gold',amber:'gold',turquoise:'sky',navy:'sky',violet:'gold',charcoal:'night'};
+  var LEGACY = {sand:'bronze',olive:'emerald',rose:'gold',amber:'gold',turquoise:'sky',navy:'sky',violet:'gold',charcoal:'bronze'};
   var LIGHT_KEY = 'sami.color.lastLight';
   var lastLight = 'bronze';
   function apply(id) {
