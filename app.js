@@ -1327,7 +1327,7 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
   (function(){
     var tools=document.getElementById("shTools"), menu=document.getElementById("moreMenu");
     if(!tools||!menu) return;
-    var ids=["shareBtn","dlBtn","langBtn","themeBtn"];
+    var ids=["shareBtn","dlBtn","langBtn","sc-colorbtn","themeBtn"];
     var order=Array.prototype.slice.call(tools.children);
     var wrap=document.createElement("div");
     wrap.className="menu-tools"; wrap.id="menuTools";
