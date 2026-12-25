@@ -32,7 +32,11 @@ var spotlight=[
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function ar(n){return new Intl.NumberFormat('ar-EG').format(Number(n)||0);}
 function scholar(id){return S.find(function(x){return x.id===id;});}
-function img(id,cls,alt){var sh=scholar(id);return '<img class="'+(cls||'')+'" src="'+PHOTO+encodeURIComponent(id)+'.jpg" alt="'+esc(alt||(sh&&sh.name)||'صورة عالم')+'" loading="lazy" decoding="async" onerror="this.closest(\'.dx-photo\')&&this.closest(\'.dx-photo\').classList.add(\'no-photo\')">';}
+function img(id,cls,alt){
+ var sh=scholar(id),label=alt||(sh&&sh.name)||'عالم';
+ if(!PHOTO_IDS.has(id))return '<span class="dx-photo-fallback" role="img" aria-label="لا تتوفر صورة موثقة لـ '+esc(label)+'">'+esc(String(label).trim().charAt(0)||'ع')+'</span>';
+ return '<img class="'+(cls||'')+'" src="'+PHOTO+encodeURIComponent(id)+'.jpg" alt="'+esc(label)+'" loading="lazy" decoding="async" onerror="this.closest(\\'.dx-photo\\')&&this.closest(\\'.dx-photo\\').classList.add(\\'no-photo\\')">';
+}
 function sectionCount(id){return Object.keys(MAP).filter(function(k){return (MAP[k]||[]).includes(id);}).length;}
 function portraitCard(id){var sh=scholar(id);if(!sh)return '';return '<a class="dx-scholar" href="#/sheikh/'+encodeURIComponent(id)+'"><div class="dx-scholar-photo dx-photo">'+img(id,'','صورة '+sh.name)+'<span class="dx-photo-shade"></span><span class="dx-open">↗</span></div><div class="dx-scholar-info"><b>'+esc(sh.name)+'</b><small>'+esc(sh.tag||'ملف علمي')+'</small><span class="dx-scholar-meta">'+(sh.ch?'قناة مرتبطة':'ترجمة علمية')+'</span></div></a>';}
 function sectionCard(c,i){
