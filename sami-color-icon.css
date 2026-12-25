@@ -84,8 +84,8 @@ html[data-palette]{
 
 .sc-wheel{
   width:24px;height:24px;border-radius:50%;display:block;position:relative;
-  background:conic-gradient(#e05c5c, #e08a3c, #d9b62e, #8fbf3a, #3fbf6a, #2fb6a6, #3aa7d9, #4a7ee0, #7a63d9, #a45fd9, #d95fa8, #d95f6a);
-  filter:saturate(1.05);
+  background:var(--sc-ink);
+  filter:none;
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.16), 0 0 0 2px var(--sc-surface);
 }
 .sc-wheel::after{content:"";position:absolute;inset:7px;border-radius:50%;
