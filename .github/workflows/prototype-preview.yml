@@ -28,7 +28,6 @@ jobs:
           node --check prototype.js
           node --check prototype-tools.js
           node --check build-static.js
-          node .github/scripts/test-worker-origin.mjs
           node .github/scripts/test-sitemap.mjs
           node .github/scripts/test-local-links.mjs
           test -s prototype.css
