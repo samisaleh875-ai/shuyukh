@@ -68,8 +68,8 @@ jobs:
           set -euo pipefail
           BASE="https://shuyukh.pages.dev"
           curl -fsSL --retry 8 --retry-all-errors --retry-delay 4 "$BASE/" -o /tmp/shuyukh-production.html
-          grep -q 'prototype.css?v=2' /tmp/shuyukh-production.html
-          curl -fsSL --retry 5 --retry-all-errors "$BASE/prototype.css?v=2" -o /dev/null
+          grep -q 'prototype.css?v=3' /tmp/shuyukh-production.html
+          curl -fsSL --retry 5 --retry-all-errors "$BASE/prototype.css?v=3" -o /dev/null
           curl -fsSL --retry 5 --retry-all-errors "$BASE/prototype.js?v=2" -o /dev/null
           curl -fsSL --retry 5 --retry-all-errors "$BASE/sections/" -o /dev/null
           curl -fsSL --retry 5 --retry-all-errors "$BASE/books/" -o /dev/null
@@ -94,7 +94,7 @@ jobs:
           BASE="https://prototype-digital-rebuild-20-73e0.shuyukh.pages.dev"
           curl -fsSL --retry 6 --retry-all-errors --retry-delay 3 "$BASE/" -o /tmp/shuyukh-home.html
           grep -q 'prototype.css' /tmp/shuyukh-home.html
-          curl -fsSL --retry 4 --retry-all-errors "$BASE/prototype.css?v=2" -o /dev/null
+          curl -fsSL --retry 4 --retry-all-errors "$BASE/prototype.css?v=3" -o /dev/null
           curl -fsSL --retry 4 --retry-all-errors "$BASE/prototype.js?v=2" -o /dev/null
           curl -fsSL --retry 4 --retry-all-errors "$BASE/sections/" -o /dev/null
           curl -fsSL --retry 4 --retry-all-errors "$BASE/books/" -o /dev/null
