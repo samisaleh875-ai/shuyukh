@@ -717,7 +717,7 @@ html[data-jqt] .btn,html[data-jqt] .button,html[data-jqt] .b,html[data-jqt] butt
 
 html[data-jqt] .btn.ghost,html[data-jqt] .chip{background:transparent!important;color:var(--si-ink)!important;border-color:var(--si-line)!important}
 
-html[data-jqt] a:not(header a):not(.btn):not(.button):not(.cta):not(.dl){color:var(--t-accent)!important}
+html[data-jqt] a:not(header a):not(.btn):not(.button):not(.cta):not(.dl):not(.dx-btn-gold):not(.dx-btn-glass){color:var(--t-accent)!important}
 
 /* أزرار الدعوة: نص كريمي على خلفية الثيم الداكنة */
 html[data-jqt] a.cta,html[data-jqt] a.cta.alt,html[data-jqt] a.dl,html[data-jqt] .cta{
