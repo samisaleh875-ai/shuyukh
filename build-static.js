@@ -467,7 +467,7 @@ function shell(opts) {
     + '<meta name="twitter:image" content="' + SITE + '/brand/shuyukh-v1/og.jpg">\n'
     + '<link rel="manifest" href="/manifest.webmanifest">\n'
     + '<link rel="stylesheet" href="/site.css">\n'
-    + '<link rel="stylesheet" href="/prototype.css?v=3">\n'
+    + '<link rel="stylesheet" href="/prototype.css?v=5">\n'
     + '<link rel="stylesheet" href="/header-row.css?v=20261223g">\n'
     + '<script src="/network-bar.js?v=20261222b" defer></script>\n'
     + '<link rel="stylesheet" href="/sami-themes.css?v=20261222b">\n'
@@ -483,7 +483,7 @@ function shell(opts) {
     + countersScript()
     + "<script>/*الوصف في خانة البحث يتقصّر على الشاشات الضيقة بدل ما يتقطع في النص*/(function(){var q=document.getElementById('q');if(!q)return;var L='ابحث باسم شيخ أو عنوان سلسلة أو موضوع…',M='ابحث باسم شيخ أو سلسلة…',S='ابحث باسم شيخ…';\nfunction fit(){var w=(q.clientWidth||0)-30;q.placeholder=(w>=320)?L:((w>=200)?M:S);}fit();window.addEventListener('resize',fit);setTimeout(fit,600);})();</script>" + '\n'
     + "<script>/*اللون الافتراضي قبل ما ودجت الألوان يحمّل اختيار الزائر*/(function(){try{var d=document.documentElement;if(!d.getAttribute('data-jqt'))d.setAttribute('data-jqt','bronze');}catch(e){}})();</script>" + '\n'
-    + '<script src="/sami-colors.js?v=20261223i" data-site="shuyukh" data-icon="/brand/shuyukh-v1/header.webp" data-name="موسوعة الشيوخ" defer></script>'
+    + '<script src="/sami-colors.js?v=20261226a" data-site="shuyukh" data-icon="/brand/shuyukh-v1/header.webp" data-name="موسوعة الشيوخ" defer></script>'
     + '\n'
     + '</body>\n</html>\n';
 }
