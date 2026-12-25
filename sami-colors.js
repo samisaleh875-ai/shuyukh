@@ -2,6 +2,8 @@
 (function(){
   'use strict';
   var root=document.documentElement;
+  /* Retire persisted attributes from every previous theme engine. */
+  root.removeAttribute('data-jqt');root.removeAttribute('data-color');root.removeAttribute('data-palette');
   var KEY='shuyukh.design.v3';
   var PALETTES=[
     {id:'midnight',name:'ليلي ذهبي',swatch:'#10283b',accent:'#c9a66b'},
@@ -13,6 +15,7 @@
   try{var saved=JSON.parse(localStorage.getItem(KEY)||'{}');if(saved&&typeof saved==='object'){if(PALETTES.some(function(p){return p.id===saved.palette;}))state.palette=saved.palette;if(saved.mode==='light'||saved.mode==='dark')state.mode=saved.mode;}}catch(e){}
   function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
   function apply(){
+    root.removeAttribute('data-jqt');root.removeAttribute('data-color');root.removeAttribute('data-palette');
     root.setAttribute('data-sh-palette',state.palette);
     root.setAttribute('data-sh-mode',state.mode);
     root.setAttribute('data-theme',state.mode);
