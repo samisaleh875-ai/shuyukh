@@ -1536,7 +1536,12 @@ fs.writeFileSync(path.join(ROOT, '_redirects'), redirects);
     ? fs.readdirSync(photoDir).filter(n => /\.(jpg|jpeg|png|webp)$/i.test(n)).map(n => n.replace(/\.(jpg|jpeg|png|webp)$/i, ''))
     : [];
   const photoSet = new Set(photoIds);
+  const referenceScholars = SHEIKHS.filter(sh => sh.kind === 'alim');
+  const contentProviders = SHEIKHS.filter(sh => sh.kind !== 'alim');
   const missingChannels = SHEIKHS.filter(sh => !sh.ch).length;
+  const contentProvidersWithChannelLink = contentProviders.filter(sh => !!sh.ch).length;
+  const contentProvidersWithoutChannelLink = contentProviders.filter(sh => !sh.ch).length;
+  const referenceScholarsWithoutChannelLink = referenceScholars.filter(sh => !sh.ch).length;
   const nonYouTubeSourceLinks = SHEIKHS.filter(sh => sh.ch && !/^https:\/\/(www\.)?youtube\.com\//i.test(sh.ch)).length;
   const missingPhotos = SHEIKHS.filter(sh => !photoSet.has(sh.id)).length;
   const emptyBios = SHEIKHS.filter(sh => !String(sh.bio || '').trim()).length;
@@ -1548,6 +1553,9 @@ fs.writeFileSync(path.join(ROOT, '_redirects'), redirects);
     sections: SECS.length, sectionsWithScholars: SECS.filter(sec => sectionStats(sec.id).sheikhs.length > 0).length,
     books: BOOKS.length, scholarPortraitFiles: photoIds.length,
     scholarsWithChannelLink: SHEIKHS.length - missingChannels, scholarsWithoutChannelLink: missingChannels,
+    referenceScholars: referenceScholars.length, contentProviders: contentProviders.length,
+    contentProvidersWithChannelLink, contentProvidersWithoutChannelLink,
+    referenceScholarsWithoutChannelLink,
     nonYouTubeSourceLinks, scholarsWithoutPortrait: missingPhotos, emptyBiographies: emptyBios,
     duplicateScholarIds: duplicateIds.length, duplicateSectionIds: duplicateSections.length,
     unknownSectionLinks: unknownSectionLinks.length, duplicateBookIds: duplicateBooks.length,
