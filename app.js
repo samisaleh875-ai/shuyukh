@@ -1076,7 +1076,7 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
   function vBooks(){
     var total=allBooks().length;
     var h='<a class="crumb" href="#/">'+esc(t("home"))+'</a>';
-    h+='<section class="books-catalog-head"><span>مكتبة المؤلفات</span><h1 class="sec">كتب ومؤلفات العلماء</h1><p>فهرس قابل للبحث يجمع المؤلفات المسجلة في ملفات الشيوخ، مع إظهار اسم المؤلف والتخصص دون نسبة كتاب إلى شيخ غير مسجل في بيانات الموسوعة.</p><strong>'+arN(total)+' مؤلفًا مسجلًا</strong></section>';
+    h+='<section class="books-catalog-head"><span>مكتبة المؤلفات</span><h1 class="sec">كتب ومؤلفات العلماء</h1><p>فهرس قابل للبحث يجمع المؤلفات المسجلة في ملفات الشيوخ، مع إظهار اسم المؤلف والتخصص دون نسبة كتاب إلى شيخ غير مسجل في بيانات الموسوعة.</p><strong>'+arN(total)+' كتابًا مسجلًا</strong></section>';
     h+='<label class="books-catalog-search" for="booksSearch">ابحث باسم الكتاب أو العالم أو التخصص</label><input id="booksSearch" class="shq" type="search" autocomplete="off" placeholder="مثال: التفسير، ابن باز، أصول الفقه…" aria-label="البحث في الكتب">';
     h+='<div id="booksResults" aria-live="polite">'+booksResultsMarkup("")+'</div>';
     return h;
