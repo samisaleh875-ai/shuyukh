@@ -36,6 +36,9 @@ jobs:
         run: |
           set -euo pipefail
           node build-static.js
+          node .github/scripts/test-sitemap.mjs
+          node .github/scripts/test-local-links.mjs
+          node .github/scripts/test-worker-origin.mjs
           node - <<'NODE'
           const fs = require('fs');
           const sections = JSON.parse(fs.readFileSync('sections.json', 'utf8')).sections;
