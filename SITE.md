@@ -1,11 +1,10 @@
-# موسوعة الشيوخ
+# بطاقة الموقع — موسوعة الشيوخ
 
-| | |
+| الحقل | القيمة |
 |---|---|
-| الموقع | موسوعة الشيوخ |
-| الرابط الحيّ | https://shuyukh.pages.dev |
-| مشروع Cloudflare | `shuyukh` |
-| الريبو | https://github.com/samisaleh875-ai/shuyukh |
-| آخر نشرة | ad89ac17 |
-| تاريخها | 2026-12-18 00:06 |
-| مالك الموقع | سامي صالح |
+| الرابط الحي | https://samisaleh875-ai.github.io/shuyukh/ |
+| الاستضافة | GitHub Pages |
+| المستودع | https://github.com/samisaleh875-ai/shuyukh |
+| الفرع المنشور | main |
+| النشر | GitHub Actions — `.github/workflows/gh-pages.yml` |
+| النطاق البديل | لا يوجد نطاق Cloudflare معتمد لهذا المشروع |
