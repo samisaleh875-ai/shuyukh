@@ -9,12 +9,16 @@
  */
 
 const MAX = { name: 160, url: 400, message: 3000, contact: 200 };
-const ORIGIN = /^([a-z0-9-]+\.)?shuyukh\.pages\.dev$/;
+const SITE_ORIGIN = 'https://samisaleh875-ai.github.io';
+
+function originOkValue(value) {
+  try { return new URL(value).origin === SITE_ORIGIN; } catch (e) { return false; }
+}
 
 function corsFor(req) {
   const o = req.headers.get('Origin') || '';
   let h = '';
-  try { if (ORIGIN.test(new URL(o).hostname)) h = o; } catch (e) { /* no origin */ }
+  if (originOkValue(o)) h = o;
   return {
     'Access-Control-Allow-Origin': h || 'https://samisaleh875-ai.github.io/shuyukh',
     'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
@@ -26,7 +30,7 @@ function corsFor(req) {
 
 function originOk(req) {
   const o = req.headers.get('Origin') || req.headers.get('Referer') || '';
-  try { return ORIGIN.test(new URL(o).hostname); } catch (e) { return false; }
+  return originOkValue(o);
 }
 
 function keyOk(req, env) {
