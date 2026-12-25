@@ -998,9 +998,12 @@ function formPage(cfg) {
     + 'fetch(W,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)})'
     + '.then(function(r){return r.json().then(function(j){return{s:r.status,j:j||{}};}).catch(function(){return{s:r.status,j:{}};});})'
     + '.then(function(x){'
+    + 'var mail=function(){return "mailto:samisaleh875@gmail.com?subject="+encodeURIComponent(' + JSON.stringify(cfg.title) + ')+ "&body="+encodeURIComponent("الاسم: "+g("sname")+"\\nالرابط: "+g("surl")+"\\nالتفاصيل: "+g("smsg")+"\\nوسيلة التواصل: "+g("scontact"));};'
+    + 'var fallback=function(t){m.className="formmsg err";m.innerHTML=t+" <a href=\\""+mail()+"\\">إرسال بالبريد</a>";};'
     + 'if(x.j.ok){f.reset();m.className="formmsg ok";m.textContent=' + JSON.stringify(cfg.thanks) + ';}'
-    + 'else {m.className="formmsg err";m.textContent=x.s===429?"وصلنا عدد كبير من الرسائل — جرّب بعد شوية.":(x.s>=500||x.s===0?"الخدمة مشغولة دلوقتي — جرّب بعد شوية، أو ابعت على samisaleh875@gmail.com.":"الإرسال لم يكتمل. راجع البيانات وحاول مرة تانية.");}'
-    + '}).catch(function(){m.className="formmsg err";m.textContent="ماحصلش إرسال دلوقتي — جرّب تاني بعد شوية، أو ابعت على samisaleh875@gmail.com.";})'
+    + 'else if(x.s===429){fallback("وصلنا عدد كبير من الرسائل. جرّب بعد شوية، أو أرسل رسالتك بالبريد.");}'
+    + 'else {fallback("تعذر إرسال النموذج الآن. احتفظ ببياناتك وأرسلها مباشرةً بالبريد.");}'
+    + '}).catch(function(){fallback("تعذر الاتصال بخدمة النماذج. يمكنك إرسال الرسالة بالبريد مباشرةً.");})'
     + '.then(function(){b.disabled=false;});});})();';
   let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a></div>\n';
   body += '<h3 class="sec">' + esc(cfg.title) + '</h3>\n';
