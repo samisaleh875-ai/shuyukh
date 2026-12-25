@@ -49,3 +49,30 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
   });
 })();
+
+/* شريط شبكة المعرفة — نفس المكوّن بتاع جَنَّة، بيظهر على الشيوخ بس.
+   الملف نفسه /shuyukh/network-bar.js · shadow DOM · مش بيتأثر بأنماط الموقع. */
+(function () {
+  'use strict';
+  if (window.__samiNetBarBoot) return;
+  window.__samiNetBarBoot = 1;
+  try {
+    if (!document.querySelector('script[src*="network-bar.js"]')) {
+      var sc = document.createElement('script');
+      sc.src = '/shuyukh/network-bar.js?v=20261225a';
+      sc.defer = true;
+      (document.head || document.documentElement).appendChild(sc);
+    }
+    function put() {
+      if (document.querySelector('sami-net-bar')) return;
+      var el = document.createElement('sami-net-bar');
+      el.setAttribute('current', 'shuyukh');
+      var host = document.querySelector('header.top') || document.querySelector('header') || document.querySelector('.jn-bar');
+      if (host && host.parentNode) { host.parentNode.insertBefore(el, host.nextSibling); return; }
+      if (document.body) document.body.insertBefore(el, document.body.firstChild);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', put); else put();
+    setTimeout(put, 400);
+    window.addEventListener('load', put);
+  } catch (e) {}
+})();
