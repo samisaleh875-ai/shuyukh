@@ -222,7 +222,9 @@ function booksPage() {
       + '<div class="avatar" style="background:linear-gradient(135deg,#7c2d12,#3b0a06)">' + esc(b.title.charAt(0)) + '</div>'
       + '<div class="info"><h4>' + esc(b.title) + '</h4>'
       + '<div class="tag">' + esc(b.author) + ' — ' + esc(b.publisher) + '</div>'
-      + '<div class="bio">' + esc(b.bio) + '</div></div></a>\n';
+      + '<div class="bio">' + esc(b.bio) + '</div>'
+      + (b.isbn ? '<div class="tag">ISBN: ' + esc(b.isbn) + (b.parts ? ' • ' + num(b.parts) + ' جزء' : '') + (b.pages ? ' • ' + num(b.pages) + ' صفحة' : '') + '</div>' : '')
+      + '</div></a>\n';
   }
   body += '</div>\n';
   body += '<div class="note">' + esc(RIGHTS) + '</div>\n';
@@ -1355,7 +1357,7 @@ function rightsPage() {
     + '<p>الكتب المرجعية: روابط لصفحات الناشر أو المكتبة بس، ومفيش أي ملف كتاب مرفوع على الموقع.</p>\n'
     + '<h4>الصور الفوتوغرافية</h4>\n'
     + '<p>صورة واجهة الرئيسية من ويكيميديا كومنز: «Sinan Pasha Mosque, interior» للمصوّر Mustafa-trit20، برخصة المشاع الإبداعي — نسبة المصنف والمشاركة بالمثل 4.0 (CC BY-SA 4.0). الصورة مقصوصة ومضغوطة للعرض. <a href="https://commons.wikimedia.org/wiki/File:Sinan_Pasha_Mosque,_interior.jpg">صفحة الملف ورخصته</a>.</p>\n'
-    + '<p>صور الشيوخ: صورة الشيخ من قناته الرسمية على يوتيوب للتعريف به، أو من صورة مقاله على ويكيبيديا العربية. مش بنستخدم صور مولّدة ولا رموز حروف بدل الصور.</p>\n'
+    + '<p>صور الشيوخ الفوتوغرافية تظهر عند توفر ملف موثق. عند عدم توفره تظهر ميدالية SVG محايدة للتعريف البصري فقط، ولا تمثل صورة الشيخ. لا نستخدم صورًا مولّدة على أنها صور أشخاص حقيقيين.</p>\n'
     + "<p>لوحات أسماء الشيوخ القدامى (من ويكيبيديا العربية/كومنز، والرخصة مع كل ملف):</p><ul><li><span dir=\"ltr\" style=\"unicode-bidi:isolate\">الطبري.png</span> — السيف ذو الوشاح، CC BY-SA 4.0، <a href=\"https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D8%A7%D9%84%D8%B7%D8%A8%D8%B1%D9%8A.png\">صفحة الملف</a></li><li><span dir=\"ltr\" style=\"unicode-bidi:isolate\">Al_Shawkani.png</span> — ShafiNotes، CC0، <a href=\"https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3AAl_Shawkani.png\">صفحة الملف</a></li><li><span dir=\"ltr\" style=\"unicode-bidi:isolate\">ImamMuslim1.png</span> — Bakkouz، CC BY-SA 4.0، <a href=\"https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3AImamMuslim1.png\">صفحة الملف</a></li><li><span dir=\"ltr\" style=\"unicode-bidi:isolate\">النسائي.png</span> — إسلام، CC BY-SA 4.0، <a href=\"https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D8%A7%D9%84%D9%86%D8%B3%D8%A7%D8%A6%D9%8A.png\">صفحة الملف</a></li><li><span dir=\"ltr\" style=\"unicode-bidi:isolate\">يحيى_بن_شرف_النووي.PNG</span> — السيف ذو الوشاح، CC BY-SA 4.0، <a href=\"https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D9%8A%D8%AD%D9%8A%D9%89_%D8%A8%D9%86_%D8%B4%D8%B1%D9%81_%D8%A7%D9%84%D9%86%D9%88%D9%88%D9%8A.PNG\">صفحة الملف</a></li><li><span dir=\"ltr\" style=\"unicode-bidi:isolate\">نافع_المدني.png</span> — عبد العزيز علي، Public domain، <a href=\"https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D9%86%D8%A7%D9%81%D8%B9_%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A.png\">صفحة الملف</a></li><li><span dir=\"ltr\" style=\"unicode-bidi:isolate\">الليث_بن_سعد.png</span> — إسلام، CC BY-SA 4.0، <a href=\"https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D8%A7%D9%84%D9%84%D9%8A%D8%AB_%D8%A8%D9%86_%D8%B3%D8%B9%D8%AF.png\">صفحة الملف</a></li><li><span dir=\"ltr\" style=\"unicode-bidi:isolate\">عبد_الرحمن_الأوزاعي.png</span> — عبد العزيز علي، Public domain، <a href=\"https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86_%D8%A7%D9%84%D8%A3%D9%88%D8%B2%D8%A7%D8%B9%D9%8A.png\">صفحة الملف</a></li><li><span dir=\"ltr\" style=\"unicode-bidi:isolate\">عبد-الحميد-إبن-باديس.jpg</span> — Riad Salih، Public domain، <a href=\"https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%AD%D9%85%D9%8A%D8%AF-%D8%A5%D8%A8%D9%86-%D8%A8%D8%A7%D8%AF%D9%8A%D8%B3.jpg\">صفحة الملف</a></li><li><span dir=\"ltr\" style=\"unicode-bidi:isolate\">Kharashy.jpg</span> — الرَّافِع الأصيل للملفِّ هو Wafaashohdy في  ويكيبيديا العربية.، Public domain، <a href=\"https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3AKharashy.jpg\">صفحة الملف</a></li><li><span dir=\"ltr\" style=\"unicode-bidi:isolate\">القاضي_عياض.png</span> — السيف ذو الوشاح، CC BY-SA 4.0، <a href=\"https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D8%A7%D9%84%D9%82%D8%A7%D8%B6%D9%8A_%D8%B9%D9%8A%D8%A7%D8%B6.png\">صفحة الملف</a></li><li><span dir=\"ltr\" style=\"unicode-bidi:isolate\">فاطمة_بنت_محمد_الفهرية.jpg</span> — المصم، CC BY-SA 4.0، <a href=\"https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D9%81%D8%A7%D8%B7%D9%85%D8%A9_%D8%A8%D9%86%D8%AA_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%D9%84%D9%81%D9%87%D8%B1%D9%8A%D8%A9.jpg\">صفحة الملف</a></li><li><span dir=\"ltr\" style=\"unicode-bidi:isolate\">قالون.png</span> — عبد العزيز علي، Public domain، <a href=\"https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D9%82%D8%A7%D9%84%D9%88%D9%86.png\">صفحة الملف</a></li><li><span dir=\"ltr\" style=\"unicode-bidi:isolate\">Shatebe.png</span> — ناصر خلبان، CC0، <a href=\"https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3AShatebe.png\">صفحة الملف</a></li><li><span dir=\"ltr\" style=\"unicode-bidi:isolate\">ابن_ماجة.png</span> — إسلام، CC BY-SA 4.0، <a href=\"https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%81%3A%D8%A7%D8%A8%D9%86_%D9%85%D8%A7%D8%AC%D8%A9.png\">صفحة الملف</a></li></ul>"+ '\n'
     + '<h4>طلب إزالة</h4>\n'
     + '<p>لو أنت صاحب حق وعايز مادة أو ترجمة تتشال أو تتصحح، ابعت من <a href="/app/contact.html">صفحة التواصل</a> أو من <a href="/report/">صفحة البلاغ</a>، وهنراجع الطلب ونشيل اللينك لو لازم.</p>\n'
@@ -1491,6 +1493,49 @@ try {
 }
 
 fs.writeFileSync(path.join(ROOT, '_redirects'), redirects);
+
+
+/* ---------------- تدقيق جودة البيانات وإتاحته كملف إجمالي ---------------- */
+{
+  const ids = SHEIKHS.map(sh => sh.id);
+  const duplicateIds = ids.filter((id, i) => ids.indexOf(id) !== i);
+  const sectionIds = SECS.map(s => s.id);
+  const duplicateSections = sectionIds.filter((id, i) => sectionIds.indexOf(id) !== i);
+  const unknownSectionLinks = Object.entries(SHEIKH_SECS).flatMap(([sid, linked]) =>
+    (linked || []).filter(id => !SEC_BY_ID[id]).map(id => ({ scholar: sid, section: id })));
+  const photoDir = path.join(ROOT, 'brand', 'shuyukh-v1', 'scholars');
+  const photoIds = fs.existsSync(photoDir)
+    ? fs.readdirSync(photoDir).filter(n => /\\.(jpg|jpeg|png|webp)$/i.test(n)).map(n => n.replace(/\\.(jpg|jpeg|png|webp)$/i, ''))
+    : [];
+  const photoSet = new Set(photoIds);
+  const missingChannels = SHEIKHS.filter(sh => !sh.ch).length;
+  const malformedChannels = SHEIKHS.filter(sh => sh.ch && !/^https:\\/\\/(www\\.)?youtube\\.com\\//i.test(sh.ch)).length;
+  const missingPhotos = SHEIKHS.filter(sh => !photoSet.has(sh.id)).length;
+  const emptyBios = SHEIKHS.filter(sh => !String(sh.bio || '').trim()).length;
+  const duplicateBooks = BOOKS.map(b => b.id).filter((id, i, a) => a.indexOf(id) !== i);
+  const invalidBooks = BOOKS.filter(b => !/^https:\\/\\//i.test(b.url || '') || !(b.sections || []).every(id => SEC_BY_ID[id]));
+  const report = {
+    generated: TODAY, scholars: SHEIKHS.length, series: SERIES.length,
+    episodesIndexed: SERIES.reduce((a, s) => a + s.epCount, 0),
+    sections: SECS.length, sectionsWithScholars: SECS.filter(sec => sectionStats(sec.id).sheikhs.length > 0).length,
+    books: BOOKS.length, scholarPortraitFiles: photoIds.length,
+    scholarsWithoutPortrait: missingPhotos, scholarsWithoutChannel: missingChannels,
+    malformedChannelUrls: malformedChannels, emptyBiographies: emptyBios,
+    duplicateScholarIds: duplicateIds.length, duplicateSectionIds: duplicateSections.length,
+    unknownSectionLinks: unknownSectionLinks.length, duplicateBookIds: duplicateBooks.length,
+    invalidBookRecords: invalidBooks.length
+  };
+  fs.writeFileSync(path.join(ROOT, 'data-audit.json'), JSON.stringify(report, null, 2) + '\\n');
+  const blockers = [
+    duplicateIds.length && 'معرّفات علماء مكررة',
+    duplicateSections.length && 'معرّفات أقسام مكررة',
+    unknownSectionLinks.length && 'روابط لأقسام غير معرفة',
+    duplicateBooks.length && 'معرّفات كتب مكررة',
+    invalidBooks.length && 'سجلات كتب بروابط أو أقسام غير صالحة'
+  ].filter(Boolean);
+  if (blockers.length) throw new Error('فشل تدقيق بنية البيانات: ' + blockers.join('، '));
+  console.log('تدقيق البيانات: ' + JSON.stringify(report));
+}
 
 console.log('صفحات الشيوخ: ' + nSheikh);
 console.log('صفحات السلاسل: ' + nSeries);
