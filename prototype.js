@@ -83,8 +83,15 @@ function playlistCards(){
 }
 function render(){
  if(location.hash&&location.hash!=='#'&&location.hash!=='#/')return;
- var channels=S.filter(function(x){return !!x.ch;}).length;
  var series=S.reduce(function(n,x){return n+Object.keys(x.groups||{}).reduce(function(m,k){return m+(x.groups[k]||[]).length;},0);},0);
+ var official=window.__SITE_COUNTS__||{};
+ var metric=function(key,fallback){var value=Number(official[key]);return Number.isFinite(value)&&value>=0?value:fallback;};
+ var metrics={
+  scholars:metric('sheikhs',S.length),
+  series:metric('series',series),
+  episodes:metric('episodes',0),
+  sections:metric('sections',cats.length)
+ };
  var people=featured.map(portraitCard).join('');
  var cards=cats.map(sectionCard).join('');
  var seriesHtml=playlistCards();
@@ -102,7 +109,7 @@ function render(){
    '<div class="dx-hero-bottom"><span>منصة للمعرفة والبحث</span><span>01 / 04</span></div>'+
  '</section>'+
  '<section class="dx-stats"><div class="dx-stat-intro"><span>الموسوعة بالأرقام</span><b>مساحة علمية تتسع للاكتشاف</b></div>'+
-  '<div class="dx-stat"><b data-dx-count="'+S.length+'">'+ar(S.length)+'</b><span>ملف عالم وداعية</span></div><div class="dx-stat"><b data-dx-count="'+series+'">'+ar(series)+'</b><span>سلسلة وقائمة علمية</span></div><div class="dx-stat"><b data-dx-count="'+channels+'">'+ar(channels)+'</b><span>قناة مرتبطة بالملفات</span></div><div class="dx-stat"><b data-dx-count="'+cats.length+'">'+ar(cats.length)+'</b><span>مجالات علمية</span></div>'+
+  '<div class="dx-stat"><b data-dx-count="'+metrics.scholars+'" data-dx-metric="scholars">'+ar(metrics.scholars)+'</b><span>عالم وداعية</span></div><div class="dx-stat"><b data-dx-count="'+metrics.series+'" data-dx-metric="series">'+ar(metrics.series)+'</b><span>سلسلة متاحة</span></div><div class="dx-stat"><b data-dx-count="'+metrics.episodes+'" data-dx-metric="episodes">'+ar(metrics.episodes)+'</b><span>حلقة متاحة</span></div><div class="dx-stat"><b data-dx-count="'+metrics.sections+'" data-dx-metric="sections">'+ar(metrics.sections)+'</b><span>قسمًا علميًا</span></div>'+
  '</section>'+
  '<section class="dx-section dx-sections"><div class="dx-section-head"><div><span class="dx-overline">EXPLORE THE KNOWLEDGE</span><h2>تصفّح <em>العلوم</em></h2><p>كل علم بوابة، وكل بوابة تقودك إلى أعلامه وسلاسله.</p></div><a href="/sections/" class="dx-text-link">كل الأقسام <b>←</b></a></div><div class="dx-category-grid">'+cards+'</div></section>'+
  '<section class="dx-feature-band"><div class="dx-feature-head"><div><span class="dx-overline">PEOPLE OF KNOWLEDGE</span><h2>وجوه <em>من الموسوعة</em></h2><p>ملفات العلماء والدعاة وصورهم وموضوعاتهم.</p></div><a class="dx-text-link" href="#/sheikhs">استكشف الفهرس ←</a></div><div class="dx-people-rail">'+people+'</div></section>'+
