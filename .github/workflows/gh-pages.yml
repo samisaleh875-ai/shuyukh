@@ -51,8 +51,7 @@ jobs:
           python3 - <<'PY'
           import glob, re, urllib.parse, os
           NEW = 'https://samisaleh875-ai.github.io/shuyukh'
-          OLD = 'https://shuyukh.pages.dev'
-          n_dom = n_dup = n_add = 0
+          n_dup = n_add = 0
           noindex = 0
           total = 0
           for f in glob.glob('out/**/*', recursive=True):
@@ -65,10 +64,7 @@ jobs:
               o = s
               if f.endswith('.html'):
                   total += 1
-                  s = re.sub(r'<script>\\s*/\\* GHMIRROR \\*/.*?</script>', '', s, flags=re.S)
-                  if OLD in s:
-                      s = s.replace(OLD, NEW)
-                      n_dom += 1
+                  s = re.sub(r'<script>\s*/\* GHMIRROR \*/.*?</script>', '', s, flags=re.S)
                   s = re.sub(r'(href|src|action|content|data-[a-z-]+)="/(?!/|shuyukh/)', r'\1="/shuyukh/', s)
               # إصلاح المسارات الجذرية داخل ملفات JavaScript وCSS وبيانات التطبيق.
               s = re.sub(r"(['\"`])/(?!/|shuyukh/)", r"\1/shuyukh/", s)
@@ -93,7 +89,7 @@ jobs:
                   n_add += 1
               if s != o:
                   open(f, 'w', encoding='utf-8').write(s)
-          print('صفحات HTML:', total, '| اتصلح فيها الدومين:', n_dom, '| canonical مكرر اتشال:', n_dup, '| canonical اتضاف:', n_add, '| noindex (سيبناه):', noindex)
+          print('صفحات HTML:', total, '| canonical مكرر اتشال:', n_dup, '| canonical مكرر اتشال:', n_dup, '| canonical اتضاف:', n_add, '| noindex (سيبناه):', noindex)
           PY
           echo "ملفات: $(find out -type f | wc -l)"
           test -f out/index.html
