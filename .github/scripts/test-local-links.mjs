@@ -37,14 +37,17 @@ for (const file of htmlFiles) {
   const pagePath = relFile.replace(/(?:^|\/)index\.html$/, match => match === 'index.html' ? '' : '/');
   const pageUrl = new URL(BASE + pagePath, HOST);
   const baseMatch = source.match(/<base\b[^>]*\bhref\s*=\s*(["'])(.*?)\1/i);
-  const baseUrl = baseMatch ? new URL(baseMatch[2], pageUrl) : pageUrl;
+  const baseHref = baseMatch && baseMatch[2];
+  const baseUrl = baseHref === '/' ? new URL(BASE, HOST) : (baseHref ? new URL(baseHref, pageUrl) : pageUrl);
   const attrs = /\b(href|src|action|poster)\s*=\s*(["'])(.*?)\2/gis;
   let match;
   while ((match = attrs.exec(source))) {
     const value = match[3].trim();
     if (!value || ignored.test(value) || value.startsWith('//')) continue;
     let resolved;
-    try { resolved = new URL(value, baseUrl); }
+    try { resolved = value.startsWith('/') && !value.startsWith('//') && !value.startsWith(BASE)
+      ? new URL(BASE + value.replace(/^\\/+/, ''), HOST)
+      : new URL(value, baseUrl); }
     catch { failures.push(relFile + ': URL غير صالح ' + value); continue; }
     const target = localTarget(resolved);
     if (!target) continue;
