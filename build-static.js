@@ -1546,13 +1546,13 @@ fs.writeFileSync(path.join(ROOT, '_redirects'), redirects);
   const photoSourceFilesMissing = SHEIKHS.filter(sh => {
     const entry = photoSources[sh.id];
     if (!entry || !entry.photo) return false;
-    const relative = String(entry.photo).replace(/^\\/+/, '');
-    if (!/^scholars\\/[a-z0-9_-]+\\.(jpg|jpeg|png|webp)$/i.test(relative)) return true;
+    const relative = String(entry.photo).replace(/^\/+/, '');
+    if (!/^scholars\/[a-z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(relative)) return true;
     return !fs.existsSync(path.join(ROOT, 'brand', 'shuyukh-v1', relative));
   }).length;
   const photoFilesWithoutSource = photoIds.filter(id => {
     const entry = photoSources[id];
-    return !entry || !entry.photo || path.basename(String(entry.photo)).replace(/\\.(jpg|jpeg|png|webp)$/i, '') !== id;
+    return !entry || !entry.photo || path.basename(String(entry.photo)).replace(/\.(jpg|jpeg|png|webp)$/i, '') !== id;
   }).length;
   const photoSourceClasses = Object.values(photoSources).reduce((acc, entry) => {
     const key = String(entry && entry.class || 'unclassified');
