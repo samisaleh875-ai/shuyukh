@@ -65,6 +65,7 @@ jobs:
               o = s
               if f.endswith('.html'):
                   total += 1
+                  s = re.sub(r'<script>\\s*/\\* GHMIRROR \\*/.*?</script>', '', s, flags=re.S)
                   if OLD in s:
                       s = s.replace(OLD, NEW)
                       n_dom += 1
