@@ -1263,12 +1263,13 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
     render();
   }
   function setTheme(th){
-    document.documentElement.setAttribute("data-theme", th);
+    if(window.ShuyukhDesign && typeof window.ShuyukhDesign.setMode==="function") window.ShuyukhDesign.setMode(th);
+    else document.documentElement.setAttribute("data-theme", th);
     var tb=document.getElementById("themeBtn");
     if(tb) tb.innerHTML = th==="dark" ? '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><circle cx="12" cy="12" r="4.2" style="fill:none;stroke:currentColor"></circle><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" style="fill:none;stroke:currentColor"></path></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;display:block;fill:currentColor"><path d="M20.5 15.2A9 9 0 1 1 8.8 3.5a7.2 7.2 0 0 0 11.7 11.7z"></path></svg>';
     store(TH_KEY, th);
   }
-  setTheme(load(TH_KEY,"light"));
+  setTheme(load(TH_KEY,"dark"));
   var FS_KEY="sh_fs", FS=[["1","100%","100%"],["1.12","115%","115%"],["1.24","130%","130%"]], fsI=0;
   (function(){
     try{ var v=load(FS_KEY,"1"); for(var i=0;i<FS.length;i++){ if(FS[i][0]===v) fsI=i; } }catch(e){}
