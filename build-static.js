@@ -1536,6 +1536,29 @@ fs.writeFileSync(path.join(ROOT, '_redirects'), redirects);
     ? fs.readdirSync(photoDir).filter(n => /\.(jpg|jpeg|png|webp)$/i.test(n)).map(n => n.replace(/\.(jpg|jpeg|png|webp)$/i, ''))
     : [];
   const photoSet = new Set(photoIds);
+  const photoSourcesPath = path.join(ROOT, 'photo-sources.json');
+  const photoSources = fs.existsSync(photoSourcesPath)
+    ? JSON.parse(fs.readFileSync(photoSourcesPath, 'utf8'))
+    : {};
+  const scholarIdSet = new Set(SHEIKHS.map(sh => sh.id));
+  const photoMetadataMissing = SHEIKHS.filter(sh => !Object.prototype.hasOwnProperty.call(photoSources, sh.id)).length;
+  const photoMetadataOrphans = Object.keys(photoSources).filter(id => !scholarIdSet.has(id)).length;
+  const photoSourceFilesMissing = SHEIKHS.filter(sh => {
+    const entry = photoSources[sh.id];
+    if (!entry || !entry.photo) return false;
+    const relative = String(entry.photo).replace(/^\\/+/, '');
+    if (!/^scholars\\/[a-z0-9_-]+\\.(jpg|jpeg|png|webp)$/i.test(relative)) return true;
+    return !fs.existsSync(path.join(ROOT, 'brand', 'shuyukh-v1', relative));
+  }).length;
+  const photoFilesWithoutSource = photoIds.filter(id => {
+    const entry = photoSources[id];
+    return !entry || !entry.photo || path.basename(String(entry.photo)).replace(/\\.(jpg|jpeg|png|webp)$/i, '') !== id;
+  }).length;
+  const photoSourceClasses = Object.values(photoSources).reduce((acc, entry) => {
+    const key = String(entry && entry.class || 'unclassified');
+    acc[key] = (acc[key] || 0) + 1;
+    return acc;
+  }, {});
   const referenceScholars = SHEIKHS.filter(sh => sh.kind === 'alim');
   const contentProviders = SHEIKHS.filter(sh => sh.kind !== 'alim');
   const missingChannels = SHEIKHS.filter(sh => !sh.ch).length;
@@ -1552,6 +1575,8 @@ fs.writeFileSync(path.join(ROOT, '_redirects'), redirects);
     episodesIndexed: SERIES.reduce((a, s) => a + s.epCount, 0),
     sections: SECS.length, sectionsWithScholars: SECS.filter(sec => sectionStats(sec.id).sheikhs.length > 0).length,
     books: BOOKS.length, scholarPortraitFiles: photoIds.length,
+    photoSourceRecords: Object.keys(photoSources).length, photoMetadataMissing,
+    photoMetadataOrphans, photoSourceFilesMissing, photoFilesWithoutSource, photoSourceClasses,
     scholarsWithChannelLink: SHEIKHS.length - missingChannels, scholarsWithoutChannelLink: missingChannels,
     referenceScholars: referenceScholars.length, contentProviders: contentProviders.length,
     contentProvidersWithChannelLink, contentProvidersWithoutChannelLink,
@@ -1567,7 +1592,11 @@ fs.writeFileSync(path.join(ROOT, '_redirects'), redirects);
     duplicateSections.length && 'معرّفات أقسام مكررة',
     unknownSectionLinks.length && 'روابط لأقسام غير معرفة',
     duplicateBooks.length && 'معرّفات كتب مكررة',
-    invalidBooks.length && 'سجلات كتب بروابط أو أقسام غير صالحة'
+    invalidBooks.length && 'سجلات كتب بروابط أو أقسام غير صالحة',
+    photoMetadataMissing && 'سجلات شيوخ بلا بيانات مصدر صورة',
+    photoMetadataOrphans && 'بيانات مصادر صور لمعرّفات غير موجودة',
+    photoSourceFilesMissing && 'مصادر صور تشير إلى ملفات غير موجودة أو مسارات غير صالحة',
+    photoFilesWithoutSource && 'ملفات صور بلا سجل مصدر مطابق'
   ].filter(Boolean);
   if (blockers.length) throw new Error('فشل تدقيق بنية البيانات: ' + blockers.join('، '));
   console.log('تدقيق البيانات: ' + JSON.stringify(report));
