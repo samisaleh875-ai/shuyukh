@@ -76,3 +76,22 @@
     window.addEventListener('load', put);
   } catch (e) {}
 })();
+
+/* التحديث يظهر على طول: service worker + فحص نسخة (القيمة في الـHTML احتياطي) */
+(function () {
+  'use strict';
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/shuyukh/sw.js', { scope: '/shuyukh/' }).catch(function () {});
+    });
+  }
+  fetch('/shuyukh/version.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (v) {
+      if (!v || !v.build) return;
+      var seen = null;
+      try { seen = sessionStorage.getItem('bld:/shuyukh/'); sessionStorage.setItem('bld:/shuyukh/', v.build); } catch (e) { return; }
+      if (seen && seen !== v.build) { try { location.reload(); } catch (e) {} }
+    })
+    .catch(function () {});
+})();
