@@ -118,7 +118,7 @@ for (const group of ['sheikh', 'series']) {
     .filter(entry => entry.isDirectory() && fs.existsSync(path.join(dir, entry.name, 'index.html')))
     .filter(entry => {
       const page = fs.readFileSync(path.join(dir, entry.name, 'index.html'), 'utf8');
-      return !/<meta\\b[^>]*name=[\"']robots[\"'][^>]*content=[\"'][^\"']*noindex/i.test(page);
+      return !/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(page);
     })
     .map(entry => '/' + group + '/' + entry.name + '/');
   for (const route of expected) {
@@ -128,8 +128,8 @@ for (const group of ['sheikh', 'series']) {
 
 const removedPath = path.join(process.cwd(), 'removed.txt');
 if (fs.existsSync(removedPath)) {
-  for (const line of fs.readFileSync(removedPath, 'utf8').split(/\\r?\\n/)) {
-    const parts = line.trim().split(/\\s+/);
+  for (const line of fs.readFileSync(removedPath, 'utf8').split(/\r?\n/)) {
+    const parts = line.trim().split(/\s+/);
     if (parts.length < 2) continue;
     const oldSegments = parts[0].split('/').filter(Boolean).map(segment => {
       try { return decodeURIComponent(segment); } catch { return segment; }
@@ -141,7 +141,7 @@ if (fs.existsSync(removedPath)) {
     }
     const redirectHtml = fs.readFileSync(redirectFile, 'utf8');
     const targetPath = '/' + parts[1].split('/').filter(Boolean).join('/') + '/';
-    if (!/<meta\\b[^>]*name=[\"']robots[\"'][^>]*content=[\"'][^\"']*noindex/i.test(redirectHtml)) {
+    if (!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(redirectHtml)) {
       fail('صفحة التحويل يجب أن تكون noindex: ' + parts[0]);
     }
     if (!redirectHtml.includes(SITE + targetPath)) {
