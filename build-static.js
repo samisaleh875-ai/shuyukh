@@ -991,7 +991,7 @@ function formPage(cfg) {
     + 'var W=' + JSON.stringify(WORKER + '/api/submit') + ';'
     + 'var f=document.getElementById("theform"),m=document.getElementById("formmsg"),b=document.getElementById("sendbtn");'
     + 'if(!f)return;'
-    + 'f.addEventListener("submit",function(ev){ev.preventDefault();'
+    + 'f.addEventListener("submit",function(ev){ev.preventDefault();if(!f.checkValidity()){f.reportValidity();return;}'
     + 'var g=function(n){var el=f.elements[n];return el?el.value:"";};'
     + 'var d={type:' + JSON.stringify(cfg.type) + ',name:g("sname"),url:g("surl"),message:g("smsg"),contact:g("scontact"),hp:g("shp")};'
     + 'b.disabled=true;m.className="formmsg";m.textContent="";'
@@ -999,7 +999,7 @@ function formPage(cfg) {
     + '.then(function(r){return r.json().then(function(j){return{s:r.status,j:j||{}};}).catch(function(){return{s:r.status,j:{}};});})'
     + '.then(function(x){'
     + 'if(x.j.ok){f.reset();m.className="formmsg ok";m.textContent=' + JSON.stringify(cfg.thanks) + ';}'
-    + 'else if(x.s===429||x.s>=500||x.s===0){m.className="formmsg err";m.textContent="الخدمة مشغولة دلوقتي — جرّب بعد شوية، أو ابعت على samisaleh875@gmail.com.";}'
+    + 'else {m.className="formmsg err";m.textContent=x.s===429?"وصلنا عدد كبير من الرسائل — جرّب بعد شوية.":(x.s>=500||x.s===0?"الخدمة مشغولة دلوقتي — جرّب بعد شوية، أو ابعت على samisaleh875@gmail.com.":"الإرسال لم يكتمل. راجع البيانات وحاول مرة تانية.");}'
     + '}).catch(function(){m.className="formmsg err";m.textContent="ماحصلش إرسال دلوقتي — جرّب تاني بعد شوية، أو ابعت على samisaleh875@gmail.com.";})'
     + '.then(function(){b.disabled=false;});});})();';
   let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a></div>\n';
