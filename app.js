@@ -248,6 +248,8 @@ window.__EPISODE_AVAILABILITY__={"1b0N7nIoFU0":"private","1ywUv9LTX-M":"private"
   var TOPICS = [];
   SERIES.forEach(function(x){ if(TOPICS.indexOf(x.g)<0) TOPICS.push(x.g); });
   var app = document.getElementById("app");
+  /* الصفحة الرئيسية الجديدة ثابتة في HTML؛ احتفظ بها عند العودة إلى المسار الرئيسي. */
+  var STATIC_HOME_HTML = app ? app.innerHTML : "";
   var qEl = document.getElementById("q");
   var toastEl = document.getElementById("toast");
   var deferredPrompt = null;
@@ -1102,7 +1104,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     var q = qEl.value.trim();
     var html;
     if(q.length >= 2 && p[0]!=="series"){ html = vSearch(q); }
-    else if(!p.length){ html = vHome(); }
+    else if(!p.length){ html = STATIC_HOME_HTML || vHome(); }
     else if(p[0]==="sheikh"){ html = vSheikh2(decodeURIComponent(p[1]||"")); }
     else if(p[0]==="series"){ html = vSeries2(p[1], p[2], p[3]); }
     else if(p[0]==="topic"){ html = vTopic(decodeURIComponent(p[1]||"")); }
