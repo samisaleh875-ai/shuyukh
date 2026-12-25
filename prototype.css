@@ -664,3 +664,11 @@ footer{
 .books-catalog-meta a{color:var(--teal);font-weight:800;text-decoration:none;white-space:nowrap}
 .books-catalog-more{margin:14px 0;text-align:center;line-height:1.8}
 @media(max-width:560px){.books-catalog-item{align-items:flex-start;flex-direction:column}.books-catalog-meta{justify-content:flex-start}}
+
+/* Browse controls for the books catalogue */
+.books-catalog-filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.books-catalog-filters .chip{cursor:pointer;font:inherit}
+.books-catalog-filters .chip.on{border-color:var(--teal);background:var(--goldbg);color:var(--txt)}
+.books-catalog-count{margin:8px 0 12px;color:var(--mut);font-size:.92rem}
+.books-catalog-more{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.books-catalog-more .btn{min-height:44px}
