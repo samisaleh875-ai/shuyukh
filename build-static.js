@@ -1485,6 +1485,15 @@ function writeStaticRedirect(oldPath, targetPath) {
   return true;
 }
 let redirectPages = 0;
+/* التحويلات اليدوية القديمة لها الأولوية على أي اسم سلسلة قديم متشابه. */
+try {
+  const removed = fs.readFileSync(path.join(ROOT, 'removed.txt'), 'utf8');
+  for (const line of removed.split(/\r?\n/)) {
+    const parts = line.trim().split(/\s+/);
+    if (parts.length < 2) continue;
+    if (writeStaticRedirect(parts[0], parts[1])) redirectPages++;
+  }
+} catch (e) {}
 for (const s of EMPTY_SERIES) {
   if (writeStaticRedirect('/series/' + s.slug + '/', '/sheikh/' + s.sid + '/')) redirectPages++;
   const old = String(s.oldSlug || '').trim();
@@ -1495,14 +1504,6 @@ for (const s of SERIES) {
   if (!old || old === s.slugEnc || !/^[A-Za-z0-9._-]+$/.test(old)) continue;
   if (writeStaticRedirect('/series/' + old + '/', '/series/' + s.slugEnc + '/')) redirectPages++;
 }
-try {
-  const removed = fs.readFileSync(path.join(ROOT, 'removed.txt'), 'utf8');
-  for (const line of removed.split(/\r?\n/)) {
-    const parts = line.trim().split(/\s+/);
-    if (parts.length < 2) continue;
-    if (writeStaticRedirect(parts[0], parts[1])) redirectPages++;
-  }
-} catch (e) {}
 console.log('صفحات التحويل الثابتة المتوافقة مع GitHub Pages: ' + redirectPages);
 
 /* ---------------- صفحات مسارات التطبيق (كانت بترجع 404 لو اتكتبت مباشرة) ---------------- */
