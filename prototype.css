@@ -399,3 +399,57 @@ body:has(.dx-home){background:#f2f4f1}
 
 /* زر «استكشف الشيوخ»: قاعدة الثيم html[data-jqt] a:not(.btn) كانت بتفرض لون الأكسنت (أبيض) على الذهبي الفاتح */
 html[data-jqt] a.dx-btn-gold,html[data-jqt] a.dx-btn-gold *{color:#172630!important}
+
+
+/* 2026-12-25 — تثبيت تخطيط واجهة البداية ومنع تراكب النص والصورة */
+.dx-hero{min-height:0!important;overflow:hidden!important}
+.dx-hero-grid{
+  direction:rtl!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr)!important;
+  align-items:center!important;
+  gap:clamp(22px,3.2vw,48px)!important;
+  width:100%!important;
+  max-width:1220px!important;
+  min-height:0!important;
+  padding:clamp(34px,5vw,64px) clamp(20px,3.2vw,42px) 38px!important;
+  box-sizing:border-box!important;
+}
+.dx-hero-content,.dx-hero-art{min-width:0!important;width:100%!important;max-width:100%!important}
+.dx-hero-content{grid-column:1!important;grid-row:1!important;z-index:2!important}
+.dx-hero-art{grid-column:2!important;grid-row:1!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.dx-art-panel{width:100%!important;max-width:470px!important;min-width:0!important;margin:0 auto!important;box-sizing:border-box!important}
+.dx-art-gallery{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)!important}
+.dx-art-gallery .dx-photo{min-width:0!important;min-height:0!important}
+.dx-hero-content h1{max-width:100%!important;overflow-wrap:anywhere!important}
+.dx-hero-content>p{max-width:54ch!important}
+.dx-search{width:100%!important;max-width:590px!important;min-width:0!important;box-sizing:border-box!important}
+.dx-search input{min-width:0!important;width:100%!important}
+.dx-hero-actions{align-items:stretch!important}
+.dx-hero-actions>a{min-width:0!important;justify-content:center!important}
+.dx-live{max-width:100%!important}
+.dx-hero-bottom{max-width:1220px!important;box-sizing:border-box!important}
+@media(max-width:900px){
+  .dx-hero-grid{grid-template-columns:minmax(0,1fr) minmax(260px,.82fr)!important;gap:20px!important;padding:34px 22px 28px!important}
+  .dx-art-gallery{height:250px!important}
+  .dx-hero h1{font-size:clamp(2.35rem,5vw,3.5rem)!important;letter-spacing:-.7px!important}
+}
+@media(max-width:760px){
+  .dx-hero-grid{grid-template-columns:minmax(0,1fr)!important;gap:24px!important;padding:30px 17px 24px!important}
+  .dx-hero-content{grid-column:1!important;grid-row:1!important}
+  .dx-hero-art{grid-column:1!important;grid-row:2!important;min-height:0!important}
+  .dx-art-panel{max-width:560px!important}
+  .dx-art-gallery{height:clamp(190px,52vw,260px)!important;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)!important}
+  .dx-hero-content>p{max-width:100%!important}
+  .dx-search{max-width:none!important}
+}
+@media(max-width:420px){
+  .dx-hero-grid{padding-inline:13px!important;gap:19px!important}
+  .dx-art-panel{padding:11px!important}
+  .dx-art-panel-head{align-items:flex-start!important;flex-wrap:wrap!important}
+  .dx-art-gallery{height:190px!important;gap:7px!important}
+  .dx-gallery-side{gap:7px!important}
+  .dx-hero-actions{display:grid!important;grid-template-columns:1fr!important}
+  .dx-hero-actions>a{width:100%!important}
+  .dx-live{gap:7px!important;font-size:.72rem!important}
+}
