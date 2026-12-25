@@ -25,7 +25,7 @@ html[data-jqt] .btn,html[data-jqt] .button,html[data-jqt] .b,html[data-jqt] butt
   background:linear-gradient(180deg,var(--si-hd2),var(--si-hd1))!important;color:#fdf9ee!important;
   border-color:transparent!important}
 html[data-jqt] .btn.ghost,html[data-jqt] .chip{background:transparent!important;color:var(--si-ink)!important;border-color:var(--si-line)!important}
-html[data-jqt] a:not(header a):not(.btn):not(.button):not(.cta):not(.dl){color:var(--t-accent)!important}
+html[data-jqt] a:not(header a):not(.btn):not(.button):not(.cta):not(.dl):not(.dx-btn-gold):not(.dx-btn-glass){color:var(--t-accent)!important}
 html[data-jqt] h1,html[data-jqt] h2,html[data-jqt] h3{color:var(--si-hd1)!important}
 html[data-jqt] header h1,html[data-jqt] header h2,html[data-jqt] .hero h1,html[data-jqt] .hero h2{color:#fdf9ee!important}
 html[data-jqt] footer{background:var(--si-card)!important;color:var(--si-muted)!important;border-color:var(--si-line)!important}
