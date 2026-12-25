@@ -1,7 +1,6 @@
 name: deploy-github-pages
-# نقل موسوعة الشيوخ من كلاود فلير إلى GitHub Pages.
-# الموقع بيتنشر تحت https://samisaleh875-ai.github.io/shuyukh/
-# كل المسارات المطلقة جوه الصفحات بتتحوّل لـ/shuyukh/... عشان التنقّل يشتغل تحت المسار الفرعي.
+# النشر الرسمي لموسوعة الشيوخ عبر GitHub Pages فقط.
+# كل المسارات المطلقة في HTML وJavaScript وCSS تتحول لمسار المشروع /shuyukh/.
 on:
   push:
     branches: [main]
@@ -21,40 +20,52 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: تجهيز شجرة النشر (إعادة كتابة المسارات المطلقة)
+      - name: توليد الصفحات والفهارس من أحدث البيانات
         run: |
           set -euo pipefail
+          node build-static.js
+          node - <<'NODE'
+          const fs = require('fs');
+          const sections = JSON.parse(fs.readFileSync('sections.json', 'utf8')).sections;
+          const missing = sections.filter(s => !fs.existsSync(`section/${s.id}/index.html`));
+          if (missing.length) throw new Error('صفحات أقسام ناقصة: ' + missing.map(s => s.id).join(', '));
+          if (!fs.existsSync('sections-data.js') || !fs.existsSync('sitemap-index.xml')) throw new Error('ملفات الفهارس الأساسية غير متولدة');
+          const sheikhs = fs.readdirSync('sheikh').filter(x => fs.existsSync(`sheikh/${x}/index.html`));
+          const series = fs.readdirSync('series').filter(x => fs.existsSync(`series/${x}/index.html`));
+          console.log(`تم التحقق من ${sections.length} قسمًا و${sheikhs.length} صفحة شيخ و${series.length} صفحة سلسلة.`);
+          NODE
           mkdir -p out
           rsync -a ./ out/ --exclude '.git' --exclude '.github' --exclude 'out' --exclude '.deploy' --exclude '*.md' --exclude '*.tar.gz' --exclude '*.tgz'
           python3 - <<'PY'
-          import glob, re, urllib.parse
+          import glob, re, urllib.parse, os
           NEW = 'https://samisaleh875-ai.github.io/shuyukh'
           OLD = 'https://shuyukh.pages.dev'
           n_dom = n_dup = n_add = 0
           noindex = 0
           total = 0
-          for f in glob.glob('out/**/*.html', recursive=True):
+          for f in glob.glob('out/**/*', recursive=True):
+              if not os.path.isfile(f) or not f.endswith(('.html', '.js', '.css', '.webmanifest')):
+                  continue
               try:
                   s = open(f, encoding='utf-8').read()
               except Exception:
                   continue
               o = s
-              total += 1
-              # 1) كل لينك مطلق قديم (canonical / og:url / أي رابط) يروح للينك النهائي
-              if OLD in s:
-                  s = s.replace(OLD, NEW)
-                  n_dom += 1
-              # 2) المسارات المطلقة جوه الصفحة تبقى تحت /shuyukh/
-              s = re.sub(r'(href|src|action|content|data-[a-z-]+)="/(?!/|shuyukh/)', r'\1="/shuyukh/', s)
-              # أي مسار مطلق جوه نصوص JS
+              if f.endswith('.html'):
+                  total += 1
+                  if OLD in s:
+                      s = s.replace(OLD, NEW)
+                      n_dom += 1
+                  s = re.sub(r'(href|src|action|content|data-[a-z-]+)="/(?!/|shuyukh/)', r'\1="/shuyukh/', s)
+              # إصلاح المسارات الجذرية داخل ملفات JavaScript وCSS وبيانات التطبيق.
               s = re.sub(r"(['\"`])/(?!/|shuyukh/)", r"\1/shuyukh/", s)
-              s = re.sub(r'url\(/(?!/)', 'url(/shuyukh/', s)
-              # GHMIRROR: الشرط يشتغل على المرايا (*.pages.dev) بس — كان بيحوّل github.io لنفسه = حلقة تحميل.
-              s = s.replace('.github.io$/i.test(location.hostname)', '.pages.dev$/i.test(location.hostname)')
-              s = s.replace(r'\.github\.io$/i.test(location.hostname)', r'\.pages\.dev$/i.test(location.hostname)')
+              s = re.sub(r'url\(/(?!/|shuyukh/)', 'url(/shuyukh/', s)
               # 3) canonical واحد بس: لو أكتر من واحد نشيل الزيادة
               tags = re.findall(r'<link[^>]+rel=["\']canonical["\'][^>]*>', s, re.I)
               if len(tags) > 1:
@@ -75,7 +86,7 @@ jobs:
                   n_add += 1
               if s != o:
                   open(f, 'w', encoding='utf-8').write(s)
-          print('صفحات:', total, '| اتصلح فيها الدومين:', n_dom, '| canonical مكرر اتشال:', n_dup, '| canonical اتضاف:', n_add, '| noindex (سيبناه):', noindex)
+          print('صفحات HTML:', total, '| اتصلح فيها الدومين:', n_dom, '| canonical مكرر اتشال:', n_dup, '| canonical اتضاف:', n_add, '| noindex (سيبناه):', noindex)
           PY
           echo "ملفات: $(find out -type f | wc -l)"
           test -f out/index.html
