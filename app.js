@@ -708,6 +708,7 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
     var shs = S.map(function(sh){ return {sh:sh, r:shRank2(sh, term)}; }).filter(function(o){ return o.r>0; })
       .sort(function(a,b){ return b.r-a.r; }).map(function(o){ return o.sh; });
     var srs = SERIES.filter(function(x){ return shMatch(x.title+" "+x.g+" "+x.sname, term); });
+    var bks = allBooks().filter(function(b){ return epNorm(b.title+" "+b.category+" "+b.scholar).indexOf(epNorm(q.trim()))>=0; });
     if(shs.length){
       h += '<h3 class="sec">'+esc(t("sheikhs_h"))+'</h3><div class="grid">';
       shs.forEach(function(sh){
@@ -721,7 +722,16 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
       srs.slice(0,80).forEach(function(x){ h += rowHtml(x); });
       h += '</div>';
     }
-    if(!shs.length && !srs.length){
+    if(bks.length){
+      h += '<h3 class="sec">'+esc(t("books_h"))+' ('+arN(bks.length)+')</h3><div class="rows">';
+      bks.slice(0,40).forEach(function(b){
+        h += '<a class="row" href="#/sheikh/'+encodeURIComponent(b.sid)+'"><div class="ri"><div class="rt">'+esc(b.title)+'</div><div class="rmeta"><span class="chip small">'+esc(b.scholar)+'</span><span class="chip small">'+esc(b.category)+'</span></div></div></a>';
+      });
+      h += '</div>';
+      if(bks.length>40) h += '<p class="muted">نعرض أول '+arN(40)+' من '+arN(bks.length)+' نتيجة في الكتب. <a href="#/books" style="color:var(--teal);font-weight:800">افتح فهرس الكتب ←</a></p>';
+      else h += '<p class="muted"><a href="#/books" style="color:var(--teal);font-weight:800">افتح فهرس الكتب ←</a></p>';
+    }
+    if(!shs.length && !srs.length && !bks.length){
       var sug = TOPICS.slice(0,6).map(function(tp){ return '<button class="btn" type="button" data-sug="'+esc(tp)+'">'+esc(topicName(tp))+'</button>'; }).join('');
       h += '<div class="empty" id="searchempty"><b>'+esc(t("nores_t"))+'</b>'+esc(t("nores_p"))+'<div class="chips">'+sug+'</div></div>';
     }
