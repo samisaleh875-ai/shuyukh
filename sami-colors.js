@@ -89,7 +89,7 @@
     btn.type = 'button'; btn.id = 'sc-colorbtn'; btn.className = 'sc-colorbtn iconbtn';
     btn.setAttribute('aria-label', 'ألوان الموقع'); btn.setAttribute('title', 'ألوان الموقع');
     btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
-    btn.innerHTML = '<svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="11" cy="18" r="2" fill="currentColor" stroke="none"/></svg>';
+    btn.innerHTML = '<img src="' + PAL_ICON + '" alt="" width="23" height="23" aria-hidden="true" style="display:block;width:23px;height:23px">';
     var langBtn = document.getElementById('langBtn');
     if (langBtn && langBtn.parentNode === tools) tools.insertBefore(btn, langBtn.nextSibling);
     else tools.appendChild(btn);
