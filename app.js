@@ -1255,6 +1255,8 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
 
   /* ---------------- counters (free, no personal data) ---------------- */
   var CAPI = "https://sami-counters.samisaleh875.workers.dev/api/count?site=shuyukh&type=view";
+  /* الأرقام بقت من ملف ثابت جنب app.js — صفر طلبات على Worker للقراءة */
+  var COUNTS = (function(){ var t=document.querySelector('script[src*="app.js"]'); var b=(t&&t.src)||location.href; return b.replace(/[?#].*$/,"").replace(/[^/]*$/,"") + "counters.json"; })();
   function paintCount(id, n){ var el=document.getElementById(id); if(!el || typeof n!=="number") return; var w=el.closest(".cnt"); if(w){ if(!(n>0)){ w.hidden=true; el.textContent=""; return; } w.hidden=false; } if(L!=="ar"){ el.textContent=String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); return; } el.textContent=String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u066C").replace(/[0-9]/g,function(d){return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".charAt(+d);}); }
   function paintAll(d){ if(!d) return; paintCount("c-visits-v2", d.total||0); paintCount("c-installs", d.dl||0); }
   function paintDl(){ if(true) return; fetch("/counts.json", {cache:"no-store"}).then(function(r){return r.json();}).then(function(d){ if(d && typeof d.dl==="number") paintCount("c-installs", d.dl); }).catch(function(){}); }
@@ -1270,7 +1272,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     try{ seen = localStorage.getItem(V_KEY); }catch(e){}
     var url = CAPI;
     function paintFromStats(){
-      fetch(CAPI, { cache: "no-store" })
+      fetch(COUNTS, { cache: "no-store" })
         .then(function(r){ return r.json(); })
         .then(function(d){ paintAll(d); })
         .catch(function(){});
