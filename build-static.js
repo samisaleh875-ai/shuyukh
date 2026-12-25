@@ -997,7 +997,7 @@ function formPage(cfg) {
     + 'if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(message).then(done).catch(function(){fallback();});}else{fallback();}'
     + 'function fallback(){var t=document.createElement("textarea");t.value=message;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}document.body.removeChild(t);copy.textContent=ok?"تم نسخ الرسالة":"تعذر النسخ — انسخ النص يدويًا من البريد";}});'
     + 'm.className="formmsg ok";m.textContent="تم تجهيز الرسالة ولم تُرسل بعد. ";m.appendChild(link);m.appendChild(document.createTextNode(" أو "));m.appendChild(copy);'
-    + 'var note=document.createElement("span");note.textContent=" — أرسلها من تطبيق البريد، أو انسخ النص والصقه في رسالة جديدة.";m.appendChild(note);'
+    + 'var note=document.createElement("span");note.textContent=" — اضغط إرسال داخل تطبيق البريد لإتمام الإرسال، أو انسخ النص والصقه في رسالة جديدة.";m.appendChild(note);'
     + '});})();';
   let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a></div>\n';
   body += '<h3 class="sec">' + esc(cfg.title) + '</h3>\n';
