@@ -467,7 +467,7 @@ function shell(opts) {
     + '<meta name="twitter:image" content="' + SITE + '/brand/shuyukh-v1/og.jpg">\n'
     + '<link rel="manifest" href="/manifest.webmanifest">\n'
     + '<link rel="stylesheet" href="/site.css">\n'
-    + '<link rel="stylesheet" href="/prototype.css?v=2">\n'
+    + '<link rel="stylesheet" href="/prototype.css?v=3">\n'
     + '<link rel="stylesheet" href="/header-row.css?v=20261223g">\n'
     + '<script src="/network-bar.js?v=20261222b" defer></script>\n'
     + '<link rel="stylesheet" href="/sami-themes.css?v=20261222b">\n'
