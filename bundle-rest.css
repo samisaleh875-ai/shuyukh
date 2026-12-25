@@ -827,15 +827,7 @@ html[data-jqt="gold"] header a,html[data-jqt="gold"] header button,html[data-jqt
 .wk-kick{color:#806130!important}
 
 
-.sc-wheel{
-  width:24px;height:24px;border-radius:50%;display:block;position:relative;
-  background:conic-gradient(#e05c5c, #e08a3c, #d9b62e, #8fbf3a, #3fbf6a, #2fb6a6, #3aa7d9, #4a7ee0, #7a63d9, #a45fd9, #d95fa8, #d95f6a);
-  filter:saturate(1.05);
-  box-shadow:inset 0 0 0 1px rgba(0,0,0,.16), 0 0 0 2px var(--sc-surface);
-}
-
-.sc-wheel::after{content:"";position:absolute;inset:7px;border-radius:50%;
-  background:var(--sc-panel);box-shadow:inset 0 0 0 1px var(--sc-hair)}
+/* Legacy rainbow wheel removed; monochrome icon is provided by the v3 design control. */
 
 .sc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 
@@ -950,12 +942,7 @@ html[data-theme="dark"] body,html[data-palette][data-theme="dark"] body{backgrou
 html[data-theme="dark"] .ep,html[data-theme="dark"] .ep .ept2,html[data-theme="dark"] .ep a{color:#e9f1f8!important}
 html[data-theme="dark"] .ep .epi{color:#50c4ff!important}
 
-/* أمان: أيقونة الألوان لازم تفضل ظاهرة جوه الهيدر مهما كانت قواعد الثيم */
-html[data-jqt] header .sc-wheel,html[data-jqt] header.top .sc-wheel,html[data-jqt] .site-header .sc-wheel{
-  background-image:conic-gradient(#e05c5c,#e08a3c,#d9b62e,#8fbf3a,#3fbf6a,#2fb6a6,#3aa7d9,#4a7ee0,#7a63d9,#a45fd9,#d95fa8,#d95f6a)!important;
-  background-color:transparent!important;color:transparent!important;
-}
-html[data-jqt] header .sc-btn,html[data-jqt] header .iconbtn{background-color:var(--sc-surface)!important;background-image:none!important;color:var(--sc-ink)!important}
+/* Legacy data-jqt color-wheel overrides retired. */
 
 /* كارت الشيخ: حرف الاسم على لون مشتق من الهاش بدل الرمز المكرر */
 .ph.medal.init{
