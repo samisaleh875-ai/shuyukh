@@ -629,7 +629,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     document.body.appendChild(m);
     (document.getElementById("closeGuide")||{addEventListener:function(){}}).addEventListener("click", function(){ m.remove(); });
   }
-  window.addEventListener("appinstalled", function(){ countHit("installs"); toast(t("inst_btn")); });
+  window.addEventListener("appinstalled", function(){ toast(t("inst_btn")); });
 
   /* ---------------- tools ---------------- */
   var TK_TASBIH="sh_tasbih_v1", TK_CITY="sh_city_v1";
@@ -1074,7 +1074,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
           var p = deferredPrompt; deferredPrompt = null;
           try{
             p.prompt();
-            p.userChoice.then(function(r){ if(r && r.outcome==="accepted") countHit("installs"); }).catch(function(){});
+            p.userChoice.then(function(r){ if(r && r.outcome==="accepted") toast(t("inst_btn")); }).catch(function(){});
             return;
           }catch(e){}
         }
