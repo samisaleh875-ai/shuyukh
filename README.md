@@ -9,7 +9,9 @@
 كل تحديث للموقع يُبنى ويُنشر عبر GitHub Actions إلى GitHub Pages عند الدفع إلى `main`.
 ملف سير النشر: `.github/workflows/gh-pages.yml`.
 
-لا تستخدم Cloudflare Pages لهذا المشروع، ولا ترفع نسخة موازية إليه. رابط GitHub Pages أعلاه هو الرابط الحي المعتمد.
+GitHub Pages هو مسار الاستضافة والنشر الوحيد. لا توجد مهام نشر إلى Cloudflare في GitHub Actions، ولا تُرفع نسخة موازية للموقع. رابط GitHub Pages أعلاه هو الرابط الحي المعتمد.
+
+ملف `worker/index.js` محفوظ كمصدر تكامل النماذج القائم؛ اختبارات GitHub تتحقق من سماح CORS لنطاق GitHub Pages ومنع النطاقات غير الموثوقة. لا يقوم سير العمل بنشر الـ Worker أو تغيير أي خدمة خارج GitHub.
 
 ## البناء المحلي
 
