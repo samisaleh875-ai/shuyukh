@@ -1461,7 +1461,7 @@ const sitemapIndex = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmln
 fs.writeFileSync(path.join(ROOT, 'sitemap-index.xml'), sitemapIndex);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n');
 /* GitHub Pages لا يقرأ ملفات قواعد التحويل الخاصة بمضيفات أخرى؛ ننشئ صفحات تحويل HTML فعلية. */
-function writeStaticRedirect(oldPath, targetPath) {
+function writeStaticRedirect(oldPath, targetPath, force = false) {
   const oldSegments = oldPath.split('/').filter(Boolean).map(x => {
     try { return decodeURIComponent(x); } catch (e) { return x; }
   });
@@ -1469,7 +1469,7 @@ function writeStaticRedirect(oldPath, targetPath) {
   if (!oldSegments.length || !target || oldSegments.some(x => x === '.' || x === '..' || x.includes('/') || x.includes('\\'))) return false;
   const dir = path.join(ROOT, ...oldSegments);
   const out = path.join(dir, 'index.html');
-  if (fs.existsSync(out)) return false;
+  if (fs.existsSync(out) && !force) return false;
   fs.mkdirSync(dir, { recursive: true });
   const relative = path.posix.relative('/' + oldSegments.join('/'), '/' + target);
   const href = (relative || '.') + (relative && !relative.endsWith('/') ? '/' : '');
@@ -1491,13 +1491,13 @@ try {
   for (const line of removed.split(/\r?\n/)) {
     const parts = line.trim().split(/\s+/);
     if (parts.length < 2) continue;
-    if (writeStaticRedirect(parts[0], parts[1])) redirectPages++;
+    if (writeStaticRedirect(parts[0], parts[1], true)) redirectPages++;
   }
 } catch (e) {}
 for (const s of EMPTY_SERIES) {
-  if (writeStaticRedirect('/series/' + s.slug + '/', '/sheikh/' + s.sid + '/')) redirectPages++;
+  if (writeStaticRedirect('/series/' + s.slug + '/', '/sheikh/' + s.sid + '/', true)) redirectPages++;
   const old = String(s.oldSlug || '').trim();
-  if (old && /^[A-Za-z0-9._-]+$/.test(old) && writeStaticRedirect('/series/' + old + '/', '/sheikh/' + s.sid + '/')) redirectPages++;
+  if (old && /^[A-Za-z0-9._-]+$/.test(old) && writeStaticRedirect('/series/' + old + '/', '/sheikh/' + s.sid + '/', true)) redirectPages++;
 }
 for (const s of SERIES) {
   const old = String(s.oldSlug || '').trim();
