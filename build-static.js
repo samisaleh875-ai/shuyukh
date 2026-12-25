@@ -483,7 +483,7 @@ function shell(opts) {
     + '<link rel="stylesheet" href="/header-row.css?v=20261223g">\n'
     + '<script src="/network-bar.js?v=20261222b" defer></script>\n'
     + '<link rel="stylesheet" href="/sami-themes.css?v=20261222b">\n'
-    + '<link rel="stylesheet" href="/sami-color-icon.css?v=20261222c">\n'
+    + '<link rel="stylesheet" href="/sami-color-icon.css?v=20261226b">\n'
     + '<link rel="stylesheet" href="/sami-theme-adapter.css?v=20261222f">\n'
     + ld + '\n'
     + '<link rel="icon" type="image/png" sizes="16x16" href="/brand/shuyukh-v1/icon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/brand/shuyukh-v1/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shuyukh-v1/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/brand/shuyukh-v1/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/brand/shuyukh-v1/apple-touch-icon.png"><link rel="apple-touch-icon" sizes="152x152" href="/brand/shuyukh-v1/icon-152.png"><link rel="apple-touch-icon" sizes="120x120" href="/brand/shuyukh-v1/icon-120.png"><link rel="stylesheet" href="/brand/shuyukh-v1/header.css"></head>\n<body>\n'
@@ -494,7 +494,7 @@ function shell(opts) {
     + footerHtml()
     + "<script>/*الوصف في خانة البحث يتقصّر على الشاشات الضيقة بدل ما يتقطع في النص*/(function(){var q=document.getElementById('q');if(!q)return;var L='ابحث باسم شيخ أو عنوان سلسلة أو موضوع…',M='ابحث باسم شيخ أو سلسلة…',S='ابحث باسم شيخ…';\nfunction fit(){var w=(q.clientWidth||0)-30;q.placeholder=(w>=320)?L:((w>=200)?M:S);}fit();window.addEventListener('resize',fit);setTimeout(fit,600);})();</script>" + '\n'
     + "<script>/*اللون الافتراضي قبل ما ودجت الألوان يحمّل اختيار الزائر*/(function(){try{var d=document.documentElement;if(!d.getAttribute('data-jqt'))d.setAttribute('data-jqt','bronze');}catch(e){}})();</script>" + '\n'
-    + '<script src="/sami-colors.js?v=20261226a" data-site="shuyukh" data-icon="/brand/shuyukh-v1/header.webp" data-name="موسوعة الشيوخ" defer></script>'
+    + '<script src="/sami-colors.js?v=20261226b" data-site="shuyukh" data-icon="/brand/shuyukh-v1/header.webp" data-name="موسوعة الشيوخ" defer></script>'
     + '\n'
     + '</body>\n</html>\n';
 }
