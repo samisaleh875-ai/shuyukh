@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 'use strict';
 
-const fs = require('node:fs');
-const path = require('node:path');
+import fs from 'node:fs';
+import path from 'node:path';
 
 const SITE = 'https://samisaleh875-ai.github.io/shuyukh';
 const sitemapPath = path.join(process.cwd(), 'sitemap.xml');
