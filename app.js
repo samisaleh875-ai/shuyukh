@@ -405,7 +405,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
       var hh=hueOf(sh.id || sh.name);
       return '<div class="ph medal init" style="--ih:'+hh+'"><span>'+esc(initialOf(sh))+'</span></div>';
     }
-    return '<div class="ph"><img src="/brand/shuyukh-v1/scholars/' + esc(sh.id) + '.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'"></div>';
+    return '<div class="ph"><img src="/shuyukh/brand/shuyukh-v1/scholars/' + esc(sh.id) + '.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'"></div>';
   }
   function statCard(href, n, label){
     return '<a class="hstat" href="' + href + '"><b data-count="' + n + '">' + arN(n) + '</b><span>' + esc(label) + '</span></a>';
@@ -422,7 +422,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     var h = '';
     /* ---- الهيرو ---- */
     h += '<section class="hero rise">'
-      + '<div class="hero-media"><img src="/brand/shuyukh-v1/photos/interior-h1.jpg" alt="" fetchpriority="high" decoding="async"></div>'
+      + '<div class="hero-media"><img src="/shuyukh/brand/shuyukh-v1/photos/interior-h1.jpg" alt="" fetchpriority="high" decoding="async"></div>'
       + '<div class="hero-veil"></div>'
       + '<div class="hero-in">'
       + '<span class="hero-arch">' + icon('mosque') + '</span>'
