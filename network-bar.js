@@ -21,7 +21,7 @@
     },
     {
       id: "quran", name: "القرآن والقبلة", short: "القرآن", desc: "المصحف والمواقيت",
-      url: "https://quran-qibla.pages.dev/",
+      url: "https://samisaleh875-ai.github.io/app/",
       icon: '<circle cx="12" cy="12" r="8.6"/><path d="M15.3 8.7l-1.9 4.6-4.7 1.9 1.9-4.6z"/>'
     },
     {
@@ -35,6 +35,7 @@
     "samisaleh875-ai.github.io": "jannat",
     "jannat-alquran.github.io": "jannat",
     "samisaleh875-ai.github.io/shuyukh": "shuyukh",
+    "samisaleh875-ai.github.io/app": "quran",
     "quran-qibla.pages.dev": "quran",
     "samisaleh875-ai.github.io/miraj": "miraj"
   };
