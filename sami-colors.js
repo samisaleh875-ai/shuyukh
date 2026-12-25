@@ -43,11 +43,12 @@
     + '.sc-fs button[aria-pressed="true"]{border-color:#0b5a46!important;background:#eaf3ef!important}';
 
   var DARK = {night:1};
-  var ALLOWED = {bronze:1,gold:1,emerald:1,sky:1,night:1};
+  var ALLOWED = {night:1}; /* ٢٥ ديسمبر ٢٠٢٦ — شيوخ موقع غامق بس: أي باليتة فاتحة محفوظة من القديم بتقلبه فاتح وتكسر الصور والكروت */
   var LEGACY = {sand:'bronze',olive:'emerald',rose:'gold',amber:'gold',turquoise:'sky',navy:'sky',violet:'gold',charcoal:'bronze'};
   var LIGHT_KEY = 'sami.color.lastLight';
   var lastLight = 'bronze';
   function apply(id) {
+    if (id && !ALLOWED[id]) id = '';
     var root = document.documentElement, bd = document.body;
     if (id && !DARK[id]) {
       lastLight = id;
@@ -76,7 +77,8 @@
   } catch (e) {}
   var st = document.createElement('style'); st.textContent = PALETTE + CSS;
   (document.head || document.documentElement).appendChild(st);
-  if (saved) { if (!ALLOWED[saved]) saved = LEGACY[saved] || 'bronze'; apply(saved); }
+  if (saved && !ALLOWED[saved]) { try { localStorage.removeItem(KEY); } catch (e) {} saved = null; }
+  if (saved) apply(saved);
 
   function mount() {
     var tools = document.getElementById('shTools') || document.querySelector('header.top .tools');
