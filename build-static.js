@@ -989,10 +989,15 @@ function formPage(cfg) {
     + 'if(g("surl"))lines.push("الرابط: "+g("surl"));'
     + 'if(g("smsg"))lines.push("التفاصيل: "+g("smsg"));'
     + 'if(g("scontact"))lines.push("وسيلة التواصل: "+g("scontact"));'
-    + 'var href="mailto:samisaleh875@gmail.com?subject="+encodeURIComponent(' + JSON.stringify("موسوعة الشيوخ — " + cfg.title) + ')+ "&body="+encodeURIComponent(lines.join("\\n"));'
-    + 'var link=document.createElement("a");link.href=href;link.textContent="اضغط هنا لفتح تطبيق البريد";'
-    + 'm.className="formmsg ok";m.textContent="جهزنا رسالتك. "+ " ";m.appendChild(link);'
-    + 'var note=document.createElement("span");note.textContent="، ثم اضغط إرسال داخل تطبيق البريد لإتمام الإرسال.";m.appendChild(note);'
+    + 'var message=lines.join("\\n");'
+    + 'var href="mailto:samisaleh875@gmail.com?subject="+encodeURIComponent(' + JSON.stringify("موسوعة الشيوخ — " + cfg.title) + ')+ "&body="+encodeURIComponent(message);'
+    + 'var link=document.createElement("a");link.href=href;link.textContent="فتح تطبيق البريد لإرسال البلاغ";'
+    + 'var copy=document.createElement("button");copy.type="button";copy.className="btn";copy.textContent="نسخ نص الرسالة";'
+    + 'copy.addEventListener("click",function(){var done=function(){copy.textContent="تم نسخ الرسالة";copy.setAttribute("aria-label","تم نسخ نص الرسالة");};'
+    + 'if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(message).then(done).catch(function(){fallback();});}else{fallback();}'
+    + 'function fallback(){var t=document.createElement("textarea");t.value=message;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}document.body.removeChild(t);copy.textContent=ok?"تم نسخ الرسالة":"تعذر النسخ — انسخ النص يدويًا من البريد";}});'
+    + 'm.className="formmsg ok";m.textContent="تم تجهيز الرسالة ولم تُرسل بعد. ";m.appendChild(link);m.appendChild(document.createTextNode(" أو "));m.appendChild(copy);'
+    + 'var note=document.createElement("span");note.textContent=" — أرسلها من تطبيق البريد، أو انسخ النص والصقه في رسالة جديدة.";m.appendChild(note);'
     + '});})();';
   let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a></div>\n';
   body += '<h3 class="sec">' + esc(cfg.title) + '</h3>\n';
