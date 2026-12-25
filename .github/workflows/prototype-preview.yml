@@ -25,6 +25,7 @@ jobs:
           node --check prototype.js
           node --check prototype-tools.js
           node --check build-static.js
+          node .github/scripts/test-worker-origin.mjs
           test -s prototype.css
           test -s prototype.js
           test -s sections.json
