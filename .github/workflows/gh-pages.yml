@@ -4,6 +4,8 @@ name: deploy-github-pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -100,6 +102,7 @@ jobs:
         with:
           path: out
   deploy:
+    if: github.event_name == 'push'
     needs: build
     runs-on: ubuntu-latest
     environment:

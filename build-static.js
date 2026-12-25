@@ -22,7 +22,6 @@ const path = require('path');
 
 const ROOT = __dirname;
 const SITE = 'https://samisaleh875-ai.github.io/shuyukh';
-const WORKER = 'https://shuyukh-forms.samisaleh875.workers.dev';
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const availability = JSON.parse(fs.readFileSync(path.join(ROOT, 'episode-availability.json'), 'utf8'));
@@ -988,23 +987,21 @@ function formPage(cfg) {
       + (f.hint ? '<span class="hint">' + esc(f.hint) + '</span>' : '') + '</div>\n';
   }).join('');
   const js = '(function(){'
-    + 'var W=' + JSON.stringify(WORKER + '/api/submit') + ';'
-    + 'var f=document.getElementById("theform"),m=document.getElementById("formmsg"),b=document.getElementById("sendbtn");'
-    + 'if(!f)return;'
+    + 'var f=document.getElementById("theform"),m=document.getElementById("formmsg");'
+    + 'if(!f||!m)return;'
     + 'f.addEventListener("submit",function(ev){ev.preventDefault();if(!f.checkValidity()){f.reportValidity();return;}'
-    + 'var g=function(n){var el=f.elements[n];return el?el.value:"";};'
-    + 'var d={type:' + JSON.stringify(cfg.type) + ',name:g("sname"),url:g("surl"),message:g("smsg"),contact:g("scontact"),hp:g("shp")};'
-    + 'b.disabled=true;m.className="formmsg";m.textContent="";'
-    + 'var mail=function(){return "mailto:samisaleh875@gmail.com?subject="+encodeURIComponent(' + JSON.stringify(cfg.title) + ')+ "&body="+encodeURIComponent("الاسم: "+g("sname")+"\\nالرابط: "+g("surl")+"\\nالتفاصيل: "+g("smsg")+"\\nوسيلة التواصل: "+g("scontact"));};'
-    + 'var fallback=function(t){m.className="formmsg err";m.innerHTML=t+" <a href=\\""+mail()+"\\">إرسال بالبريد</a>";};'
-    + 'fetch(W,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)})'
-    + '.then(function(r){return r.json().then(function(j){return{s:r.status,j:j||{}};}).catch(function(){return{s:r.status,j:{}};});})'
-    + '.then(function(x){'
-    + 'if(x.j.ok){f.reset();m.className="formmsg ok";m.textContent=' + JSON.stringify(cfg.thanks) + ';}'
-    + 'else if(x.s===429){fallback("وصلنا عدد كبير من الرسائل. جرّب بعد شوية، أو أرسل رسالتك بالبريد.");}'
-    + 'else {fallback("تعذر إرسال النموذج الآن. احتفظ ببياناتك وأرسلها مباشرةً بالبريد.");}'
-    + '}).catch(function(){fallback("تعذر الاتصال بخدمة النماذج. يمكنك إرسال الرسالة بالبريد مباشرةً.");})'
-    + '.then(function(){b.disabled=false;});});})();';
+    + 'var g=function(n){var el=f.elements[n];return el?String(el.value||"").trim():"";};'
+    + 'if(g("shp"))return;'
+    + 'var lines=["نوع الرسالة: "+' + JSON.stringify(cfg.title) + '];'
+    + 'if(g("sname"))lines.push("الاسم: "+g("sname"));'
+    + 'if(g("surl"))lines.push("الرابط: "+g("surl"));'
+    + 'if(g("smsg"))lines.push("التفاصيل: "+g("smsg"));'
+    + 'if(g("scontact"))lines.push("وسيلة التواصل: "+g("scontact"));'
+    + 'var href="mailto:samisaleh875@gmail.com?subject="+encodeURIComponent(' + JSON.stringify("موسوعة الشيوخ — " + cfg.title))+"&body="+encodeURIComponent(lines.join("\\n"));'
+    + 'var link=document.createElement("a");link.href=href;link.textContent="اضغط هنا لفتح تطبيق البريد";'
+    + 'm.className="formmsg ok";m.textContent="جهزنا رسالتك. "+ " ";m.appendChild(link);'
+    + 'var note=document.createElement("span");note.textContent="، ثم اضغط إرسال داخل تطبيق البريد لإتمام الإرسال.";m.appendChild(note);'
+    + '});})();';
   let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a></div>\n';
   body += '<h3 class="sec">' + esc(cfg.title) + '</h3>\n';
   body += '<p class="secsum">' + esc(cfg.intro) + '</p>\n';
@@ -1025,40 +1022,11 @@ function formPage(cfg) {
 /* ---------------- صفحة قراءة الرسايل (اختيارية) ---------------- */
 function inboxPage() {
   const url = SITE + '/inbox/';
-  const js = '(function(){'
-    + 'var W=' + JSON.stringify(WORKER + '/api/list') + ';'
-    + 'var box=document.getElementById("inbox"),form=document.getElementById("kf"),inp=document.getElementById("k"),err=document.getElementById("kerr");'
-    + 'function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}'
-    + 'function d(t){try{return new Date(t).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"});}catch(e){return String(t);}}'
-    + 'function load(k){'
-    + 'fetch(W,{headers:{"x-inbox-key":k},cache:"no-store"}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j||{}};});})'
-    + '.then(function(x){'
-    + 'if(x.s===404||!x.j.ok){if(err)err.textContent="المفتاح غلط.";try{localStorage.removeItem("sh_inbox_key");}catch(e){}if(form)form.style.display="";return;}'
-    + 'try{localStorage.setItem("sh_inbox_key",k);}catch(e){}'
-    + 'if(form)form.style.display="none";'
-    + 'var c=document.getElementById("cnt");if(c)c.textContent=x.j.total;'
-    + 'if(!x.j.items.length){box.innerHTML="<p>مفيش رسايل لحد الآن.</p>";return;}'
-    + 'var h="";x.j.items.forEach(function(it){'
-    + 'var t=it.type==="report"?"بلاغ لينك مكسور":"اقتراح شيخ";'
-    + 'h+="<div class=inboxitem><div class=h><span>"+t+"</span><span>•</span><span>"+d(it.ts)+"</span>"+(it.name?"<span>• "+esc(it.name)+"</span>":"")+(it.contact?"<span>• "+esc(it.contact)+"</span>":"")+"</div>";'
-    + 'h+="<div class=b>"+esc(it.message)+"</div>";'
-    + 'if(it.url)h+="<div class=u>"+esc(it.url)+"</div>";'
-    + 'h+="</div>";});'
-    + 'box.innerHTML=h;'
-    + '}).catch(function(){if(err)err.textContent="مش قادر أوصل للخدمة دلوقتي.";});'
-    + '}'
-    + 'if(form)form.addEventListener("submit",function(ev){ev.preventDefault();if(err)err.textContent="";load(inp.value.trim());});'
-    + 'var saved="";try{saved=localStorage.getItem("sh_inbox_key")||"";}catch(e){}'
-    + 'if(saved){if(form)form.style.display="none";load(saved);}'
-    + '})();';
   const body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a></div>\n'
-    + '<h3 class="sec">صندوق الرسايل <span class="n">(<b id="cnt">—</b>)</span></h3>\n'
-    + '<form class="fform" id="kf"><div class="row2"><label for="k">مفتاح القراءة</label>'
-    + '<input id="k" type="password" autocomplete="off" placeholder="الصق المفتاح"></div>'
-    + '<button type="submit">افتح</button><div class="hint" id="kerr" style="margin-top:8px"></div></form>\n'
-    + '<div id="inbox"><p>محتاج المفتاح الأول.</p></div>\n'
-    + '<script>' + js + '</script>\n';
-  return shell({ title: 'موسوعة الشيوخ — صندوق الرسايل', desc: 'صفحة داخلية لقراءة رسايل الموسوعة.', canonical: url, body, ld: [], active: '', robots: 'noindex,nofollow', noShare: true });
+    + '<h3 class="sec">صندوق الرسائل</h3>\n'
+    + '<p class="secsum">لا يوجد صندوق استقبال آلي على الاستضافة الثابتة. تُجهّز نماذج الموقع رسالة بريد إلكتروني على جهاز المرسل، ولا تُسجَّل الرسالة إلا بعد إرسالها من تطبيق البريد.</p>\n'
+    + '<p class="note"><a href="mailto:samisaleh875@gmail.com">فتح البريد الإلكتروني</a></p>\n';
+  return shell({ title: 'موسوعة الشيوخ — صندوق الرسائل', desc: 'معلومات عن استقبال رسائل الموسوعة.', canonical: url, body, ld: [], active: '', robots: 'noindex,nofollow', noShare: true });
 }
 
 /* ---------------- صفحة 404 ---------------- */
