@@ -62,7 +62,9 @@ for (const file of htmlFiles) {
       const value = candidate.trim().split(/\s+/)[0];
       if (!value || ignored.test(value) || value.startsWith('//')) continue;
       let resolved;
-      try { resolved = new URL(value, baseUrl); }
+      try { resolved = value.startsWith('/') && !value.startsWith('//') && !value.startsWith(BASE)
+        ? new URL(BASE + value.replace(/^\\/+/, ''), HOST)
+        : new URL(value, baseUrl); }
       catch { failures.push(relFile + ': srcset غير صالح ' + value); continue; }
       const target = localTarget(resolved);
       if (!target) continue;
