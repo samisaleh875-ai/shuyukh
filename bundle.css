@@ -185,23 +185,6 @@ html.hc .top{border-bottom:2px solid #000}
 .menuact .sw{font-size:.78rem;font-weight:800;opacity:.7}
 
 
-/* ===== أربع لوحات لونية — نفس قيم جنة القرءان بالحرف ===== */
-:root[data-color="bronze"]{--bg:#dff0f8;--bg2:#c9e6f2;--card:#fffdf8;--card2:#f6f0e4;--txt:#1f2a33;--mut:#4d5f6b;--line:#dfd3c0;--teal:#8a5a30;--teal2:#a8763f}
-
-:root[data-color="gold"]{--bg:#f7f2e6;--bg2:#f1e8d4;--card:#fffdf7;--card2:#fbf6e9;--txt:#2a2214;--mut:#6b5a41;--line:#e7dcc2;--teal:#7d5430;--teal2:#b3893f}
-
-:root[data-color="emerald"]{--bg:#f2f6f2;--bg2:#e7efe8;--card:#ffffff;--card2:#eef5f0;--txt:#16241e;--mut:#54655c;--line:#d9e5dc;--teal:#0b5a46;--teal2:#0d6b52}
-
-:root[data-color="sky"]{--bg:#e6f4fd;--bg2:#cfe9f9;--card:#ffffff;--card2:#f0f8fd;--txt:#16242c;--mut:#4a6070;--line:#cfe3ec;--teal:#17607e;--teal2:#1b6d8c}
-
-:root[data-color="bronze"][data-theme="dark"]{--bg:#14100b;--bg2:#191410;--card:#1e1811;--card2:#17120d;--txt:#f6efe6;--mut:#c6b3a0;--line:#3b2f24;--teal:#a8763f;--teal2:#c9975a}
-
-:root[data-color="gold"][data-theme="dark"]{--bg:#14100a;--bg2:#191308;--card:#1d1709;--card2:#171206;--txt:#f6efdf;--mut:#c9b48d;--line:#3a2f1a;--teal:#b3893f;--teal2:#d0a45c}
-
-:root[data-color="emerald"][data-theme="dark"]{--bg:#07130f;--bg2:#0a1a15;--card:#0d221b;--card2:#0a1c16;--txt:#e7f3ee;--mut:#9dbfb2;--line:#1d3a30;--teal:#0d6b52;--teal2:#16a37e}
-
-:root[data-color="sky"][data-theme="dark"]{--bg:#07141b;--bg2:#0a1c26;--card:#0d2430;--card2:#0a1e28;--txt:#e6f2f8;--mut:#9dbecd;--line:#1d3b49;--teal:#1b6d8c;--teal2:#2f9cc4}
-
 .tools{display:flex;align-items:center;gap:6px;position:relative;flex:0 0 auto;order:3}
 @media(min-width:760px){.tools{margin-inline-start:auto}}
 
@@ -428,37 +411,6 @@ svg.ic-sm{width:18px;height:18px}
   .rise{animation:none}}
 
 [data-theme="dark"] .wk-btn{color:#08110f;background:var(--brand-2)}
-
-
-/* ===== جسر باليتات الكِت (data-jqt) إلى متغيّرات الموسوعة ===== */
-html[data-jqt]{
-  --page:var(--si-bg);--page-2:var(--si-bg2);--card:var(--si-card);--card2:var(--si-card);
-  --ink:var(--si-ink);--ink-2:var(--si-muted);--ink-3:var(--si-muted);
-  --line:var(--si-line);--line-2:var(--si-line);
-  --brand:var(--si-hd1);--brand-2:var(--si-hd2);--brand-3:var(--si-soft);--brand-4:var(--si-hd1);
-  --gold:var(--si-hd2);--gold-2:var(--si-soft);--gold-ink:var(--si-hd1);--goldbg:var(--si-soft);
-  --txt:var(--si-ink);--mut:var(--si-muted);--bg:var(--si-bg);--bg2:var(--si-bg2);
-}
-
-html[data-jqt] body{background-image:none!important;background-color:var(--si-bg)!important}
-
-/* الوضع الليلي: جسر الباليتة كان بيغلب [data-theme="dark"] — بنرجّع قيم الوضع الليلي فوقه */
-/* الوضع الليلي: جسر الباليتة كان بيغلب [data-theme="dark"] — بنرجّع قيم الوضع الليلي فوقه */
-:root[data-jqt][data-theme="dark"]{
-  --page:#061917;--page-2:#08211F;--card:#0B2724;--card2:#0D2E2A;
-  --ink:#EAF3F0;--ink-2:#A7C0BA;--ink-3:#7E9A94;
-  --line:rgba(120,200,190,.16);--line-2:rgba(120,200,190,.09);
-  --txt:var(--ink);--mut:var(--ink-2);--bg:var(--page);--bg2:var(--page-2);
-  --brand:#37B7A8;--brand-2:#2FA891;--brand-3:rgba(55,183,168,.14);--brand-4:#051412;
-  --gold:#D8B675;--gold-2:#EADBB6;--gold-ink:#E7C88A;--goldbg:rgba(216,182,117,.12);
-  --teal:#37B7A8;--teal2:#2FA891;
-  --si-bg:#061917;--si-bg2:#08211F;--si-card:#0B2724;--si-line:rgba(120,200,190,.16);--si-ink:#EAF3F0;--si-muted:#A7C0BA
-}
-
-:root[data-jqt][data-theme="dark"] body{background-color:#061917!important}
-
-html[data-jqt] .hero h1,html[data-jqt] .hero .hh{color:#fdf9ee!important;text-shadow:0 1px 6px rgba(0,0,0,.75)!important}
-
 
 
 /* ==== brand/shuyukh-v1/header.css ==== */
