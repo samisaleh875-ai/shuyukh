@@ -4,7 +4,7 @@
   var root=document.documentElement;
   /* Retire persisted attributes from every previous theme engine. */
   root.removeAttribute('data-jqt');root.removeAttribute('data-color');root.removeAttribute('data-palette');
-  var KEY='shuyukh.design.v3';
+  var KEY='shuyukh.design.v4';
   var PALETTES=[
     {id:'midnight',name:'ليلي ذهبي',swatch:'#10283b',accent:'#c9a66b'},
     {id:'emerald',name:'زمردي هادئ',swatch:'#123b38',accent:'#b9a477'},
@@ -20,7 +20,7 @@
     root.setAttribute('data-sh-mode',state.mode);
     root.setAttribute('data-theme',state.mode);
     persist();
-    document.dispatchEvent(new CustomEvent('shuyukh:designchange',{detail:{palette:state.palette,mode:state.mode,scale:state.scale}}));
+    document.dispatchEvent(new CustomEvent('shuyukh:designchange',{detail:{palette:state.palette,mode:state.mode,mode:state.mode}}));
   }
   var icon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.2-3.6 1.6 1.6 0 0 1 1-2.9H17a4 4 0 0 0 4-4c0-4.1-4-7.5-9-7.5Z"/><path d="M7.5 10h.01M11 7.5h.01M15.5 9h.01"/></svg>';
   var modeIcon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.8 8.8 0 1 0 20.5 14.2Z"/></svg>';
