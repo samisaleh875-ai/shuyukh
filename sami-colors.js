@@ -9,14 +9,13 @@
     {id:'slate',name:'أزرق أردوازي',swatch:'#26394c',accent:'#9bb8c8'},
     {id:'sand',name:'رملي تراثي',swatch:'#4b4032',accent:'#c5a77a'}
   ];
-  var state={palette:'midnight',mode:'dark',scale:100};
-  try{var saved=JSON.parse(localStorage.getItem(KEY)||'{}');if(saved&&typeof saved==='object'){if(PALETTES.some(function(p){return p.id===saved.palette;}))state.palette=saved.palette;if(saved.mode==='light'||saved.mode==='dark')state.mode=saved.mode;if(Number.isFinite(saved.scale))state.scale=Math.max(90,Math.min(125,saved.scale));}}catch(e){}
+  var state={palette:'midnight',mode:'dark'};
+  try{var saved=JSON.parse(localStorage.getItem(KEY)||'{}');if(saved&&typeof saved==='object'){if(PALETTES.some(function(p){return p.id===saved.palette;}))state.palette=saved.palette;if(saved.mode==='light'||saved.mode==='dark')state.mode=saved.mode;}}catch(e){}
   function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
   function apply(){
     root.setAttribute('data-sh-palette',state.palette);
     root.setAttribute('data-sh-mode',state.mode);
     root.setAttribute('data-theme',state.mode);
-    root.style.setProperty('--sh-scale',state.scale/100);
     persist();
     document.dispatchEvent(new CustomEvent('shuyukh:designchange',{detail:{palette:state.palette,mode:state.mode,scale:state.scale}}));
   }
@@ -30,23 +29,22 @@
     var modeBtn=document.createElement('button');modeBtn.type='button';modeBtn.id='themeBtn';modeBtn.className='iconbtn sh-design-btn';modeBtn.setAttribute('aria-label','تبديل الوضع الليلي والنهاري');modeBtn.title='تبديل الوضع';modeBtn.innerHTML=modeIcon;
     var panel=document.createElement('section');panel.className='sh-design-panel';panel.id='shDesignPanel';panel.hidden=true;panel.setAttribute('aria-label','إعدادات مظهر الموسوعة');
     var choices=PALETTES.map(function(p){return '<button type="button" class="sh-palette-choice" data-palette="'+p.id+'" aria-label="'+p.name+'"><i style="--swatch:'+p.swatch+';--accent:'+p.accent+'"></i><span>'+p.name+'</span><b aria-hidden="true">✓</b></button>';}).join('');
-    panel.innerHTML='<div class="sh-design-head"><strong>هوية الموسوعة</strong><button type="button" class="sh-design-close" aria-label="إغلاق">×</button></div><p class="sh-design-label">اختر لوحة الألوان</p><div class="sh-palette-grid">'+choices+'</div><div class="sh-design-divider"></div><div class="sh-design-row"><span>الوضع</span><button type="button" class="sh-mode-toggle"></button></div><div class="sh-design-divider"></div><div class="sh-design-row sh-scale-row"><span>حجم الخط</span><div><button type="button" data-scale="-5" aria-label="تصغير الخط">أ−</button><output></output><button type="button" data-scale="5" aria-label="تكبير الخط">أ+</button></div></div>';
+    panel.innerHTML='<div class="sh-design-head"><strong>هوية الموسوعة</strong><button type="button" class="sh-design-close" aria-label="إغلاق">×</button></div><p class="sh-design-label">اختر لوحة الألوان</p><div class="sh-palette-grid">'+choices+'</div><div class="sh-design-divider"></div><div class="sh-design-row"><span>الوضع الحالي</span><strong class="sh-mode-state"></strong></div>';
     tools.appendChild(paletteBtn);tools.appendChild(modeBtn);document.body.appendChild(panel);
     function sync(){
       panel.querySelectorAll('[data-palette]').forEach(function(b){var on=b.dataset.palette===state.palette;b.setAttribute('aria-pressed',String(on));});
-      panel.querySelector('.sh-mode-toggle').textContent=state.mode==='dark'?'ليلي · التحويل للنهاري':'نهاري · التحويل لليلي';
-      panel.querySelector('output').textContent=state.scale+'٪';
+      panel.querySelector('.sh-mode-state').textContent=state.mode==='dark'?'ليلي':'نهاري';
       modeBtn.setAttribute('aria-pressed',String(state.mode==='dark'));
     }
     function close(){panel.hidden=true;paletteBtn.setAttribute('aria-expanded','false');}
     paletteBtn.addEventListener('click',function(){panel.hidden=!panel.hidden;paletteBtn.setAttribute('aria-expanded',String(!panel.hidden));sync();});
-    modeBtn.addEventListener('click',function(){state.mode=state.mode==='dark'?'light':'dark';apply();sync();});
     panel.querySelector('.sh-design-close').addEventListener('click',close);
-    panel.addEventListener('click',function(e){var p=e.target.closest('[data-palette]');if(p){state.palette=p.dataset.palette;apply();sync();return;}var m=e.target.closest('.sh-mode-toggle');if(m){state.mode=state.mode==='dark'?'light':'dark';apply();sync();return;}var z=e.target.closest('[data-scale]');if(z){state.scale=Math.max(90,Math.min(125,state.scale+Number(z.dataset.scale)));apply();sync();}});
+    panel.addEventListener('click',function(e){var p=e.target.closest('[data-palette]');if(p){state.palette=p.dataset.palette;apply();sync();return;}});
     document.addEventListener('pointerdown',function(e){if(!panel.hidden&&!panel.contains(e.target)&&e.target!==paletteBtn)close();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
     sync();
   }
+  window.ShuyukhDesign={setMode:function(mode){state.mode=mode==='light'?'light':'dark';apply();var panel=document.getElementById('shDesignPanel');if(panel&&!panel.hidden){panel.querySelector('.sh-mode-state').textContent=state.mode==='dark'?'ليلي':'نهاري';}return state.mode;},setPalette:function(id){if(PALETTES.some(function(p){return p.id===id;})){state.palette=id;apply();}},getState:function(){return {palette:state.palette,mode:state.mode};}};
   apply();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
