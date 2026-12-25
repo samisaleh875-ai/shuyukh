@@ -394,5 +394,5 @@ body:has(.dx-home){background:#f2f4f1}
 /* منظومة أيقونات أقسام موحدة ومعالجة غياب الصورة دون صور مكسورة أو منسوبة خطأ */
 .dx-category-glyph{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(241,216,166,.38);border-radius:12px;background:rgba(5,18,28,.48);backdrop-filter:blur(8px)}
 .dx-category-glyph svg{width:25px;height:25px;display:block;stroke:currentColor}
-.dx-photo-fallback{width:100%;height:100%;min-height:58px;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#2c5965,#102735 72%);color:#e9d4a8;font-family:Cairo,system-ui,sans-serif;font-size:clamp(1.6rem,4vw,2.8rem);font-weight:900}
+.dx-photo-fallback{width:100%;height:100%;min-height:58px;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#2c5965,#102735 72%);color:#e9d4a8}.dx-photo-fallback svg{width:54%;max-width:84px;height:auto;opacity:.88}
 .dx-photo.no-photo:after{content:"";background:linear-gradient(135deg,#18394a,#0c1f2c)}
