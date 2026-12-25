@@ -38,9 +38,28 @@ function img(id,cls,alt){
  return '<img class="'+(cls||'')+'" src="'+PHOTO+encodeURIComponent(id)+'.jpg" alt="'+esc(label)+'" loading="lazy" decoding="async" onerror="this.closest(\\'.dx-photo\\')&&this.closest(\\'.dx-photo\\').classList.add(\\'no-photo\\')">';
 }
 function sectionCount(id){return Object.keys(MAP).filter(function(k){return (MAP[k]||[]).includes(id);}).length;}
+function sectionIcon(id){
+ var d={
+ aqeedah:'<circle cx="12" cy="12" r="8.5"/><path d="m12 5 2.1 4.8L19 12l-4.9 2.2L12 19l-2.1-4.8L5 12l4.9-2.2L12 5Z"/>',
+ fiqh:'<path d="M12 4v15M6 7h12M7 7l-4 7h8L7 7Zm10 0-4 7h8l-4-7ZM8 20h8"/>',
+ hadith:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M4 6h13M8 8.5h8M8 12h8M8 15.5h6"/>',
+ tafsir:'<path d="M3.5 5.5c3.2-1.4 5.9-1.2 8.5.6v14c-2.6-1.8-5.3-2-8.5-.6v-14Zm17 0c-3.2-1.4-5.9-1.2-8.5.6v14c2.6-1.8 5.3-2 8.5-.6v-14Z"/>',
+ tazkiya:'<path d="M20.5 8.8c0 5-8.5 10.2-8.5 10.2S3.5 13.8 3.5 8.8A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.5 2.3Z"/>',
+ lugha:'<path d="M4 6h16M7 3v3m10-3v3M6 10h12M8 14h8M10 18h4"/>',
+ fatwa:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-5.5 4v-4.7A2.5 2.5 0 0 1 4 14V5.5Z"/><path d="M9.5 8.5a2.5 2.5 0 1 1 4.5 1.5c-1.1 1.2-2 1.4-2 3m0 2.5v.1"/>',
+ qiraat:'<path d="M3 12h2l2-5 4 10 3-8 2 3h5"/>',
+ usra:'<path d="m3 11 9-7 9 7M5.5 9.5V20h13V9.5M9 20v-6h6v6"/>',
+ sira:'<path d="M5 20V5.5A2.5 2.5 0 0 1 7.5 3H20v17H7.5A2.5 2.5 0 0 1 5 17.5"/><path d="M9 7h7M9 11h7M9 15h5"/>',
+ ifriqiya:'<circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c3 3.1 3 14.9 0 18M12 3c-3 3.1-3 14.9 0 18"/>',
+ asia:'<circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c3 3.1 3 14.9 0 18M12 3c-3 3.1-3 14.9 0 18"/>',
+ andalus:'<path d="M4 20V9a8 8 0 0 1 16 0v11M8 20v-8a4 4 0 0 1 8 0v8M2 20h20"/>',
+ alimat:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="m12 7 .9 2.2 2.4.2-1.8 1.5.6 2.3-2.1-1.2-2.1 1.2.6-2.3-1.8-1.5 2.4-.2L12 7Z"/>'
+ };
+ return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">'+(d[id]||d.hadith)+'</svg>';
+}
 function portraitCard(id){var sh=scholar(id);if(!sh)return '';return '<a class="dx-scholar" href="#/sheikh/'+encodeURIComponent(id)+'"><div class="dx-scholar-photo dx-photo">'+img(id,'','صورة '+sh.name)+'<span class="dx-photo-shade"></span><span class="dx-open">↗</span></div><div class="dx-scholar-info"><b>'+esc(sh.name)+'</b><small>'+esc(sh.tag||'ملف علمي')+'</small><span class="dx-scholar-meta">'+(sh.ch?'قناة مرتبطة':'ترجمة علمية')+'</span></div></a>';}
 function sectionCard(c,i){
- var ids=c.cover.filter(function(id){return !!scholar(id);});
+ var ids=Object.keys(MAP).filter(function(id){return (MAP[id]||[]).includes(c.id)&&PHOTO_IDS.has(id)&&!!scholar(id);}).slice(0,4);
  var lead=ids[0]||'';
  var collage=ids.slice(0,4).map(function(id,j){return '<span class="dx-collage-img dx-photo">'+img(id,'','عالم في قسم '+c.name)+'</span>';}).join('');
  var n=sectionCount(c.id);
