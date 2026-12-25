@@ -1274,8 +1274,8 @@ function homeBlock() {
   let arHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   // وحّد وسوم اللغة قبل توليد النسخة الإنجليزية: وسم واحد فقط لكل hreflang.
   const seenLanguages = new Map();
-  arHtml = arHtml.replace(/<link\\b[^>]*\\brel=["']alternate["'][^>]*>/gi, tag => {
-    const match = tag.match(/\\bhreflang=["']([^"']+)["']/i);
+  arHtml = arHtml.replace(/<link\b[^>]*\brel=["']alternate["'][^>]*>/gi, tag => {
+    const match = tag.match(/\bhreflang=["']([^"']+)["']/i);
     if (!match) return tag;
     const language = match[1].toLowerCase();
     const previous = seenLanguages.get(language);
@@ -1294,7 +1294,7 @@ function homeBlock() {
   if (arHtml !== originalArabicHtml) fs.writeFileSync(path.join(ROOT, 'index.html'), arHtml);
   const enHtml = arHtml
     .replace('<html lang="ar" dir="rtl"', '<html lang="en" dir="ltr"')
-    .replace('<head>', '<head>\\n<base href="/">', 1)
+    .replace('<head>', '<head>\n<base href="/">', 1)
     .replace('<link rel="canonical" href="https://samisaleh875-ai.github.io/shuyukh/">',
       '<link rel="canonical" href="https://samisaleh875-ai.github.io/shuyukh/en/"><link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/shuyukh/"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/shuyukh/en/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/shuyukh/">')
     .replace('<title>موسوعة الشيوخ — خطب ودروس وسلاسل على يوتيوب</title>', '<title>Encyclopedia of Scholars — sermons, lessons and series</title>');
