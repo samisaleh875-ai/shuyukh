@@ -183,7 +183,7 @@ window.__EPISODE_AVAILABILITY__={"1b0N7nIoFU0":"private","1ywUv9LTX-M":"private"
     if(BOOKS_LOADED) return;
     BOOKS_LOADED = true;
     try{
-      fetch("books2.json?v=4").then(function(r){ return r.json(); }).then(function(d){
+      fetch("books2.json?v=4&t="+Date.now()).then(function(r){ return r.json(); }).then(function(d){
         var n = 0;
         Object.keys(d).forEach(function(sid){
           var sh = byId[sid];
