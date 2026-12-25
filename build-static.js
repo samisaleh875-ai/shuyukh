@@ -443,23 +443,11 @@ function headerHtml(active) {
     + '<div class="moremenu hide" id="moreMenu">' + more + '</div></nav>\n    </div>\n  </div>\n</header>\n<sami-net-bar current="shuyukh"></sami-net-bar>\n' + NAV_JS + HEADER_JS;
 }
 
-const C_EYE = '<svg viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" style="vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M2.4 12S6.3 5.6 12 5.6 21.6 12 21.6 12 17.7 18.4 12 18.4 2.4 12 2.4 12Z"/><circle cx="12" cy="12" r="2.9"/></svg>';
-const C_DL = '<svg viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" style="vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M12 4v10.5M8 11l4 4 4-4M5 19.5h14"/></svg>';
 function footerHtml() {
   return '<footer>\n'
-    + '  <div class="counters"><span class="cnt" hidden>' + C_EYE + ' <b id="c-visits-v2"></b> <span>زائر</span></span><span class="cnt" hidden>' + C_DL + ' <b id="c-installs"></b> <span>تحميل</span></span></div>\n'
     + '  <div class="footlinks"><a href="/sheikh/">فهرس الشيوخ</a><a href="/privacy/">سياسة الخصوصية</a><a href="/terms/">الشروط والأحكام</a><a href="/rights/">حقوق المحتوى والمصادر</a><a href="/methodology/">منهج الموسوعة</a><a href="/manhaj/">منهج الإضافة والرفض</a><a href="/app/contact.html" data-i18n="fl_contact">تواصل معي</a></div>\n'
     + '  <div class="footnote" id="foot-rights">مصدر كل مادة موضح في الموسوعة، وحقوقها لأصحابها. الموقع مجاني وبلا إعلانات.</div>\n'
     + '</footer>\n';
-}
-
-function countersScript() {
-  return '<script>function arNum(n){return String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g,"\\u066C").replace(/[0-9]/g,function(d){return "\\u0660\\u0661\\u0662\\u0663\\u0664\\u0665\\u0666\\u0667\\u0668\\u0669".charAt(+d);});}'
-    + '(function(){fetch("/counts.json",{cache:"no-store"}).then(function(r){return r.json();})'
-    + '.then(function(d){if(!d)return;'
-    + 'var v=document.getElementById("c-visits-v2");if(v&&typeof d.total==="number"&&d.total>0){v.textContent=arNum(d.total);var w=v.closest(".cnt");if(w)w.hidden=false;}'
-    + 'var i=document.getElementById("c-installs");if(i&&typeof d.dl==="number"&&d.dl>0){i.textContent=arNum(d.dl);var w2=i.closest(".cnt");if(w2)w2.hidden=false;}})'
-    + '.catch(function(){});})();</script>\n';
 }
 function shell(opts) {
   const ld = (opts.ld || []).filter(Boolean)
@@ -499,7 +487,6 @@ function shell(opts) {
     + (opts.noShare ? '' : '<div class="sharelinks"><a class="btn" href="/suggest/">اقترح شيخ</a><a class="btn" href="/report/">بلّغ عن لينك مكسور</a><a class="btn" href="/latest/">آخر الإضافات</a><a class="btn" href="/sections/">الأقسام</a></div>\n')
     + '</main>\n'
     + footerHtml()
-    + countersScript()
     + "<script>/*الوصف في خانة البحث يتقصّر على الشاشات الضيقة بدل ما يتقطع في النص*/(function(){var q=document.getElementById('q');if(!q)return;var L='ابحث باسم شيخ أو عنوان سلسلة أو موضوع…',M='ابحث باسم شيخ أو سلسلة…',S='ابحث باسم شيخ…';\nfunction fit(){var w=(q.clientWidth||0)-30;q.placeholder=(w>=320)?L:((w>=200)?M:S);}fit();window.addEventListener('resize',fit);setTimeout(fit,600);})();</script>" + '\n'
     + "<script>/*اللون الافتراضي قبل ما ودجت الألوان يحمّل اختيار الزائر*/(function(){try{var d=document.documentElement;if(!d.getAttribute('data-jqt'))d.setAttribute('data-jqt','bronze');}catch(e){}})();</script>" + '\n'
     + '<script src="/sami-colors.js?v=20261226a" data-site="shuyukh" data-icon="/brand/shuyukh-v1/header.webp" data-name="موسوعة الشيوخ" defer></script>'
@@ -1322,7 +1309,7 @@ function privacyPage() {
     + '<h4>العدّادات</h4>\n'
     + '<p>لا يستخدم الموقع حاليًا عدّاد زيارات أو تحميلات، ولا يرسل بيانات التصفح إلى خدمة إحصاء خارجية.</p>\n'
     + '<h4>نماذج الاقتراح والبلاغ</h4>\n'
-    + '<p>النماذج لا تحفظ البيانات داخل الموقع ولا ترسلها تلقائيًا. عند تجهيز الرسالة يفتح المتصفح تطبيق البريد برسالة تحتوي على البيانات التي أدخلتها؛ ولن تصل إلينا إلا إذا ضغطت إرسال في تطبيق البريد. تخضع الرسالة بعد ذلك لسياسة مزود البريد الذي تستخدمه.</p>\n'
+    + '<p>النماذج لا تحفظ البيانات داخل الموقع ولا ترسلها تلقائيًا. عند تجهيز الرسالة يظهر رابط يفتح تطبيق البريد برسالة تحتوي على البيانات التي أدخلتها؛ ولن تصل إلينا إلا إذا فتحت الرابط وضغطت إرسال في تطبيق البريد. تخضع الرسالة بعد ذلك لسياسة مزود البريد الذي تستخدمه.</p>\n'
     + '<h4>يوتيوب</h4>\n'
     + '<p>كل الخطب والدروس والتلاوات بتتعرض من يوتيوب نفسه (تضمين رسمي أو رابط)، ويوتيوب ممكن يحط كوكيز على جهازك حسب سياسة جوجل. إحنا مش بنحط كوكيز تتبّع ولا بنبيع بيانات لأي حد.</p>\n'
     + '<h4>حقوق المحتوى</h4>\n'
@@ -1330,7 +1317,7 @@ function privacyPage() {
     + '<h4>تغييرات</h4>\n'
     + '<p>لو السياسة اتغيرت، التغيير هيظهر في الصفحة دي.</p>';
   body += '<h4>التواصل</h4>\n<p>لأي استفسار أو طلب إزالة، ابعت على <a href="mailto:samisaleh875@gmail.com">samisaleh875@gmail.com</a> أو من <a href="/app/contact.html">صفحة التواصل</a>.</p>\n';
-  return legalShell('privacy', 'سياسة الخصوصية', 'سياسة خصوصية موسوعة الشيوخ: بلا إعلانات ولا تسجيل، والعدّادان رقمان كليان بلا بيانات شخصية.', body);
+  return legalShell('privacy', 'سياسة الخصوصية', 'سياسة خصوصية موسوعة الشيوخ: بلا إعلانات ولا تسجيل، والنماذج تجهّز البريد دون تخزين أو إرسال تلقائي.', body);
 }
 function termsPage() {
   let body = '<p>باستخدامك موسوعة الشيوخ، أنت موافق على الشروط دي.</p>\n'
