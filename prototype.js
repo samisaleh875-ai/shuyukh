@@ -22,7 +22,7 @@ var cats=[
 ,{id:'alimat',name:'العالمات',en:'WOMEN SCHOLARS',desc:'تراجم العالمات والمحدثات والفقيهات عبر العصور',cover:['fihriyya'],glyph:'✧'}
 
 ];
-var featured=['ibnbaz','huwaini','shouman','sharawi','hassan','uthaymeen','kamali','abdelkafy','ibnbaz','fawzan','yaqoub','masry'];
+var featured=['ibnbaz','sharawi','fawzan','uthaymeen','abdelkafy','shouman','saydah','sudais','afasy','ali_gomaa','muaiqly','deddo'];
 var spotlight=[
 {sid:'samir',title:'عقيدتنا',pid:'PLSUcSqxe9RhyDlHYURbQ8gdwaqKLHSHip',tag:'مسار علمي'},
 {sid:'huwaini',title:'مدرسة الحياة',pid:'PLDEC3C061AEEDAFBE',tag:'علوم الحديث'},
@@ -40,7 +40,7 @@ function sectionCard(c,i){
  var lead=ids[0]||'';
  var collage=ids.slice(0,4).map(function(id,j){return '<span class="dx-collage-img dx-photo">'+img(id,'','عالم في قسم '+c.name)+'</span>';}).join('');
  var n=sectionCount(c.id);
- return '<a class="dx-category" href="'+BASE_PATH+'/section/'+c.id+'/" style="--dx-index:'+i+'"><div class="dx-category-visual"><div class="dx-category-collage">'+collage+'</div><span class="dx-category-glyph">'+c.glyph+'</span><span class="dx-category-count">'+ar(n)+' ملفًا</span><span class="dx-category-number">'+String(i+1).padStart(2,'0')+'</span></div><div class="dx-category-copy"><span class="dx-category-en">'+c.en+'</span><h3>'+c.name+'</h3><p>'+c.desc+'</p><span class="dx-category-link">اكتشف القسم <b>←</b></span></div></a>';
+ return '<a class="dx-category" href="'+/section/'+c.id+'/" style="--dx-index:'+i+'"><div class="dx-category-visual"><div class="dx-category-collage">'+collage+'</div><span class="dx-category-glyph">'+c.glyph+'</span><span class="dx-category-count">'+ar(n)+' ملفًا</span><span class="dx-category-number">'+String(i+1).padStart(2,'0')+'</span></div><div class="dx-category-copy"><span class="dx-category-en">'+c.en+'</span><h3>'+c.name+'</h3><p>'+c.desc+'</p><span class="dx-category-link">اكتشف القسم <b>←</b></span></div></a>';
 }
 function playlistCards(){
  var out=[];
@@ -72,7 +72,7 @@ function render(){
   '<div class="dx-hero-bg"></div><div class="dx-hero-grid">'+
    '<div class="dx-hero-content"><span class="dx-eyebrow"><i></i> موسوعة معرفية رقمية</span><h1>العلم أقرب.<br><em>والطريق أوضح.</em></h1><p>اكتشف العلماء، وتتبّع السلاسل والدروس، وانتقل بين علوم الشريعة في مكتبة واحدة صُممت لتكون حيّة وسهلة الاستكشاف.</p>'+
     '<form class="dx-search" id="dxSearch"><span>⌕</span><input id="dxQuery" type="search" placeholder="ابحث عن شيخ، درس، سلسلة أو علم…" aria-label="ابحث في الموسوعة"><button type="submit">اكتشف <b>←</b></button></form>'+
-    '<div class="dx-hero-actions"><a class="dx-btn-gold" href="#/sheikhs">استكشف الشيوخ <b>←</b></a><a class="dx-btn-glass" href="'+BASE_PATH+'/sections/">دليل العلوم</a></div>'+
+    '<div class="dx-hero-actions"><a class="dx-btn-gold" href="#/sheikhs">استكشف الشيوخ <b>←</b></a><a class="dx-btn-glass" href="'+/sections/">دليل العلوم</a></div>'+
     '<div class="dx-live"><span class="dx-live-dot"></span><span>مكتبة مفتوحة للاستكشاف</span><i></i><span>محتوى مرتبط بمصادره الأصلية</span></div>'+
    '</div>'+
    '<div class="dx-hero-art"><div class="dx-art-panel"><div class="dx-art-panel-head"><span>أعلام من الموسوعة</span><b>ملفات علمية موثقة</b></div><div class="dx-art-gallery"><div class="dx-gallery-main dx-photo">'+img('ibnbaz','','الشيخ عبدالعزيز بن باز')+'</div><div class="dx-gallery-side"><div class="dx-photo">'+img('uthaymeen','','الشيخ محمد بن صالح العثيمين')+'</div><div class="dx-photo">'+img('fawzan','','الشيخ صالح الفوزان')+'</div><div class="dx-photo">'+img('sharawi','','الشيخ محمد متولي الشعراوي')+'</div></div></div><div class="dx-art-panel-foot"><span><b>'+ar(S.length)+'</b> ملف عالم وداعية</span><span>تراجم · سلاسل · دروس</span></div></div></div></div>'+
@@ -84,7 +84,7 @@ function render(){
  '<section class="dx-section dx-sections"><div class="dx-section-head"><div><span class="dx-overline">EXPLORE THE KNOWLEDGE</span><h2>تصفّح <em>العلوم</em></h2><p>كل علم بوابة، وكل بوابة تقودك إلى أعلامه وسلاسله.</p></div><a href="/sections/" class="dx-text-link">كل الأقسام <b>←</b></a></div><div class="dx-category-grid">'+cards+'</div></section>'+
  '<section class="dx-feature-band"><div class="dx-feature-head"><div><span class="dx-overline">PEOPLE OF KNOWLEDGE</span><h2>وجوه <em>من الموسوعة</em></h2><p>ملفات العلماء والدعاة وصورهم وموضوعاتهم.</p></div><a class="dx-text-link" href="#/sheikhs">استكشف الفهرس ←</a></div><div class="dx-people-rail">'+people+'</div></section>'+
  '<section class="dx-section dx-library"><div class="dx-section-head"><div><span class="dx-overline">LISTEN & LEARN</span><h2>سلاسل تستحق <em>البداية</em></h2><p>انتقل مباشرة إلى قوائم التشغيل من مصادرها الأصلية.</p></div><a href="#/series" class="dx-text-link">مكتبة السلاسل ←</a></div><div class="dx-series-grid">'+seriesHtml+'</div></section>'+
- '<section class="dx-journey"><div class="dx-journey-copy"><span class="dx-overline">YOUR LEARNING JOURNEY</span><h2>ابدأ من حيث أنت.<br><em>وتقدّم بخطوات واضحة.</em></h2><p>اكتشف مسارات التعلم، ونظّم قراءتك، واجمع فوائدك العلمية في مساحة واحدة.</p><div class="dx-journey-links"><a href="'+BASE_PATH+'/tools/study-plan/">خطتي العلمية <b>↗</b></a><a href="'+BASE_PATH+'/tools/notes/">دفتر الفوائد <b>↗</b></a><a href="#/texts">المتون العلمية <b>←</b></a></div></div><div class="dx-journey-visual"><div class="dx-journey-ring"></div><div class="dx-journey-core">اقرأ<br><b>·</b><br>تعلّم</div><span class="dx-journey-node n1">01 · اكتشف</span><span class="dx-journey-node n2">02 · استمع</span><span class="dx-journey-node n3">03 · دوّن</span><span class="dx-journey-node n4">04 · راجع</span></div></section>'+
+ '<section class="dx-journey"><div class="dx-journey-copy"><span class="dx-overline">YOUR LEARNING JOURNEY</span><h2>ابدأ من حيث أنت.<br><em>وتقدّم بخطوات واضحة.</em></h2><p>اكتشف مسارات التعلم، ونظّم قراءتك، واجمع فوائدك العلمية في مساحة واحدة.</p><div class="dx-journey-links"><a href="'+/tools/study-plan/">خطتي العلمية <b>↗</b></a><a href="'+/tools/notes/">دفتر الفوائد <b>↗</b></a><a href="#/texts">المتون العلمية <b>←</b></a></div></div><div class="dx-journey-visual"><div class="dx-journey-ring"></div><div class="dx-journey-core">اقرأ<br><b>·</b><br>تعلّم</div><span class="dx-journey-node n1">01 · اكتشف</span><span class="dx-journey-node n2">02 · استمع</span><span class="dx-journey-node n3">03 · دوّن</span><span class="dx-journey-node n4">04 · راجع</span></div></section>'+
  '<section class="dx-footer-cta"><span class="dx-overline">A LIVING KNOWLEDGE LIBRARY</span><h2>رحلتك العلمية تبدأ <em>من هنا.</em></h2><a href="#/sheikhs">ادخل إلى فهرس الشيوخ <b>←</b></a></section>'+
  '</div>';
  var form=document.getElementById('dxSearch');
