@@ -1250,13 +1250,13 @@ function homeBlock() {
   const siteCounts = '<script>window.__SITE_COUNTS__={"sheikhs":' + SHEIKHS.length + ',"series":' + SERIES.length + ',"episodes":' + totalEps + ',"sections":' + visibleSections + '};</script>';
   const synced = indexHtml
     // امسح كل النسخ القديمة أولًا؛ بعض الصفحات تراكم فيها تعريف العداد مرات كثيرة.
-    .replace(/<script>window\\.__SITE_COUNTS__=[\\s\\S]*?<\\/script>\\s*/g, '')
-    .replace('</head>', siteCounts + '\\n</head>')
-    .replace(/<div class="hstats">[\\s\\S]*?<\\/div>/, '<div class="hstats">' + heroStats + '</div>')
+    .replace(/<script>window\.__SITE_COUNTS__=[\s\S]*?<\/script>\s*/g, '')
+    .replace('</head>', siteCounts + '\n</head>')
+    .replace(/<div class="hstats">[\s\S]*?<\/div>/, '<div class="hstats">' + heroStats + '</div>')
     .replace(/(يوتيوب: )[^<]*?(عالمًا وداعية و)[^<]*?(سلسلة، مجانية)/, '$1' + nSh + ' $2' + nSe + ' $3')
     .replace(/(مكتبة مرتّبة لأبرز الدعاة والعلماء: )[^<]*?(حلقة،)/, '$1' + nSh + ' عالمًا وداعية و' + nSe + ' سلسلة و' + nEp + ' $2')
-    .replace(/تصفّح كل الشيوخ \\([^)]*\\)/, 'تصفّح كل الشيوخ (' + nSh + ')');
-  const countTags = synced.match(/<script>window\\.__SITE_COUNTS__=[\\s\\S]*?<\\/script>/g) || [];
+    .replace(/تصفّح كل الشيوخ \([^)]*\)/, 'تصفّح كل الشيوخ (' + nSh + ')');
+  const countTags = synced.match(/<script>window\.__SITE_COUNTS__=[\s\S]*?<\/script>/g) || [];
   if (countTags.length !== 1) throw new Error('عدادات الموقع: يجب أن يوجد تعريف واحد فقط لـ __SITE_COUNTS__، الموجود: ' + countTags.length);
   const countPayload = JSON.parse(countTags[0].slice('<script>window.__SITE_COUNTS__='.length, -'</script>'.length).replace(/;$/, ''));
   if (countPayload.sheikhs !== SHEIKHS.length || countPayload.series !== SERIES.length || countPayload.episodes !== totalEps || countPayload.sections !== visibleSections) {
