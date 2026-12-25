@@ -3,10 +3,11 @@ on:
   push:
     branches:
       - prototype-digital-rebuild-20261225
+      - main
 permissions:
   contents: read
 concurrency:
-  group: shuyukh-prototype-preview
+  group: shuyukh-pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build-and-preview:
@@ -51,8 +52,33 @@ jobs:
           name: shuyukh-prototype-review
           path: prototype-stage/
           retention-days: 14
+      - name: Deploy production Cloudflare Pages site
+        if: ${{ github.ref == 'refs/heads/main' && steps.cloudflare-token.outputs.available == 'true' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: b78b62cb0dfd886b0eea19e52f3c6f06
+        run: |
+          npx --yes wrangler@3 pages deploy prototype-stage \
+            --project-name shuyukh \
+            --branch main \
+            --commit-dirty=true
+      - name: Verify production Cloudflare Pages routes and assets
+        if: ${{ github.ref == 'refs/heads/main' && steps.cloudflare-token.outputs.available == 'true' }}
+        run: |
+          set -euo pipefail
+          BASE="https://shuyukh.pages.dev"
+          curl -fsSL --retry 8 --retry-all-errors --retry-delay 4 "$BASE/" -o /tmp/shuyukh-production.html
+          grep -q 'prototype.css?v=2' /tmp/shuyukh-production.html
+          curl -fsSL --retry 5 --retry-all-errors "$BASE/prototype.css?v=2" -o /dev/null
+          curl -fsSL --retry 5 --retry-all-errors "$BASE/prototype.js?v=2" -o /dev/null
+          curl -fsSL --retry 5 --retry-all-errors "$BASE/sections/" -o /dev/null
+          curl -fsSL --retry 5 --retry-all-errors "$BASE/books/" -o /dev/null
+          curl -fsSL --retry 5 --retry-all-errors "$BASE/tools/study-plan/" -o /dev/null
+          curl -fsSL --retry 5 --retry-all-errors "$BASE/tools/notes/" -o /dev/null
+          curl -fsSL --retry 5 --retry-all-errors "$BASE/sheikh/samir/" -o /dev/null
+          echo "Production Cloudflare Pages root, CSS/JS and key routes return successfully."
       - name: Deploy isolated Cloudflare Pages preview
-        if: ${{ steps.cloudflare-token.outputs.available == 'true' }}
+        if: ${{ github.ref == 'refs/heads/prototype-digital-rebuild-20261225' && steps.cloudflare-token.outputs.available == 'true' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: b78b62cb0dfd886b0eea19e52f3c6f06
@@ -62,14 +88,14 @@ jobs:
             --branch prototype-digital-rebuild-20261225 \
             --commit-dirty=true
       - name: Verify isolated preview routes and assets
-        if: ${{ steps.cloudflare-token.outputs.available == 'true' }}
+        if: ${{ github.ref == 'refs/heads/prototype-digital-rebuild-20261225' && steps.cloudflare-token.outputs.available == 'true' }}
         run: |
           set -euo pipefail
           BASE="https://prototype-digital-rebuild-20-73e0.shuyukh.pages.dev"
           curl -fsSL --retry 6 --retry-all-errors --retry-delay 3 "$BASE/" -o /tmp/shuyukh-home.html
           grep -q 'prototype.css' /tmp/shuyukh-home.html
-          curl -fsSL --retry 4 --retry-all-errors "$BASE/prototype.css?v=1" -o /dev/null
-          curl -fsSL --retry 4 --retry-all-errors "$BASE/prototype.js?v=1" -o /dev/null
+          curl -fsSL --retry 4 --retry-all-errors "$BASE/prototype.css?v=2" -o /dev/null
+          curl -fsSL --retry 4 --retry-all-errors "$BASE/prototype.js?v=2" -o /dev/null
           curl -fsSL --retry 4 --retry-all-errors "$BASE/sections/" -o /dev/null
           curl -fsSL --retry 4 --retry-all-errors "$BASE/books/" -o /dev/null
           curl -fsSL --retry 4 --retry-all-errors "$BASE/tools/study-plan/" -o /dev/null
