@@ -753,3 +753,8 @@ footer a{color:var(--teal)!important}
 .sh-scale-row output{display:inline-block;min-width:48px;text-align:center;color:var(--teal);font-weight:800}
 @media(max-width:650px){.sh-design-panel{top:68px;inset-inline:10px;width:auto}.dx-hero{border-radius:22px}.dx-hero-grid{gap:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* ٢٥ ديسمبر ٢٠٢٦ — زرار ☰ كان رمادي كريمي على خلفية بيضا (١.٠٣:١) = دايرة فاضية.
+   بقى بنفس شكل باقي أزرار القايمة: خلفية غامقة ونص كريمي. */
+.navmore{background:#20252c!important;color:#fdf9ee!important;border:1px solid rgba(255,253,248,.28)!important}
+.navmore[aria-expanded="true"],.navmore.on{background:#0a4f49!important;color:#fff!important;border-color:#0a4f49!important}
