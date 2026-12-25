@@ -142,7 +142,7 @@ window.__EPISODE_AVAILABILITY__={"1b0N7nIoFU0":"private","1ywUv9LTX-M":"private"
 
 (function(){
   "use strict";
-  var FAV_KEY="sh_favs_v2", REC_KEY="sh_recent_v2", TH_KEY="sh_theme", LG_KEY="sh_lang", V_KEY="sh_visit_day";
+  var FAV_KEY="sh_favs_v2", REC_KEY="sh_recent_v2", TH_KEY="sh_theme", LG_KEY="sh_lang";
   var IWAUD = {};
   var S = SHEIKHS;
   var TEXTS = [];
@@ -1255,52 +1255,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     return SERIES[Math.floor((d.getFullYear()*372 + d.getMonth()*31 + d.getDate())) % SERIES.length];
   }
 
-  /* ---------------- counters (free, no personal data) ---------------- */
-  var CAPI = "https://sami-counters.samisaleh875.workers.dev/api/count?site=shuyukh&type=view";
-  /* الأرقام بقت من ملف ثابت جنب app.js — صفر طلبات على Worker للقراءة */
-  var COUNTS = (function(){ var t=document.querySelector('script[src*="app.js"]'); var b=(t&&t.src)||location.href; return b.replace(/[?#].*$/,"").replace(/[^/]*$/,"") + "counters.json"; })();
-  function paintCount(id, n){ var el=document.getElementById(id); if(!el || typeof n!=="number") return; var w=el.closest(".cnt"); if(w){ if(!(n>0)){ w.hidden=true; el.textContent=""; return; } w.hidden=false; } if(L!=="ar"){ el.textContent=String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); return; } el.textContent=String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u066C").replace(/[0-9]/g,function(d){return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".charAt(+d);}); }
-  function paintAll(d){ if(!d) return; paintCount("c-visits-v2", d.total||0); paintCount("c-installs", d.dl||0); }
-  function paintDl(){ if(true) return; fetch("/counts.json", {cache:"no-store"}).then(function(r){return r.json();}).then(function(d){ if(d && typeof d.dl==="number") paintCount("c-installs", d.dl); }).catch(function(){}); }
-  function counters(){
-    var qs = new URLSearchParams(location.search);
-    var owner = false, test = false;
-    try{
-      if(qs.get("owner")==="1"){ localStorage.setItem("sh_owner","1"); }
-      owner = localStorage.getItem("sh_owner")==="1";
-    }catch(e){}
-    test = qs.get("test")==="1" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-    var today = new Date().toISOString().slice(0,10), seen = null;
-    try{ seen = localStorage.getItem(V_KEY); }catch(e){}
-    var url = CAPI;
-    function paintFromStats(){
-      fetch(COUNTS, { cache: "no-store" })
-        .then(function(r){ return r.json(); })
-        .then(function(d){ paintAll(d); })
-        .catch(function(){});
-    }
-    function hit(){
-      try{
-        if(sessionStorage.getItem("sh_hit")) return;
-        sessionStorage.setItem("sh_hit","1");
-      }catch(e){ return; }
-      var v="";
-      try{ v=localStorage.getItem("sh_vid_v1")||""; if(!v){ v="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,9); localStorage.setItem("sh_vid_v1",v); } }catch(e){}
-      fetch(url+"&n=1&vid="+encodeURIComponent(v), { method:"POST", mode:"cors", keepalive:true })
-        .then(function(r){ return r.json(); })
-        .then(function(d){ paintAll(d); })
-        .catch(function(){});
-    }
-    fetch(url, { cache: "no-store" })
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        if(d && (typeof d.total === "number" || typeof d.dl === "number")) paintAll(d);
-        else paintFromStats();
-        try{ localStorage.setItem(V_KEY, today); }catch(e){}
-        hit();
-      })
-      .catch(function(){ paintFromStats(); hit(); });
-  }
+  /* لا توجد عدادات زيارات/تحميلات نشطة؛ لا تُرسل بيانات الزيارة إلى أي خدمة خارجية. */
 
   /* ---------------- language, theme, boot ---------------- */
   function setHeadTitle(p){
@@ -1489,8 +1444,6 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt=e; var ib=document.getElementById("installBtn"); if(ib) ib.classList.remove("hide"); });
   if("serviceWorker" in navigator){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
   paintFavCount();
-  counters();
-  paintDl();
   var EN_PATH = /^\/en(\/|$)/.test(location.pathname);
   applyLang(EN_PATH ? "en" : load(LG_KEY,"ar"), true);
   loadI18n();

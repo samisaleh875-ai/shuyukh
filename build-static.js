@@ -10,7 +10,7 @@
  *   /sections/ و /section/<id>/       الأقسام العلمية
  *   /latest/                          آخر الإضافات (additions.json)
  *   /suggest/ و /report/              فورمات مقترح شيخ وبلاغ لينك مكسور
- *   /sitemap.xml، /robots.txt، /_redirects
+ *   /sitemap.xml، /robots.txt، وروابط تحويل HTML ثابتة
  *   /sections-data.js                 خريطة الأقسام لموقع SPA
  *   (اختياري) /inbox-xxxx/            صفحة قراءة الرسايل لو forms.local.json موجود
  *
@@ -1320,9 +1320,9 @@ function privacyPage() {
     + '<h4>اللي بنحتفظ بيه على جهازك</h4>\n'
     + '<p>المفضلة، والوضع الليلي، واللغة، وآخر موضع وقفت عنده — كلها بتتخزن في متصفحك (localStorage) ومش بتتبعت لأي سيرفر.</p>\n'
     + '<h4>العدّادات</h4>\n'
-    + '<p>عدّاد زيارات وعدّاد تحميلات للتطبيق، على سيرفر خاص بينا. بيعدّوا الرقم الكلي بس، من غير أسماء ولا إيميلات ولا تتبّع لتنقّل الزائر.</p>\n'
+    + '<p>لا يستخدم الموقع حاليًا عدّاد زيارات أو تحميلات، ولا يرسل بيانات التصفح إلى خدمة إحصاء خارجية.</p>\n'
     + '<h4>نماذج الاقتراح والبلاغ</h4>\n'
-    + '<p>لو بعت اقتراح شيخ أو بلاغ لينك مكسور، بنحتفظ بالنص ووسيلة التواصل اللي تكتبها (اختيارية) عشان نراجعها ونرد لو احتجنا.</p>\n'
+    + '<p>النماذج لا تحفظ البيانات داخل الموقع ولا ترسلها تلقائيًا. عند تجهيز الرسالة يفتح المتصفح تطبيق البريد برسالة تحتوي على البيانات التي أدخلتها؛ ولن تصل إلينا إلا إذا ضغطت إرسال في تطبيق البريد. تخضع الرسالة بعد ذلك لسياسة مزود البريد الذي تستخدمه.</p>\n'
     + '<h4>يوتيوب</h4>\n'
     + '<p>كل الخطب والدروس والتلاوات بتتعرض من يوتيوب نفسه (تضمين رسمي أو رابط)، ويوتيوب ممكن يحط كوكيز على جهازك حسب سياسة جوجل. إحنا مش بنحط كوكيز تتبّع ولا بنبيع بيانات لأي حد.</p>\n'
     + '<h4>حقوق المحتوى</h4>\n'
@@ -1468,16 +1468,45 @@ const sitemapIndex = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmln
   + '</sitemapindex>\n';
 fs.writeFileSync(path.join(ROOT, 'sitemap-index.xml'), sitemapIndex);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n');
-const redirects = SERIES.map(s => '/series/' + s.oldSlug + '/ /series/' + s.slugEnc + '/ 301').join('\n') + '\n';
+/* GitHub Pages لا يقرأ ملفات قواعد التحويل الخاصة بمضيفات أخرى؛ ننشئ صفحات تحويل HTML فعلية. */
+function writeStaticRedirect(oldPath, targetPath) {
+  const oldSegments = oldPath.split('/').filter(Boolean).map(x => {
+    try { return decodeURIComponent(x); } catch (e) { return x; }
+  });
+  const target = targetPath.split('/').filter(Boolean).join('/');
+  if (!oldSegments.length || !target || oldSegments.some(x => x === '.' || x === '..' || x.includes('/') || x.includes('\\'))) return false;
+  const dir = path.join(ROOT, ...oldSegments);
+  const out = path.join(dir, 'index.html');
+  if (fs.existsSync(out)) return false;
+  fs.mkdirSync(dir, { recursive: true });
+  const relative = path.posix.relative('/' + oldSegments.join('/'), '/' + target);
+  const href = (relative || '.') + (relative && !relative.endsWith('/') ? '/' : '');
+  const canonical = SITE + '/' + target.replace(/^\/+|\/+$/g, '') + '/';
+  const html = '<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n'
+    + '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
+    + '<meta name="robots" content="noindex,follow"><link rel="canonical" href="' + canonical + '">\n'
+    + '<title>تم نقل الصفحة — موسوعة الشيوخ</title><meta http-equiv="refresh" content="0;url=' + href + '">\n'
+    + '<script>location.replace(' + JSON.stringify(href) + '+location.search+location.hash);</script>\n'
+    + '</head><body><main><h1>تم نقل هذه الصفحة</h1><p>الرابط انتقل إلى عنوان جديد داخل موسوعة الشيوخ.</p>'
+    + '<a href="' + href + '">افتح الصفحة الجديدة</a></main></body></html>\n';
+  fs.writeFileSync(out, html);
+  return true;
+}
+let redirectPages = 0;
+for (const s of SERIES) {
+  const old = String(s.oldSlug || '').trim();
+  if (!old || old === s.slugEnc || !/^[A-Za-z0-9._-]+$/.test(old)) continue;
+  if (writeStaticRedirect('/series/' + old + '/', '/series/' + s.slugEnc + '/')) redirectPages++;
+}
 try {
-  const rf = path.join(ROOT, '_redirects');
-  let r = fs.readFileSync(rf, 'utf8');
-  if (!r.includes('/series/النفاق/')) {
-    r += '\n/series/النفاق/ /sheikh/tarefe/ 301\n';
-    fs.writeFileSync(rf, r);
+  const removed = fs.readFileSync(path.join(ROOT, 'removed.txt'), 'utf8');
+  for (const line of removed.split(/\r?\n/)) {
+    const parts = line.trim().split(/\s+/);
+    if (parts.length < 2) continue;
+    if (writeStaticRedirect(parts[0], parts[1])) redirectPages++;
   }
 } catch (e) {}
-
+console.log('صفحات التحويل الثابتة المتوافقة مع GitHub Pages: ' + redirectPages);
 
 /* ---------------- صفحات مسارات التطبيق (كانت بترجع 404 لو اتكتبت مباشرة) ---------------- */
 {
@@ -1508,7 +1537,7 @@ try {
   }
 }
 
-fs.writeFileSync(path.join(ROOT, '_redirects'), redirects);
+/* التحويلات تُنشأ كصفحات HTML أعلاه. */
 
 
 /* ---------------- تدقيق جودة البيانات وإتاحته كملف إجمالي ---------------- */

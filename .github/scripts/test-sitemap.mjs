@@ -116,9 +116,37 @@ for (const group of ['sheikh', 'series']) {
   const dir = path.join(process.cwd(), group);
   const expected = fs.readdirSync(dir, { withFileTypes: true })
     .filter(entry => entry.isDirectory() && fs.existsSync(path.join(dir, entry.name, 'index.html')))
+    .filter(entry => {
+      const page = fs.readFileSync(path.join(dir, entry.name, 'index.html'), 'utf8');
+      return !/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(page);
+    })
     .map(entry => '/' + group + '/' + entry.name + '/');
   for (const route of expected) {
     if (!paths.has(route)) fail('صفحة مولدة غير مدرجة في sitemap: ' + route);
+  }
+}
+
+const removedPath = path.join(process.cwd(), 'removed.txt');
+if (fs.existsSync(removedPath)) {
+  for (const line of fs.readFileSync(removedPath, 'utf8').split(/\r?\n/)) {
+    const parts = line.trim().split(/\s+/);
+    if (parts.length < 2) continue;
+    const oldSegments = parts[0].split('/').filter(Boolean).map(segment => {
+      try { return decodeURIComponent(segment); } catch { return segment; }
+    });
+    const redirectFile = path.join(process.cwd(), ...oldSegments, 'index.html');
+    if (!fs.existsSync(redirectFile)) {
+      fail('صفحة تحويل قديمة غير موجودة: ' + parts[0]);
+      continue;
+    }
+    const redirectHtml = fs.readFileSync(redirectFile, 'utf8');
+    const targetPath = '/' + parts[1].split('/').filter(Boolean).join('/') + '/';
+    if (!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(redirectHtml)) {
+      fail('صفحة التحويل يجب أن تكون noindex: ' + parts[0]);
+    }
+    if (!redirectHtml.includes(SITE + targetPath)) {
+      fail('الرابط canonical في صفحة التحويل غير صحيح: ' + parts[0]);
+    }
   }
 }
 

@@ -7,4 +7,3 @@
 | المستودع | https://github.com/samisaleh875-ai/shuyukh |
 | الفرع المنشور | main |
 | النشر | GitHub Actions — `.github/workflows/gh-pages.yml` |
-| النطاق البديل | لا يوجد نطاق Cloudflare معتمد لهذا المشروع |
