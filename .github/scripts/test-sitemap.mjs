@@ -24,7 +24,7 @@ if (!fs.existsSync(englishPath)) {
   fail('صفحة اللغة الإنجليزية غير موجودة');
 } else {
   const english = fs.readFileSync(englishPath, 'utf8');
-  const countScripts = [...english.matchAll(/<script>\\s*window\\.__SITE_COUNTS__\\s*=\\s*(\\{[^<]*?\\})\\s*;<\\/script>/g)];
+  const countScripts = [...english.matchAll(/<script>\s*window\.__SITE_COUNTS__\s*=\s*(\{[^<]*?\})\s*;<\/script>/g)];
   if (countScripts.length !== 1) {
     fail('صفحة الإنجليزية يجب أن تحتوي تعريفًا واحدًا فقط لعدادات الموقع؛ الموجود: ' + countScripts.length);
   } else {
@@ -43,8 +43,8 @@ if (!fs.existsSync(englishPath)) {
       fail('تعذر تحليل عدادات الإنجليزية: ' + error.message);
     }
   }
-  const alternateTags = [...english.matchAll(/<link\\b[^>]*\\brel=["']alternate["'][^>]*>/g)].map(match => match[0]);
-  const languages = alternateTags.map(tag => (tag.match(/\\bhreflang=["']([^"']+)["']/i) || [])[1]).filter(Boolean);
+  const alternateTags = [...english.matchAll(/<link\b[^>]*\brel=["']alternate["'][^>]*>/g)].map(match => match[0]);
+  const languages = alternateTags.map(tag => (tag.match(/\bhreflang=["']([^"']+)["']/i) || [])[1]).filter(Boolean);
   if (alternateTags.length !== 3 || new Set(languages).size !== 3 ||
       !['ar', 'en', 'x-default'].every(language => languages.includes(language))) {
     fail('روابط hreflang يجب أن تكون ثلاثة فريدة: ar وen وx-default');
