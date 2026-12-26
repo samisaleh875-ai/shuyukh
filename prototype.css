@@ -440,3 +440,6 @@ body:has(.dx-home){background:#f2f4f1}
 
 /* تباين: نص #seo-static المغمق على خلفية غامقة (كان 2.07:1) */
 #seo-static{--mut:#b3c6ce}
+
+/* تباين: نص #seo-static (كان #48606f على خلفية غامقة = 2.07:1) — لون صريح عالي التحديد */
+#seo-static,#seo-static span,#seo-static li,#seo-static a,#seo-static b{color:#b3c6ce}
