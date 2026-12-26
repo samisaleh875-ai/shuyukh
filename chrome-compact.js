@@ -91,3 +91,25 @@
     })
     .catch(function () {});
 })();
+
+/* لوحة الأدوات المشتركة: زرار في صف أدوات الهيدر (جنب الألوان واللغة)، واللوحة بتتركّب
+   جوه السلوت ده — مش عايمة ومش جوه أي عنصر فيه backdrop-filter. */
+(function () {
+  function mountA11y() {
+    var tools = document.querySelector('header.top .tools') || document.querySelector('header.top .top-in');
+    if (!tools || document.getElementById('accessibility-slot')) return;
+    var slot = document.createElement('span');
+    slot.id = 'accessibility-slot';
+    slot.className = 'a11y-slot';
+    tools.appendChild(slot);
+    if (document.querySelector('script[data-a11y]')) return;
+    var s = document.createElement('script');
+    s.src = '/shuyukh/sami-a11y.js?v=20261226a11y';
+    s.defer = true;
+    s.setAttribute('data-mount', 'accessibility-slot');
+    s.setAttribute('data-a11y', '1');
+    document.body.appendChild(s);
+  }
+  if (document.readyState !== 'loading') mountA11y();
+  else document.addEventListener('DOMContentLoaded', mountA11y);
+})();
