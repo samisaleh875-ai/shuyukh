@@ -487,3 +487,7 @@ html[data-sh-mode="light"] body a.on,
 html[data-sh-mode="light"] .dx-search button,
 html[data-sh-mode="light"] .dx-btn-gold,
 html[data-sh-mode="light"] button.btn.primary{background:#6b4f26!important;color:#fffdf7!important;border-color:#6b4f26!important}
+/* العنصر النشط في النافبار: القاعدة الغالبة `header.top .navrow a.on` بتخصيص (0,3,2) وبتاخد
+   لون اللوحة. القاعدة دي بتخصيص (0,4,4) فتغلبها في الوضع النهاري، واللوحة تفضل للّيل. */
+html[data-sh-mode="light"] body header.top .navrow a.on,
+html[data-sh-mode="light"] body header.top .navmore[aria-expanded="true"]{background:#6b4f26!important;color:#fffdf7!important;border-color:#6b4f26!important}
