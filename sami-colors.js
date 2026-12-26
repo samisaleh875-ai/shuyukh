@@ -41,13 +41,24 @@
       transform:'translate(-50%,-50%)',margin:'0','z-index':'2147483000',
       'max-height':'82vh',overflow:'auto',width:'min(420px,calc(100vw - 24px))'};
     for (var fp in FIXPOS) { if (Object.prototype.hasOwnProperty.call(FIXPOS, fp)) { panel.style.setProperty(fp, FIXPOS[fp], 'important'); } }
+    /* بعض صفحات الشيوخ بتحقن left/inset-inline بـ!important فتغلب الـinline؛
+       فبنوسّط بالـtransform المقاس بعد الفتح — ده تحت إيدنا ومفيش CSS بيغيّره. */
+    function centerPanel() {
+      var r = panel.getBoundingClientRect();
+      var vw = window.innerWidth || document.documentElement.clientWidth;
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var dx = Math.round((vw / 2) - (r.left + r.width / 2));
+      var dy = Math.round((vh / 2) - (r.top + r.height / 2));
+      panel.style.setProperty('transform', 'translate(' + dx + 'px,' + dy + 'px)', 'important');
+    }
+    window.addEventListener('resize', function () { if (!panel.hidden) centerPanel(); });
     function sync(){
       panel.querySelectorAll('[data-palette]').forEach(function(b){var on=b.dataset.palette===state.palette;b.setAttribute('aria-pressed',String(on));});
       panel.querySelector('.sh-mode-state').textContent=state.mode==='dark'?'ليلي':'نهاري';
       modeBtn.setAttribute('aria-pressed',String(state.mode==='dark'));
     }
     function close(){panel.hidden=true;paletteBtn.setAttribute('aria-expanded','false');}
-    paletteBtn.addEventListener('click',function(){panel.hidden=!panel.hidden;paletteBtn.setAttribute('aria-expanded',String(!panel.hidden));sync();});
+    paletteBtn.addEventListener('click',function(){panel.hidden=!panel.hidden;paletteBtn.setAttribute('aria-expanded',String(!panel.hidden));sync();if(!panel.hidden){centerPanel();requestAnimationFrame(centerPanel);}});
     panel.querySelector('.sh-design-close').addEventListener('click',close);
     panel.addEventListener('click',function(e){var p=e.target.closest('[data-palette]');if(p){state.palette=p.dataset.palette;apply();sync();return;}});
     document.addEventListener('pointerdown',function(e){if(!panel.hidden&&!panel.contains(e.target)&&e.target!==paletteBtn)close();});
