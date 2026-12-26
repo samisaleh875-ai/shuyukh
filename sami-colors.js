@@ -44,6 +44,7 @@
     /* بعض صفحات الشيوخ بتحقن left/inset-inline بـ!important فتغلب الـinline؛
        فبنوسّط بالـtransform المقاس بعد الفتح — ده تحت إيدنا ومفيش CSS بيغيّره. */
     function centerPanel() {
+      panel.style.setProperty('transform', 'none', 'important');
       var r = panel.getBoundingClientRect();
       var vw = window.innerWidth || document.documentElement.clientWidth;
       var vh = window.innerHeight || document.documentElement.clientHeight;
