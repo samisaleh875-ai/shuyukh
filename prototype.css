@@ -437,3 +437,6 @@ body:has(.dx-home){background:#f2f4f1}
   .dx-hero-actions>a{width:100%!important}
   .dx-live{gap:7px!important;font-size:.72rem!important}
 }
+
+/* تباين: نص #seo-static المغمق على خلفية غامقة (كان 2.07:1) */
+#seo-static{--mut:#b3c6ce}
