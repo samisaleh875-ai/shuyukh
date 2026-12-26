@@ -941,3 +941,6 @@ a.sheikh{text-decoration:none}
 .pagelinks{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 var(--sp4)}
 @media(max-width:760px){.legalgrid{grid-template-columns:1fr}.pagehead{margin-top:var(--sp4)}}
 
+
+/* تباين: نص #seo-static المغمق على خلفية غامقة (كان 2.07:1) */
+#seo-static{--mut:#b3c6ce}
