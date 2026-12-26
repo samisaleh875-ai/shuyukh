@@ -34,6 +34,13 @@
     var choices=PALETTES.map(function(p){return '<button type="button" class="sh-palette-choice" data-palette="'+p.id+'" aria-label="'+p.name+'"><i style="--swatch:'+p.swatch+';--accent:'+p.accent+'"></i><span>'+p.name+'</span><b aria-hidden="true">✓</b></button>';}).join('');
     panel.innerHTML='<div class="sh-design-head"><strong>هوية الموسوعة</strong><button type="button" class="sh-design-close" aria-label="إغلاق">×</button></div><p class="sh-design-label">اختر لوحة الألوان</p><div class="sh-palette-grid">'+choices+'</div><div class="sh-design-divider"></div><div class="sh-design-row"><span>الوضع الحالي</span><strong class="sh-mode-state"></strong></div>';
     tools.appendChild(paletteBtn);tools.appendChild(modeBtn);document.body.appendChild(panel);
+    /* ٢٦ ديسمبر ٢٠٢٦: اللوحة كانت بتترسم في آخر المستند (y≈6470) لأن مفيش قاعدة positioning.
+       تثبيت في وسط الشاشة بـ!important inline عشان يغلب أي CSS للموقع. */
+    var FIXPOS = {position:'fixed',left:'50%',right:'auto',top:'50%',bottom:'auto',
+      'inset-inline':'auto','inset-inline-start':'auto','inset-inline-end':'auto',
+      transform:'translate(-50%,-50%)',margin:'0','z-index':'2147483000',
+      'max-height':'82vh',overflow:'auto',width:'min(420px,calc(100vw - 24px))'};
+    for (var fp in FIXPOS) { if (Object.prototype.hasOwnProperty.call(FIXPOS, fp)) { panel.style.setProperty(fp, FIXPOS[fp], 'important'); } }
     function sync(){
       panel.querySelectorAll('[data-palette]').forEach(function(b){var on=b.dataset.palette===state.palette;b.setAttribute('aria-pressed',String(on));});
       panel.querySelector('.sh-mode-state').textContent=state.mode==='dark'?'ليلي':'نهاري';
