@@ -1185,11 +1185,11 @@ function homeBlock() {
   const secLinks = SECS.map(sec => {
     const st = sectionStats(sec.id);
     return '<a href="/section/' + sec.id + '/" style="display:inline-block;margin:0 0 8px 8px;padding:8px 14px;border:1.5px solid #d6e6ee;border-radius:999px;background:#fff;color:#0f766e;font-weight:800;font-size:15px;text-decoration:none">'
-      + esc(sec.name) + ' <span style="color:#48606f;font-weight:700;font-size:13px">(' + num(st.sheikhs.length) + ')</span></a>';
+      + esc(sec.name) + ' <span class="sec-count" style="font-weight:700;font-size:13px">(' + num(st.sheikhs.length) + ')</span></a>';
   }).join('');
   const latest = latestDiverse(8).map(s =>
     '<li style="margin-bottom:6px"><a href="/series/' + s.slugEnc + '/" style="color:#0f766e;font-weight:700">' + esc(s.title) + '</a>'
-    + ' <span style="color:#48606f;font-size:14px">— ' + esc(s.sname) + '</span></li>').join('');
+    + ' <span class="sec-series" style="font-size:14px">— ' + esc(s.sname) + '</span></li>').join('');
   return '<p><a href="/#/start">ابدأ من هنا: ثلاثة مسارات مقترحة</a></p>'
     + '<h3 style="font-size:19px;margin:18px 0 8px;color:#0f766e">أقسام الموسوعة</h3>'
     + '<div style="margin-bottom:6px">' + secLinks + '</div>'
