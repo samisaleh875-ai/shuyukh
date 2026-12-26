@@ -491,3 +491,7 @@ html[data-sh-mode="light"] button.btn.primary{background:#6b4f26!important;color
    لون اللوحة. القاعدة دي بتخصيص (0,4,4) فتغلبها في الوضع النهاري، واللوحة تفضل للّيل. */
 html[data-sh-mode="light"] body header.top .navrow a.on,
 html[data-sh-mode="light"] body header.top .navmore[aria-expanded="true"]{background:#6b4f26!important;color:#fffdf7!important;border-color:#6b4f26!important}
+/* لوحة الأدوات: فيه قاعدة في الصفحة بتخفي العنصر (sami-a11y{display:none!important})،
+   والسلوت كان من غير !important فالقاعدة كانت بتغلب. ده بيظهرها جوه صف أدوات الهيدر. */
+#accessibility-slot{display:inline-flex!important;align-items:center}
+#accessibility-slot sami-a11y{display:inline-flex!important;position:static!important;inset:auto!important;z-index:auto!important}
