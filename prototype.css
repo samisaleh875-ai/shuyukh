@@ -443,3 +443,8 @@ body:has(.dx-home){background:#f2f4f1}
 
 /* تباين: نص #seo-static (كان #48606f على خلفية غامقة = 2.07:1) — لون صريح عالي التحديد */
 #seo-static,#seo-static span,#seo-static li,#seo-static a,#seo-static b{color:#b3c6ce}
+
+/* تباين بلوك #seo-static: اللون بقى هنا بدل inline styles (كان #48606f على خلفية غامقة = 2.07:1) */
+#seo-static{color:#b3c6ce}
+#seo-static h1,#seo-static h2,#seo-static h3,#seo-static h4,#seo-static b,#seo-static strong{color:#d7e6ec}
+#seo-static a{color:#8fd6cb}
