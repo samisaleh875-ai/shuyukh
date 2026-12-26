@@ -448,3 +448,8 @@ body:has(.dx-home){background:#f2f4f1}
 #seo-static{color:#b3c6ce}
 #seo-static h1,#seo-static h2,#seo-static h3,#seo-static h4,#seo-static b,#seo-static strong{color:#d7e6ec}
 #seo-static a{color:#8fd6cb}
+
+/* نصوص #seo-static: اللون في CSS حسب الثيم بدل inline (كان #48606f على خلفية غامقة = 2.07:1) */
+#seo-static .sec-count,#seo-static .sec-series{color:#3f5a66}
+html[data-sh-mode="dark"] #seo-static .sec-count,html[data-sh-mode="dark"] #seo-static .sec-series,
+html[data-theme="dark"] #seo-static .sec-count,html[data-theme="dark"] #seo-static .sec-series{color:#b3c6ce}
