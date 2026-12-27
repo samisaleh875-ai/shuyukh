@@ -17,6 +17,7 @@
  * التشغيل:  node build-static.js
  */
 'use strict';
+const SEC_META = '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: https:; font-src \'self\' data:; connect-src \'self\' https:; media-src \'self\' https:; frame-src \'self\' https://www.youtube.com https://www.youtube-nocookie.com; base-uri \'self\'; form-action \'self\'">\n<meta name="referrer" content="strict-origin-when-cross-origin">\n';
 const fs = require('fs');
 const path = require('path');
 
@@ -457,7 +458,7 @@ function footerHtml() {
 function shell(opts) {
   const ld = (opts.ld || []).filter(Boolean)
     .map(o => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>').join('\n');
-  return '<!DOCTYPE html>\n<html lang="ar" dir="rtl" data-theme="light" data-color="bronze">\n<head>\n'
+  return '<!DOCTYPE html>\n<html lang="ar" dir="rtl" data-theme="light" data-color="bronze">\n<head>\n' + SEC_META
 
     + '<meta charset="utf-8">\n'
     + '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
@@ -1479,7 +1480,7 @@ function writeStaticRedirect(oldPath, targetPath, force = false) {
   const relative = path.posix.relative('/' + oldSegments.join('/'), '/' + target);
   const href = (relative || '.') + (relative && !relative.endsWith('/') ? '/' : '');
   const canonical = SITE + '/' + target.replace(/^\/+|\/+$/g, '') + '/';
-  const html = '<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n'
+  const html = '<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n' + SEC_META
     + '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
     + '<meta name="robots" content="noindex,follow"><link rel="canonical" href="' + canonical + '">\n'
     + '<title>تم نقل الصفحة — موسوعة الشيوخ</title><meta http-equiv="refresh" content="0;url=' + href + '">\n'
@@ -1524,7 +1525,7 @@ console.log('صفحات التحويل الثابتة المتوافقة مع Gi
   for (const [dir, title, hash] of ROUTES) {
     const d = path.join(ROOT, dir);
     fs.mkdirSync(d, { recursive: true });
-    const html = '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n'
+    const html = '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n' + SEC_META + '<meta charset="utf-8">\n'
       + '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
       + '<meta name="robots" content="noindex,follow">\n'
       + '<title>' + title + ' — موسوعة الشيوخ</title>\n'
@@ -1653,4 +1654,3 @@ console.log('إجمالي الحلقات المفهرسة: ' + SERIES.reduce((a,
   const uniq = problems.filter(p2 => !seen.has(p2) && seen.add(p2));
   console.log(uniq.length ? ('⚠️ أرقام مش متسقة: ' + uniq.join(' | ')) : ('حرس الأرقام: كل العدّادات تطابق البيانات (' + nSh + ' شيخ، ' + nSe + ' سلسلة، ' + nEp + ' حلقة)'));
 }
-
