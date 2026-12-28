@@ -1147,6 +1147,7 @@ function formPage(cfg) {
     + '  <div class="mailaddr"><span>أو انسخ العنوان:</span> <b id="mailaddr" dir="ltr">' + ADDR + '</b>'
     + ' <button type="button" class="btn" id="copyaddr">نسخ العنوان</button></div>\n'
     + '  <p class="hint">' + esc(cfg.hint || '') + '</p>\n'
+    + '  <p class="hint2">الرسالة بتتجهّز في تطبيق البريد عندك — اضغط إرسال داخل تطبيق البريد عشان توصلنا.</p>\n'
     + '</div>\n';
   body += '<div class="note">' + esc(RIGHTS) + '</div>\n';
   const js = '(function(){'
