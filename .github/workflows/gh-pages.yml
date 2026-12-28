@@ -1,6 +1,11 @@
 name: deploy-github-pages
 # النشر الرسمي لموسوعة الشيوخ عبر GitHub Pages فقط.
 # كل المسارات المطلقة في HTML وJavaScript وCSS تتحول لمسار المشروع /shuyukh/.
+#
+# ملاحظة مهمة (٢٨ ديسمبر ٢٠٢٦): التحويل القديم كان بيستبدل أي «/» بعد علامة تنصيص
+# بـ «/shuyukh/»، فخرّب مسارات الهاش جوه app.js (h.split("/") بقت h.split("/shuyukh/"))
+# وخرّب صور يوتيوب المصغّرة وبيانات SVG. التحويل بقى دلوقتي في tools/prepare-deploy.mjs
+# ومحدود بمسار معروف، والتطبيق نفسه بيحسب مساره الأساسي (BASE).
 on:
   push:
     branches: [main]
@@ -32,12 +37,16 @@ jobs:
         run: |
           node --check prototype.js
           node --check sami-colors.js
-          node --check app.js
+          node --check sh-app.js
           node --check build-static.js
+          node --check tools/prepare-deploy.mjs
+          node --check tools/verify-deploy.mjs
       - name: توليد الصفحات والفهارس من أحدث البيانات
         run: |
           set -euo pipefail
           node build-static.js
+          node --check app.js
+          node --check data.js
           node .github/scripts/test-sitemap.mjs
           node .github/scripts/test-local-links.mjs
           node - <<'NODE'
@@ -50,58 +59,15 @@ jobs:
           const series = fs.readdirSync('series').filter(x => fs.existsSync(`series/${x}/index.html`));
           console.log(`تم التحقق من ${sections.length} قسمًا و${sheikhs.length} صفحة شيخ و${series.length} صفحة سلسلة.`);
           NODE
-          mkdir -p out
-          rsync -a ./ out/ --exclude '.git' --exclude '.github' --exclude 'out' --exclude '.deploy' --exclude '*.md' --exclude '*.tar.gz' --exclude '*.tgz'
-          python3 - <<'PY'
-          import glob, re, urllib.parse, os
-          NEW = 'https://samisaleh875-ai.github.io/shuyukh'
-          n_dup = n_add = 0
-          noindex = 0
-          total = 0
-          for f in glob.glob('out/**/*', recursive=True):
-              if not os.path.isfile(f) or not f.endswith(('.html', '.js', '.css', '.webmanifest')):
-                  continue
-              try:
-                  s = open(f, encoding='utf-8').read()
-              except Exception:
-                  continue
-              o = s
-              if f.endswith('.html'):
-                  total += 1
-                  s = re.sub(r'<script>\s*/\* GHMIRROR \*/.*?</script>', '', s, flags=re.S)
-                  s = re.sub(r'(href|src|action|content|data-[a-z-]+)="/(?!/|shuyukh/)', r'\1="/shuyukh/', s)
-              # إصلاح المسارات الجذرية داخل ملفات JavaScript وCSS وبيانات التطبيق.
-              s = re.sub(r"(['\"`])/(?!/|shuyukh/)", r"\1/shuyukh/", s)
-              s = re.sub(r'url\(/(?!/|shuyukh/)', 'url(/shuyukh/', s)
-              # 3) canonical واحد بس: لو أكتر من واحد نشيل الزيادة
-              tags = re.findall(r'<link[^>]+rel=["\']canonical["\'][^>]*>', s, re.I)
-              if len(tags) > 1:
-                  for t in tags[1:]:
-                      s = s.replace(t, '', 1)
-                  n_dup += 1
-              # 4) لو مفيش canonical وصفحة قابلة للفهرسة نضيف واحد بيشاور على نفسها
-              robots = re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\']([^"\']*)', s, re.I)
-              is_noindex = bool(robots and 'noindex' in robots.group(1).lower())
-              if is_noindex:
-                  noindex += 1
-              if not tags and not is_noindex and '</head>' in s:
-                  rel = f.replace('out/', '', 1)
-                  if rel.endswith('index.html'):
-                      rel = rel[:-len('index.html')]
-                  url = NEW + '/' + urllib.parse.quote(rel, safe='/')
-                  s = s.replace('</head>', '<link rel="canonical" href="%s">\n</head>' % url, 1)
-                  n_add += 1
-              if s != o:
-                  open(f, 'w', encoding='utf-8').write(s)
-          print('صفحات HTML:', total, '| canonical مكرر اتشال:', n_dup, '| canonical اتضاف:', n_add, '| noindex (سيبناه):', noindex)
-          PY
-          echo "ملفات: $(find out -type f | wc -l)"
-          test -f out/index.html
+      - name: تجهيز مجلد النشر (تحويل المسارات + بوابة التلف)
+        run: node tools/prepare-deploy.mjs
+      - name: فحص النسخة (روابط مكسورة · مسارات هاش · أرقام · تكرار)
+        run: node tools/verify-deploy.mjs
       - name: بوابة النشر — أي رفض = مفيش نشر
         run: |
           set -euo pipefail
           mkdir -p preview/shuyukh
-          rsync -a out/ preview/shuyukh/
+          cp -a out/. preview/shuyukh/
           python3 -m http.server 8099 --directory preview --bind 127.0.0.1 &
           SRV=$!
           trap 'kill $SRV 2>/dev/null || true' EXIT
