@@ -543,3 +543,6 @@ html[data-sh-mode="light"] body header.top .navmore[aria-expanded="true"]{backgr
 .dx-overline,.dx-category-en,.dx-category-link,.dx-scholar-meta,.dx-series-index,
 .dx-series-copy small,.dx-series-copy em,.dx-series-play,.dx-stat span,
 .bsrc,.chip.small,.epbadge,.sec small,.row .t small,.startcard small,.menuact .sw{font-size:12.8px!important}
+
+/* كروت السلاسل: مساحة سطر كافية بعد رفع الخط (٢٨ ديسمبر ٢٠٢٦) */
+.dx-series-copy small,.dx-series-copy b,.dx-series-copy em{line-height:1.5!important;padding-bottom:2px}
