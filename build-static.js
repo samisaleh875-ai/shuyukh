@@ -1400,6 +1400,17 @@ function homeBlock() {
     .replace(/تصفّح كل الشيوخ \([^)]*\)/, 'تصفّح كل الشيوخ (' + nSh + ')');
   /* كسر الكاش: رقم إصدار جديد مع كل بناء عشان المتصفح ما يفضلش على نسخة قديمة من app.js */
   synced = synced.replace(/(app|data|sections-data|prototype)\.js\?v=[^"'&]*/g, '$1.js?v=' + BUILD_HASH);
+  /* وصف الصفحة: من نفس بيانات العدّادات، ومن غير رقم الحلقات لأنه بيتغير مع فحص التوفّر */
+  const descText = 'موسوعة الشيوخ: ' + nSh + ' شيخًا و' + nSe + ' سلسلة و' + arGroup(visibleSections) + ' قسمًا علميًا، مجانية وبلا إعلانات.';
+  synced = synced
+    .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + descText + '">')
+    .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + descText + '">')
+    .replace(/<meta name="twitter:description" content="[^"]*">/, '<meta name="twitter:description" content="' + descText + '">')
+    /* أرقام البطاقة الساكنة (قبل ما JavaScript يشتغل) من نفس المصدر */
+    .replace(/<b data-dx-count="\d+" data-dx-metric="scholars">[^<]*<\/b>/, '<b data-dx-count="' + SHEIKHS.length + '" data-dx-metric="scholars">' + nSh + '</b>')
+    .replace(/<b data-dx-count="\d+" data-dx-metric="series">[^<]*<\/b>/, '<b data-dx-count="' + SERIES.length + '" data-dx-metric="series">' + nSe + '</b>')
+    .replace(/<b data-dx-count="\d+" data-dx-metric="episodes">[^<]*<\/b>/, '<b data-dx-count="' + totalEps + '" data-dx-metric="episodes">' + nEp + '</b>')
+    .replace(/<b data-dx-count="\d+" data-dx-metric="sections">[^<]*<\/b>/, '<b data-dx-count="' + visibleSections + '" data-dx-metric="sections">' + arGroup(visibleSections) + '</b>');
   const countTags = synced.match(/<script>window\.__SITE_COUNTS__=[\s\S]*?<\/script>/g) || [];
   if (countTags.length !== 1) throw new Error('عدادات الموقع: يجب أن يوجد تعريف واحد فقط لـ __SITE_COUNTS__، الموجود: ' + countTags.length);
   const countPayload = JSON.parse(countTags[0].slice('<script>window.__SITE_COUNTS__='.length, -'</script>'.length).replace(/;$/, ''));
@@ -1412,6 +1423,11 @@ function homeBlock() {
   } else {
     console.log('تحذير: علامات AUTO:HOME مش موجودة في index.html');
   }
+  const idxFinal = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  if (!idxFinal.includes('content="' + descText + '"')) throw new Error('وصف الصفحة مش متولّد من البيانات: ' + descText);
+  const staleEp = idxFinal.match(/data-dx-metric="episodes">([^<]*)</);
+  if (staleEp && staleEp[1] !== nEp) throw new Error('بطاقة الحلقات الساكنة فيها ' + staleEp[1] + ' بدل ' + nEp);
+  console.log('وصف الصفحة: ' + descText);
   console.log('أرقام الرئيسية: ' + nSh + ' شيخ، ' + nSe + ' سلسلة، ' + nEp + ' حلقة');
 
   /* النسخة الإنجليزية: نفس التطبيق بمسار /en/ ولغة إنجليزية */
