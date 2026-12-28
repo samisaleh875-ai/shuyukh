@@ -180,6 +180,8 @@ function cleanDataFiles() {
 cleanDataFiles();
 
 /* ---------- كتب مرجعية ---------- */
+const CH_STATUS_PATH = path.join(ROOT, 'data', 'audit', 'channel-status.json');
+const CH_STATUS = fs.existsSync(CH_STATUS_PATH) ? JSON.parse(fs.readFileSync(CH_STATUS_PATH, 'utf8')) : { checked: '', channels: {} };
 const BOOKS_PATH = path.join(ROOT, 'books.json');
 const BOOKS = fs.existsSync(BOOKS_PATH) ? (JSON.parse(fs.readFileSync(BOOKS_PATH, 'utf8')).items || []) : [];
 function booksFor(sectionId) { return BOOKS.filter(b => (b.sections || []).indexOf(sectionId) > -1); }
@@ -309,6 +311,7 @@ const EMPTY_SERIES = [];
 const IN_SERIES_DUPES = [];
 let hiddenTotal = 0;
 const UNDECLARED = { playlists: 0, episodes: 0 };
+const ORDER_ROWS = [];
 const USED_SLUGS = new Set();
 for (const sh of SHEIKHS) {
   sh._series = [];
@@ -351,7 +354,14 @@ for (const sh of SHEIKHS) {
         episodes.push([vid, cleanTitle(e[1], sh.name), e[2] || '', e[3] || '']);
       });
       const epOrder = orderEpisodes(episodes);
+      const _preSorted = epOrder.sorted ? episodes.slice() : null;
       if (epOrder.sorted) episodes = epOrder.sorted;
+      if (episodes.length) ORDER_ROWS.push({
+        scholar: sh.name, scholarId: sh.id, series: title, playlist: pid,
+        episodes: episodes.length, orderLabel: epOrder.label,
+        pattern: epOrder.pattern || '', numbered: (epOrder.numbers || []).filter(x => x !== null).length,
+        changed: epOrder.sorted ? epOrder.sorted.some((x, i) => x !== _preSorted[i]) : false
+      });
       if (hidden) { sh._hidden = (sh._hidden || 0) + hidden; hiddenTotal += hidden; }
       if (!episodes.length) {
         const emptyEntry = { sid: sh.id, pid, title, slug, slugEnc: encodeURIComponent(slug), oldSlug: oldSlugOfPid(pid), reason: rawEps.length ? 'all-unavailable' : 'no-data' };
@@ -840,7 +850,7 @@ function sheikhPage(sh) {
     body += '</ul></div>\n';
   }
   body += '  <div class="links">'
-    + (sh.ch ? '<a class="btn primary" href="' + esc(sh.ch) + '" target="_blank" rel="noopener">' + YT_SVG + ' ' + esc((profile && profile.channelLabel) || (sh.src === 'archive' ? 'أرشيف المحاضرات على يوتيوب' : 'القناة الرسمية')) + '</a>' : '')
+    + (sh.ch ? '<a class="btn primary" href="' + esc(sh.ch) + '" target="_blank" rel="noopener">' + YT_SVG + ' ' + esc((profile && profile.channelLabel) || (sh.src === 'archive' ? 'أرشيف المحاضرات على يوتيوب' : 'قناة الشيخ على يوتيوب')) + '</a>' : '')
     + '<a class="btn" href="/#/sheikh/' + encodeURIComponent(sh.id) + '">صفحة الشيخ التفاعلية</a>'
     + '<a class="btn" href="/sheikh/">كل الشيوخ</a>'
     + '</div>\n';
@@ -1363,7 +1373,112 @@ function writeInventoryFiles() {
       r.inSeriesDupes, r.rejected, r.unavailable, r.rawRows, r.portrait].join(','));
   }
   fs.writeFileSync(path.join(dir, 'inventory.csv'), '\uFEFF' + lines.join('\n') + '\n');
+  const oh = ['scholar_id', 'scholar', 'series', 'playlist', 'episodes', 'order_label', 'number_pattern', 'numbered_episodes', 'reordered'];
+  const ol = [oh.join(',')];
+  for (const r of ORDER_ROWS) {
+    ol.push([r.scholarId, '"' + String(r.scholar).replace(/"/g, '""') + '"', '"' + String(r.series).replace(/"/g, '""') + '"', r.playlist, r.episodes, r.orderLabel, r.pattern, r.numbered, r.changed ? 'نعم' : 'لا'].join(','));
+  }
+  fs.writeFileSync(path.join(dir, 'ordering.csv'), '\uFEFF' + ol.join('\n') + '\n');
+  const numbered = ORDER_ROWS.filter(r => r.orderLabel === 'numbered').length;
+  const changed = ORDER_ROWS.filter(r => r.changed).length;
+  console.log('ترتيب الحلقات: ' + numbered + ' سلسلة بترقيم قابل للإثبات · ' + changed + ' منهم كانوا مقلوبين واتصلحوا · ' + (ORDER_ROWS.length - numbered) + ' سلسلة بترتيب القناة');
   console.log('جرد البيانات: ' + rows.length + ' شيخ · data/audit/inventory.csv');
+}
+
+
+
+function fmtDateAr(iso) {
+  const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return String(iso || '');
+  const M = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  const mo = parseInt(m[2], 10);
+  return ar(String(parseInt(m[3], 10))) + ' ' + (M[mo - 1] || '') + ' ' + ar(m[1]);
+}
+
+/* ---------------- سجل المصادر ---------------- */
+function sourceClassOf(sh) {
+  if (sh.src === 'archive') return { key: 'archive', label: 'قناة أرشيفية (مش قناة صاحبها)' };
+  if (sh.ch) return { key: 'channel', label: 'قناة مرتبطة بالشيخ' };
+  if (Array.isArray(sh.facts) && sh.facts.some(f => f && f[2])) return { key: 'general', label: 'مصدر عام (ويكيبيديا)' };
+  return { key: 'none', label: 'بلا مصدر' };
+}
+function sourcesPage() {
+  const url = SITE + '/sources/';
+  const title = 'موسوعة الشيوخ — سجل المصادر';
+  const desc = 'سجل مصادر موسوعة الشيوخ: قناة كل شيخ ورابطها وحالة الرابط وتاريخ الفحص، ومصدر الترجمة، وحدود ما تحققنا منه.';
+  const counts = { channel: 0, archive: 0, general: 0, none: 0 };
+  const ok = { ok: 0, other: 0, unckecked: 0 };
+  const rows = [];
+  for (const sh of SHEIKHS) {
+    const cls = sourceClassOf(sh);
+    counts[cls.key]++;
+    const st = CH_STATUS.channels[sh.id];
+    if (cls.key === 'channel' || cls.key === 'archive') {
+      if (!st) ok.unckecked++; else if (st.status === '200') ok.ok++; else ok.other++;
+    }
+    rows.push({ sh: sh, cls: cls, st: st });
+  }
+  let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/methodology/">منهج الموسوعة</a></div>\n';
+  body += '<h3 class="sec">سجل المصادر</h3>\n';
+  body += '<p class="secsum">لكل شيخ في الموسوعة سطر: نوع مصدره، ورابطه، وحالة الرابط يوم الفحص. الملف الكامل قابل للتنزيل تحت الجدول.</p>\n';
+  body += '<div class="numtable"><table>'
+    + '<tr><td>قنوات مرتبطة بالشيخ</td><td>' + num(counts.channel) + '</td></tr>'
+    + '<tr><td>قنوات أرشيفية (مش قناة صاحبها)</td><td>' + num(counts.archive) + '</td></tr>'
+    + '<tr><td>بمصدر عام بس (ويكيبيديا، بلا قناة)</td><td>' + num(counts.general) + '</td></tr>'
+    + '<tr><td>بلا أي مصدر</td><td>' + num(counts.none) + '</td></tr>'
+    + '<tr><td>روابط قنوات رجعت ٢٠٠ يوم ' + esc(fmtDateAr(CH_STATUS.checked) || '—') + '</td><td>' + num(ok.ok) + '</td></tr>'
+    + '<tr><td>روابط قنوات مش شغالة</td><td>' + num(ok.other) + '</td></tr>'
+    + '</table></div>\n';
+  body += '<div class="note" style="font-size:1rem;line-height:2">'
+    + '<p><b>إيه معنى «قناة مرتبطة»:</b> الرابط اللي في بيانات الموسوعة للشيخ، واتأكد إنه بيفتح. ملكية القناة مش متحققة عندنا لكل قناة، عشان كده مش بنكتب «القناة الرسمية» إلا لو ده مثبت بمصدر تاني.</p>'
+    + '<p><b>فحص العينة:</b> أخدنا ' + num((CH_STATUS.sample || {}).size || 0) + ' حلقة عشوائية من قنوات مختلفة وفحصنا مالك كل فيديو بـYouTube oEmbed: '
+    + num((CH_STATUS.sample || {}).confirmed || 0) + ' منهم من نفس القناة المرتبطة، '
+    + num(((CH_STATUS.sample || {}).different_channel || []).length) + ' من قناة مختلفة، '
+    + num(((CH_STATUS.sample || {}).unavailable || []).length) + ' مش متاح.</p>'
+    + '<p><b>التراجم:</b> مصدر كل ترجمة مكتوب في بطاقة الشيخ (ويكيبيديا كمصدر عام، أو قناة الشيخ). التراجم اللي بلا مصدر مكتوب عليها «بلا مصدر مكتوب — قيد المراجعة».</p>'
+    + '</div>\n';
+  body += '<h3 class="sec">سطر لكل شيخ</h3>\n<div class="numtable"><table><tr><td>الشيخ</td><td>نوع المصدر</td><td>الرابط</td><td>حالة الفحص</td></tr>';
+  const order = { channel: 0, archive: 1, general: 2, none: 3 };
+  rows.sort((a, b) => (order[a.cls.key] - order[b.cls.key]) || String(a.sh.name).localeCompare(String(b.sh.name), 'ar'));
+  for (const r of rows) {
+    const st = r.st;
+    const stTxt = st ? (st.status === '200' ? 'شغّال' : String(st.status)) : '—';
+    body += '<tr><td><a href="/sheikh/' + r.sh.id + '/" style="color:#0f766e;font-weight:800">' + esc(r.sh.name) + '</a></td>'
+      + '<td>' + esc(r.cls.label) + '</td>'
+      + '<td>' + (r.sh.ch ? '<a href="' + esc(r.sh.ch) + '" target="_blank" rel="noopener" style="color:#0f766e">فتح</a>' : '—') + '</td>'
+      + '<td>' + esc(stTxt) + '</td></tr>';
+  }
+  body += '</table></div>\n';
+  body += '<h3 class="sec">تنزيل السجل</h3>\n';
+  body += '<div class="mailbox"><a class="mailbtn" href="/data/audit/sources.csv" download>تنزيل CSV</a>'
+    + ' <a class="mailbtn" href="/data/audit/sources.json" download style="background:#1e3a8a">تنزيل JSON</a>'
+    + '<p class="hint">تاريخ آخر فحص للروابط: ' + esc(fmtDateAr(CH_STATUS.checked) || 'لسه') + ' · طريقة الفحص: ' + esc(CH_STATUS.method || '') + '</p></div>\n';
+  const ld = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url: url, inLanguage: 'ar' },
+    breadcrumbs([['الرئيسية', '/'], ['سجل المصادر', '/sources/']])];
+  return shell({ title, desc, canonical: url, body, ld, active: '' });
+}
+function writeSourcesFiles() {
+  const dir = path.join(ROOT, 'data', 'audit');
+  fs.mkdirSync(dir, { recursive: true });
+  const rows = [];
+  for (const sh of SHEIKHS) {
+    const cls = sourceClassOf(sh);
+    const st = CH_STATUS.channels[sh.id];
+    rows.push({
+      sheikh_id: sh.id, name: sh.name, source_class: cls.label,
+      channel_url: sh.ch || '', channel_status: st ? st.status : '', checked: st ? CH_STATUS.checked : '',
+      biography_source: (Array.isArray(sh.facts) && sh.facts.some(f => f && f[2])) ? 'مصدر مكتوب' : 'بلا مصدر مكتوب',
+      series: sh._series.length, episodes: sh._eps
+    });
+  }
+  fs.writeFileSync(path.join(dir, 'sources.json'), JSON.stringify({ checked: CH_STATUS.checked, method: CH_STATUS.method, sample: CH_STATUS.sample, scholars: rows }, null, 1) + '\n');
+  const head = ['sheikh_id', 'name', 'source_class', 'channel_url', 'channel_status', 'checked', 'biography_source', 'series', 'episodes'];
+  const lines = [head.join(',')];
+  for (const r of rows) {
+    lines.push([r.sheikh_id, '"' + String(r.name).replace(/"/g, '""') + '"', '"' + r.source_class + '"', r.channel_url, r.channel_status, r.checked, '"' + r.biography_source + '"', r.series, r.episodes].join(','));
+  }
+  fs.writeFileSync(path.join(dir, 'sources.csv'), '\uFEFF' + lines.join('\n') + '\n');
+  console.log('سجل المصادر: ' + rows.length + ' شيخ · data/audit/sources.csv');
 }
 
 /* ---------------- صفحة 404 ---------------- */
@@ -1486,6 +1601,8 @@ writePage('latest', latestPage());
 writePage('methodology', methodologyPage());
 writePage('taxonomy', taxonomyPage());
 writePage('audit', auditPage());
+writePage('sources', sourcesPage());
+writeSourcesFiles();
 writeInventoryFiles();
 writePage('manhaj', manhajPage());
 writePage('suggest', formPage({
@@ -1847,6 +1964,7 @@ urls.push({ loc: SITE + '/contact/', pri: '0.2', cf: 'yearly' });
 urls.push({ loc: SITE + '/manhaj/', pri: '0.5', cf: 'monthly' });
 urls.push({ loc: SITE + '/taxonomy/', pri: '0.5', cf: 'monthly' });
 urls.push({ loc: SITE + '/audit/', pri: '0.6', cf: 'weekly' });
+urls.push({ loc: SITE + '/sources/', pri: '0.5', cf: 'monthly' });
 urls.push({ loc: SITE + '/sheikhs/', pri: '0.9', cf: 'weekly' });
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + urls.map(u => '  <url><loc>' + u.loc.replace(/&/g, '&amp;') + '</loc><lastmod>' + TODAY + '</lastmod><changefreq>' + u.cf + '</changefreq><priority>' + u.pri + '</priority></url>').join('\n')
