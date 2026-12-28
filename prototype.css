@@ -538,3 +538,8 @@ html[data-sh-mode="light"] body header.top .navmore[aria-expanded="true"]{backgr
 .dx-category-count,.dx-art-panel-head b,.dx-art-panel-foot,.dx-live,
 .dx-hero-bottom,.dx-stat-intro span,.dx-scholar-info small,.dx-journey-node,
 .footnote,.secchip,.chip.small,.epbadge,.hstat span{font-size:12.8px!important}
+
+/* ===== الحد الأدنى ١٢٫٨px لكل نص — طلب سامي (٢٨ ديسمبر ٢٠٢٦) ===== */
+.dx-overline,.dx-category-en,.dx-category-link,.dx-scholar-meta,.dx-series-index,
+.dx-series-copy small,.dx-series-copy em,.dx-series-play,.dx-stat span,
+.bsrc,.chip.small,.epbadge,.sec small,.row .t small,.startcard small,.menuact .sw{font-size:12.8px!important}
