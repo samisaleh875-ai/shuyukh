@@ -24,7 +24,7 @@ const SKIP_DIRS = new Set(['.git', '.github', 'out', '.deploy', 'node_modules'])
 const SKIP_FILE = /(\.md|\.tar\.gz|\.tgz|\.zip|\.patch)$/i;
 
 /* المسارات اللي ليها حق في البادئة. أي حاجة تانية زي ‎"/></svg>"‎ أو ‎"/mqdefault.jpg"‎ بتسيب زي ما هي. */
-const ROUTE = /(['"`])\/((?:section|sections|series|sheikh|sheikhs|books|latest|lessons|ruhala|contact|report|suggest|search|app|en|favs|privacy|rights|terms|methodology|manhaj|texts|tools|brand|data|counts|preview|manifest|episode-availability|network-bar|sami-a11y|version)(?:[/.]))/g;
+const ROUTE = /(?<!BASE\+)(['"`])\/((?:section|sections|series|sheikh|sheikhs|books|latest|lessons|ruhala|contact|report|suggest|search|app|en|favs|privacy|rights|terms|methodology|manhaj|texts|tools|brand|data|counts|preview|manifest|episode-availability|network-bar|sami-a11y|version)(?:[/.]))/g;
 
 function copyTree(from, to) {
   fs.mkdirSync(to, { recursive: true });
@@ -64,7 +64,7 @@ for (const file of walk(OUT)) {
   }
   /* المسارات المعروفة جوه JS/CSS فقط — مش أي شرطة مائلة */
   s = s.replace(ROUTE, (m, q, rest) => q + BASE + '/' + rest);
-  s = s.replace(/url\(\/(?!\/|shuyukh\/)/g, 'url(' + BASE + '/');
+  s = s.replace(/url\((['"]?)\/(?!\/|shuyukh\/)/g, (m, q) => 'url(' + q + BASE + '/');
 
   const tags = s.match(/<link[^>]+rel=["']canonical["'][^>]*>/gi) || [];
   if (tags.length > 1) {
