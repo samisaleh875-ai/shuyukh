@@ -1175,6 +1175,7 @@ function formPage(cfg) {
   body += '<p class="secsum">' + esc(cfg.intro) + '</p>\n';
   body += '<div class="mailbox">\n'
     + '  <a class="mailbtn" id="mailbtn" href="' + esc(mailHref) + '">' + MAIL_SVG + ' راسلنا على البريد</a>\n'
+    + '  <p class="hint">الرسالة بتتجهز في تطبيق البريد على جهازك — اضغط إرسال داخل تطبيق البريد عشان توصلنا.</p>\n'
     + '  <div class="mailaddr"><span>أو انسخ العنوان:</span> <b id="mailaddr" dir="ltr">' + ADDR + '</b>'
     + ' <button type="button" class="btn" id="copyaddr">نسخ العنوان</button></div>\n'
     + '  <p class="hint">' + esc(cfg.hint || '') + '</p>\n'
