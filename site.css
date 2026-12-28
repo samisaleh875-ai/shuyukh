@@ -828,7 +828,7 @@ img.shuyukh-brand-mark{cursor:pointer}
 
 
 @font-face{font-family:'ArDigits';src:url('/ar-digits.woff2') format('woff2');font-display:swap;font-weight:100 900}
-@font-face{font-family:Cairo;font-style:normal;font-weight:400 900;font-display:swap;src:url("/shuyukh/cairo-ar.woff2") format("woff2")}
+@font-face{font-family:Cairo;font-style:normal;font-weight:400 900;font-display:swap;src:url("/cairo-ar.woff2") format("woff2")}
 .availability-note{display:block;color:#a13516;font-size:1rem;font-weight:800;margin-block-start:.25rem}
 [data-theme="dark"] .availability-note{color:#ffc09e}
 .starter-paths{display:grid;gap:10px}.starter-paths .startcard{margin:0;min-height:76px}.starter-paths small,.scan-date{font-size:1rem}.scan-date{margin:12px 0;color:var(--mut);font-weight:750}.starter-paths b{font-size:1.12rem}
@@ -849,12 +849,6 @@ img.shuyukh-brand-mark{cursor:pointer}
 #toTop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media(pointer:coarse){#toTop{inset-inline-start:12px;bottom:18px;width:42px;height:42px}}
 html[data-theme=dark] #toTop{background:#12211f;border-color:rgba(195,154,78,.35);color:var(--gold-2)}
-
-
-/* عنوان الهيرو كريمي فوق الصورة المعتّمة — طلب سامي */
-html[data-jqt] .hero h1,html[data-jqt] .hero .hh{color:#fdf9ee!important;text-shadow:0 1px 6px rgba(0,0,0,.75)!important}
-html[data-jqt] .hero-media img,html[data-jqt] .hero > img{filter:brightness(.48) saturate(.92)!important}
-.brand .brand-title{display:block;font-size:1.24rem;font-weight:900;letter-spacing:-.2px;line-height:1.3;color:#fdf9ee;text-shadow:0 1px 6px rgba(0,0,0,.75)}
 
 
 header.top .logo{
@@ -896,6 +890,33 @@ header.top #shTools #sc-colorbtn,header.top #shTools #dlBtn,header.top #shTools 
 header.top #shTools .sc-colorbtn img{width:25px!important;height:25px!important;object-fit:contain!important}
 header.top #shTools svg{width:20px!important;height:20px!important}
 @media(max-width:600px){header.top .top-in>.logo,header.top .top-in>.logo img{width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;flex-basis:40px!important}header.top #shTools{gap:4px!important}header.top #shTools #sc-colorbtn,header.top #shTools #dlBtn,header.top #shTools #langBtn{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;flex-basis:40px!important}}
+
+/* ---- تباين الهيدر في الوضع الليلي (كان النص أبيض على خلفية بيضاء) ---- */
+html[data-theme="dark"] .navrow a,html[data-theme="dark"] .navmore{background:#161c23!important;color:#e9f1f8!important;border-color:#3e4248!important}
+html[data-theme="dark"] .navrow a.on,html[data-theme="dark"] .navmore[aria-expanded="true"]{background:#e5c05a!important;color:#12181f!important;border-color:#e5c05a!important}
+html[data-theme="dark"] .moremenu{background:#161c23!important;border-color:#3e4248!important}
+html[data-theme="dark"] .moremenu a{color:#e9f1f8!important}
+/* ---- نصوص أكبر وأوضح (قاعدة سامي: نصوص كبيرة) ---- */
+.sheikh .bio,.secsum,.note{font-size:17px;line-height:1.75}
+.sheikh .tag{font-size:15.5px}
+.ep .ept2{font-size:16.5px}
+.navrow a,.navmore{font-size:16px}
+/* ---- ترتيب الحلقات ورقمها الأصلي ---- */
+.eporder{margin:2px 0 10px;font-size:15px;font-weight:800;color:#5b6b7c}
+.epno{display:inline-block;margin-inline-end:6px;padding:1px 8px;border-radius:999px;border:1px solid #e2d3a8;background:#fbf5e4;color:#7a5b12;font-size:13px;font-weight:900}
+/* ---- تصفية فهرس الكتب ---- */
+.book-filter-label{display:block;margin:12px 0 6px;font-weight:850;color:var(--ink)}
+.book-filter{display:block;width:100%;min-height:48px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);font:inherit;font-size:1rem}
+.book-filter:focus{border-color:var(--teal);outline:2px solid var(--teal);outline:2px solid color-mix(in srgb,var(--teal) 22%,transparent)}
+/* ---- أدوات فهرس الكتب ---- */
+.book-tools{margin:18px 0 16px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+.book-search-label{display:block;margin-bottom:7px;font-weight:900;color:var(--ink)}
+.book-search{display:block;width:100%;min-height:52px;padding:11px 14px;border:1.5px solid var(--line);border-radius:13px;background:var(--card2);color:var(--ink);font:inherit;font-size:1rem;outline-offset:3px}
+.book-search:focus{border-color:var(--teal);outline:2px solid var(--teal);outline:2px solid color-mix(in srgb,var(--teal) 22%,transparent)}
+.book-results{margin:7px 2px 0;color:var(--mut);font-size:.88rem;font-weight:800}
+.book-card[hidden],.book-empty[hidden]{display:none!important}
+.book-empty{padding:20px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--mut);font-weight:800}
+@media(max-width:560px){.book-tools{padding:12px}.book-search{min-height:50px}}
 
 /* ---- صفحات ثابتة (مولّدة) ---- */
 a.row{text-decoration:none}
@@ -941,6 +962,3 @@ a.sheikh{text-decoration:none}
 .pagelinks{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 var(--sp4)}
 @media(max-width:760px){.legalgrid{grid-template-columns:1fr}.pagehead{margin-top:var(--sp4)}}
 
-
-/* تباين: نص #seo-static المغمق على خلفية غامقة (كان 2.07:1) */
-#seo-static{--mut:#b3c6ce}
