@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-28",
- "seriesPublished": 1473,
+ "seriesPublished": 1474,
  "seriesExcluded": 18,
  "seriesExcludedDetail": [
   {
@@ -112,8 +112,8 @@
    "reason": "no-data"
   }
  ],
- "episodeRows": 48463,
- "uniqueEpisodes": 44789,
+ "episodeRows": 48559,
+ "uniqueEpisodes": 44885,
  "duplicateInsertions": 3674,
  "videosInMoreThanOneSeries": 2973,
  "duplicatesRemovedInsideSameSeries": 219,

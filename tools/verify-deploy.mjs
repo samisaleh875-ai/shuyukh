@@ -32,7 +32,9 @@ function exists(relPath) {
 
 /* بيانات مرجعية للتحقق من مسارات الهاش */
 const sheikhSrc = fs.readFileSync(path.join(OUT, 'data.js'), 'utf8');
-const SHEIKHS = JSON.parse(sheikhSrc.slice(sheikhSrc.indexOf('['), sheikhSrc.indexOf('];') + 1));
+const _sheikhLine = sheikhSrc.split('\n').find(l => l.startsWith('window.__SHEIKHS_DATA__='));
+if (!_sheikhLine) throw new Error('data.js: مفيش سطر window.__SHEIKHS_DATA__');
+const SHEIKHS = JSON.parse(_sheikhLine.slice('window.__SHEIKHS_DATA__='.length).replace(/;\s*$/, ''));
 const ids = new Set(SHEIKHS.map(s => s.id));
 const pids = new Set();
 for (const f of fs.readdirSync(OUT).filter(f => /^e.*\.json$/.test(f) && f !== 'episode-availability.json')) {
@@ -71,7 +73,7 @@ for (const file of walk(OUT).filter(f => f.endsWith('.html'))) {
 /* الأرقام على الصفحة الرئيسية لازم تطابق تدقيق البيانات */
 const audit = JSON.parse(fs.readFileSync(path.join(OUT, 'data-audit.json'), 'utf8'));
 const counts = JSON.parse((fs.readFileSync(path.join(OUT, 'index.html'), 'utf8')
-  .match(/__SITE_COUNTS__=(\{[^}]*\})/) || [, '{}'])[1]);
+  .match(/__SITE_COUNTS__=(\{.*?\});/) || [, '{}'])[1]);
 const want = { sheikhs: audit.scholars, series: audit.series, episodes: audit.episodesIndexed, sections: audit.sections };
 for (const k of Object.keys(want)) {
   if (counts[k] !== want[k]) problems.push('عدّاد ' + k + ' على الرئيسية ' + counts[k] + ' بدل ' + want[k]);

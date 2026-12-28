@@ -517,3 +517,13 @@ html[data-sh-mode="light"] body header.top .navmore[aria-expanded="true"]{backgr
 .mailbox .hint{margin:10px 0 0;font-size:15px;line-height:1.7;color:var(--t-muted,#5b6b7c)}
 #copyaddr{background:transparent;border:1.5px solid currentColor;color:inherit;font-weight:800}
 #copyaddr:hover,#copyaddr:focus{background:rgba(127,127,127,.14)}
+
+/* ---- سجل تحديث الأرقام (الرئيسية + المنهج) ---- */
+.numlog{margin:14px 0 0;padding:10px 14px;border:1px solid var(--t-line,#d6e6ee);border-inline-start:4px solid #0f766e;border-radius:12px;background:var(--t-soft,#f1f7f9);font-size:15px;line-height:1.85;color:var(--t-ink,#17303a)}
+.numlog b{color:inherit}
+.numlog a{color:#0f766e;font-weight:800;white-space:nowrap}
+.numtable{overflow-x:auto;margin:10px 0 8px;border:1px solid var(--t-line,#d6e6ee);border-radius:12px}
+.numtable table{width:100%;border-collapse:collapse;font-size:15px}
+.numtable td{padding:9px 12px;border-bottom:1px solid var(--t-line,#d6e6ee);color:var(--t-ink,#17303a);line-height:1.7}
+.numtable tr:last-child td{border-bottom:0}
+.numtable td:last-child{text-align:left;white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}

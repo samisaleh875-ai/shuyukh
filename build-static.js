@@ -291,11 +291,23 @@ const SERIES = [];
 const EMPTY_SERIES = [];
 const IN_SERIES_DUPES = [];
 let hiddenTotal = 0;
+const UNDECLARED = { playlists: 0, episodes: 0 };
 const USED_SLUGS = new Set();
 for (const sh of SHEIKHS) {
   sh._series = [];
   sh._eps = 0;
   const eps = episodesFor(sh.id);
+  {
+    const _decl = new Set();
+    for (const g0 of Object.keys(sh.groups || {})) for (const it0 of sh.groups[g0]) _decl.add(it0[1]);
+    for (const pid0 of Object.keys(eps || {})) {
+      if (_decl.has(pid0)) continue;
+      const av0 = (eps[pid0].e || []).filter(e => !unavailable[e[0]]);
+      if (!av0.length) continue;
+      UNDECLARED.playlists++;
+      UNDECLARED.episodes += av0.length;
+    }
+  }
   const _tc = {};
   for (const g0 of Object.keys(sh.groups || {})) for (const it0 of sh.groups[g0]) { const k0 = String(it0[0]).trim(); _tc[k0] = (_tc[k0] || 0) + 1; }
   for (const g of Object.keys(sh.groups || {})) {
@@ -364,6 +376,25 @@ for (const s of SERIES) {
 }
 const TOTAL_ROWS = SERIES.reduce((a, s) => a + s.epCount, 0);
 const TOTAL_EPS = UNIQUE_EPS.size;
+/* ---------- سجل تحديث الأرقام (ظاهر للزائر، من البيانات نفسها) ---------- */
+const OLD_COUNTER = 48682; /* الرقم اللي كان معروض على الرئيسية قبل تحديث ٢٨ ديسمبر ٢٠٢٦ (صفوف بعد استبعاد غير المتاح، والتكرار محسوب) */
+const NUM_LOG = {
+  date: '٢٨ ديسمبر ٢٠٢٦',
+  oldCount: OLD_COUNTER,
+  now: TOTAL_EPS,
+  dupAcross: TOTAL_ROWS - TOTAL_EPS,
+  dupInside: IN_SERIES_DUPES.length,
+  hidden: hiddenTotal,
+  rejected: UNDECLARED.episodes,
+  rejectedPlaylists: UNDECLARED.playlists,
+  rowsShown: TOTAL_ROWS,
+  excludedSeries: EMPTY_SERIES.length,
+  allUnavailable: EMPTY_SERIES.filter(x => x.reason === 'all-unavailable').length,
+  noData: EMPTY_SERIES.filter(x => x.reason === 'no-data').length
+};
+NUM_LOG.raw = NUM_LOG.rowsShown + NUM_LOG.dupInside + NUM_LOG.hidden + NUM_LOG.rejected;
+NUM_LOG.diff = NUM_LOG.oldCount - NUM_LOG.now;
+NUM_LOG.restored = NUM_LOG.dupAcross + NUM_LOG.dupInside - NUM_LOG.diff;
 const CROSS_DUPES = [...EP_PLACES.entries()].filter(([, v]) => v.length > 1);
 {
   const report = {
@@ -1147,7 +1178,6 @@ function formPage(cfg) {
     + '  <div class="mailaddr"><span>أو انسخ العنوان:</span> <b id="mailaddr" dir="ltr">' + ADDR + '</b>'
     + ' <button type="button" class="btn" id="copyaddr">نسخ العنوان</button></div>\n'
     + '  <p class="hint">' + esc(cfg.hint || '') + '</p>\n'
-    + '  <p class="hint2">الرسالة بتتجهّز في تطبيق البريد عندك — اضغط إرسال داخل تطبيق البريد عشان توصلنا.</p>\n'
     + '</div>\n';
   body += '<div class="note">' + esc(RIGHTS) + '</div>\n';
   const js = '(function(){'
@@ -1210,6 +1240,20 @@ function methodologyPage() {
     + '<p><b>٩. سلاسل مصدرها مش متاح.</b> لو سلسلة كل حلقاتها بقت خاصة أو محذوفة على يوتيوب، أو مفيش عندنا بيانات حلقاتها، بنعرض صفحة تقول «المصدر مش متاح حاليًا» وسببها. مفيش إخفاء صامت ولا أرقام بتوعد بحلقات مش موجودة.</p>'
     + '<p><b>١٠. التراجم بلا سلاسل.</b> العلماء القدامى اللي مفيش لهم مادة صوتية عندنا معروضين كتراجم، ومكتوب على بطاقاتهم «مفيش سلاسل عندنا» — مش بنقدّمهم كمزوّدي محتوى.</p>'
     + '</div>\n';
+  body += '<h3 class="sec" id="numlog">سجل تحديث الأرقام</h3>\n';
+  body += '<p class="secsum">العدّاد اللي على الرئيسية بيتحسب من البيانات نفسها. يوم ' + NUM_LOG.date + ' اتغيّر حساب الحلقات: بقى يعدّ الفيديو مرة واحدة بدل ما يعدّه مرة لكل سلسلة، ورجّعنا حلقات كانت ناقصة. الجدول ده بيوضّح كل رقم رايح فين — مفيش فرق من غير تفسير.</p>\n';
+  body += '<div class="numtable"><table>'
+    + '<tr><td>صفوف الحلقات في البيانات الخام</td><td>' + num(NUM_LOG.raw) + '</td></tr>'
+    + '<tr><td>− حلقات بقت خاصة أو محذوفة على يوتيوب (فحص ٢٤ ديسمبر ٢٠٢٦)</td><td>' + num(NUM_LOG.hidden) + '</td></tr>'
+    + '<tr><td>− حلقات في ' + num(NUM_LOG.rejectedPlaylists) + ' قائمة تشغيل مش على القناة الرسمية (مرفوضة بالمنهج)</td><td>' + num(NUM_LOG.rejected) + '</td></tr>'
+    + '<tr><td>− تكرار حرفي لنفس الفيديو جوه السلسلة نفسها</td><td>' + num(NUM_LOG.dupInside) + '</td></tr>'
+    + '<tr><td><b>= صفوف الحلقات المعروضة في صفحات السلاسل</b></td><td><b>' + num(NUM_LOG.rowsShown) + '</b></td></tr>'
+    + '<tr><td>− نفس الفيديو موجود في أكتر من سلسلة (بيتعدّ مرة واحدة في العدّاد)</td><td>' + num(NUM_LOG.dupAcross) + '</td></tr>'
+    + '<tr><td><b>= حلقات فريدة في العدّاد</b></td><td><b>' + num(NUM_LOG.now) + '</b></td></tr>'
+    + '<tr><td>العدّاد القديم اللي كان معروض قبل التحديث</td><td>' + num(NUM_LOG.oldCount) + '</td></tr>'
+    + '<tr><td>الفرق (تكرارات اتشالت من العدّاد − حلقات رجعت)</td><td>' + num(NUM_LOG.diff) + '</td></tr>'
+    + '</table></div>\n';
+  body += '<p class="secsum">اللي رجع: ' + num(NUM_LOG.restored) + ' حلقة كانت في البيانات ومش منشورة. والـ' + num(NUM_LOG.excludedSeries) + ' سلسلة المستبعدة (' + num(NUM_LOG.allUnavailable) + ' كل حلقاتها مش متاحة على المصدر، و' + num(NUM_LOG.noData) + ' مفيش عندنا بيانات حلقاتها) صفحاتهم موجودة وبتقول «المصدر مش متاح حاليًا» — مش محسوبين في العدّاد.</p>\n';
   body += '<p style="font-size:16px;margin:14px 0 0"><a href="/suggest/" style="color:#0f766e;font-weight:800">اقترح شيخًا</a> · <a href="/report/" style="color:#0f766e;font-weight:800">بلّغ عن لينك مكسور</a> · <a href="/rights/" style="color:#0f766e;font-weight:800">حقوق المحتوى</a></p>\n';
   const ld = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url: url, inLanguage: 'ar' },
     breadcrumbs([['الرئيسية', '/'], ['منهج الموسوعة', '/methodology/']])];
@@ -1340,7 +1384,11 @@ function homeBlock() {
   const latest = latestDiverse(8).map(s =>
     '<li style="margin-bottom:6px"><a href="/series/' + s.slugEnc + '/" style="color:#0f766e;font-weight:700">' + esc(s.title) + '</a>'
     + ' <span class="sec-series" style="font-size:14px">— ' + esc(s.sname) + '</span></li>').join('');
-  return '<p><a href="/#/start">ابدأ من هنا: ثلاثة مسارات مقترحة</a></p>'
+  const logLine = '<p class="numlog"><b>سجل تحديث ' + NUM_LOG.date + ':</b> العدّاد كان ' + num(NUM_LOG.oldCount)
+    + ' حلقة وبقى ' + num(NUM_LOG.now) + ' — الفرق ' + num(NUM_LOG.diff) + ' كله تكرار بنفس معرّف الفيديو اتشال من العدّاد، '
+    + 'ورجّعنا ' + num(NUM_LOG.restored) + ' حلقة كانت ناقصة. <a href="/methodology/#numlog">التفصيل ←</a></p>';
+  return logLine
+    + '<p><a href="/#/start">ابدأ من هنا: ثلاثة مسارات مقترحة</a></p>'
     + '<h3 style="font-size:19px;margin:18px 0 8px;color:#0f766e">أقسام الموسوعة</h3>'
     + '<div style="margin-bottom:6px">' + secLinks + '</div>'
     + '<h3 style="font-size:19px;margin:18px 0 8px;color:#0f766e">آخر الإضافات</h3>'
@@ -1362,7 +1410,8 @@ function homeBlock() {
     + '<a class="hstat reveal in" href="#/texts"><b data-count="4">٤</b><span>متون</span></a>'
     + '<a class="hstat reveal in" href="#/topic/core"><span>موضوعات</span></a>';
   const visibleSections = (() => { try { const sj = JSON.parse(fs.readFileSync(path.join(ROOT, 'sections.json'), 'utf8')); return (sj.sections || []).length; } catch (e) { return 0; } })();
-  const siteCounts = '<script>window.__SITE_COUNTS__={"sheikhs":' + SHEIKHS.length + ',"series":' + SERIES.length + ',"episodes":' + totalEps + ',"sections":' + visibleSections + '};</script>';
+  const siteCounts = '<script>window.__SITE_COUNTS__={"sheikhs":' + SHEIKHS.length + ',"series":' + SERIES.length + ',"episodes":' + totalEps + ',"sections":' + visibleSections
+    + ',"log":' + JSON.stringify({ date: NUM_LOG.date, old: NUM_LOG.oldCount, now: NUM_LOG.now, diff: NUM_LOG.diff, restored: NUM_LOG.restored }) + '};</script>';
   let synced = indexHtml
     // امسح كل النسخ القديمة أولًا؛ بعض الصفحات تراكم فيها تعريف العداد مرات كثيرة.
     .replace(/<script>window\.__SITE_COUNTS__=[\s\S]*?<\/script>\s*/g, '')
@@ -1384,6 +1433,15 @@ function homeBlock() {
     .replace(/<b data-dx-count="\d+" data-dx-metric="series">[^<]*<\/b>/, '<b data-dx-count="' + SERIES.length + '" data-dx-metric="series">' + nSe + '</b>')
     .replace(/<b data-dx-count="\d+" data-dx-metric="episodes">[^<]*<\/b>/, '<b data-dx-count="' + totalEps + '" data-dx-metric="episodes">' + nEp + '</b>')
     .replace(/<b data-dx-count="\d+" data-dx-metric="sections">[^<]*<\/b>/, '<b data-dx-count="' + visibleSections + '" data-dx-metric="sections">' + arGroup(visibleSections) + '</b>');
+  /* سطر سجل التحديث فوق الطية، جوّه بلوك الأرقام نفسه */
+  {
+    const mini = '<p class="numlog numlog-mini"><b>سجل تحديث ' + NUM_LOG.date + ':</b> العدّاد كان ' + num(NUM_LOG.oldCount)
+      + ' حلقة وبقى ' + num(NUM_LOG.now) + ' — الفرق ' + num(NUM_LOG.diff) + ' كله تكرار بنفس معرّف الفيديو، ورجّعنا '
+      + num(NUM_LOG.restored) + ' حلقة كانت ناقصة. <a href="/methodology/#numlog">التفصيل ←</a></p>';
+    let s2 = synced.replace(/<p class="numlog numlog-mini">[\s\S]*?<\/p>/g, '');
+    s2 = s2.replace(/(<div class="dx-stat"><b data-dx-count="\d+" data-dx-metric="sections">[^<]*<\/b><span>[^<]*<\/span><\/div><\/section>)/, (m) => m + mini);
+    synced = s2;
+  }
   const countTags = synced.match(/<script>window\.__SITE_COUNTS__=[\s\S]*?<\/script>/g) || [];
   if (countTags.length !== 1) throw new Error('عدادات الموقع: يجب أن يوجد تعريف واحد فقط لـ __SITE_COUNTS__، الموجود: ' + countTags.length);
   const countPayload = JSON.parse(countTags[0].slice('<script>window.__SITE_COUNTS__='.length, -'</script>'.length).replace(/;$/, ''));
@@ -1401,6 +1459,7 @@ function homeBlock() {
   const staleEp = idxFinal.match(/data-dx-metric="episodes">([^<]*)</);
   if (staleEp && staleEp[1] !== nEp) throw new Error('بطاقة الحلقات الساكنة فيها ' + staleEp[1] + ' بدل ' + nEp);
   console.log('وصف الصفحة: ' + descText);
+  console.log('سجل التحديث: قديم ' + NUM_LOG.oldCount + ' · جديد ' + NUM_LOG.now + ' · فرق ' + NUM_LOG.diff + ' · مكرر بين السلاسل ' + NUM_LOG.dupAcross + ' · مكرر جوه السلسلة ' + NUM_LOG.dupInside + ' · رجع ' + NUM_LOG.restored + ' · خام ' + NUM_LOG.raw + ' · غير متاح ' + NUM_LOG.hidden + ' · مرفوض ' + NUM_LOG.rejected);
   console.log('أرقام الرئيسية: ' + nSh + ' شيخ، ' + nSe + ' سلسلة، ' + nEp + ' حلقة');
 
   /* النسخة الإنجليزية: نفس التطبيق بمسار /en/ ولغة إنجليزية */
