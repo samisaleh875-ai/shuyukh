@@ -199,6 +199,23 @@ const SEC_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'sections.json'), 'u
 const SECS = SEC_DATA.sections;
 const SEC_BY_ID = {};
 SECS.forEach(s => { SEC_BY_ID[s.id] = s; });
+/* ---------- قاموس نوع المادة: من مجموعة القناة نفسها، مش حكم مننا على المحتوى ---------- */
+const MATERIAL_TYPES = {
+  'سلاسل علمية': 'سلسلة علمية', 'سلاسل': 'سلسلة علمية', 'سلاسل وبرامج': 'سلسلة علمية',
+  'دروس ومحاضرات': 'دروس ومحاضرات', 'محاضرات ودروس': 'دروس ومحاضرات', 'محاضرات ولقاءات': 'محاضرات ولقاءات',
+  'شروح ودروس': 'شروح ودروس', 'المكتبة الكاملة': 'مكتبة صوتية',
+  'خطب الجمعة': 'خطبة', 'خطب ومقالات': 'خطبة',
+  'فتاوى': 'فتوى', 'فتاوى وأسئلة': 'فتوى', 'فقه وفتوى': 'فتوى', 'فقه': 'فقه', 'فقه ومعاملات': 'فقه',
+  'تلاوات وتسجيلات': 'تلاوة', 'تسجيلات وحفلات': 'تلاوة', 'المصحف المرتل': 'تلاوة', 'المصحف المجود': 'تلاوة',
+  'تفسير وقرآن': 'تفسير', 'تفسير وعلوم القرآن': 'تفسير', 'تفسير وتدبر': 'تفسير', 'تفسير السور': 'تفسير',
+  'سور مفصلة': 'تفسير', 'تدبر وقرآن': 'تفسير', 'لمسات بيانية': 'تفسير',
+  'رقائق وتزكية': 'تزكية', 'مهارات وخواطر': 'تزكية',
+  'تربية وأخلاق': 'تربية', 'الأسرة والتربية': 'تربية',
+  'سيرة وتاريخ': 'سيرة وتاريخ', 'سيرة': 'سيرة وتاريخ',
+  'عقيدة ورد الشبهات': 'عقيدة',
+  'برامج إيمانية': 'برنامج', 'برامج ودورات': 'برنامج', 'برامج': 'برنامج'
+};
+function materialOf(group) { return MATERIAL_TYPES[String(group || '').trim()] || 'غير مصنّف'; }
 const SHEIKH_SECS = SEC_DATA.sheikhs;
 function secsOf(sid) { return (SHEIKH_SECS[sid] || []).filter(id => SEC_BY_ID[id]); }
 function secChipsHtml(sid, plain) {
@@ -904,6 +921,12 @@ function seriesPage(s, sh) {
     ? 'الترتيب: مرتّب برقم الحلقة الأصلي زي ما المصدر نشره.'
     : 'الترتيب: ترتيب القناة زي ما هو على المصدر، من غير إعادة ترتيب.') + '</p>\n';
   if (sh.src === 'archive') body += '<p class="note">المصدر: ' + esc(sh.srcName || 'أرشيف المحاضرات') + '</p>\n';
+  {
+    const _secs = secsOf(sh.id).map(id => SEC_BY_ID[id] && SEC_BY_ID[id].name).filter(Boolean);
+    body += '<p class="taxtag">نوع المادة: <b>' + esc(materialOf(s.g)) + '</b> <span class="tsrc">— من مجموعة القناة «' + esc(s.g || 'بلا مجموعة') + '»</span>'
+      + (_secs.length ? ' · الموضوع: <b>' + esc(_secs.join('، ')) + '</b> <span class="tsrc">— من أقسام الشيخ</span>' : '')
+      + '</p>\n';
+  }
   body += '<div class="links">'
     + '<a class="btn primary" href="' + esc(playlistUrl) + '" target="_blank" rel="noopener">' + (isIw ? AUDIO_SVG + ' المصدر على إسلام ويب' : YT_SVG + ' شاهد السلسلة على يوتيوب') + '</a>'
     + '<a class="btn" href="/#/series/' + encodeURIComponent(s.sid) + '/' + encodeURIComponent(s.pid) + '">المشغّل على الموقع</a>'
@@ -1091,6 +1114,7 @@ function sectionPage(sec) {
       + '<div class="cs"><b>' + num(st.eps) + '</b><span>' + plWord(st.eps) + '</span></div>')
     + '</div>\n';
   body += '<p class="secsum">'+esc(NOTE_ONE())+'</p>\n';
+  body += '<p class="secsum">سبب الإدراج: القسم بيجمع الشيوخ المصنّفين فيه في بطاقاتهم، والسلسلة بتظهر تحت شيخها — فالسلسلة الواحدة تقدر تظهر في أكتر من قسم، ومجموع أرقام الأقسام مش لازم يساوي الإجمالي العام.</p>\n';
   if (onlyAlim) body += '<div class="note">' + esc('القسم ده فهرس تراجم لحد دلوقتي: بطاقات موثقة للعلماء، ومفيش سلاسل مسندة له. مش بنحط سلاسل غير لما تبقى من مصدر رسمي متحقق.') + '</div>\n';
 body += '<h3 class="sec">' + (onlyAlim ? 'علماء القسم' : 'شيوخ القسم') + '</h3>\n<div class="grid">\n';
   for (const sh of st.sheikhs) body += sheikhCard(sh) + '\n';
@@ -1175,7 +1199,6 @@ function formPage(cfg) {
   body += '<p class="secsum">' + esc(cfg.intro) + '</p>\n';
   body += '<div class="mailbox">\n'
     + '  <a class="mailbtn" id="mailbtn" href="' + esc(mailHref) + '">' + MAIL_SVG + ' راسلنا على البريد</a>\n'
-    + '  <p class="hint">الرسالة بتتجهز في تطبيق البريد على جهازك — اضغط إرسال داخل تطبيق البريد عشان توصلنا.</p>\n'
     + '  <div class="mailaddr"><span>أو انسخ العنوان:</span> <b id="mailaddr" dir="ltr">' + ADDR + '</b>'
     + ' <button type="button" class="btn" id="copyaddr">نسخ العنوان</button></div>\n'
     + '  <p class="hint">' + esc(cfg.hint || '') + '</p>\n'
@@ -1201,6 +1224,146 @@ function inboxPage() {
     + '<p class="secsum">مفيش صندوق رسائل آلي على الموقع: الاستضافة ثابتة ومفيش سيرفر بيستقبل رسايل. صفحة التواصل بتفتح تطبيق البريد على جهازك على عنوان الموسوعة مباشرة، والرسالة مبتتسجلش عندنا إلا لما تبعت من بريدك.</p>\n'
     + '<p class="note"><a href="/app/contact.html">صفحة التواصل</a> · <a href="mailto:samisaleh875@gmail.com">فتح البريد الإلكتروني</a></p>\n';
   return shell({ title: 'موسوعة الشيوخ — صندوق الرسائل', desc: 'معلومات عن استقبال رسائل الموسوعة.', canonical: url, body, ld: [], active: '', robots: 'noindex,nofollow', noShare: true });
+}
+
+
+/* ---------------- قاموس التصنيف ---------------- */
+function taxonomyPage() {
+  const url = SITE + '/taxonomy/';
+  const title = 'موسوعة الشيوخ — قاموس التصنيف';
+  const desc = 'قاموس التصنيف في موسوعة الشيوخ: نوع المادة (درس، خطبة، تلاوة، فتوى، برنامج) من مجموعة القناة نفسها، والموضوع من أقسام الشيخ — بمصدر كل وسم وعدده.';
+  const byGroup = new Map();
+  for (const s of SERIES) {
+    const k = String(s.g || 'بلا مجموعة');
+    if (!byGroup.has(k)) byGroup.set(k, { group: k, type: materialOf(k), scholars: new Set(), series: 0, eps: 0 });
+    const r = byGroup.get(k);
+    r.scholars.add(s.sid); r.series++; r.eps += s.epCount;
+  }
+  const byType = new Map();
+  for (const r of byGroup.values()) {
+    if (!byType.has(r.type)) byType.set(r.type, { type: r.type, series: 0, eps: 0 });
+    const t = byType.get(r.type);
+    t.series += r.series; t.eps += r.eps;
+  }
+  let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/sections/">كل الأقسام</a></div>\n';
+  body += '<h3 class="sec">قاموس التصنيف</h3>\n';
+  body += '<p class="secsum">كل سلسلة في الموسوعة عليها وسمان، وكل وسم مكتوب جنبه مصدره:</p>\n';
+  body += '<div class="note" style="font-size:1rem;line-height:2">'
+    + '<p><b>١. نوع المادة</b> — جاي من اسم مجموعة قائمة التشغيل عند القناة نفسها (مثل «خطب الجمعة» أو «فتاوى» أو «المصحف المرتل»). إحنا مش بنحكم على مضمون الحلقة؛ بنعيد عرض تصنيف صاحب القناة ونقول إنه منه.</p>'
+    + '<p><b>٢. الموضوع</b> — جاي من أقسام الشيخ في الموسوعة (تفسير، حديث، فقه…). السلسلة الواحدة تقدر تظهر في أكتر من قسم، عشان كده مجموع أرقام الأقسام أكبر من الإجمالي.</p>'
+    + '<p>أي سلسلة مجموعتها مش معروفة بتتكتب «غير مصنّف» بدل ما نخترع نوعًا.</p>'
+    + '</div>\n';
+  body += '<h3 class="sec">أنواع المواد</h3>\n<div class="numtable"><table><tr><td><b>نوع المادة</b></td><td>سلاسل</td><td>حلقات</td></tr>';
+  const typeRows = [...byType.values()].sort((a, b) => b.series - a.series);
+  for (const t of typeRows) {
+    body += '<tr><td>' + esc(t.type) + '</td><td>' + num(t.series) + '</td><td>' + num(t.eps) + '</td></tr>';
+  }
+  body += '<tr><td><b>الإجمالي</b></td><td><b>' + num(SERIES.length) + '</b></td><td><b>' + num(TOTAL_EPS) + '</b></td></tr></table></div>\n';
+  body += '<h3 class="sec">من مجموعة القناة إلى نوع المادة</h3>\n<div class="numtable"><table><tr><td>مجموعة القناة</td><td>نوع المادة</td><td>سلاسل</td><td>شيوخ</td></tr>';
+  const groupRows = [...byGroup.values()].sort((a, b) => b.series - a.series);
+  for (const r of groupRows) {
+    body += '<tr><td>' + esc(r.group) + '</td><td>' + esc(r.type) + '</td><td>' + num(r.series) + '</td><td>' + num(r.scholars.size) + '</td></tr>';
+  }
+  body += '</table></div>\n';
+  body += '<p class="secsum">عدد المجموعات المختلفة: ' + num(byGroup.size) + ' · عدد أنواع المواد: ' + num(byType.size) + '. الجدول بيتولد من بيانات السلاسل نفسها كل بناء.</p>\n';
+  body += '<p style="font-size:16px;margin:14px 0 0"><a href="/sections/" style="color:#0f766e;font-weight:800">أقسام الموسوعة</a> · <a href="/audit/" style="color:#0f766e;font-weight:800">جرد البيانات</a> · <a href="/methodology/" style="color:#0f766e;font-weight:800">منهج الموسوعة</a></p>\n';
+  const ld = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url: url, inLanguage: 'ar' },
+    breadcrumbs([['الرئيسية', '/'], ['قاموس التصنيف', '/taxonomy/']])];
+  return shell({ title, desc, canonical: url, body, ld, active: '' });
+}
+
+/* ---------------- جرد البيانات ---------------- */
+function inventoryRows() {
+  const rows = [];
+  for (const sh of SHEIKHS) {
+    const eps = episodesFor(sh.id) || {};
+    const declared = new Set();
+    for (const g of Object.keys(sh.groups || {})) for (const it of sh.groups[g]) declared.add(it[1]);
+    let rawRows = 0, unavail = 0, rejected = 0;
+    for (const pid of Object.keys(eps)) {
+      const list = (eps[pid] && eps[pid].e) || [];
+      rawRows += list.length;
+      const isDeclared = declared.has(pid);
+      for (const e of list) {
+        if (unavailable[e[0]]) { unavail++; continue; }
+        if (!isDeclared) rejected++;
+      }
+    }
+    const unique = new Set();
+    let rowsShown = 0;
+    for (const sr of sh._series) { rowsShown += sr.epCount; for (const e of sr.episodes) unique.add(e[0]); }
+    const secs = secsOf(sh.id);
+    rows.push({
+      id: sh.id, name: sh.name, kind: sh.kind || 'dai',
+      channel: sh.ch || '', source: (Array.isArray(sh.facts) && sh.facts.some(f => f && f[2])) ? 'مصدر مكتوب' : 'بلا مصدر مكتوب',
+      sections: secs.join('|'), groups: Object.keys(sh.groups || {}).join('|'),
+      series: sh._series.length, seriesEmpty: (sh._empty || []).length,
+      rows: rowsShown, unique: unique.size,
+      inSeriesDupes: IN_SERIES_DUPES.filter(d => d.sid === sh.id).length,
+      rejected: rejected, unavailable: unavail, rawRows: rawRows,
+      portrait: hasPhoto(sh.id) ? 'نعم' : 'لا'
+    });
+  }
+  return rows;
+}
+
+function auditPage() {
+  const url = SITE + '/audit/';
+  const title = 'موسوعة الشيوخ — جرد البيانات';
+  const desc = 'جرد بيانات موسوعة الشيوخ: الأعداد الفريدة والمتداخلة لكل شيخ وقسم، وقواعد العدّ، وتقرير قابل للتنزيل.';
+  let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a><a class="crumb" href="/methodology/">منهج الموسوعة</a></div>\n';
+  body += '<h3 class="sec">جرد البيانات</h3>\n';
+  body += '<p class="secsum">كل رقم هنا متحسوب من ملفات البيانات نفسها وقت البناء. الحلقة بتتعدّ مرة واحدة بمعرّف الفيديو، ومرات ظهورها في أكتر من سلسلة بتتعدّ لوحدها.</p>\n';
+  body += '<div class="numtable"><table>'
+    + '<tr><td>شيوخ وعلماء</td><td>' + num(SHEIKHS.length) + '</td></tr>'
+    + '<tr><td>سلاسل منشورة</td><td>' + num(SERIES.length) + '</td></tr>'
+    + '<tr><td>سلاسل مستبعدة (مصدرها مش متاح)</td><td>' + num(EMPTY_SERIES.length) + '</td></tr>'
+    + '<tr><td>صفوف الحلقات في البيانات الخام</td><td>' + num(NUM_LOG.raw) + '</td></tr>'
+    + '<tr><td>حلقات بقت خاصة أو محذوفة على المصدر</td><td>' + num(NUM_LOG.hidden) + '</td></tr>'
+    + '<tr><td>حلقات في قوائم مش على القناة الرسمية (مرفوضة)</td><td>' + num(NUM_LOG.rejected) + '</td></tr>'
+    + '<tr><td>تكرار حرفي جوه السلسلة (اتشال)</td><td>' + num(NUM_LOG.dupInside) + '</td></tr>'
+    + '<tr><td>صفوف الحلقات المعروضة في صفحات السلاسل</td><td>' + num(NUM_LOG.rowsShown) + '</td></tr>'
+    + '<tr><td>نفس الفيديو في أكتر من سلسلة (إدراجات إضافية)</td><td>' + num(NUM_LOG.dupAcross) + '</td></tr>'
+    + '<tr><td><b>حلقات فريدة بمعرّف الفيديو</b></td><td><b>' + num(TOTAL_EPS) + '</b></td></tr>'
+    + '</table></div>\n';
+  body += '<h3 class="sec">حسب القسم</h3>\n<div class="numtable"><table><tr><td>القسم</td><td>شيوخ</td><td>سلاسل</td><td>حلقات</td></tr>';
+  for (const sec of SECS) {
+    const st = sectionStats(sec.id);
+    body += '<tr><td><a href="/section/' + sec.id + '/" style="color:#0f766e;font-weight:800">' + esc(sec.name) + '</a></td><td>' + num(st.sheikhs.length) + '</td><td>' + num(st.series) + '</td><td>' + num(st.eps) + '</td></tr>';
+  }
+  body += '</table></div>\n';
+  body += '<p class="secsum">مجموع أرقام الأقسام أكبر من الإجمالي لأن السلسلة الواحدة بتظهر في كل قسم فيه شيخها.</p>\n';
+  body += '<h3 class="sec">تنزيل الجرد</h3>\n';
+  body += '<p class="secsum">ملف لكل شيخ: التصنيفات، عدد السلاسل، صفوف الحلقات، الحلقات الفريدة، التكرار، غير المتاح، وحالة المصدر والصورة.</p>\n';
+  body += '<div class="mailbox"><a class="mailbtn" href="/data/audit/inventory.csv" download>تنزيل CSV</a>'
+    + ' <a class="mailbtn" href="/data/audit/inventory.json" download style="background:#1e3a8a">تنزيل JSON</a>'
+    + '<p class="hint">الملفان بيتولدا مع كل بناء من نفس البيانات اللي بيتبني منها الموقع.</p></div>\n';
+  body += '<p style="font-size:16px;margin:14px 0 0"><a href="/methodology/#numlog" style="color:#0f766e;font-weight:800">سجل تحديث الأرقام</a> · <a href="/taxonomy/" style="color:#0f766e;font-weight:800">قاموس التصنيف</a></p>\n';
+  const ld = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url: url, inLanguage: 'ar' },
+    breadcrumbs([['الرئيسية', '/'], ['جرد البيانات', '/audit/']])];
+  return shell({ title, desc, canonical: url, body, ld, active: '' });
+}
+function writeInventoryFiles() {
+  const rows = inventoryRows();
+  const dir = path.join(ROOT, 'data', 'audit');
+  fs.mkdirSync(dir, { recursive: true });
+  const totals = {
+    generated: TODAY, scholars: SHEIKHS.length, series: SERIES.length, seriesExcluded: EMPTY_SERIES.length,
+    rawRows: NUM_LOG.raw, hiddenUnavailable: NUM_LOG.hidden, rejectedPlaylists: NUM_LOG.rejectedPlaylists,
+    rejectedEpisodes: NUM_LOG.rejected, inSeriesDuplicates: NUM_LOG.dupInside, rowsShown: NUM_LOG.rowsShown,
+    crossSeriesDuplicateInsertions: NUM_LOG.dupAcross, uniqueEpisodes: TOTAL_EPS, sections: SECS.length
+  };
+  const sections = SECS.map(sec => { const st = sectionStats(sec.id); return { id: sec.id, name: sec.name, scholars: st.sheikhs.length, series: st.series, episodes: st.eps }; });
+  fs.writeFileSync(path.join(dir, 'inventory.json'), JSON.stringify({ totals, sections, scholars: rows }, null, 1) + '\n');
+  const head = ['sheikh_id', 'name', 'kind', 'channel', 'source', 'sections', 'groups', 'series', 'series_excluded', 'episode_rows', 'unique_episodes', 'in_series_duplicates', 'rejected_playlist_rows', 'unavailable', 'raw_rows', 'portrait'];
+  const lines = [head.join(',')];
+  for (const r of rows) {
+    lines.push([r.id, '"' + String(r.name).replace(/"/g, '""') + '"', r.kind, r.channel, r.source,
+      '"' + r.sections + '"', '"' + r.groups.replace(/"/g, '""') + '"', r.series, r.seriesEmpty, r.rows, r.unique,
+      r.inSeriesDupes, r.rejected, r.unavailable, r.rawRows, r.portrait].join(','));
+  }
+  fs.writeFileSync(path.join(dir, 'inventory.csv'), '\uFEFF' + lines.join('\n') + '\n');
+  console.log('جرد البيانات: ' + rows.length + ' شيخ · data/audit/inventory.csv');
 }
 
 /* ---------------- صفحة 404 ---------------- */
@@ -1321,6 +1484,9 @@ for (const sec of SECS) writePage('section/' + sec.id, sectionPage(sec));
 writePage('books', booksPage());
 writePage('latest', latestPage());
 writePage('methodology', methodologyPage());
+writePage('taxonomy', taxonomyPage());
+writePage('audit', auditPage());
+writeInventoryFiles();
 writePage('manhaj', manhajPage());
 writePage('suggest', formPage({
   type: 'suggest', path: '/suggest/', title: 'اقترح شيخ',
@@ -1679,6 +1845,8 @@ urls.push({ loc: SITE + '/terms/', pri: '0.2', cf: 'yearly' });
 urls.push({ loc: SITE + '/rights/', pri: '0.2', cf: 'yearly' });
 urls.push({ loc: SITE + '/contact/', pri: '0.2', cf: 'yearly' });
 urls.push({ loc: SITE + '/manhaj/', pri: '0.5', cf: 'monthly' });
+urls.push({ loc: SITE + '/taxonomy/', pri: '0.5', cf: 'monthly' });
+urls.push({ loc: SITE + '/audit/', pri: '0.6', cf: 'weekly' });
 urls.push({ loc: SITE + '/sheikhs/', pri: '0.9', cf: 'weekly' });
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + urls.map(u => '  <url><loc>' + u.loc.replace(/&/g, '&amp;') + '</loc><lastmod>' + TODAY + '</lastmod><changefreq>' + u.cf + '</changefreq><priority>' + u.pri + '</priority></url>').join('\n')
