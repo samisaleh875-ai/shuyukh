@@ -532,3 +532,9 @@ html[data-sh-mode="light"] body header.top .navmore[aria-expanded="true"]{backgr
 .taxtag{margin:6px 0 0;font-size:15px;line-height:1.85;color:var(--t-ink,#17303a)}
 .taxtag b{color:inherit;font-weight:900}
 .taxtag .tsrc{color:var(--t-muted,#5b6b7c);font-size:14px}
+
+
+/* ===== حد أدنى مقروء ١٢٫٨px — نفس مقياس الرئيسية (٢٨ ديسمبر ٢٠٢٦) ===== */
+.dx-category-count,.dx-art-panel-head b,.dx-art-panel-foot,.dx-live,
+.dx-hero-bottom,.dx-stat-intro span,.dx-scholar-info small,.dx-journey-node,
+.footnote,.secchip,.chip.small,.epbadge,.hstat span{font-size:12.8px!important}
