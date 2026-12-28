@@ -502,3 +502,18 @@ html[data-sh-mode="light"] body header.top .navmore[aria-expanded="true"]{backgr
 /* ---- ترتيب الحلقات ورقمها الأصلي (موسوعة الشيوخ) ---- */
 .eporder{margin:2px 0 10px;font-size:15px;font-weight:800;color:var(--ink,#17303a);opacity:.85}
 .epno{display:inline-block;margin-inline-end:6px;padding:1px 8px;border-radius:999px;border:1px solid #e2d3a8;background:#fbf5e4;color:#7a5b12;font-size:13px;font-weight:900}
+
+/* ---- دائرة الحرف الأول للشيخ اللي مالوش صورة (موسوعة الشيوخ) ---- */
+.ph.ini{display:flex;align-items:center;justify-content:center;width:92px;height:92px;border-radius:18px;flex:0 0 auto;color:#fff;font-weight:900;font-size:40px;line-height:1;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.ph.ini span{transform:translateY(-1px)}
+/* ---- ترجمة بلا مصدر مكتوب ---- */
+.biosrc-none{margin:8px 0 0;font-size:15px;font-weight:800;color:#8a4b00;background:#fff4e6;border:1px solid #f0d3a8;border-radius:10px;padding:6px 12px;display:inline-block}
+/* ---- صفحة التواصل: زرار بريد + العنوان مكتوب ---- */
+.mailbox{margin:16px 0 0;padding:16px;border:1px solid var(--t-line,#d6e6ee);border-radius:16px;background:var(--t-card,#fff);color:var(--t-ink,#17303a)}
+.mailbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:12px;background:#0f766e;color:#fff;font-weight:900;font-size:17px;text-decoration:none}
+.mailbtn:hover,.mailbtn:focus{background:#0b5f59;color:#fff}
+.mailaddr{margin:12px 0 0;font-size:16px;color:var(--t-ink,#17303a);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mailaddr b{direction:ltr;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;background:transparent;border:1.5px dashed currentColor;border-radius:8px;padding:4px 8px;user-select:all;-webkit-user-select:all;color:inherit}
+.mailbox .hint{margin:10px 0 0;font-size:15px;line-height:1.7;color:var(--t-muted,#5b6b7c)}
+#copyaddr{background:transparent;border:1.5px solid currentColor;color:inherit;font-weight:800}
+#copyaddr:hover,#copyaddr:focus{background:rgba(127,127,127,.14)}

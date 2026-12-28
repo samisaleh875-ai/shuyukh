@@ -586,7 +586,7 @@ function shell(opts) {
     + '<meta name="twitter:image" content="' + SITE + '/brand/shuyukh-v1/og.jpg">\n'
     + '<link rel="manifest" href="/manifest.webmanifest">\n'
     + '<link rel="stylesheet" href="/site.css">\n'
-    + '<link rel="stylesheet" href="/prototype.css?v=20261226b">\n'
+    + '<link rel="stylesheet" href="/prototype.css?v=20261228a">\n'
     + '<link rel="stylesheet" href="/header-row.css?v=20261223g">\n'
     + '<script src="/network-bar.js?v=20261222b" defer></script>\n'
     + '<link rel="stylesheet" href="/sami-themes.css?v=20261222b">\n'
@@ -607,6 +607,7 @@ function shell(opts) {
 }
 
 const NO_PHOTO = new Set(['qurtubi','ibnkathir','baghawi','baydawi','ibnjawzi','razi','nasafi','abusuud','tirmidhi','abudawud','darimi','ibnhuban','hakim','bayhaqi','ibnjazari','dani','ibnkathir_makki','warsh','hafs','asim','hamza_zayyat','sibawayh','khalil','ibnjinni','askari','zamakhshari','zarkashi','suyuti','ibnhisham','abuhayyan','ibnmalik','ibnhazm','ghazali','ibnrushd','ibnabdulbarr','qarafi','shatibi_faqih','ibnqayyim','izz','fodio','ahmadbaba','laqani','ibndaqiq','sanusi','ibnata','zarruq','nasiri','khidr','ibnashur','dardir','walyullah','abdulhaq','qari','thanawi','farahi','kashmiri','shafi','hamidullah','nadwi','taqi','mubarakfuri','sirhindi','lakhnawi','ibnatia','ibnarabi_b','ibnsida','ibnabdrabbih','ibnmada','khatib','battuta','thaalibi','yusi','maqqari','ibnashir','aisha','ummsalama','asma','ummdarda','nafisa','karima_marwaziyya','shuhda','zaynab_kamal','bauniyya','hafsa_sirin','amra','ibntaymiyya','ibnarabi_muhyi','abduh','rashid_rida','albani','ibnhajar','abdulbasit','abdulhakim','hamza_yusuf','samir','huwaini','munajjid','khudair','shinqiti','ruhaily','masaed_tayyar','osaimi','mosleh','barrak','ghafis','sadhan','ghunaiman','muqaddam','hotaybah','mashhour','hazmi','muqbil','imam_mohammed','al_saad','al_qusayr','shaal','hawali','abbad']);
+const MAIL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" style="vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><rect x="2.6" y="4.8" width="18.8" height="14.4" rx="2.6"/><path d="m3.4 6.4 8.6 6.4 8.6-6.4"/></svg>'
 const MEDAL_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">'
   + '<path d="M32 5.5 38.8 17.4 52 14.2 45.4 26 55.6 33.4 43 36.6 44.8 50 33.4 44.2 32 58.5 30.6 44.2 19.2 50 21 36.6 8.4 33.4 18.6 26 12 14.2 25.2 17.4z"/>'
   + '<circle cx="32" cy="31.5" r="8.4"/><circle cx="32" cy="31.5" r="3.4"/></svg>';
@@ -615,8 +616,15 @@ function hasPhoto(id) {
   catch (e) { return false; }
 }
 function arcBadge(sh) { return (sh && sh.src === 'archive') ? '<div class="arcnote">قناة أرشيفية — لم نتحقق من ارتباطها بجهة رسمية</div>' : ''; }
+function initialLetter(name) {
+  let t = String(name || '').replace(/^(?:الشيخ|الشيخة|الإمام|الحافظ|الدكتور|الأستاذ|د\.|أ\.د\.)\s*/g, '').trim();
+  return t ? t.charAt(0) : '؟';
+}
 function avatarHtml(sh) {
-  if (!hasPhoto(sh.id)) return '<div class="ph medal">' + MEDAL_SVG + '</div>';
+  if (!hasPhoto(sh.id)) {
+    const _g = sh.grad || PALETTE[0];
+    return '<div class="ph ini" style="background:' + _g + '" aria-hidden="true"><span>' + esc(initialLetter(sh.name)) + '</span></div>';
+  }
   return '<div class="ph"><img src="/brand/shuyukh-v1/scholars/' + esc(sh.id) + '.jpg" alt="" loading="lazy" decoding="async"></div>';
 }
 function seriesRow(s) {
@@ -761,9 +769,13 @@ function sheikhPage(sh) {
       + '<div class="cs"><b>' + num(Object.keys(sh.groups || {}).length) + '</b><span>مجموعة</span></div>'
       + '</div>\n';
   }
-  if (bio) body += '  <div class="bio">' + esc(bio) + '</div>\n';
-  if (profile) body += scholarProfileLinks(profile);
   const drec = deceasedSet().get(sh.id);
+  if (bio) body += '  <div class="bio">' + esc(bio) + '</div>\n';
+  if (bio) {
+    const _hasSrc = (Array.isArray(sh.facts) && sh.facts.some(f => f && f[2])) || !!(drec && drec.src && drec.src.u);
+    if (!_hasSrc) body += '  <p class="biosrc-none">بلا مصدر مكتوب — قيد المراجعة</p>\n';
+  }
+  if (profile) body += scholarProfileLinks(profile);
   if (drec || (Array.isArray(sh.facts) && sh.facts.length)) {
     body += '  <div class="facts"><h4>' + (sh.kind === 'alim' ? 'بطاقة العالم' : 'بطاقة الشيخ') + '</h4><ul>';
     if (drec) {
@@ -774,6 +786,7 @@ function sheikhPage(sh) {
       if (f[0] === 'الحالة') continue; /* ملاحظة تدقيق داخلية، مش للزوار */
       body += '<li><span>' + esc(ar(f[0])) + '</span> ' + (f[2]
         ? '<a class="bsrc" href="' + esc(f[2]) + '" target="_blank" rel="noopener">' + esc(/wikipedia\.org/.test(f[2]) ? 'ويكيبيديا — مصدر عام' : ar(f[1])) + '</a>'
+          + (/wikipedia\.org/.test(f[2]) ? ' · <a class="bsrc" href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener license">رخصة CC BY-SA 4.0</a>' : '')
         : '<b>' + esc(ar(f[1])) + '</b>') + '</li>';
     }
     body += '</ul></div>\n';
@@ -856,6 +869,9 @@ function seriesPage(s, sh) {
   let body = '<div class="crumbbar"><a class="crumb" href="/sheikh/' + sh.id + '/">→ ' + esc(sh.name) + '</a>'
     + '<a class="crumb" href="/sheikh/">كل الشيوخ</a></div>\n';
   body += '<h3 class="sec">' + esc(s.title) + '</h3>\n';
+  body += '<p class="eporder">' + esc(s.orderLabel === 'numbered'
+    ? 'الترتيب: مرتّب برقم الحلقة الأصلي زي ما المصدر نشره.'
+    : 'الترتيب: ترتيب القناة زي ما هو على المصدر، من غير إعادة ترتيب.') + '</p>\n';
   if (sh.src === 'archive') body += '<p class="note">المصدر: ' + esc(sh.srcName || 'أرشيف المحاضرات') + '</p>\n';
   body += '<div class="links">'
     + '<a class="btn primary" href="' + esc(playlistUrl) + '" target="_blank" rel="noopener">' + (isIw ? AUDIO_SVG + ' المصدر على إسلام ويب' : YT_SVG + ' شاهد السلسلة على يوتيوب') + '</a>'
@@ -872,9 +888,6 @@ function seriesPage(s, sh) {
   }
 
   body += '<h4 class="ephead">الحلقات <span>(' + num(s.epCount) + ')</span></h4>\n';
-  body += '<p class="eporder">' + esc(s.orderLabel === 'numbered'
-    ? 'الترتيب: مرتّب برقم الحلقة الأصلي زي ما المصدر نشره.'
-    : 'الترتيب: ترتيب القناة زي ما هو على المصدر، من غير إعادة ترتيب.') + '</p>\n';
   body += '<div class="eplist">\n';
   s.episodes.forEach((e, i) => {
     const vid = e[0], et = e[1] || '', dur = e[2] || '', aud = e[3] || '';
@@ -949,7 +962,7 @@ function filterBar() {
     + '.fbtn{font:inherit;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid #d6e6ee;background:#fff;color:#0f766e;cursor:pointer}'
     + '.fbtn.on{background:#0f766e;color:#fff;border-color:#0f766e}'
     + '.fbtn .fn{font-weight:600;opacity:.8}'
-    + '#shcountry{font:inherit;font-size:15px;padding:8px 10px;border:1.5px solid #d6e6ee;border-radius:10px;background:#fff;color:#17303a}'
+    + '#shcountry{font:inherit;font-size:15px;padding:8px 10px;border:1.5px solid #d6e6ee;border-radius:10px;background:#fff;color:#17303a;max-width:100%;min-width:0;flex:1 1 160px}'
     + '.fcount{font-size:14px;color:#48606f;font-weight:700}'
     + '.sheikh.hide{display:none}'
     + '.stchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.stchips .chip{font-size:12px;padding:3px 9px;border-radius:999px;background:#eef6f9;color:#0f5c63;border:1px solid #d6e6ee;font-weight:700}.stchips .st-dead{background:#fff4e6;color:#8a4b00;border-color:#f0d3a8}'
@@ -1123,49 +1136,28 @@ function latestPage() {
 /* ---------------- فورمات ---------------- */
 function formPage(cfg) {
   const url = SITE + cfg.path;
-  const fields = cfg.fields.map(f => {
-    const tag = f.type === 'textarea' ? 'textarea' : 'input';
-    return '  <div class="row2"><label for="' + f.name + '">' + esc(f.label) + '</label>\n'
-      + (tag === 'textarea'
-        ? '<textarea id="' + f.name + '" name="' + f.name + '"' + (f.required ? ' required' : '') + ' placeholder="' + esc(f.ph || '') + '"></textarea>'
-        : '<input id="' + f.name + '" name="' + f.name + '" type="' + (f.type || 'text') + '"' + (f.required ? ' required' : '') + ' placeholder="' + esc(f.ph || '') + '">')
-      + (f.hint ? '<span class="hint">' + esc(f.hint) + '</span>' : '') + '</div>\n';
-  }).join('');
-  const js = '(function(){'
-    + 'var f=document.getElementById("theform"),m=document.getElementById("formmsg");'
-    + 'if(!f||!m)return;'
-    + 'f.addEventListener("submit",function(ev){ev.preventDefault();if(!f.checkValidity()){f.reportValidity();return;}'
-    + 'var g=function(n){var el=f.elements[n];return el?String(el.value||"").trim():"";};'
-    + 'if(g("shp"))return;'
-    + 'var lines=["نوع الرسالة: "+' + JSON.stringify(cfg.title) + '];'
-    + 'if(g("sname"))lines.push("الاسم: "+g("sname"));'
-    + 'if(g("surl"))lines.push("الرابط: "+g("surl"));'
-    + 'if(g("smsg"))lines.push("التفاصيل: "+g("smsg"));'
-    + 'if(g("scontact"))lines.push("وسيلة التواصل: "+g("scontact"));'
-    + 'var message=lines.join("\\n");'
-    + 'var href="mailto:samisaleh875@gmail.com?subject="+encodeURIComponent(' + JSON.stringify("موسوعة الشيوخ — " + cfg.title) + ')+ "&body="+encodeURIComponent(message);'
-    + 'var link=document.createElement("a");link.href=href;link.textContent="فتح تطبيق البريد لإرسال البلاغ";'
-    + 'var copy=document.createElement("button");copy.type="button";copy.className="btn";copy.textContent="نسخ نص الرسالة";'
-    + 'copy.addEventListener("click",function(){var done=function(){copy.textContent="تم نسخ الرسالة";copy.setAttribute("aria-label","تم نسخ نص الرسالة");};'
-    + 'if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(message).then(done).catch(function(){fallback();});}else{fallback();}'
-    + 'function fallback(){var t=document.createElement("textarea");t.value=message;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}document.body.removeChild(t);copy.textContent=ok?"تم نسخ الرسالة":"تعذر النسخ — انسخ النص يدويًا من البريد";}});'
-    + 'm.className="formmsg ok";m.textContent="تم تجهيز الرسالة ولم تُرسل بعد. ";m.appendChild(link);m.appendChild(document.createTextNode(" أو "));m.appendChild(copy);'
-    + 'var note=document.createElement("span");note.textContent=" — اضغط إرسال داخل تطبيق البريد لإتمام الإرسال، أو انسخ النص والصقه في رسالة جديدة.";m.appendChild(note);'
-    + '});})();';
+  const ADDR = 'samisaleh875@gmail.com';
+  const subject = 'موسوعة الشيوخ — ' + cfg.title;
+  const mailHref = 'mailto:' + ADDR + '?subject=' + encodeURIComponent(subject);
   let body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a></div>\n';
   body += '<h3 class="sec">' + esc(cfg.title) + '</h3>\n';
   body += '<p class="secsum">' + esc(cfg.intro) + '</p>\n';
-  body += '<form class="fform" id="theform" novalidate>\n' + fields
-    + '  <div class="hp"><label for="shp">اتركه فاضي</label><input id="shp" name="shp" type="text" tabindex="-1" autocomplete="off"></div>\n'
-    + '  <button id="sendbtn" type="submit">' + esc(cfg.button) + '</button>\n'
-    + '  <div class="formmsg" id="formmsg" role="status" aria-live="polite"></div>\n'
-    + '  <noscript><p class="hint" style="margin-top:10px">الفورم محتاج جافاسكريبت — فعّله في المتصفح وجرّب تاني.</p></noscript>\n'
-    + '</form>\n';
+  body += '<div class="mailbox">\n'
+    + '  <a class="mailbtn" id="mailbtn" href="' + esc(mailHref) + '">' + MAIL_SVG + ' راسلنا على البريد</a>\n'
+    + '  <div class="mailaddr"><span>أو انسخ العنوان:</span> <b id="mailaddr" dir="ltr">' + ADDR + '</b>'
+    + ' <button type="button" class="btn" id="copyaddr">نسخ العنوان</button></div>\n'
+    + '  <p class="hint">' + esc(cfg.hint || '') + '</p>\n'
+    + '</div>\n';
   body += '<div class="note">' + esc(RIGHTS) + '</div>\n';
+  const js = '(function(){'
+    + 'var b=document.getElementById("mailbtn"),c=document.getElementById("copyaddr"),a=document.getElementById("mailaddr");'
+    + 'if(b){try{var q=new URLSearchParams(location.search),u=q.get("url"),ab=q.get("about");'
+    + 'if(u){var extra="\\n\\nالرابط: "+u;if(ab)extra+="\\nبخصوص: "+ab;'
+    + 'b.setAttribute("href",b.getAttribute("href")+"&body="+encodeURIComponent("الرابط: "+u+(ab?"\\nبخصوص: "+ab:"")));}}catch(e){}}'
+    + 'if(c&&a){c.addEventListener("click",function(){var t=a.textContent||"";var done=function(){c.textContent="تم نسخ العنوان";};'
+    + 'if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fb();});}else{fb();}'
+    + 'function fb(){var x=document.createElement("textarea");x.value=t;x.setAttribute("readonly","");x.style.position="fixed";x.style.opacity="0";document.body.appendChild(x);x.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}document.body.removeChild(x);c.textContent=ok?"تم نسخ العنوان":"انسخ العنوان يدويًا";}});}})();';
   body += '<script>' + js + '</script>\n';
-  if (cfg.type === 'report') body += '<script>(function(){try{var q=new URLSearchParams(location.search),u=q.get("url"),a=q.get("about");'
-    + 'if(u){var f=document.querySelector("[name=surl]");if(f&&!f.value)f.value=u;}'
-    + 'if(a){var m=document.querySelector("[name=smsg]");if(m&&!m.value)m.value="بلاغ عن: "+a+"\\n";}}catch(e){}})();</script>\n';
   return shell({ title: 'موسوعة الشيوخ — ' + cfg.title, desc: cfg.intro, canonical: url, body, ld: [], active: '', robots: 'index,follow', noShare: true });
 }
 
@@ -1174,8 +1166,8 @@ function inboxPage() {
   const url = SITE + '/inbox/';
   const body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a></div>\n'
     + '<h3 class="sec">صندوق الرسائل</h3>\n'
-    + '<p class="secsum">لا يوجد صندوق استقبال آلي على الاستضافة الثابتة. تُجهّز نماذج الموقع رسالة بريد إلكتروني على جهاز المرسل، ولا تُسجَّل الرسالة إلا بعد إرسالها من تطبيق البريد.</p>\n'
-    + '<p class="note"><a href="mailto:samisaleh875@gmail.com">فتح البريد الإلكتروني</a></p>\n';
+    + '<p class="secsum">مفيش صندوق رسائل آلي على الموقع: الاستضافة ثابتة ومفيش سيرفر بيستقبل رسايل. صفحة التواصل بتفتح تطبيق البريد على جهازك على عنوان الموسوعة مباشرة، والرسالة مبتتسجلش عندنا إلا لما تبعت من بريدك.</p>\n'
+    + '<p class="note"><a href="/app/contact.html">صفحة التواصل</a> · <a href="mailto:samisaleh875@gmail.com">فتح البريد الإلكتروني</a></p>\n';
   return shell({ title: 'موسوعة الشيوخ — صندوق الرسائل', desc: 'معلومات عن استقبال رسائل الموسوعة.', canonical: url, body, ld: [], active: '', robots: 'noindex,nofollow', noShare: true });
 }
 
@@ -1286,40 +1278,20 @@ writePage('methodology', methodologyPage());
 writePage('manhaj', manhajPage());
 writePage('suggest', formPage({
   type: 'suggest', path: '/suggest/', title: 'اقترح شيخ',
-  intro: 'عارف شيخ أو داعية دروسه مفيدة ومحتواه على قناته الرسمية؟ اكتب اسمه ورابط قناته الرسمية، وهنراجعها ونضيفه للموسوعة.',
-  button: 'ابعت الاقتراح',
-  thanks: 'وصلنا اقتراحك، جزاك الله خيرًا. هنراجع القناة الرسمية ونضيف الشيخ لو مناسب.',
-  fields: [
-    { name: 'sname', label: 'اسم الشيخ أو الداعية', ph: 'مثال: الشيخ فلان الفلاني', required: true },
-    { name: 'surl', label: 'رابط القناة الرسمية على يوتيوب', ph: 'https://www.youtube.com/@…', hint: 'لو مش عارفه سيبه فاضي، بس القناة الرسمية مهمة للمراجعة.' },
-    { name: 'smsg', label: 'نبذة عنه أو سلاسله المفيدة', type: 'textarea', ph: 'اكتب سطرين عن تخصصه وأشهر سلاسله', required: true },
-    { name: 'scontact', label: 'وسيلة تواصل (اختياري)', ph: 'إيميل أو تليجرام لو تحب نرد عليك' }
-  ]
+  intro: 'عارف شيخ أو داعية دروسه مفيدة ومحتواه على قناته الرسمية؟ ابعتلنا اسمه ورابط قناته الرسمية على البريد، وهنراجعها ونضيفه لو مناسب.',
+  hint: 'اكتب في الرسالة: اسم الشيخ، رابط قناته الرسمية على يوتيوب، وسطرين عن تخصصه وأشهر سلاسله.'
 }));
 writePage('report', formPage({
   type: 'report', path: '/report/', title: 'بلّغ عن لينك مكسور',
-  intro: 'لو لقيت لينك مش شغال أو حلقة مش موجودة، اكتبلنا الرابط والمشكلة وهنصلّحها.',
-  button: 'ابعت البلاغ',
-  thanks: 'وصلنا البلاغ، شكرًا لك. هنراجع اللينك ونصلّحه.',
-  fields: [
-    { name: 'surl', label: 'الرابط اللي فيه مشكلة', ph: 'https://samisaleh875-ai.github.io/shuyukh/series/…', required: true },
-    { name: 'sname', label: 'اسمك (اختياري)' },
-    { name: 'smsg', label: 'إيه المشكلة؟', type: 'textarea', ph: 'مثال: اللينك بيرجع صفحة مش موجودة / الحلقة اتمسحت من القناة', required: true },
-    { name: 'scontact', label: 'وسيلة تواصل (اختياري)' }
-  ]
+  intro: 'لو لقيت لينك مش شغال أو حلقة مش موجودة، ابعتلنا الرابط والمشكلة على البريد وهنصلّحها.',
+  hint: 'اكتب في الرسالة: رابط الصفحة أو الحلقة اللي فيها المشكلة، وإيه اللي بيحصل لما تفتحه.'
 }));
 /* صفحة تواصل عامة بلا إيميل ظاهر: /app/contact.html */
 fs.mkdirSync(path.join(ROOT, 'app'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'app', 'contact.html'), formPage({
   type: 'suggest', path: '/app/contact.html', title: 'تواصل معي',
-  intro: 'اكتب رسالتك هنا: سؤال، ملاحظة، اقتراح شيخ، أو طلب إزالة مادة. بنراجع الرسايل بانتظام، والرد بيرجع على وسيلة التواصل اللي تكتبها لو احتجنا.',
-  button: 'ابعت الرسالة',
-  thanks: 'وصلت رسالتك، جزاك الله خيرًا. هنراجعها ونرد عليك لو احتاجنا.',
-  fields: [
-    { name: 'sname', label: 'اسمك (اختياري)' },
-    { name: 'smsg', label: 'رسالتك', type: 'textarea', ph: 'اكتب رسالتك بالتفصيل', required: true },
-    { name: 'scontact', label: 'وسيلة تواصل (اختياري)', ph: 'إيميل أو تليجرام لو تحب نرد عليك' }
-  ]
+  intro: 'سؤال، ملاحظة، اقتراح شيخ، أو طلب إزالة مادة — ابعت على البريد وبنراجع الرسايل بانتظام.',
+  hint: 'اكتب في الرسالة: اسمك (اختياري)، وسيلة تواصل لو تحب نرد عليك، وتفاصيل رسالتك.'
 }));
 
 fs.writeFileSync(path.join(ROOT, '404.html'), notFoundPage());
