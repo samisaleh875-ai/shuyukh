@@ -1,1 +1,7 @@
 .shuyukh-brand-mark{display:block;box-sizing:border-box;width:34px;height:34px;object-fit:cover;border-radius:12px;border:1px solid #ffffff2e}
+
+/* تباين روابط التنقل: النص كان أبيض على خلفية بيضاء في الوضع الليلي */
+html body header.top .navrow a,html body header.top .navrow .navmore{background:#161c23!important;color:#e9f1f8!important;border-color:#3e4248!important}
+html body header.top .navrow a.on,html body header.top .navrow .navmore[aria-expanded="true"]{background:#e5c05a!important;color:#12181f!important;border-color:#e5c05a!important}
+html body header.top .navrow .moremenu{background:#161c23!important;border-color:#3e4248!important}
+html body header.top .navrow .moremenu a{background:transparent!important;color:#e9f1f8!important;border:0!important}
