@@ -124,10 +124,13 @@ function render(){
  animateCounts();
 }
 function animateCounts(){
+ /* الأرقام بتظهر نهائية من أول لحظة. مفيش عدّاد يبدأ من صفر:
+    لو الصفحة اتلقطت في لقطة أو المتصفح وقف requestAnimationFrame، الرقم يفضل صح. */
  var els=app.querySelectorAll('[data-dx-count]');
- if(!('IntersectionObserver'in window)){return;}
- var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,target=Number(el.getAttribute('data-dx-count'))||0,start=0,dur=1000,t0=0;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur),ease=1-Math.pow(1-p,3);el.textContent=ar(Math.round(start+(target-start)*ease));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);io.unobserve(el);});},{threshold:.35});
- els.forEach(function(e){io.observe(e);});
+ [].forEach.call(els,function(el){
+  var target=Number(el.getAttribute('data-dx-count'))||0;
+  el.textContent=ar(target);
+ });
 }
 var queued=false;
 function schedule(){if(queued)return;queued=true;setTimeout(function(){queued=false;if((!location.hash||location.hash==='#'||location.hash==='#/')&&!app.querySelector('[data-digital-home]'))render();},60);}

@@ -498,3 +498,7 @@ html[data-sh-mode="light"] body header.top .navmore[aria-expanded="true"]{backgr
 /* الزرار كان شكله مربع فاضي: الأيقونة «Aa» جوه الـshadow بلون #123A34 على هيدر غامق.
    اللون بيورث من الـhost، فبنضبطه هنا بلون الهيدر الفاتح. */
 #accessibility-slot sami-a11y{color:#f3e3bb!important}
+
+/* ---- ترتيب الحلقات ورقمها الأصلي (موسوعة الشيوخ) ---- */
+.eporder{margin:2px 0 10px;font-size:15px;font-weight:800;color:var(--ink,#17303a);opacity:.85}
+.epno{display:inline-block;margin-inline-end:6px;padding:1px 8px;border-radius:999px;border:1px solid #e2d3a8;background:#fbf5e4;color:#7a5b12;font-size:13px;font-weight:900}

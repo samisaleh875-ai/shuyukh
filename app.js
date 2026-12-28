@@ -1,12 +1,46 @@
 /* Service Worker intentionally disabled: static site does not need offline caching. */
 /* ==== episode-availability.js ==== */
-window.__EPISODE_AVAILABILITY__={"1b0N7nIoFU0":"private","1ywUv9LTX-M":"private","3MWJKxI64-M":"private","4iSsgFPQmJw":"private","7gRocx0b4hc":"private","7h5hakdut-Q":"private","9ciWAkUyG3I":"private","AsspHHVR4_k":"private","Bd1cRlh9Bbg":"private","E0ZJktQEjCI":"private","Hq-Mcr-LrdQ":"private","J1J26ycxHy8":"private","JsiQ_Legmio":"private","KUOR_cV1lQE":"private","KzOyTn86qT0":"private","N9kzhLF7UUs":"private","Od76Yl4Oi5w":"private","Oy28dgPzhmw":"private","P-Lr4mKGFVA":"private","PkL5z_sHdAI":"private","Q7ywZc5jfQ8":"private","Rr8iKinHVuU":"private","YsDgic85sho":"private","b2Ppqv8bJg8":"private","d9IlEQEx7k4":"recording","dgvjEWU-rAk":"private","dqttNM6lUKI":"private","kA_thqiEkq4":"private","mQDGRGZh3NY":"private","oFTxSwE7crM":"private","prWTmPYX_H4":"private","rccRurzbOyY":"private","seiWzjYNDQ8":"private","taxPrgk6GC8":"private","uNKN-suyw4c":"private","wAy45q-OEQg":"private"};window.__EPISODE_CHECK_DATE__="2026-12-18";
-;
+window.__EPISODE_AVAILABILITY__={"-wqQPHtexbc":"removed","016nJodKht4":"removed","0B1TrxekQe0":"removed","0BN7_04NnNk":"removed","0nZHizKLoH8":"removed","0vZ4kfH6zkU":"removed","15qNMYdFsCU":"removed","1NegkiH_fsI":"removed","1Yrz_AD6HkY":"removed","1b0N7nIoFU0":"removed","1sbS2aF3sWw":"removed","1ywUv9LTX-M":"removed","29yneH-VNBA":"removed","2n_L3tF-DyE":"removed","2pwnrQ2MEAc":"removed","316V8c_-kf8":"removed","3MWJKxI64-M":"removed","3h-yXtLDiXk":"private","3qbqrfG1sqA":"removed","4-xLgQ8b5gw":"removed","405HxSDlP3U":"removed","4DX6ZHzRG9E":"removed","4PS65SqI7Rk":"removed","4c4V9aCDelU":"removed","4iSsgFPQmJw":"removed","4rpBj2tjjEM":"removed","50Qqqr508WA":"removed","5HBeG_b6OZ0":"removed","5YSSlgAvXns":"removed","5cbZvecs4oQ":"removed","5wBkUbwpw3k":"removed","6IHusF_vMVo":"removed","6JZHXPX7AE8":"removed","7gRocx0b4hc":"removed","7h5hakdut-Q":"removed","8h-Rmlor_tg":"removed","8mTYwm0kv4w":"removed","9BmTGky3dEo":"removed","9HN7KrzhDGg":"removed","9ciWAkUyG3I":"removed","9o9b2_BquLg":"removed","9tRPw1Do3aw":"removed","AsspHHVR4_k":"removed","BBnFNgkKBGA":"removed","BYJ9xSW2W30":"removed","Bd1cRlh9Bbg":"removed","BpXqabSlkJk":"removed","BsldyCUD5Bw":"removed","CMRnAoGZ5R4":"removed","CfKPivQ8_Ys":"removed","Cs9lSX1b7iU":"removed","CwfzkN66XVU":"removed","Db7A2rZ4ZPU":"removed","DxHs1Ggsjco":"removed","E0ZJktQEjCI":"removed","E5jfRtV3I7M":"removed","E8HqgnGtSlQ":"removed","EtFS_2Ki1hI":"removed","FAXQ2GST6Sg":"removed","FC5YlgkXrAc":"removed","FHs8L6Ocefg":"removed","FRQp3D82o_0":"removed","FYulOBJFmu4":"removed","FcUQ9gnW6iI":"removed","Fr_CX8wJoiA":"removed","G2w7j0RZmhc":"removed","GsRWp0hswMk":"removed","H3ecpyb4eN0":"removed","H4d9S417G-k":"removed","HQ0mYcPgJZM":"removed","HgJOIYNVZSg":"removed","Hq-Mcr-LrdQ":"removed","HsxjvgGxwkg":"removed","I6h8DfC9Z8w":"removed","IUAUeLbX0Js":"removed","IfH42zYESzw":"removed","J1J26ycxHy8":"removed","JI292zq7QWE":"removed","JX4HhvjbqSw":"removed","JsiQ_Legmio":"removed","K8bvbVHaDRo":"removed","KHHWhTy2-DY":"removed","KUOR_cV1lQE":"removed","KpYjHy6WREU":"removed","KzOyTn86qT0":"removed","LbN34ELwwgw":"removed","LwmNvNfvkdI":"removed","MPNBCoa8Jmw":"removed","MRHiAAK1ecQ":"removed","Mtqkh_hYrwk":"removed","N7dpigwZVWs":"removed","N9kzhLF7UUs":"removed","NU3Fv09V0fY":"removed","NXjJTuiC_n0":"removed","N_rw7e4BHdw":"removed","NbG_aZfgGUU":"removed","OJDl_TCJgHA":"removed","Od76Yl4Oi5w":"removed","OgsogFcnMtc":"removed","Oy28dgPzhmw":"removed","P-Lr4mKGFVA":"removed","PKMceGW-xOc":"removed","PLLHQ6SxlUc":"removed","PUyMxvhnWfs":"removed","PYd_WEe4tBk":"removed","PkL5z_sHdAI":"removed","Q-MxFWvCpRc":"removed","Q7ywZc5jfQ8":"removed","QZtLFXkGo60":"removed","Qo61WCy9chk":"removed","Rr8iKinHVuU":"removed","SCfkqthaGEg":"removed","SaGOM1lkqC4":"removed","Ss7DTmI5M1g":"removed","THaTSS8Vr6Q":"removed","TkcQuwlotkM":"removed","TysW7QTjdwE":"removed","UFzeKc8RQDQ":"private","UK8rkDGhOfw":"removed","UVpEsDpl2hs":"removed","Ud73Xsa3uaE":"removed","UoJFFOuMaZc":"removed","VJwclhnF4oc":"removed","VTdsnG6kgD8":"removed","VexRsNDL0MU":"removed","W7DX5S9maJg":"removed","WD9Nix85CB8":"removed","WIAwd66w-CE":"removed","WTETDEftJgU":"removed","WpgKGwjDMms":"removed","XBB-_J5Ccmo":"removed","XSm2YNQbi0I":"removed","YJj_E8V8igw":"removed","Yn8FHBSMDqw":"removed","YsDgic85sho":"removed","ZUBITzTMVlE":"removed","ZWi2CbaQJtU":"removed","ZYnvForxnsc":"removed","ZokN67PxfqU":"removed","ZuxtwIZg8A8":"removed","_ZRUD6SjPq8":"removed","atwa74TElTk":"removed","b2Ppqv8bJg8":"removed","b3-mVFve3pE":"removed","bKDft0UVi1k":"removed","bXC2xjuHnKc":"removed","blmbVmtRjk8":"removed","bq3HIIwWWpg":"removed","bqUTBI8xsnQ":"removed","c6--_20cTHM":"removed","cUZRSmnhQb0":"removed","cYIwEmgstc8":"removed","cfzWJTsgJZs":"removed","chWbSOJf4os":"removed","dgvjEWU-rAk":"removed","dqttNM6lUKI":"removed","e-tDgPVLtOU":"removed","eCf1kgqen3U":"removed","eDTnjK6Yvx8":"removed","eZNEfRv0lt8":"removed","egNVCvADmsU":"private","emqqPXaJbUY":"removed","exhIeCqXi_o":"removed","fQrGWtf1AVY":"removed","fTw4aauUItg":"removed","fi8f8cK4wAE":"removed","gp3AaDyRy3o":"removed","hF6RrKzdw8Q":"removed","hJhCob6sNEc":"removed","hUsV2KIXsfM":"removed","hkoxPoToWVg":"removed","hwcUvPGh0K8":"removed","i9v2gmI2pYA":"removed","iFkBMrFuq6Q":"removed","idWpKoSSkxs":"removed","jbyw92e2_cs":"removed","jokjsN7fK30":"removed","jwQvTaaaATM":"removed","k54aR6kmt2I":"removed","kA_thqiEkq4":"removed","kek6Y4dLAxA":"removed","lAxEAP_eucs":"removed","lMcS6ZXSEuM":"removed","lldf8QjRjvg":"removed","lq-x07B_4zU":"removed","lzjN1SHU9dY":"removed","m1ewp2Lj43Q":"removed","mQDGRGZh3NY":"removed","mQXFD3aE9pg":"removed","myt-S3-5rxE":"removed","nJiePUo8vGg":"removed","nRh2ZFHkvo0":"removed","nb4-0YP-Q2c":"removed","oFTxSwE7crM":"removed","oGVlDyAR4RU":"removed","oZrehjbREzk":"removed","oh12MvP9nRI":"removed","op8oqmN1bYg":"removed","ou9iICDuWiA":"removed","p0y-9gqgHTA":"removed","pagXKTSiqX4":"removed","prWTmPYX_H4":"removed","qlR3y7TjGqg":"removed","rKNXkdU4MLg":"removed","rSikj6bNsbo":"removed","rccRurzbOyY":"removed","sCttzPTKOhM":"removed","seiWzjYNDQ8":"removed","ssub2ibjvsE":"removed","sz8o837XAX0":"removed","t4P_Mx5caEc":"removed","t7YALmKxXZg":"removed","tFwgETBjc1E":"removed","taxPrgk6GC8":"removed","tpu0lcTs26s":"removed","u9KJLIMNnoo":"removed","uD9QhvtRbH8":"removed","uEIA1tPpvQU":"removed","uNKN-suyw4c":"removed","vlO51V5K2o4":"private","w18N7wxeW_c":"removed","wAy45q-OEQg":"removed","wj5A9zvA-C8":"removed","wnNlCzgzgW8":"removed","x1sEMIubSbk":"removed","xpHcka1haPs":"removed","xp_KCvcpZY4":"removed","y21cPD8SHMw":"removed","yHulbLHX-Ig":"removed","yNjjMSHzsHU":"removed","yakfmeR0NIE":"removed","yfMD0KW_BiI":"removed","ysdYth2vyFw":"removed","z9S6dV_M6n0":"removed","zILRyfJTbI8":"removed","zKVl_ykP_i0":"removed","zO9auKJr0ic":"removed","zV_VZ7Cu-KM":"private"};window.__EPISODE_CHECK_DATE__="2026-12-24";
 /* ==== sh-app.js ==== */
 
 (function(){
   "use strict";
-  var FAV_KEY="sh_favs_v2", REC_KEY="sh_recent_v2", TH_KEY="sh_theme", LG_KEY="sh_lang";
+  var FAV_KEY="sh_favs_v2", REC_KEY="sh_recent_v2", TH_KEY="sh_theme", LG_KEY="sh_lang", V_KEY="sh_visit_day";
+  /* المسار الأساسي: الموقع منشور تحت /shuyukh/ — بنحسبه هنا بدل ما نلمس الروابط وقت النشر */
+  var BASE = (function(){ var p = location.pathname || "/"; return /\/shuyukh(\/|$)/.test(p) ? "/shuyukh" : ""; })();
+  /* ترقيم الحلقات الأصلي + الترتيب: بنحفظ ترتيب المصدر، وبنرتّب بالرقم بس لما الإثبات كامل */
+  var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+  function toEnDigits(v){ return String(v==null?"":v).replace(/[٠-٩]/g, function(d){ return String(AR_DIGITS.indexOf(d)); }); }
+  var EP_PATTERNS = [
+    { re: /الحلقة\s*([0-9]{1,4})/, name: "الحلقة N" },
+    { re: /(?:^|[^\d])([0-9]{1,4})\s*من\s*([0-9]{1,4})/, name: "N من M" },
+    { re: /^\s*([0-9]{1,4})\s*[-–.)]\s*/, name: "N -" },
+    { re: /[-–]\s*([0-9]{1,4})\s*[-–]/, name: "- N -" },
+    { re: /\s([0-9]{1,4})\s*$/, name: "N" }
+  ];
+  function epNumber(title){
+    var t = toEnDigits(title);
+    for(var i=0;i<EP_PATTERNS.length;i++){ var m = t.match(EP_PATTERNS[i].re); if(m) return { n:+m[1], pattern:EP_PATTERNS[i].name }; }
+    return null;
+  }
+  function orderEps(list){
+    var nums = list.map(function(e){ return epNumber(e[1]); });
+    list.forEach(function(e,i){ e[4] = nums[i] ? nums[i].n : null; });
+    var got = nums.filter(Boolean);
+    if(got.length < 5 || got.length < list.length*0.9) return { list:list, label:"channel" };
+    var counts = {};
+    got.forEach(function(x){ counts[x.pattern] = (counts[x.pattern]||0)+1; });
+    var pattern = Object.keys(counts).sort(function(a,b){ return counts[b]-counts[a]; })[0];
+    if(counts[pattern] < got.length*0.9) return { list:list, label:"channel" };
+    var vals = got.filter(function(x){ return x.pattern===pattern; }).map(function(x){ return x.n; });
+    var uniq = {}; vals.forEach(function(v){ uniq[v]=1; });
+    if(Object.keys(uniq).length !== vals.length) return { list:list, label:"channel" };
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    if(max-min+1 !== vals.length) return { list:list, label:"channel" };
+    var idx = list.map(function(e,i){ return { e:e, n: nums[i]?nums[i].n:null, i:i }; });
+    idx.sort(function(a,b){ return (a.n==null?1:0)-(b.n==null?1:0) || (a.n-b.n) || (a.i-b.i); });
+    return { list: idx.map(function(x){ return x.e; }), label:"numbered" };
+  }
   var IWAUD = {};
   var S = SHEIKHS;
   var TEXTS = [];
@@ -47,7 +81,7 @@ window.__EPISODE_AVAILABILITY__={"1b0N7nIoFU0":"private","1ywUv9LTX-M":"private"
     if(BOOKS_LOADED) return;
     BOOKS_LOADED = true;
     try{
-      fetch("books2.json?v=4&t="+Date.now()).then(function(r){ return r.json(); }).then(function(d){
+      fetch("books2.json?v=4").then(function(r){ return r.json(); }).then(function(d){
         var n = 0;
         Object.keys(d).forEach(function(sid){
           var sh = byId[sid];
@@ -113,7 +147,6 @@ window.__EPISODE_AVAILABILITY__={"1b0N7nIoFU0":"private","1ywUv9LTX-M":"private"
   var TOPICS = [];
   SERIES.forEach(function(x){ if(TOPICS.indexOf(x.g)<0) TOPICS.push(x.g); });
   var app = document.getElementById("app");
-  var STATIC_HOME_HTML = app ? app.innerHTML : "";
   var qEl = document.getElementById("q");
   var toastEl = document.getElementById("toast");
   var deferredPrompt = null;
@@ -136,10 +169,10 @@ window.__EPISODE_AVAILABILITY__={"1b0N7nIoFU0":"private","1ywUv9LTX-M":"private"
   var L = "ar";
   Object.assign(T.ar,{qibla_t:"اتجاه القبلة",qibla_btn:"احسب اتجاه القبلة",qibla_hint:"اضغط الزرار وسمح بالموقع، وهنحسب اتجاه الكعبة من مكانك.",qibla_from_north:"درجة من الشمال الحقيقي",qibla_note:"الاتجاه محسوب من إحداثياتك إلى الكعبة (٢١٫٤٢٢٥ شمالًا، ٣٩٫٨٢٦٢ شرقًا). لو جهازك فيه بوصلة، المؤشر بيلفّ مع حركتك.",qibla_err:"مش قادر أحدد موقعك. اتأكد إنك سمحت بالموقع وجرّب تاني.",qibla_compass:"بوصلة الجهاز",prayer_countdown:"باقي",resume_t:"كمّل من حيث وقفت",resume_ep:"آخر حلقة فتحتها",resume_series:"آخر سلسلة فتحتها",shfav_added:"الشيخ اتضاف لمفضلتك ★",shfav_removed:"الشيخ اتشال من مفضلتك",fav_sheikhs:"شيوخ في مفضلتك",start_h:"ابدأ من هنا",start_sub:"سلاسل قصيرة كاملة تقدر تخلصها",start_note:"الصفحة دي لكل الناس: فيها سلاسل قصيرة كاملة من مواضيع أساسية، عشان أي حد يقدر يبدأ ويخلص. مش فتوى شخصية ولا ترشيح شيخ على شيخ، ولو عندك سؤال في دينك ارجع لأهل العلم في بلدك.",start_rule:"طريقة الاختيار: سلسلة كاملة الحلقات من القناة الرسمية، من مواضيع أساسية (عقيدة، تفسير، تدبر، سيرة، رقائق)، وعدد حلقاتها من ٨ لـ٢٢ حلقة.",start_count:"سلسلة مختارة",filter_topic:"فلتر بالموضوع",all_topics:"كل المواضيع",topic:"الموضوع",ep:"حلقة",eps:"حلقة",eps_unavail:"الحلقات مش متاحة دلوقتي",copy_link:"نسخ الرابط",copied:"✓ تم نسخ الرابط",whatsapp:"واتساب",search_eps:"ابحث في حلقات",all_eps:"كل الحلقات",series_results:"سلسلة فيها نتائج",prompt_copy:"انسخ الرابط:"});
   Object.assign(T.en,{qibla_t:"Qibla direction",qibla_btn:"Find the qibla",qibla_hint:"Tap the button and allow location; the direction to the Kaaba is computed from where you are.",qibla_from_north:"degrees from true north",qibla_note:"The bearing is computed from your coordinates to the Kaaba (21.4225 N, 39.8262 E). If your device has a compass, the needle turns with you.",qibla_err:"Could not get your location. Allow location access and try again.",qibla_compass:"Device compass",prayer_countdown:"in",resume_t:"Continue where you left off",resume_ep:"Last episode you opened",resume_series:"Last series you opened",shfav_added:"Scholar added to your favourites ★",shfav_removed:"Scholar removed from favourites",fav_sheikhs:"Favourite scholars",start_h:"Start here",start_sub:"Short, complete series you can finish",start_note:"This page is for everyone: short, complete series from core subjects, so anyone can start and finish. It is not a personal fatwa and not a ranking of one scholar over another. For a question about your own religion, ask the scholars of your country.",start_rule:"How these were chosen: a series that is complete on the official channel, from a core subject (creed, tafsir, reflection, seerah, heart-softeners), with 8 to 22 episodes.",start_count:"selected series",filter_topic:"Filter by topic",all_topics:"All topics",topic:"Topic",ep:"episode",eps:"episodes",eps_unavail:"Episodes unavailable right now",copy_link:"Copy link",copied:"✓ Link copied",whatsapp:"WhatsApp",search_eps:"Search episodes of",all_eps:"All episodes",series_results:"series with matches",prompt_copy:"Copy this link:"});
-Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikhs:"فهرس الشيوخ",fl_privacy:"سياسة الخصوصية",fl_terms:"الشروط والأحكام",fl_rights:"حقوق المحتوى والمصادر",fl_contact:"تواصل معي",dedline:"صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم",mysites:"مواقعي",pickhelp_t:"كيف تختار شيخًا؟",pickhelp_1:"ابدأ بالباب اللي تريده: تفسير، حديث، فقه، أو تزكية.",pickhelp_2:"اسمع حلقة واحدة قبل ما تبدأ سلسلة كاملة، وشوف الأسلوب يناسبك ولا لأ.",pickhelp_3:"السلسلة المكتملة أسهل في المتابعة من المتقطعة.",embed_note:"الفيديوهات تُشغَّل بالتضمين من قنوات أصحابها على يوتيوب؛ الموسوعة لا تستضيف التسجيلات ولا تعيد رفعها.",ruhala_h:"شيوخنا الراحلون",arch_label:"أرشيف المحاضرات على يوتيوب",arch_note:"أرشيف محاضراته، مش قناته الرسمية.",src_note:"المصدر: "});
+Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشيوخ",fl_privacy:"سياسة الخصوصية",fl_terms:"الشروط والأحكام",fl_rights:"حقوق المحتوى والمصادر",fl_contact:"تواصل معي",dedline:"صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم",mysites:"مواقعي",pickhelp_t:"كيف تختار شيخًا؟",pickhelp_1:"ابدأ بالباب اللي تريده: تفسير، حديث، فقه، أو تزكية.",pickhelp_2:"اسمع حلقة واحدة قبل ما تبدأ سلسلة كاملة، وشوف الأسلوب يناسبك ولا لأ.",pickhelp_3:"السلسلة المكتملة أسهل في المتابعة من المتقطعة.",embed_note:"الفيديوهات تُشغَّل بالتضمين من قنوات أصحابها على يوتيوب؛ الموسوعة لا تستضيف التسجيلات ولا تعيد رفعها.",ruhala_h:"شيوخنا الراحلون",arch_label:"أرشيف المحاضرات على يوتيوب",arch_note:"أرشيف محاضراته، مش قناته الرسمية.",src_note:"المصدر: "});
   Object.assign(T.ar,{watch_h:"مشاهدة",watch_open:"افتح المصدر"});
   Object.assign(T.en,{watch_h:"Watch",watch_open:"Open the source"});
-  Object.assign(T.en,{books_h:"Books",nav_sections:"Sections",fl_sheikhs:"Scholars index",fl_privacy:"Privacy",fl_terms:"Terms",fl_rights:"Content rights",fl_contact:"Contact me",dedline:"An ongoing charity on behalf of Sami Saleh, his parents and his siblings — may Allah accept it from them",mysites:"My sites",pickhelp_t:"How to choose a scholar",pickhelp_1:"Start with the subject you want: tafsir, hadith, fiqh or spirituality.",pickhelp_2:"Listen to one episode before committing to a full series, and see whether the style suits you.",pickhelp_3:"A complete series is easier to follow than a scattered one.",embed_note:"Videos play embedded from their owners’ YouTube channels; the library hosts no recordings and re-uploads none.",ruhala_h:"Scholars who have passed away",arch_label:"Lecture archive on YouTube",arch_note:"An archive of his lectures, not his official channel.",src_note:"Source: "});
+  Object.assign(T.en,{nav_sections:"Sections",fl_sheikhs:"Scholars index",fl_privacy:"Privacy",fl_terms:"Terms",fl_rights:"Content rights",fl_contact:"Contact me",dedline:"An ongoing charity on behalf of Sami Saleh, his parents and his siblings — may Allah accept it from them",mysites:"My sites",pickhelp_t:"How to choose a scholar",pickhelp_1:"Start with the subject you want: tafsir, hadith, fiqh or spirituality.",pickhelp_2:"Listen to one episode before committing to a full series, and see whether the style suits you.",pickhelp_3:"A complete series is easier to follow than a scattered one.",embed_note:"Videos play embedded from their owners’ YouTube channels; the library hosts no recordings and re-uploads none.",ruhala_h:"Scholars who have passed away",arch_label:"Lecture archive on YouTube",arch_note:"An archive of his lectures, not his official channel.",src_note:"Source: "});
     var TOPIC_EN = {"سلاسل علمية":"Study series","سيرة وتاريخ":"Seerah & history","رقائق وتزكية":"Heart-softeners","خطب الجمعة":"Friday sermons","فتاوى":"Fatwas","تدبر وقرآن":"Qur'an reflection","سلاسل وبرامج":"Series & programmes","برامج إيمانية":"Faith programmes","المكتبة الكاملة":"Complete library","تفسير وقرآن":"Tafsir & Qur'an","عقيدة ورد الشبهات":"Creed & refutations","دروس ومحاضرات":"Lessons & lectures"};
   Object.assign(TOPIC_EN,{"دروس ومحاضرات": "Lessons & lectures", "سلاسل علمية": "Study series", "تفسير وقرآن": "Tafsir & Qur'an", "رقائق وتزكية": "Heart-softeners", "محاضرات ودروس": "Lectures & lessons", "عقيدة ورد الشبهات": "Creed & refuting doubts", "برامج إيمانية": "Faith programmes", "سيرة وتاريخ": "Seerah & history", "شروح ودروس": "Explanations & lessons", "فتاوى": "Fatwas", "خطب الجمعة": "Friday sermons", "تفسير وتدبر": "Tafsir & reflection", "تلاوات وتسجيلات": "Recitations & recordings", "برامج ودورات": "Programmes & courses", "تفسير وعلوم القرآن": "Tafsir & Qur'anic sciences", "المصحف المجود": "Mujawwad Mushaf", "سور مفصلة": "Selected surahs", "المصحف المرتل": "Murattal Mushaf", "تسجيلات وحفلات": "Recordings & events", "مهارات وخواطر": "Skills & reflections", "الأسرة والتربية": "Family & upbringing", "برامج": "Programmes", "سلاسل وبرامج": "Series & programmes", "لمسات بيانية": "Rhetorical touches", "فقه ومعاملات": "Fiqh & transactions", "فقه": "Fiqh", "خطب ومقالات": "Sermons & articles", "تفسير السور": "Surah commentary", "تربية وأخلاق": "Upbringing & ethics", "تدبر وقرآن": "Reflection & Qur'an", "محاضرات ولقاءات": "Lectures & meetings", "فتاوى وأسئلة": "Fatwas & questions", "المكتبة الكاملة": "The complete library", "فقه وفتوى": "Fiqh & fatwa", "سلاسل": "Series", "سيرة": "Seerah"});
   var TAG_EN={"أديب ومؤرخ": "Writer and historian", "أصول الفقه واللغة": "Usul al-fiqh and Arabic", "أصولي مالكي": "Maliki legal theorist", "إصلاح القلوب والآخرة": "Purifying the heart and the Hereafter", "إمام الدعاة وتفسير القرآن": "Imam of preachers; Qur'an commentary", "الأسرة والاستشارات": "Family and counselling", "الأسرة والتربية": "Family and upbringing", "البلاغة وعلوم القرآن": "Rhetoric and Qur'anic sciences", "التجويد والقراءات": "Tajwid and qira'at", "التربية والأدب": "Upbringing and literature", "التربية والسلوك": "Upbringing and conduct", "التربية والعلاقات الأسرية": "Upbringing and family relations", "التزكية والأسرة والأخلاق": "Spirituality, family and ethics", "التزكية والرقائق": "Spirituality and heart-softeners", "التفسير والإعجاز العلمي": "Tafsir and scientific miracles", "التفسير والتدبر": "Tafsir and reflection", "التفسير والحديث": "Tafsir and hadith", "التفسير والخطابة": "Tafsir and oratory", "التفسير والرقائق": "Tafsir and heart-softeners", "التفسير والفقه": "Tafsir and fiqh", "التفسير وعلوم القرآن": "Tafsir and Qur'anic sciences", "الحديث والعلوم": "Hadith and its sciences", "الحديث والفقه": "Hadith and fiqh", "الدعوة والأخلاق": "Da'wah and ethics", "الدعوة والتربية": "Da'wah and upbringing", "الدعوة والتزكية": "Da'wah and spirituality", "الدعوة والرقائق": "Da'wah and heart-softeners", "الدعوة والسلوك": "Da'wah and conduct", "الرقائق والتزكية": "Heart-softeners and spirituality", "الرقائق والخطابة": "Heart-softeners and oratory", "السنة والسيرة والتفسير": "Sunnah, Seerah and tafsir", "السيرة والتدبر والرقائق": "Seerah, reflection and heart-softeners", "السيرة والرقائق": "Seerah and heart-softeners", "السيرة والقصص والرقائق": "Seerah, stories and heart-softeners", "العقيدة": "Creed", "العقيدة وأصول الفقه": "Creed and usul al-fiqh", "العقيدة والتوحيد": "Creed and tawhid", "العقيدة والحديث": "Creed and hadith", "العقيدة والفتوى": "Creed and fatwa", "العقيدة والفقه": "Creed and fiqh", "العقيدة والفكر": "Creed and thought", "العلوم الشرعية": "Islamic sciences", "العلوم الشرعية والتربية": "Islamic sciences and upbringing", "العلوم الشرعية والمنهج": "Islamic sciences and methodology", "الفتوى والعقيدة والفقه": "Fatwa, creed and fiqh", "الفقه المالكي وعلوم الحديث": "Maliki fiqh and hadith sciences", "الفقه المقارن والفتوى": "Comparative fiqh and fatwa", "الفقه وأصوله": "Fiqh and its usul", "الفقه وأصوله والفتوى": "Fiqh, usul and fatwa", "الفقه والأصول": "Fiqh and usul", "الفقه والتزكية": "Fiqh and spirituality", "الفقه والحديث": "Fiqh and hadith", "الفقه والحديث والأصول": "Fiqh, hadith and usul", "الفقه والحديث والفتوى": "Fiqh, hadith and fatwa", "الفقه والدعوة": "Fiqh and da'wah", "الفقه والسلوك": "Fiqh and conduct", "الفقه والعقيدة": "Fiqh and creed", "الفقه والفتوى": "Fiqh and fatwa", "الفقه والمعاملات": "Fiqh and transactions", "القرآن والخطابة": "Qur'an and oratory", "باحث في السيرة والوثائق": "Researcher in Seerah and documents", "تدبر القرآن وأعمال القلوب": "Qur'anic reflection and works of the heart", "تربية النفس وإصلاح القلوب": "Self-discipline and purifying the heart", "تلاوات وقرآن": "Recitations and Qur'an", "توجيه الشباب والتوبة": "Guiding the young and repentance", "خطب الجمعة": "Friday sermons", "داعية ومفكر": "Preacher and thinker", "رحالة وفقيه": "Traveller and jurist", "سيرة وتاريخ": "Seerah and history", "شرح الأحاديث والفقه": "Explaining hadith and fiqh", "صحابية راوية": "Companion and narrator", "عالم وأديب": "Scholar and writer", "عقيدة ورد الشبهات": "Creed and refuting doubts", "علوم الحديث": "Hadith sciences", "علوم الحديث والسيرة": "Hadith sciences and Seerah", "فقيه حنفي معاصر": "Contemporary Hanafi jurist", "فقيه حنفي وباحث": "Hanafi jurist and researcher", "فقيه حنفي ومحدث": "Hanafi jurist and hadith scholar", "فقيه حنفي ومفتٍ": "Hanafi jurist and mufti", "فقيه شافعي وأصولي": "Shafi'i jurist and legal theorist", "فقيه شافعي وأصولي ومفسر": "Shafi'i jurist, legal theorist and commentator", "فقيه شافعي ومحدث": "Shafi'i jurist and hadith scholar", "فقيه ظاهري ومحدث": "Zahiri jurist and hadith scholar", "فقيه مالكي": "Maliki jurist", "فقيه مالكي وأصولي": "Maliki jurist and legal theorist", "فقيه مالكي وعارف": "Maliki jurist and gnostic", "فقيه مالكي وفيلسوف": "Maliki jurist and philosopher", "فقيه مالكي ومؤرخ": "Maliki jurist and historian", "فقيه مالكي ومفسر": "Maliki jurist and commentator", "فقيه وأصولي ومتكلم": "Jurist, legal theorist and theologian", "فقيه وأصولي ومحدث": "Jurist, legal theorist and hadith scholar", "فقيه وأصولي ومفسر": "Jurist, legal theorist and commentator", "فقيه وعالم عقيدة مالكي": "Maliki jurist and theologian", "فقيه ولغوي": "Jurist and linguist", "فقيه ومجدد": "Jurist and renewer", "فقيه ومحدث": "Jurist and hadith scholar", "فقيه ومحدث مالكي": "Maliki jurist and hadith scholar", "فقيه ومفسر وداعية": "Jurist, commentator and preacher", "فقيهة ومحدثة": "Woman jurist and hadith scholar", "لغوي": "Linguist", "لغوي وأديب": "Linguist and writer", "لغوي وفقيه، شيخ الأزهر": "Linguist and jurist, Sheikh of al-Azhar", "لغوي ونحوي": "Linguist and grammarian", "مؤرخ وأديب": "Historian and writer", "مؤرخ وأديب وفقيه": "Historian, writer and jurist", "مؤرخ وفقيه": "Historian and jurist", "محدث": "Hadith scholar", "محدث حنفي": "Hanafi hadith scholar", "محدث وفقيه شافعي": "Hadith scholar and Shafi'i jurist", "محدث وقاضٍ": "Hadith scholar and judge", "محدث ومصلح": "Hadith scholar and reformer", "محدث ومفسر": "Hadith scholar and commentator", "محدثة": "Woman hadith scholar", "محدثة وشاعرة": "Woman hadith scholar and poet", "محدثة وعابدة": "Woman hadith scholar and worshipper", "محدثة وفقيهة": "Woman hadith scholar and jurist", "محدثة وفقيهة ومفسرة": "Woman hadith scholar, jurist and commentator", "محدثة وكاتبة": "Woman hadith scholar and writer", "مصلح ومفسر ومجدد": "Reformer, commentator and renewer", "مفسر": "Qur'an commentator", "مفسر وأصولي مالكي": "Commentator and Maliki legal theorist", "مفسر وفقيه": "Commentator and jurist", "مفسر وفقيه حنفي": "Commentator and Hanafi jurist", "مفسر وفقيه حنفي، شيخ إسلام الدولة العثمانية": "Commentator and Hanafi jurist, Shaykh al-Islam of the Ottoman state", "مفسر وفقيه شافعي": "Commentator and Shafi'i jurist", "مفسر وفقيه مالكي": "Commentator and Maliki jurist", "مفسر وفقيه مجتهد": "Commentator and mujtahid jurist", "مفسر ولغوي": "Commentator and linguist", "مفسر ومؤرخ وفقيه": "Commentator, historian and jurist", "مفسر ومتكلم وأصولي شافعي": "Commentator, theologian and Shafi'i legal theorist", "مفسر ومحدث شافعي": "Commentator and Shafi'i hadith scholar", "مفسر ومحدث ومؤرخ": "Commentator, hadith scholar and historian", "مفسر ومحدث ومؤرخ حنبلي": "Hanbali commentator, hadith scholar and historian", "مفسر ومصلح تربوي": "Commentator and educational reformer", "مفسر ونحوي": "Commentator and grammarian", "مقارنة الأديان": "Comparative religion", "مقرئ": "Qur'an reciter", "مقرئ أندلسي": "Andalusian reciter", "مقرئ من التابعين": "Reciter of the Successors", "مقرئ ومحدث ومؤرخ": "Reciter, hadith scholar and historian", "مقرئ ومحدث ومفسر": "Reciter, hadith scholar and commentator", "نحوي": "Grammarian", "نحوي ولغوي": "Grammarian and linguist", "واقفة وعالمة": "Woman endower and scholar"};
@@ -187,7 +220,7 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
     var ids = map[sh.id] || [];
     if(!ids.length) return '';
     var h = '<div class="secrow">';
-    ids.forEach(function(id){ var nm=(L!=="ar"&&SEC_EN[id])?SEC_EN[id]:names[id]; if(nm) h += (plain ? '<span class="secchip">'+esc(nm)+'</span>' : '<a class="secchip" href="/section/'+id+'/">'+esc(nm)+'</a>'); });
+    ids.forEach(function(id){ var nm=(L!=="ar"&&SEC_EN[id])?SEC_EN[id]:names[id]; if(nm) h += (plain ? '<span class="secchip">'+esc(nm)+'</span>' : '<a class="secchip" href="'+BASE+'/section/'+id+'/">'+esc(nm)+'</a>'); });
     return h + '</div>';
   }
   /* ===== نظام أيقونات مرسوم (24×24، خط واحد) ===== */
@@ -272,16 +305,15 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
       var hh=hueOf(sh.id || sh.name);
       return '<div class="ph medal init" style="--ih:'+hh+'"><span>'+esc(initialOf(sh))+'</span></div>';
     }
-    return '<div class="ph"><img src="/shuyukh/brand/shuyukh-v1/scholars/' + esc(sh.id) + '.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'"></div>';
+    return '<div class="ph"><img src="'+BASE+'/brand/shuyukh-v1/scholars/' + esc(sh.id) + '.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'"></div>';
   }
   function statCard(href, n, label){
-    return '<a class="hstat" href="' + href + '"><b data-count="' + n + '">' + arN(n) + '</b><span>' + esc(label) + '</span></a>';
+    return '<a class="hstat" href="' + href + '"><b data-count="' + n + '">' + arD(n) + '</b><span>' + esc(label) + '</span></a>';
   }
   function vHome(){
     var weekly = startSeries(WEEK_FEATURE.sid, WEEK_FEATURE.pid);
     if(unavailableNote(WEEK_FEATURE.first)) weekly = null;
     var daily = weekly || dailyPick();
-    var totalEps = (window.__SITE_COUNTS__ && +window.__SITE_COUNTS__.episodes) || 0;
     var counts = {};
     SERIES.forEach(function(x){ var c = catOf(x.g); counts[c] = (counts[c] || 0) + 1; });
     var cats = CATS.filter(function(c){ return counts[c.id]; })
@@ -289,7 +321,7 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
     var h = '';
     /* ---- الهيرو ---- */
     h += '<section class="hero rise">'
-      + '<div class="hero-media"><img src="/shuyukh/brand/shuyukh-v1/photos/interior-h1.jpg" alt="" fetchpriority="high" decoding="async"></div>'
+      + '<div class="hero-media"><img src="'+BASE+'/brand/shuyukh-v1/photos/interior-h1.jpg" alt="" fetchpriority="high" decoding="async"></div>'
       + '<div class="hero-veil"></div>'
       + '<div class="hero-in">'
       + '<span class="hero-arch">' + icon('mosque') + '</span>'
@@ -299,9 +331,8 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
       + '<div class="hstats">'
       + statCard('#/sheikhs', S.length, L==="ar" ? countNoun(S.length,'شيخ','شيخان','شيوخ','شيخًا') : t("sheikhs_h"))
       + statCard('#/lessons', SERIES.length, L==="ar" ? countNoun(SERIES.length,'سلسلة','سلسلتان','سلاسل','سلسلة') : t("lessons"))
-      + (totalEps > 0 ? statCard('#/latest', totalEps, L==="ar" ? countNoun(totalEps,'حلقة','حلقتان','حلقات','حلقة') : t("eps")) : '')
       + statCard('#/texts', TEXTS.length || 0, L==="ar" ? countNoun(TEXTS.length||0,'متن','متنان','متون','متنًا') : t("texts_t"))
-      + '<a class="hstat" href="#/topic/core"><span>' + (L === "ar" ? 'موضوعات' : 'topics') + '</span></a>'
+      + statCard('#/topic/core', cats.length, (L === "ar" ? countNoun(cats.length,'موضوع','موضوعان','موضوعات','موضوعًا') : 'topics'))
       + '</div>'
       + '<div class="hero-acts">'
       + '<a class="hero-cta" href="#/start">' + esc(t("start_h")) + icon('arrow', 'ic-sm') + '</a>'
@@ -370,16 +401,6 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
     return h;
   }
 
-  var SERIES_CATALOG_ITEMS=[], SERIES_CATALOG_SHOWN=60;
-  function seriesCatalogMarkup(){
-    var items=SERIES_CATALOG_ITEMS, shown=items.slice(0,SERIES_CATALOG_SHOWN), h='<div class="rows">';
-    shown.forEach(function(x){h+=rowHtml(x);});
-    h+='</div>';
-    if(items.length>SERIES_CATALOG_SHOWN){
-      h+='<div class="books-catalog-more"><span>'+(L==="ar"?'عرض '+arN(SERIES_CATALOG_SHOWN)+' من '+arN(items.length):'Showing '+SERIES_CATALOG_SHOWN+' of '+items.length)+'</span><button class="btn" id="seriesMore" type="button">'+(L==="ar"?'عرض المزيد':'Show more')+'</button></div>';
-    }
-    return h;
-  }
   function vTopic(catId){
     var cat = CAT_BY_ID[catId];
     var list = cat ? SERIES.filter(function(x){ return catOf(x.g) === catId; }) : SERIES.filter(function(x){ return x.g === catId; });
@@ -393,9 +414,9 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
       if(!counts[c.id]) return;
       h += '<a class="chip'+(c.id===catId?" on":"")+'" href="#/topic/'+c.id+'">'+esc(c.name)+'<span class="n">'+arN(counts[c.id])+'</span></a>';
     });
+    h += '</div><div class="rows">';
+    list.forEach(function(x){ h += rowHtml(x); });
     h += '</div>';
-    SERIES_CATALOG_ITEMS=list; SERIES_CATALOG_SHOWN=60;
-    h += '<div id="seriesCatalogResults">'+seriesCatalogMarkup()+'</div>';
     return h;
   }
 
@@ -481,7 +502,7 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
     var h='<a class="crumb" href="#/">'+esc(t("home"))+'</a><h2 class="sec">'+esc(t("start_h"))+'</h2>';
     h+='<p class="lead">'+(L==="ar"?'اختر ما تريد أن تبدأ به. لكل مسار سلسلة مقترحة.':'Choose a learning path. Each starts with one suggested series.')+'</p>';
     h+='<div class="starter-paths">';
-    h+='<a class="startcard starter-path" href="/ruhala/"><div><b>'+(L==="ar"?'الراحلون أولًا':'The departed first')+'</b><small>'+(L==="ar"?'تراث من رحلوا — دروسهم باقية':'Legacy of scholars who passed')+'</small></div><span class="sc" aria-hidden="true">›</span></a>';
+    h+='<a class="startcard starter-path" href="'+BASE+'/ruhala/"><div><b>'+(L==="ar"?'الراحلون أولًا':'The departed first')+'</b><small>'+(L==="ar"?'تراث من رحلوا — دروسهم باقية':'Legacy of scholars who passed')+'</small></div><span class="sc" aria-hidden="true">›</span></a>';
     paths.forEach(function(path){
       var x=startSeries(path.sid,path.pid);
       h+='<a class="startcard starter-path" href="#/series/'+encodeURIComponent(x.sid)+'/'+encodeURIComponent(x.pid)+'"><div><b>'+esc(L==="ar"?path.ar:path.en)+'</b><small>'+esc(x.title)+' · '+esc(x.sname)+'</small></div><span class="sc" aria-hidden="true">›</span></a>';
@@ -584,7 +605,6 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
     var shs = S.map(function(sh){ return {sh:sh, r:shRank2(sh, term)}; }).filter(function(o){ return o.r>0; })
       .sort(function(a,b){ return b.r-a.r; }).map(function(o){ return o.sh; });
     var srs = SERIES.filter(function(x){ return shMatch(x.title+" "+x.g+" "+x.sname, term); });
-    var bks = allBooks().filter(function(b){ return epNorm(b.title+" "+b.category+" "+b.scholar).indexOf(epNorm(q.trim()))>=0; });
     if(shs.length){
       h += '<h3 class="sec">'+esc(t("sheikhs_h"))+'</h3><div class="grid">';
       shs.forEach(function(sh){
@@ -598,16 +618,7 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
       srs.slice(0,80).forEach(function(x){ h += rowHtml(x); });
       h += '</div>';
     }
-    if(bks.length){
-      h += '<h3 class="sec">'+esc(t("books_h"))+' ('+arN(bks.length)+')</h3><div class="rows">';
-      bks.slice(0,40).forEach(function(b){
-        h += '<a class="row" href="#/sheikh/'+encodeURIComponent(b.sid)+'"><div class="ri"><div class="rt">'+esc(b.title)+'</div><div class="rmeta"><span class="chip small">'+esc(b.scholar)+'</span><span class="chip small">'+esc(b.category)+'</span></div></div></a>';
-      });
-      h += '</div>';
-      if(bks.length>40) h += '<p class="muted">نعرض أول '+arN(40)+' من '+arN(bks.length)+' نتيجة في الكتب. <a href="#/books" style="color:var(--teal);font-weight:800">افتح فهرس الكتب ←</a></p>';
-      else h += '<p class="muted"><a href="#/books" style="color:var(--teal);font-weight:800">افتح فهرس الكتب ←</a></p>';
-    }
-    if(!shs.length && !srs.length && !bks.length){
+    if(!shs.length && !srs.length){
       var sug = TOPICS.slice(0,6).map(function(tp){ return '<button class="btn" type="button" data-sug="'+esc(tp)+'">'+esc(topicName(tp))+'</button>'; }).join('');
       h += '<div class="empty" id="searchempty"><b>'+esc(t("nores_t"))+'</b>'+esc(t("nores_p"))+'<div class="chips">'+sug+'</div></div>';
     }
@@ -921,7 +932,7 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
   function vSheikhs(){
     var h='<a class="crumb" href="#/">'+esc(t("home"))+'</a>';
     h+='<h2 class="sec">'+esc(t("sheikhs_h"))+' <span style="font-size:.8rem;color:var(--mut);font-weight:800">('+S.length+')</span></h2>';
-    h+='<p style="margin:0 0 12px"><a href="/ruhala/" style="font-weight:800;color:#0f766e">'+esc(t("ruhala_h"))+' ←</a></p>';
+    h+='<p style="margin:0 0 12px"><a href="'+BASE+'/ruhala/" style="font-weight:800;color:#0f766e">'+esc(t("ruhala_h"))+' ←</a></p>';
     h+='<section class="lesson-subjects" aria-labelledby="pickhelp-t"><h3 id="pickhelp-t">'+esc(t("pickhelp_t"))+'</h3><ul style="margin:0;padding-inline-start:20px;line-height:1.9;font-size:1rem"><li>'+esc(t("pickhelp_1"))+'</li><li>'+esc(t("pickhelp_2"))+'</li><li>'+esc(t("pickhelp_3"))+'</li></ul><p style="margin:8px 0 0;font-size:.9rem;color:var(--mut);font-weight:700">'+esc(t("embed_note"))+'</p></section>';
     h+='<input id="shsheikhq" class="shq" type="search" placeholder="'+(L==="ar"?"ابحث باسم الشيخ أو التخصص…":"Search a scholar or a topic…")+'" aria-label="'+(L==="ar"?"بحث في الشيوخ":"Search scholars")+'" value="'+esc(shQuery)+'">';
     h+='<div class="ftlabel">'+esc(t("filter_topic"))+'</div><div class="topics" id="shtopics">';
@@ -934,65 +945,21 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
     h+='</div><div id="shgridwrap">'+sheikhGrid(shTopic, shQuery)+'</div>';
     return h;
   }
-
-  /* ---------------- verified book catalogue ---------------- */
-  function allBooks(){
-    var out=[];
-    S.forEach(function(sh){
-      (sh.books||[]).forEach(function(b){
-        if(!b||!b.t) return;
-        out.push({title:String(b.t),category:String(b.c||"عام"),sid:sh.id,scholar:sh.name,url:String(b.u||"")});
-      });
-    });
-    return out;
-  }
-  var BOOKS_SHOWN=60, BOOKS_CATEGORY="";
-  function booksResultsMarkup(term){
-    var q=String(term||"").trim(), rows=allBooks();
-    if(BOOKS_CATEGORY) rows=rows.filter(function(b){return b.category===BOOKS_CATEGORY;});
-    if(q){var nq=epNorm(q);rows=rows.filter(function(b){return epNorm(b.title+" "+b.category+" "+b.scholar).indexOf(nq)>=0;});}
-    var total=rows.length, shown=rows.slice(0,BOOKS_SHOWN), h="";
-    if(!total)return '<div class="empty"><b>لا توجد نتائج مطابقة</b><p>جرّب اسم كتاب أو شيخ أو تخصص مختلف.</p></div>';
-    h+='<p class="books-catalog-count" role="status">نتائج البحث: <b>'+arN(total)+'</b> كتاب</p><div class="books-catalog-list">';
-    shown.forEach(function(b){
-      h+='<article class="books-catalog-item"><div class="books-catalog-copy"><b>'+esc(b.title)+'</b><span>'+esc(b.scholar)+'</span></div><div class="books-catalog-meta"><span class="chip small">'+esc(b.category)+'</span><a href="#/sheikh/'+encodeURIComponent(b.sid)+'">ملف الشيخ ←</a></div></article>';
-    });
-    h+='</div>';
-    if(total>shown.length)h+='<div class="books-catalog-more"><span>عرض '+arN(shown.length)+' من '+arN(total)+'</span><button type="button" class="btn" id="booksMore">عرض المزيد</button></div>';
-    return h;
-  }
-  function booksCategoryMarkup(){
-    var counts={};
-    allBooks().forEach(function(b){counts[b.category]=(counts[b.category]||0)+1;});
-    var cats=Object.keys(counts).sort(function(x,y){return counts[y]-counts[x];});
-    var h='<div class="books-catalog-filters" aria-label="تصفية حسب التخصص"><button type="button" class="chip'+(!BOOKS_CATEGORY?' on':'')+'" data-book-cat="">كل التخصصات <span class="n">'+arN(allBooks().length)+'</span></button>';
-    cats.forEach(function(cat){h+='<button type="button" class="chip'+(BOOKS_CATEGORY===cat?' on':'')+'" data-book-cat="'+esc(cat)+'">'+esc(cat)+' <span class="n">'+arN(counts[cat])+'</span></button>';});
-    return h+'</div>';
-  }
-  function vBooks(){
-    var total=allBooks().length; BOOKS_SHOWN=60; BOOKS_CATEGORY="";
-    var h='<a class="crumb" href="#/">'+esc(t("home"))+'</a>';
-    h+='<section class="books-catalog-head"><span>مكتبة المؤلفات</span><h1 class="sec">كتب ومؤلفات العلماء</h1><p>فهرس قابل للبحث يجمع المؤلفات المسجلة في ملفات الشيوخ، مع إظهار اسم المؤلف والتخصص دون نسبة كتاب إلى شيخ غير مسجل في بيانات الموسوعة.</p><strong>'+arN(total)+' كتابًا مسجلًا</strong></section>';
-    h+='<label class="books-catalog-search" for="booksSearch">ابحث باسم الكتاب أو العالم أو التخصص</label><input id="booksSearch" class="shq" type="search" autocomplete="off" placeholder="مثال: التفسير، ابن باز، أصول الفقه…" aria-label="البحث في الكتب">';
-    h+=booksCategoryMarkup()+'<div id="booksResults" aria-live="polite">'+booksResultsMarkup("")+'</div>';
-    return h;
-  }
-
   function vLessons(){
     var h='<a class="crumb" href="#/">'+esc(t("home"))+'</a>';
     h+='<h2 class="sec">'+esc(t("lessons"))+' <span style="font-size:.8rem;color:var(--mut);font-weight:800">('+SERIES.length+')</span></h2>';
     var subjects=[["tafsir","تفسير القرآن","Quran commentary"],["hadith","الحديث","Hadith"],["tazkiya","التزكية والرقائق","Spiritual growth"]];
     h+='<section class="lesson-subjects" aria-labelledby="lesson-subject-title"><h3 id="lesson-subject-title">'+(L==="ar"?'تصفّح حسب ما تريد تعلّمه':'Browse by subject')+'</h3><div class="lesson-subject-links">';
-    subjects.forEach(function(subject){h+='<a class="btn" href="/section/'+subject[0]+'/">'+esc(L==="ar"?subject[1]:subject[2])+'</a>';});
+    subjects.forEach(function(subject){h+='<a class="btn" href="'+BASE+'/section/'+subject[0]+'/">'+esc(L==="ar"?subject[1]:subject[2])+'</a>';});
     h+='</div></section>';
     h+='<div class="topics" style="margin-bottom:18px">';
     TOPICS.forEach(function(tp){
       var n = SERIES.filter(function(x){return x.g===tp;}).length;
       h += '<a class="chip" href="#/topic/'+encodeURIComponent(tp)+'">'+esc(topicName(tp))+'<span class="n">'+arN(n)+'</span></a>';
     });
+    h+='</div><div class="rows">';
+    SERIES.slice(0,40).forEach(function(x){ h += rowHtml(x); });
     h+='</div>';
-    SERIES_CATALOG_ITEMS=SERIES; SERIES_CATALOG_SHOWN=60;
-    h+='<div id="seriesCatalogResults">'+seriesCatalogMarkup()+'</div>';
     return h;
   }
 
@@ -1032,7 +999,7 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
     var q = qEl.value.trim();
     var html;
     if(q.length >= 2 && p[0]!=="series"){ html = vSearch(q); }
-    else if(!p.length){ html = (L==="ar" && STATIC_HOME_HTML) ? STATIC_HOME_HTML : vHome(); }
+    else if(!p.length){ html = vHome(); }
     else if(p[0]==="sheikh"){ html = vSheikh2(decodeURIComponent(p[1]||"")); }
     else if(p[0]==="series"){ html = vSeries2(p[1], p[2], p[3]); }
     else if(p[0]==="topic"){ html = vTopic(decodeURIComponent(p[1]||"")); }
@@ -1041,7 +1008,6 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
     else if(p[0]==="tools"){ html = vTools(); }
     else if(p[0]==="sheikhs"){ html = vSheikhs(); }
     else if(p[0]==="lessons"){ html = vLessons(); }
-    else if(p[0]==="books"){ html = vBooks(); }
     else if(p[0]==="start"){ html = vStart(); }
     else if(p[0]==="texts"){ html = vTexts(); }
     else if(p[0]==="text"){ html = vText(decodeURIComponent(p[1]||"")); }
@@ -1077,8 +1043,6 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
     });
   }
   function wire(){
-    var dxForm=document.getElementById("dxSearch"), dxInput=document.getElementById("dxQuery");
-    if(dxForm && dxInput){dxForm.addEventListener("submit",function(ev){ev.preventDefault();var value=dxInput.value.trim();if(value.length<2){dxInput.focus();return;}qEl.value=value;render();});}
     app.querySelectorAll("[data-sug]").forEach(function(b){ b.addEventListener("click", function(){ qEl.value=b.getAttribute("data-sug")||""; qEl.dispatchEvent(new Event("input")); try{ qEl.focus(); }catch(e){} }); });
     app.querySelectorAll("[data-st]").forEach(function(b){
       b.addEventListener("click", function(ev){
@@ -1091,19 +1055,6 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
         });
       });
     });
-    var seriesMore=document.getElementById("seriesMore");
-    if(seriesMore){seriesMore.addEventListener("click",function(){SERIES_CATALOG_SHOWN+=60;var box=document.getElementById("seriesCatalogResults");if(box)box.innerHTML=seriesCatalogMarkup();});}
-    var bq=app.querySelector("#booksSearch");
-    if(bq){bq.addEventListener("input",function(){BOOKS_SHOWN=60;var box=document.getElementById("booksResults");if(box)box.innerHTML=booksResultsMarkup(bq.value);});}
-    app.querySelectorAll("[data-book-cat]").forEach(function(btn){
-      btn.addEventListener("click",function(){
-        BOOKS_CATEGORY=btn.getAttribute("data-book-cat")||"";BOOKS_SHOWN=60;
-        app.querySelectorAll("[data-book-cat]").forEach(function(x){x.classList.toggle("on",(x.getAttribute("data-book-cat")||"")===BOOKS_CATEGORY);});
-        var box=document.getElementById("booksResults");if(box)box.innerHTML=booksResultsMarkup(bq?bq.value:"");
-      });
-    });
-    var booksMore=document.getElementById("booksMore");
-    if(booksMore){booksMore.addEventListener("click",function(){BOOKS_SHOWN+=60;var box=document.getElementById("booksResults");if(box)box.innerHTML=booksResultsMarkup(bq?bq.value:"");});}
     var sq = app.querySelector("#shsheikhq");
     if(sq){
       sq.addEventListener("input", function(){
@@ -1200,7 +1151,37 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
     return SERIES[Math.floor((d.getFullYear()*372 + d.getMonth()*31 + d.getDate())) % SERIES.length];
   }
 
-  /* لا توجد عدادات زيارات/تحميلات نشطة؛ لا تُرسل بيانات الزيارة إلى أي خدمة خارجية. */
+  /* ---------------- counters (free, no personal data) ---------------- */
+  var CAPI = BASE+"/counts.json";
+  function paintCount(id, n){ var el=document.getElementById(id); if(!el || typeof n!=="number") return; var w=el.closest(".cnt"); if(w){ if(n<10){ w.hidden=true; el.textContent=""; return; } w.hidden=false; } if(L!=="ar"){ el.textContent=String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); return; } el.textContent=String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u066C").replace(/[0-9]/g,function(d){return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".charAt(+d);}); }
+  function paintAll(d){ if(!d) return; paintCount("c-visits-v2", d.total||0); paintCount("c-installs", d.dl||0); }
+  function paintDl(){ fetch(BASE+"/counts.json", {cache:"no-store"}).then(function(r){return r.json();}).then(function(d){ if(d && typeof d.dl==="number") paintCount("c-installs", d.dl); }).catch(function(){}); }
+  function counters(){
+    var qs = new URLSearchParams(location.search);
+    var owner = false, test = false;
+    try{
+      if(qs.get("owner")==="1"){ localStorage.setItem("sh_owner","1"); }
+      owner = localStorage.getItem("sh_owner")==="1";
+    }catch(e){}
+    test = qs.get("test")==="1" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    var today = new Date().toISOString().slice(0,10), seen = null;
+    try{ seen = localStorage.getItem(V_KEY); }catch(e){}
+    var url = CAPI;
+    function paintFromStats(){
+      fetch(CAPI, { cache: "no-store" })
+        .then(function(r){ return r.json(); })
+        .then(function(d){ paintAll(d); })
+        .catch(function(){});
+    }
+    fetch(url, { cache: "no-store" })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(d && (typeof d.total === "number" || typeof d.dl === "number")) paintAll(d);
+        else paintFromStats();
+        try{ localStorage.setItem(V_KEY, today); }catch(e){}
+      })
+      .catch(paintFromStats);
+  }
 
   /* ---------------- language, theme, boot ---------------- */
   function setHeadTitle(p){
@@ -1210,7 +1191,6 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
       if(p[0]==="sheikh" && byId[p[1]]) tt = byId[p[1]].name + " — " + base;
       else if(p[0]==="series"){ var sr=null; SERIES.forEach(function(x){ if(x.sid===p[1] && x.pid===p[2]) sr=x; }); if(sr) tt = sr.title + " — " + sr.sname + " — " + base; }
       else if(p[0]==="lessons") tt = t("lessons") + " — " + base;
-      else if(p[0]==="books") tt = t("books_h") + " — " + base;
       else if(p[0]==="start") tt = t("start_h") + " — " + base;
       else if(p[0]==="topic") tt = decodeURIComponent(p[1]||"") + " — " + base;
       else if(p[0]==="texts") tt = t("texts_t") + " — " + base;
@@ -1223,8 +1203,8 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
     try{ localizeSeries(); }catch(e){}
     if(!noNav){
       var onEn = /^\/en(\/|$)/.test(location.pathname);
-      if(L==="en" && !onEn){ location.replace("/en/"+location.hash); return; }
-      if(L==="ar" && onEn){ location.replace("/"+location.hash); return; }
+      if(L==="en" && !onEn){ location.replace(BASE+"/en/"+location.hash); return; }
+      if(L==="ar" && onEn){ location.replace(BASE+"/"+location.hash); return; }
     }
     store(LG_KEY, L);
     document.documentElement.lang = L;
@@ -1252,7 +1232,7 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
     });
     document.getElementById("langBtn").setAttribute("aria-label", t("lang"));
     var sn=document.querySelector("header h1"); if(sn) sn.textContent=t("site_name");
-    var NAVK={"/":"home",sheikhs:"sheikhs_h",lessons:"lessons",books:"books_h",texts:"texts_t",tools:"tools_short"};
+    var NAVK={"/":"home",sheikhs:"sheikhs_h",lessons:"lessons",texts:"texts_t",tools:"tools_short"};
     document.querySelectorAll("#navrow a[data-nav]").forEach(function(a){
       var k=NAVK[a.getAttribute("data-nav")];
       if(k) a.textContent=t(k).replace(/^→\s*/,"");
@@ -1263,13 +1243,12 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
     render();
   }
   function setTheme(th){
-    if(window.ShuyukhDesign && typeof window.ShuyukhDesign.setMode==="function") window.ShuyukhDesign.setMode(th);
-    else document.documentElement.setAttribute("data-theme", th);
+    document.documentElement.setAttribute("data-theme", th);
     var tb=document.getElementById("themeBtn");
     if(tb) tb.innerHTML = th==="dark" ? '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><circle cx="12" cy="12" r="4.2" style="fill:none;stroke:currentColor"></circle><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" style="fill:none;stroke:currentColor"></path></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;display:block;fill:currentColor"><path d="M20.5 15.2A9 9 0 1 1 8.8 3.5a7.2 7.2 0 0 0 11.7 11.7z"></path></svg>';
     store(TH_KEY, th);
   }
-  setTheme(load(TH_KEY,"dark"));
+  setTheme(load(TH_KEY,"light"));
   var FS_KEY="sh_fs", FS=[["1","100%","100%"],["1.12","115%","115%"],["1.24","130%","130%"]], fsI=0;
   (function(){
     try{ var v=load(FS_KEY,"1"); for(var i=0;i<FS.length;i++){ if(FS[i][0]===v) fsI=i; } }catch(e){}
@@ -1327,7 +1306,7 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
   (function(){
     var tools=document.getElementById("shTools"), menu=document.getElementById("moreMenu");
     if(!tools||!menu) return;
-    var ids=["shareBtn","dlBtn","langBtn","sc-colorbtn","themeBtn"];
+    var ids=["shareBtn","dlBtn","langBtn","themeBtn"];
     var order=Array.prototype.slice.call(tools.children);
     var wrap=document.createElement("div");
     wrap.className="menu-tools"; wrap.id="menuTools";
@@ -1389,8 +1368,11 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
   qEl.addEventListener("keydown", function(e){ if(e.key==="Enter"){ qEl.blur(); if(parse().length) location.hash="#/"; else render(); } });
   window.addEventListener("hashchange", function(){ if(qEl.value.trim().length<2) render(); else { qEl.value=""; render(); } });
   window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt=e; var ib=document.getElementById("installBtn"); if(ib) ib.classList.remove("hide"); });
+  /* Service Worker disabled: no offline cache is used by this static site. */
   paintFavCount();
-  var EN_PATH = /^\/en(\/|$)/.test(location.pathname);
+  counters();
+  paintDl();
+  var EN_PATH = /\/en(\/|$)/.test(location.pathname);
   applyLang(EN_PATH ? "en" : load(LG_KEY,"ar"), true);
   loadI18n();
   loadBooks();
@@ -1410,7 +1392,14 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
           byPid[s.p].e = byPid[s.p].e.concat(s.e); byPid[s.p].n += (s.n || s.e.length);
         });
         var merged = order.map(function(pid){ return byPid[pid]; });
-        merged.forEach(function(se){ (se.e||[]).forEach(function(e){ if(e && e[3]) IWAUD[e[0]] = e[3]; }); });
+        /* منع التكرار بمعرّف الفيديو نفسه جوه السلسلة + ترتيب موثق */
+        merged.forEach(function(se){
+          var seen = {}, list = [];
+          (se.e||[]).forEach(function(e){ if(!e || !e[0]) return; if(seen[e[0]]) return; seen[e[0]] = 1; list.push(e); });
+          var ord = orderEps(list);
+          se.e = ord.list; se.orderLabel = ord.label; se.n = list.length;
+          (se.e||[]).forEach(function(e){ if(e && e[3]) IWAUD[e[0]] = e[3]; });
+        });
         EPCACHE[sid] = merged; return cb(merged);
       }
       fetch(m.f[i] + "?t=" + Date.now(), {cache:"reload"}).then(function(r){ return r.json(); }).then(function(j){
@@ -1434,7 +1423,7 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
       var on = (cur && cur === e[0]) ? ' on' : '';
       h += '<a class="ep'+on+'" href="#/series/'+sid+'/'+pid+'/'+e[0]+'">'
          + '<span class="epi">'+arD(i+1)+'</span>'
-         + '<span class="ept2">'+esc(e[1])+availabilityMarkup(e[0])+'</span>'
+         + '<span class="ept2">'+(e[4]?'<small class="epno">'+arD(e[4])+'</small> ':'')+esc(e[1])+availabilityMarkup(e[0])+'</span>'
          + '<span class="epd">'+esc(e[2]||"")+'</span></a>';
     });
     return h;
@@ -1490,7 +1479,7 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
     var route = location.origin + '/#/series/' + encodeURIComponent(item.sid) + '/' + encodeURIComponent(item.pid);
     if(vid) route += '/' + encodeURIComponent(vid);
     var about = item.sname + ': ' + item.title + (episode ? ' | الحلقة ' + arD(episode) : '');
-    return '/report/?'+new URLSearchParams({url:route, about:about}).toString();
+    return BASE+'/report/?'+new URLSearchParams({url:route, about:about}).toString();
   }
   function upgradeSeries(sid, pid, vid){
     var box = document.getElementById("serEps");
@@ -1521,6 +1510,10 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
       box.innerHTML = epListHtml(sid, pid, s.e, vid || null);
       var c = document.getElementById("epcount");
       if(c) c.textContent = '(' + arN(s.n) + ')';
+      var ol = document.getElementById("eporder");
+      if(ol) ol.textContent = (s.orderLabel === "numbered")
+        ? (L==="ar" ? "الترتيب: مرتّب برقم الحلقة الأصلي زي ما المصدر نشره." : "Order: by the original episode number as published.")
+        : (L==="ar" ? "الترتيب: ترتيب القناة زي ما هو على المصدر، من غير إعادة ترتيب." : "Order: the channel order as published, unchanged.");
       var cw = document.getElementById("serCountWrap"), cn = document.getElementById("serCount"), cl = document.getElementById("serCountL");
       if(cw && cn && cl && +s.n > 0){ cn.textContent = arD(s.n); cl.textContent = epsWord(+s.n); cw.hidden = false; }
       var head = document.getElementById("ephead");
@@ -1761,7 +1754,7 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
     h += '</div>';
     if(L!=="ar") h += '<p class="lnote">'+esc(t("lang_note"))+'</p>';
     h += '<div class="note">'+esc(t("note_sheikh"))+': <b>'+esc(item.sname)+'</b> • '+esc(t("note_group"))+': '+esc(topicName(item.g))+'<br>'+esc(t("note_rights"))+'</div>';
-    h += '<h4 class="ephead" id="ephead" style="display:none">'+esc(t("all_eps"))+' <span id="epcount"></span></h4><div class="eplist" id="serEps"></div>';
+    h += '<h4 class="ephead" id="ephead" style="display:none">'+esc(t("all_eps"))+' <span id="epcount"></span></h4><p class="eporder" id="eporder"></p><div class="eplist" id="serEps"></div>';
     var others = SERIES.filter(function(x){ return x.sid===sid && x.pid!==pid; }).slice(0,6);
     if(others.length){
       h += '<h3 class="sec">'+esc(t("more"))+'</h3><div class="rows">';
@@ -1804,5 +1797,3 @@ Object.assign(T.ar,{books_h:"الكتب",nav_sections:"الأقسام",fl_sheikh
   }catch(e){}
 
 })();
-
-;

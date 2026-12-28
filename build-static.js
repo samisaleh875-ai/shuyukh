@@ -24,6 +24,7 @@ const path = require('path');
 const ROOT = __dirname;
 const SITE = 'https://samisaleh875-ai.github.io/shuyukh';
 const TODAY = new Date().toISOString().slice(0, 10);
+let BUILD_HASH = '';
 
 const availability = JSON.parse(fs.readFileSync(path.join(ROOT, 'episode-availability.json'), 'utf8'));
 const unavailable = Object.fromEntries(Object.entries(availability.unavailable).filter(([id, reason]) => /^[a-zA-Z0-9_-]{11}$/.test(id) && ['private','removed','recording'].includes(reason)));
@@ -246,9 +247,49 @@ if (fs.existsSync(ADD_PATH)) {
 if (!ADDITIONS.series) ADDITIONS.series = {};
 if (!ADDITIONS.order) ADDITIONS.order = 0;
 
+/* ---------- ترقيم الحلقات الأصلي وترتيبها (من المصدر، بلا تخمين) ---------- */
+const AR_DIGIT_STR = '٠١٢٣٤٥٦٧٨٩';
+function toEnDigits(s) { return String(s == null ? '' : s).replace(/[٠-٩]/g, d => String(AR_DIGIT_STR.indexOf(d))); }
+const EP_NUM_PATTERNS = [
+  { re: /الحلقة\s*([0-9]{1,4})/, name: 'الحلقة N' },
+  { re: /(?:^|[^\d])([0-9]{1,4})\s*من\s*([0-9]{1,4})/, name: 'N من M' },
+  { re: /^\s*([0-9]{1,4})\s*[-–.)]\s*/, name: 'N -' },
+  { re: /[-–]\s*([0-9]{1,4})\s*[-–]/, name: '- N -' },
+  { re: /\s([0-9]{1,4})\s*$/, name: 'N' }
+];
+function epNumber(title) {
+  const t = toEnDigits(title);
+  for (const p of EP_NUM_PATTERNS) {
+    const m = t.match(p.re);
+    if (m) return { n: +m[1], pattern: p.name };
+  }
+  return null;
+}
+/* بيرتب الحلقات بالرقم الأصلي فقط لما الإثبات كامل:
+   نفس نمط الترقيم في ٩٠٪+ من الحلقات، أرقام فريدة، ومتسلسلة بلا فجوات. غير كده يسيبه بترتيب القناة. */
+function orderEpisodes(episodes) {
+  const nums = episodes.map(e => epNumber(e[1]));
+  episodes.forEach((e, i) => { e[4] = nums[i] ? nums[i].n : null; });
+  const got = nums.filter(Boolean);
+  const base = { label: 'channel', numbers: nums.map(x => x ? x.n : null) };
+  if (got.length < 5 || got.length < episodes.length * 0.9) return base;
+  const counts = {};
+  got.forEach(x => { counts[x.pattern] = (counts[x.pattern] || 0) + 1; });
+  const pattern = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+  if (counts[pattern] < got.length * 0.9) return base;
+  const values = got.filter(x => x.pattern === pattern).map(x => x.n);
+  if (new Set(values).size !== values.length) return base;
+  const min = Math.min.apply(null, values), max = Math.max.apply(null, values);
+  if (max - min + 1 !== values.length) return base;
+  const idx = episodes.map((e, i) => ({ e: e, n: nums[i] ? nums[i].n : null, i: i }));
+  idx.sort((a, b) => (a.n == null ? 1 : 0) - (b.n == null ? 1 : 0) || (a.n - b.n) || (a.i - b.i));
+  return { label: 'numbered', pattern: pattern, numbers: nums.map(x => x ? x.n : null), sorted: idx.map(x => x.e) };
+}
+
 /* ---------------- فهرسة السلاسل ---------------- */
 const SERIES = [];
 const EMPTY_SERIES = [];
+const IN_SERIES_DUPES = [];
 let hiddenTotal = 0;
 const USED_SLUGS = new Set();
 for (const sh of SHEIKHS) {
@@ -269,10 +310,25 @@ for (const sh of SHEIKHS) {
       const ep = eps[pid] || null;
       const rawEps = ep ? (ep.e || []) : [];
       const hidden = rawEps.filter(e => unavailable[e[0]]).length;
-      const episodes = rawEps.filter(e => !unavailable[e[0]]).map(e => [e[0], cleanTitle(e[1], sh.name), e[2] || '', e[3] || '']);
+      /* التكرار بيتكشف بمعرّف الفيديو نفسه مش بالعنوان */
+      const seenVid = new Set();
+      let episodes = [];
+      rawEps.forEach(e => {
+        if (unavailable[e[0]]) return;
+        const vid = String(e[0] || '');
+        if (!vid) return;
+        if (seenVid.has(vid)) { IN_SERIES_DUPES.push({ sid: sh.id, pid: pid, title: title, videoId: vid, title_ep: String(e[1] || '') }); return; }
+        seenVid.add(vid);
+        episodes.push([vid, cleanTitle(e[1], sh.name), e[2] || '', e[3] || '']);
+      });
+      const epOrder = orderEpisodes(episodes);
+      if (epOrder.sorted) episodes = epOrder.sorted;
       if (hidden) { sh._hidden = (sh._hidden || 0) + hidden; hiddenTotal += hidden; }
       if (!episodes.length) {
-        EMPTY_SERIES.push({ sid: sh.id, pid, title, slug, oldSlug: oldSlugOfPid(pid) });
+        const emptyEntry = { sid: sh.id, pid, title, slug, slugEnc: encodeURIComponent(slug), oldSlug: oldSlugOfPid(pid), reason: rawEps.length ? 'all-unavailable' : 'no-data' };
+        EMPTY_SERIES.push(emptyEntry);
+        if (!sh._empty) sh._empty = [];
+        sh._empty.push(emptyEntry);
         continue;
       }
       if (!ADDITIONS.series[pid]) {
@@ -286,7 +342,7 @@ for (const sh of SHEIKHS) {
       const item = {
         sid: sh.id, sname: sh.name, g: g, title: dispTitle, pid: pid,
         slug: slug, slugEnc: encodeURIComponent(slug), oldSlug: oldSlugOfPid(pid),
-        epCount: episodes.length, episodes: episodes,
+        epCount: episodes.length, episodes: episodes, orderLabel: epOrder.label,
         added: ADDITIONS.series[pid].added, order: ADDITIONS.series[pid].order
       };
       sh._series.push(item);
@@ -296,6 +352,43 @@ for (const sh of SHEIKHS) {
   }
 }
 ADDITIONS.updated = TODAY;
+/* ---------- إجماليات فريدة + تقرير التكرار ---------- */
+const UNIQUE_EPS = new Set();
+const EP_PLACES = new Map();
+for (const s of SERIES) {
+  for (const e of s.episodes) {
+    UNIQUE_EPS.add(e[0]);
+    if (!EP_PLACES.has(e[0])) EP_PLACES.set(e[0], []);
+    EP_PLACES.get(e[0]).push({ sheikh: s.sname, sheikhId: s.sid, series: s.title, playlist: s.pid });
+  }
+}
+const TOTAL_ROWS = SERIES.reduce((a, s) => a + s.epCount, 0);
+const TOTAL_EPS = UNIQUE_EPS.size;
+const CROSS_DUPES = [...EP_PLACES.entries()].filter(([, v]) => v.length > 1);
+{
+  const report = {
+    generated: TODAY,
+    seriesPublished: SERIES.length,
+    seriesExcluded: EMPTY_SERIES.length,
+    seriesExcludedDetail: EMPTY_SERIES.map(x => ({ sheikh: x.sid, title: x.title, playlist: x.pid, reason: x.reason })),
+    episodeRows: TOTAL_ROWS,
+    uniqueEpisodes: TOTAL_EPS,
+    duplicateInsertions: TOTAL_ROWS - TOTAL_EPS,
+    videosInMoreThanOneSeries: CROSS_DUPES.length,
+    duplicatesRemovedInsideSameSeries: IN_SERIES_DUPES.length,
+    removedInsideSameSeries: IN_SERIES_DUPES,
+    crossSeriesDuplicates: CROSS_DUPES.map(([videoId, places]) => ({ videoId, count: places.length, places }))
+  };
+  fs.writeFileSync(path.join(ROOT, 'data-duplicates.json'), JSON.stringify(report, null, 1) + '\n');
+  const csv = ['video_id,count,sheikh,series,playlist,other_places'];
+  for (const [videoId, places] of CROSS_DUPES) {
+    places.forEach((p, i) => csv.push([videoId, places.length, p.sheikh, '"' + String(p.series).replace(/"/g, '""') + '"', p.playlist, i === 0 ? places.slice(1).map(x => x.sheikh + ' › ' + x.series).join(' | ') : ''].join(',')));
+  }
+  fs.writeFileSync(path.join(ROOT, 'data-duplicates.csv'), csv.join('\n') + '\n');
+  console.log('تكرار الحلقات: صفوف ' + TOTAL_ROWS + ' — فريدة ' + TOTAL_EPS + ' — إدراجات مكررة ' + (TOTAL_ROWS - TOTAL_EPS) + ' — فيديو في أكتر من سلسلة ' + CROSS_DUPES.length + ' — مكرر جوه نفس السلسلة اتشال ' + IN_SERIES_DUPES.length);
+  console.log('سلاسل مستبعدة (بلا حلقات متاحة): ' + EMPTY_SERIES.length + ' — ' + EMPTY_SERIES.map(x => x.sid + '/' + x.title + ' [' + x.reason + ']').slice(0, 20).join(' | '));
+}
+
 /* ---------------- فهرس بحث الحلقات: أجزاء صغيرة تُحمَّل عند الحاجة ---------------- */
 {
   const NCH = 8;
@@ -326,6 +419,19 @@ const homeCssPath = path.join(ROOT, 'home.css');
 const homeCss = fs.existsSync(homeCssPath) ? fs.readFileSync(homeCssPath, 'utf8') : '';
 const styles = homeCss + '\n' + [...indexHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
 const extraCss = `
+/* ---- تباين الهيدر في الوضع الليلي (كان النص أبيض على خلفية بيضاء) ---- */
+html[data-theme="dark"] .navrow a,html[data-theme="dark"] .navmore{background:#161c23!important;color:#e9f1f8!important;border-color:#3e4248!important}
+html[data-theme="dark"] .navrow a.on,html[data-theme="dark"] .navmore[aria-expanded="true"]{background:#e5c05a!important;color:#12181f!important;border-color:#e5c05a!important}
+html[data-theme="dark"] .moremenu{background:#161c23!important;border-color:#3e4248!important}
+html[data-theme="dark"] .moremenu a{color:#e9f1f8!important}
+/* ---- نصوص أكبر وأوضح (قاعدة سامي: نصوص كبيرة) ---- */
+.sheikh .bio,.secsum,.note{font-size:17px;line-height:1.75}
+.sheikh .tag{font-size:15.5px}
+.ep .ept2{font-size:16.5px}
+.navrow a,.navmore{font-size:16px}
+/* ---- ترتيب الحلقات ورقمها الأصلي ---- */
+.eporder{margin:2px 0 10px;font-size:15px;font-weight:800;color:#5b6b7c}
+.epno{display:inline-block;margin-inline-end:6px;padding:1px 8px;border-radius:999px;border:1px solid #e2d3a8;background:#fbf5e4;color:#7a5b12;font-size:13px;font-weight:900}
 /* ---- تصفية فهرس الكتب ---- */
 .book-filter-label{display:block;margin:12px 0 6px;font-weight:850;color:var(--ink)}
 .book-filter{display:block;width:100%;min-height:48px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);font:inherit;font-size:1rem}
@@ -532,6 +638,13 @@ function deceasedSet() {
   return global.__DECEASED__;
 }
 function isDeceased(id) { return deceasedSet().has(id); }
+/* عدد الراحلين المصدر الأساسي لترجمتهم مصدر عام (ويكيبيديا) — بيُعرض في المنهجية */
+function deceasedWikiCount() {
+  let n = 0;
+  deceasedSet().forEach(r => { if (r && r.src && /wikipedia\.org/i.test(String(r.src.url || ''))) n++; });
+  return n;
+}
+function deceasedTotal() { return deceasedSet().size; }
 function statusChips(sh) {
   const out = [];
   const d = deceasedSet().get(sh.id);
@@ -548,7 +661,9 @@ function sheikhCard(sh) {
     + '<div class="info"><h4>' + esc(sh.name) + '</h4>'
     + (sh.tag ? '<div class="tag">' + esc(sh.tag) + '</div>' : '') + statusChips(sh) + arcBadge(sh)
     + secChipsHtml(sh.id, true)
-    + '<div class="cnt">' + (sh.kind === 'alim' ? esc(ar(sh.era || '')) : (sl(sh._series.length) + ' • ' + pl(sh._eps))) + '</div>'
+    + '<div class="cnt">' + (sh.kind === 'alim'
+      ? esc((sh.era ? 'ترجمة — ' + ar(sh.era) + ' · ' : 'ترجمة · ') + 'مفيش سلاسل عندنا')
+      : (sh._series.length ? (sl(sh._series.length) + ' • ' + pl(sh._eps)) : 'مفيش سلاسل عندنا')) + '</div>'
     + (sh.bio ? '<div class="bio">' + esc(sh.bio) + '</div>' : '')
     + '</div></a>';
 }
@@ -680,6 +795,15 @@ function sheikhPage(sh) {
     body += '</div></div>\n';
   }
 
+  if (sh._empty && sh._empty.length) {
+    body += '<h3 class="sec">سلاسل مصدرها مش متاح حاليًا (' + num(sh._empty.length) + ')</h3>\n<div class="rows">\n';
+    for (const s of sh._empty) {
+      body += '<a class="row" href="/series/' + s.slugEnc + '/"><div class="play">' + PLAY_SVG + '</div>'
+        + '<div class="t"><b>' + esc(s.title) + '</b><small>' + (s.reason === 'no-data' ? 'لسه مفيش بيانات حلقات عندنا' : 'كل حلقاتها غير متاحة على يوتيوب حاليًا') + '</small></div></a>\n';
+    }
+    body += '</div>\n';
+  }
+
   body += '<div class="note">الشيخ: <b>' + esc(sh.name) + '</b>' + (sh.tag ? ' • التخصص: ' + esc(sh.tag) : '')
     + '<br>' + esc(RIGHTS) + '</div>\n';
   body += '<div class="links"><a class="btn" href="/">→ الرئيسية</a><a class="btn" href="/sheikh/">→ كل الشيوخ</a>'
@@ -696,6 +820,30 @@ function sheikhPage(sh) {
 }
 
 /* ---------------- صفحة سلسلة ---------------- */
+/* صفحة سلسلة مصدرها مش متاح حاليًا — بتظهر بسبب واضح بدل ما تختفي */
+function unavailableSeriesPage(s, sh) {
+  const url = SITE + '/series/' + s.slugEnc + '/';
+  const isData = s.reason === 'no-data';
+  const title = 'موسوعة الشيوخ — ' + s.title + ' — ' + sh.name;
+  const reasonText = isData
+    ? 'بيانات حلقات السلسلة دي لسه مش متوفرة عندنا، فمفيش قائمة حلقات نعرضها. مش بنخمّن العناوين ولا بنخترع أرقام.'
+    : 'كل حلقات السلسلة دي بقت غير متاحة على يوتيوب (فيديو خاص أو محذوف)، فمفيش حلقات نعرضها. بنعيد الفحص كل أسبوع، ولو رجعت الحلقات هتظهر تلقائيًا.';
+  const srcLink = isData
+    ? (sh.ch ? '<a class="btn primary" href="' + esc(sh.ch) + '" target="_blank" rel="noopener">' + YT_SVG + ' قناة الشيخ على يوتيوب</a>' : '')
+    : '<a class="btn primary" href="https://www.youtube.com/playlist?list=' + encodeURIComponent(s.pid) + '" target="_blank" rel="noopener">' + YT_SVG + ' قائمة التشغيل على يوتيوب</a>';
+  let body = '<div class="crumbbar"><a class="crumb" href="/sheikh/' + sh.id + '/">→ ' + esc(sh.name) + '</a><a class="crumb" href="/sheikh/">كل الشيوخ</a></div>\n';
+  body += '<h3 class="sec">' + esc(s.title) + '</h3>\n';
+  body += '<div class="note" style="font-size:1rem;line-height:2"><b>المصدر مش متاح حاليًا.</b><br>' + esc(reasonText) + '</div>\n';
+  body += '<div class="links">' + srcLink
+    + '<a class="btn" href="/sheikh/' + sh.id + '/">كل سلاسل ' + esc(sh.name) + '</a>'
+    + '<a class="btn" href="/sections/">الأقسام</a></div>\n';
+  body += '<div class="note">الشيخ: <b><a href="/sheikh/' + sh.id + '/">' + esc(sh.name) + '</a></b>'
+    + (s.reason === 'all-unavailable' ? ' • سبب عدم الإتاحة: حلقات خاصة أو محذوفة على المصدر' : ' • سبب عدم العرض: مفيش بيانات حلقات عندنا') + '<br>' + esc(RIGHTS) + '</div>\n';
+  const ld = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: url, inLanguage: 'ar' },
+    breadcrumbs([['الرئيسية', '/'], ['كل الشيوخ', '/sheikh/'], [sh.name, '/sheikh/' + sh.id + '/'], [s.title, '/series/' + s.slugEnc + '/']])];
+  return shell({ title, desc: s.title + ' — ' + sh.name + ': ' + (isData ? 'بيانات الحلقات غير متوفرة عندنا حاليًا.' : 'الحلقات غير متاحة على يوتيوب حاليًا.'), canonical: url, body, ld, active: '', robots: 'noindex,follow' });
+}
+
 function seriesPage(s, sh) {
   const url = SITE + '/series/' + s.slugEnc + '/';
   const title = 'موسوعة الشيوخ — ' + s.title + ' — ' + sh.name;
@@ -724,13 +872,16 @@ function seriesPage(s, sh) {
   }
 
   body += '<h4 class="ephead">الحلقات <span>(' + num(s.epCount) + ')</span></h4>\n';
+  body += '<p class="eporder">' + esc(s.orderLabel === 'numbered'
+    ? 'الترتيب: مرتّب برقم الحلقة الأصلي زي ما المصدر نشره.'
+    : 'الترتيب: ترتيب القناة زي ما هو على المصدر، من غير إعادة ترتيب.') + '</p>\n';
   body += '<div class="eplist">\n';
   s.episodes.forEach((e, i) => {
     const vid = e[0], et = e[1] || '', dur = e[2] || '', aud = e[3] || '';
     const href = aud ? aud : ('https://www.youtube.com/watch?v=' + encodeURIComponent(vid));
     body += '<a class="ep" href="' + esc(href) + '" target="_blank" rel="noopener">'
       + '<span class="epi">' + num(i + 1) + '</span>'
-      + '<span class="ept2">' + esc(et) + (unavailable[vid] ? '<small class="availability-note">' + availabilityLabel(unavailable[vid]) + '</small>' : '') + '</span>'
+      + '<span class="ept2">' + (e[4] ? '<small class="epno">حلقة ' + num(e[4]) + '</small> ' : '') + esc(et) + (unavailable[vid] ? '<small class="availability-note">' + availabilityLabel(unavailable[vid]) + '</small>' : '') + '</span>'
       + '<span class="epd">' + esc(dur || (aud ? 'صوت' : '')) + '</span></a>\n';
   });
   if (!s.episodes.length) body += '<div class="note">يمكن مراجعة الحلقات لدى مصدر السلسلة.</div>\n';
@@ -868,7 +1019,7 @@ function sectionsIndexPage() {
     body += '<a class="sheikh" href="/section/' + sec.id + '/">'
       + secAvatar(sec)
       + '<div class="info"><h4>' + esc(sec.name) + '</h4>'
-      + '<div class="tag">' + shl(st.sheikhs.length) + ' • ' + sl(st.series) + '</div>'
+      + '<div class="tag">' + (st.series ? shl(st.sheikhs.length) + ' • ' + sl(st.series) : shl(st.sheikhs.length) + ' • فهرس تراجم (قيد الإثراء)') + '</div>'
       + '<div class="bio">' + esc(sec.desc) + '</div></div></a>\n';
   }
   body += '</div>\n';
@@ -896,6 +1047,7 @@ function sectionPage(sec) {
       + '<div class="cs"><b>' + num(st.eps) + '</b><span>' + plWord(st.eps) + '</span></div>')
     + '</div>\n';
   body += '<p class="secsum">'+esc(NOTE_ONE())+'</p>\n';
+  if (onlyAlim) body += '<div class="note">' + esc('القسم ده فهرس تراجم لحد دلوقتي: بطاقات موثقة للعلماء، ومفيش سلاسل مسندة له. مش بنحط سلاسل غير لما تبقى من مصدر رسمي متحقق.') + '</div>\n';
 body += '<h3 class="sec">' + (onlyAlim ? 'علماء القسم' : 'شيوخ القسم') + '</h3>\n<div class="grid">\n';
   for (const sh of st.sheikhs) body += sheikhCard(sh) + '\n';
   body += '</div>\n';
@@ -1061,6 +1213,9 @@ function methodologyPage() {
     + '<p><b>٥. بلا تصنيف مذهبي.</b> الموسوعة تُعرض على المسلمين جميعًا: نذكر التخصص (تفسير، حديث، فقه، تزكية…) ولا نوسم أحدًا بمذهب، ولا نعرض خلافات. الباب هنا للعلم لا للخصومة.</p>'
     + '<p><b>٦. التحقق الدوري.</b> نفحص روابط الحلقات على يوتيوب كل أسبوع، وأي حلقة اتشالت أو بقت خاصة بنشيلها من العرض فورًا — مفيش زرار بيوعد بحلقة مش موجودة. بنستقبل كمان بلاغات الزوار عن أي رابط لا يعمل.</p>'
     + '<p><b>٧. مجاني وبلا إعلانات.</b> الموسوعة صدقة جارية، بلا إعلانات ولا اشتراكات ولا بيع بيانات.</p>'
+    + '<p><b>٨. التراجم ومصادرها.</b> بطاقة كل عالم فيها مصدر لكل معلومة. بعض التراجم — منها ' + num(deceasedWikiCount()) + ' من ' + num(deceasedTotal()) + ' في قائمة الراحلين — مصدرها ويكييبيديا كمصدر عام، ومكتوب عليها «مصدر عام» صريح. دي تراجم تحتاج مصدرًا متخصصًا أقوى، وسجلناها هنا بدل ما ندّعي توثيقًا كاملًا.</p>'
+    + '<p><b>٩. سلاسل مصدرها مش متاح.</b> لو سلسلة كل حلقاتها بقت خاصة أو محذوفة على يوتيوب، أو مفيش عندنا بيانات حلقاتها، بنعرض صفحة تقول «المصدر مش متاح حاليًا» وسببها. مفيش إخفاء صامت ولا أرقام بتوعد بحلقات مش موجودة.</p>'
+    + '<p><b>١٠. التراجم بلا سلاسل.</b> العلماء القدامى اللي مفيش لهم مادة صوتية عندنا معروضين كتراجم، ومكتوب على بطاقاتهم «مفيش سلاسل عندنا» — مش بنقدّمهم كمزوّدي محتوى.</p>'
     + '</div>\n';
   body += '<p style="font-size:16px;margin:14px 0 0"><a href="/suggest/" style="color:#0f766e;font-weight:800">اقترح شيخًا</a> · <a href="/report/" style="color:#0f766e;font-weight:800">بلّغ عن لينك مكسور</a> · <a href="/rights/" style="color:#0f766e;font-weight:800">حقوق المحتوى</a></p>\n';
   const ld = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url: url, inLanguage: 'ar' },
@@ -1108,13 +1263,17 @@ function writePage(rel, html) {
   fs.writeFileSync(path.join(dir, 'index.html'), html);
 }
 
-let nSheikh = 0, nSeries = 0;
+let nSheikh = 0, nSeries = 0, nUnavailable = 0;
 for (const sh of SHEIKHS) {
   writePage('sheikh/' + sh.id, sheikhPage(sh));
   nSheikh++;
   for (const s of sh._series) {
     writePage('series/' + s.slug, seriesPage(s, sh));
     nSeries++;
+  }
+  for (const s of (sh._empty || [])) {
+    writePage('series/' + s.slug, unavailableSeriesPage(s, sh));
+    nUnavailable++;
   }
 }
 writePage('sheikh', sheikhIndexPage());
@@ -1177,6 +1336,23 @@ fs.writeFileSync(path.join(ROOT, 'sections-data.js'),
   + 'window.__SEC_SHEIKH__=' + JSON.stringify(SHEIKH_SECS) + ';\n'
   + 'window.__SCHOLAR_PHOTOS__=' + JSON.stringify(scholarPhotos) + ';\n');
 
+/* ---------- بناء ملفات التطبيق من مصادرها (مصدر واحد، مفيش نسخة قديمة) ---------- */
+{
+  const crypto = require('crypto');
+  const avJs = fs.readFileSync(path.join(ROOT, 'episode-availability.js'), 'utf8');
+  const shApp = fs.readFileSync(path.join(ROOT, 'sh-app.js'), 'utf8');
+  const appBundle = '/* Service Worker intentionally disabled: static site does not need offline caching. */\n'
+    + '/* ==== episode-availability.js ==== */\n' + avJs + '\n/* ==== sh-app.js ==== */\n' + shApp;
+  fs.writeFileSync(path.join(ROOT, 'app.js'), appBundle);
+  const dataBundle = '/* ==== sheikhs-data.js ==== */\n' + fs.readFileSync(path.join(ROOT, 'sheikhs-data.js'), 'utf8')
+    + '\n/* ==== sections-data.js ==== */\n' + fs.readFileSync(path.join(ROOT, 'sections-data.js'), 'utf8')
+    + '\n/* ==== SHEIKHS alias ==== */\nvar SHEIKHS = window.__SHEIKHS_DATA__||[];\n';
+  fs.writeFileSync(path.join(ROOT, 'data.js'), dataBundle);
+  BUILD_HASH = crypto.createHash('sha1').update(appBundle).update(dataBundle)
+    .update(fs.readFileSync(path.join(ROOT, 'prototype.js'), 'utf8')).digest('hex').slice(0, 10);
+  console.log('app.js وdata.js اتولدوا من المصادر — بصمة ' + BUILD_HASH);
+}
+
 /* صفحة صندوق الرسايل — محمية بمفتاح، مش في الريبو */
 writePage('inbox', inboxPage());
 
@@ -1205,7 +1381,7 @@ function homeBlock() {
   /* أرقام الصفحة الرئيسية تتولد من البيانات نفسها (RULES §4: ممنوع رقم مكتوب بإيد) */
   const arNum = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
   const arGroup = n => arNum(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '٬'));
-  const totalEps = SERIES.reduce((a, s) => a + s.epCount, 0);
+  const totalEps = TOTAL_EPS;
   const nSh = arGroup(SHEIKHS.length), nSe = arGroup(SERIES.length), nEp = arGroup(totalEps);
   const heroStats = '<a class="hstat reveal in" href="#/sheikhs"><b data-count="' + SHEIKHS.length + '">' + nSh + '</b><span>شيخًا</span></a>'
     + '<a class="hstat reveal in" href="#/lessons"><b data-count="' + SERIES.length + '">' + nSe + '</b><span>سلسلة</span></a>'
@@ -1214,7 +1390,7 @@ function homeBlock() {
     + '<a class="hstat reveal in" href="#/topic/core"><span>موضوعات</span></a>';
   const visibleSections = (() => { try { const sj = JSON.parse(fs.readFileSync(path.join(ROOT, 'sections.json'), 'utf8')); return (sj.sections || []).length; } catch (e) { return 0; } })();
   const siteCounts = '<script>window.__SITE_COUNTS__={"sheikhs":' + SHEIKHS.length + ',"series":' + SERIES.length + ',"episodes":' + totalEps + ',"sections":' + visibleSections + '};</script>';
-  const synced = indexHtml
+  let synced = indexHtml
     // امسح كل النسخ القديمة أولًا؛ بعض الصفحات تراكم فيها تعريف العداد مرات كثيرة.
     .replace(/<script>window\.__SITE_COUNTS__=[\s\S]*?<\/script>\s*/g, '')
     .replace('</head>', siteCounts + '\n</head>')
@@ -1222,6 +1398,8 @@ function homeBlock() {
     .replace(/(يوتيوب: )[^<]*?(عالمًا وداعية و)[^<]*?(سلسلة، مجانية)/, '$1' + nSh + ' $2' + nSe + ' $3')
     .replace(/(مكتبة مرتّبة لأبرز الدعاة والعلماء: )[^<]*?(حلقة،)/, '$1' + nSh + ' عالمًا وداعية و' + nSe + ' سلسلة و' + nEp + ' $2')
     .replace(/تصفّح كل الشيوخ \([^)]*\)/, 'تصفّح كل الشيوخ (' + nSh + ')');
+  /* كسر الكاش: رقم إصدار جديد مع كل بناء عشان المتصفح ما يفضلش على نسخة قديمة من app.js */
+  synced = synced.replace(/(app|data|sections-data|prototype)\.js\?v=[^"'&]*/g, '$1.js?v=' + BUILD_HASH);
   const countTags = synced.match(/<script>window\.__SITE_COUNTS__=[\s\S]*?<\/script>/g) || [];
   if (countTags.length !== 1) throw new Error('عدادات الموقع: يجب أن يوجد تعريف واحد فقط لـ __SITE_COUNTS__، الموجود: ' + countTags.length);
   const countPayload = JSON.parse(countTags[0].slice('<script>window.__SITE_COUNTS__='.length, -'</script>'.length).replace(/;$/, ''));
@@ -1500,10 +1678,10 @@ try {
     if (writeStaticRedirect(parts[0], parts[1], true)) redirectPages++;
   }
 } catch (e) {}
+/* السلاسل اللي مصدرها مش متاح ليها صفحة حقيقية (unavailableSeriesPage) — مفيش تحويل بيغطي عليها */
 for (const s of EMPTY_SERIES) {
-  if (writeStaticRedirect('/series/' + s.slug + '/', '/sheikh/' + s.sid + '/', true)) redirectPages++;
   const old = String(s.oldSlug || '').trim();
-  if (old && /^[A-Za-z0-9._-]+$/.test(old) && writeStaticRedirect('/series/' + old + '/', '/sheikh/' + s.sid + '/', true)) redirectPages++;
+  if (old && old !== s.slug && /^[A-Za-z0-9._-]+$/.test(old) && writeStaticRedirect('/series/' + old + '/', '/series/' + s.slugEnc + '/')) redirectPages++;
 }
 for (const s of SERIES) {
   const old = String(s.oldSlug || '').trim();
@@ -1593,7 +1771,7 @@ console.log('صفحات التحويل الثابتة المتوافقة مع Gi
   const invalidBooks = BOOKS.filter(b => !/^https:\/\//i.test(b.url || '') || !(b.sections || []).every(id => SEC_BY_ID[id]));
   const report = {
     generated: TODAY, scholars: SHEIKHS.length, series: SERIES.length, emptySeriesExcluded: EMPTY_SERIES.length,
-    episodesIndexed: SERIES.reduce((a, s) => a + s.epCount, 0),
+    episodesIndexed: TOTAL_EPS, episodeRows: TOTAL_ROWS, duplicateInsertions: TOTAL_ROWS - TOTAL_EPS, duplicateVideosAcrossSeries: CROSS_DUPES.length, duplicatesRemovedInsideSameSeries: IN_SERIES_DUPES.length,
     sections: SECS.length, sectionsWithScholars: SECS.filter(sec => sectionStats(sec.id).sheikhs.length > 0).length,
     books: BOOKS.length, scholarPortraitFiles: photoIds.length,
     photoSourceRecords: Object.keys(photoSources).length, photoMetadataMissing,
@@ -1624,15 +1802,15 @@ console.log('صفحات التحويل الثابتة المتوافقة مع Gi
 }
 
 console.log('صفحات الشيوخ: ' + nSheikh);
-console.log('صفحات السلاسل: ' + nSeries);
+console.log('صفحات السلاسل: ' + nSeries + ' — صفحات سلاسل مصدرها مش متاح: ' + nUnavailable);
 console.log('أقسام: ' + SECS.length);
 console.log('روابط sitemap: ' + urls.length);
 console.log('صفحات التحويل الثابتة: ' + redirectPages);
-console.log('إجمالي الحلقات المفهرسة: ' + SERIES.reduce((a, s) => a + s.epCount, 0) + ' — مخفية لعدم التوفر: ' + hiddenTotal + ' (فحص ' + checked + ')');
+console.log('إجمالي الحلقات الفريدة: ' + TOTAL_EPS + ' (صفوف ' + TOTAL_ROWS + ') — مخفية لعدم التوفر: ' + hiddenTotal + ' (فحص ' + checked + ')');
 
 /* ---------------- حرس الأرقام: أي عدّاد عام لازم يطابق البيانات ---------------- */
 {
-  const nSh = num(SHEIKHS.length), nSe = num(SERIES.length), nEp = num(SERIES.reduce((a, s) => a + s.epCount, 0));
+  const nSh = num(SHEIKHS.length), nSe = num(SERIES.length), nEp = num(TOTAL_EPS);
   const problems = [];
   const checks = [
     { file: 'index.html', re: /([٠-٩٬]+) عالمًا وداعية و([٠-٩٬]+) سلسلة و([٠-٩٬]+) حلقة/g, want: [nSh, nSe, nEp] },
