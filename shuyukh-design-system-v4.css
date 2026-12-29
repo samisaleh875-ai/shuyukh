@@ -84,3 +84,9 @@ input::placeholder,textarea::placeholder{color:var(--muted)!important}
  .sh-design-panel{top:68px!important;inset-inline:10px!important;width:auto!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Keep all quick links and the More button inside the narrow header. */
+@media (max-width: 380px) {
+  header.top .navrow { gap: 6px !important; padding-inline: 8px !important; flex-wrap: wrap !important; }
+  header.top .navrow > a { padding-inline: 9px !important; }
+}
