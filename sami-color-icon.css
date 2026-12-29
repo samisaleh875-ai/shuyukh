@@ -115,7 +115,7 @@ html[data-palette]{
 .sc-foot{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--sc-line)}
 .sc-fsbtn{min-width:36px;height:34px;border-radius:10px;border:1px solid var(--sc-line);background:var(--sc-panel2);
   color:var(--sc-ink);font-weight:800;font-size:15px;cursor:pointer}
-.sc-fsval{font-size:13px;color:var(--sc-muted);min-width:52px;text-align:center;flex:1}
+.sc-fsval{font-size:16px;color:var(--sc-muted);min-width:52px;text-align:center;flex:1}
 @media (max-width:760px){
   .sc-menu{position:fixed;top:auto;bottom:14px;inset-inline:14px;width:auto}
 }

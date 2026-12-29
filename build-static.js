@@ -489,7 +489,7 @@ html[data-theme="dark"] .moremenu a{color:#e9f1f8!important}
 .navrow a,.navmore{font-size:16px}
 /* ---- ترتيب الحلقات ورقمها الأصلي ---- */
 .eporder{margin:2px 0 10px;font-size:15px;font-weight:800;color:#5b6b7c}
-.epno{display:inline-block;margin-inline-end:6px;padding:1px 8px;border-radius:999px;border:1px solid #e2d3a8;background:#fbf5e4;color:#7a5b12;font-size:13px;font-weight:900}
+.epno{display:inline-block;margin-inline-end:6px;padding:1px 8px;border-radius:999px;border:1px solid #e2d3a8;background:#fbf5e4;color:#7a5b12;font-size:16px;font-weight:900}
 /* ---- تصفية فهرس الكتب ---- */
 .book-filter-label{display:block;margin:12px 0 6px;font-weight:850;color:var(--ink)}
 .book-filter{display:block;width:100%;min-height:48px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);font:inherit;font-size:1rem}
@@ -1019,7 +1019,7 @@ function filterBar() {
     h += '</select></div>';
   }
   h += '<div class="fcount" id="shcount"></div>'
-    + '<div style="font-size:13px;color:#5b7280;margin-top:6px">شارة «راحل» تُعرض فقط لمن ثبتت وفاته من مصدر. اللي مالوش مصدر بيفضل بدون شارة.</div></div>';
+    + '<div style="font-size:16px;color:#5b7280;margin-top:6px">شارة «راحل» تُعرض فقط لمن ثبتت وفاته من مصدر. اللي مالوش مصدر بيفضل بدون شارة.</div></div>';
   h += '<style>.shfilter{background:#fff;border:1px solid #d6e6ee;border-radius:14px;padding:12px;margin:0 0 16px}'
     + '.shfilter input{width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #d6e6ee;border-radius:10px;font:inherit;font-size:16px;margin-bottom:10px}'
     + '.frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}'
@@ -1030,7 +1030,7 @@ function filterBar() {
     + '#shcountry{font:inherit;font-size:15px;padding:8px 10px;border:1.5px solid #d6e6ee;border-radius:10px;background:#fff;color:#17303a;max-width:100%;min-width:0;flex:1 1 160px}'
     + '.fcount{font-size:14px;color:#48606f;font-weight:700}'
     + '.sheikh.hide{display:none}'
-    + '.stchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.stchips .chip{font-size:12px;padding:3px 9px;border-radius:999px;background:#eef6f9;color:#0f5c63;border:1px solid #d6e6ee;font-weight:700}.stchips .st-dead{background:#fff4e6;color:#8a4b00;border-color:#f0d3a8}'
+    + '.stchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.stchips .chip{font-size:16px;padding:3px 9px;border-radius:999px;background:#eef6f9;color:#0f5c63;border:1px solid #d6e6ee;font-weight:700}.stchips .st-dead{background:#fff4e6;color:#8a4b00;border-color:#f0d3a8}'
     + '.mobsel{display:none;width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px;border:1.5px solid #d6e6ee;border-radius:12px;background:#fff;color:#17303a;margin-bottom:10px;min-height:48px}'
     + '@media(max-width:560px){.frow.secs{display:none}.mobsel{display:block}.fbtn{font-size:16px;padding:10px 14px;min-height:46px}}'
     + '</style>';
@@ -1588,7 +1588,7 @@ function searchPage() {
     + 'function loadEpisodes(n){if(!parts||epsLoaded>=parts)return Promise.resolve();var want=Math.min(parts,epsLoaded+n);var jobs=[];for(var i=epsLoaded+1;i<=want;i++){jobs.push(fetch("/search/v2/s"+i+".json").then(function(r){return r.json();}).then(function(d){(d.e||[]).forEach(function(e){eps.push(e);});}).catch(function(){}));}epsLoaded=want;return Promise.all(jobs);}'
     + 'function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c];});}'
     + 'function render(list,query){if(!list.length){box.innerHTML="<div class=\\"note\\">مفيش نتايج لـ«"+esc(query)+"». جرّب كلمة أقصر أو اسم الشيخ بس.</div>";cnt.textContent="صفر نتيجة";return;}'
-    + 'var labels={sheikh:"شيخ",series:"سلسلة",episode:"حلقة"};var h="<div class=\\"numtable\\"><table>";list.forEach(function(r){h+="<tr><td><span style=\\"font-size:12px;color:#5b6b7c\\">"+labels[r.type]+"</span> <a href=\\""+r.url+"\\" style=\\"color:#0f766e;font-weight:800\\">"+esc(r.title)+"</a></td><td>"+esc(r.sub||"")+"</td></tr>";});h+="</table></div>";box.innerHTML=h;cnt.textContent="عدد النتايج: "+list.length.toLocaleString("ar-EG");}'
+    + 'var labels={sheikh:"شيخ",series:"سلسلة",episode:"حلقة"};var h="<div class=\\"numtable\\"><table>";list.forEach(function(r){h+="<tr><td><span style=\\"font-size:16px;color:#5b6b7c\\">"+labels[r.type]+"</span> <a href=\\""+r.url+"\\" style=\\"color:#0f766e;font-weight:800\\">"+esc(r.title)+"</a></td><td>"+esc(r.sub||"")+"</td></tr>";});h+="</table></div>";box.innerHTML=h;cnt.textContent="عدد النتايج: "+list.length.toLocaleString("ar-EG");}'
     + 'function run(){var v=q.value.trim();if(v.length<2){box.innerHTML="";cnt.textContent="—";return;}loadIndex().then(function(){var quick=window.SearchCore.search(IDX,v,{limit:30});render(quick,v);'
     + 'if(v.length>=3){loadEpisodes(6).then(function(){var all=window.SearchCore.search(IDX,v,{limit:30,episodes:eps});render(all,v);});}});}'
     + 'q.addEventListener("input",function(){clearTimeout(timer);timer=setTimeout(run,220);});'
@@ -1797,7 +1797,7 @@ function homeBlock() {
   const secLinks = SECS.map(sec => {
     const st = sectionStats(sec.id);
     return '<a href="/section/' + sec.id + '/" style="display:inline-block;margin:0 0 8px 8px;padding:8px 14px;border:1.5px solid #d6e6ee;border-radius:999px;background:#fff;color:#0f766e;font-weight:800;font-size:15px;text-decoration:none">'
-      + esc(sec.name) + ' <span class="sec-count" style="font-weight:700;font-size:13px">(' + num(st.sheikhs.length) + ')</span></a>';
+      + esc(sec.name) + ' <span class="sec-count" style="font-weight:700;font-size:16px">(' + num(st.sheikhs.length) + ')</span></a>';
   }).join('');
   const latest = latestDiverse(8).map(s =>
     '<li style="margin-bottom:6px"><a href="/series/' + s.slugEnc + '/" style="color:#0f766e;font-weight:700">' + esc(s.title) + '</a>'

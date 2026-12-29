@@ -501,7 +501,7 @@ html[data-sh-mode="light"] body header.top .navmore[aria-expanded="true"]{backgr
 
 /* ---- ترتيب الحلقات ورقمها الأصلي (موسوعة الشيوخ) ---- */
 .eporder{margin:2px 0 10px;font-size:15px;font-weight:800;color:var(--ink,#17303a);opacity:.85}
-.epno{display:inline-block;margin-inline-end:6px;padding:1px 8px;border-radius:999px;border:1px solid #e2d3a8;background:#fbf5e4;color:#7a5b12;font-size:13px;font-weight:900}
+.epno{display:inline-block;margin-inline-end:6px;padding:1px 8px;border-radius:999px;border:1px solid #e2d3a8;background:#fbf5e4;color:#7a5b12;font-size:16px;font-weight:900}
 
 /* ---- دائرة الحرف الأول للشيخ اللي مالوش صورة (موسوعة الشيوخ) ---- */
 .ph.ini{display:flex;align-items:center;justify-content:center;width:92px;height:92px;border-radius:18px;flex:0 0 auto;color:#fff;font-weight:900;font-size:40px;line-height:1;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
@@ -537,12 +537,12 @@ html[data-sh-mode="light"] body header.top .navmore[aria-expanded="true"]{backgr
 /* ===== حد أدنى مقروء ١٢٫٨px — نفس مقياس الرئيسية (٢٨ ديسمبر ٢٠٢٦) ===== */
 .dx-category-count,.dx-art-panel-head b,.dx-art-panel-foot,.dx-live,
 .dx-hero-bottom,.dx-stat-intro span,.dx-scholar-info small,.dx-journey-node,
-.footnote,.secchip,.chip.small,.epbadge,.hstat span{font-size:12.8px!important}
+.footnote,.secchip,.chip.small,.epbadge,.hstat span{font-size:16px!important}
 
 /* ===== الحد الأدنى ١٢٫٨px لكل نص — طلب سامي (٢٨ ديسمبر ٢٠٢٦) ===== */
 .dx-overline,.dx-category-en,.dx-category-link,.dx-scholar-meta,.dx-series-index,
 .dx-series-copy small,.dx-series-copy em,.dx-series-play,.dx-stat span,
-.bsrc,.chip.small,.epbadge,.sec small,.row .t small,.startcard small,.menuact .sw{font-size:12.8px!important}
+.bsrc,.chip.small,.epbadge,.sec small,.row .t small,.startcard small,.menuact .sw{font-size:16px!important}
 
 /* كروت السلاسل: مساحة سطر كافية بعد رفع الخط (٢٨ ديسمبر ٢٠٢٦) */
 .dx-series-copy small,.dx-series-copy b,.dx-series-copy em{line-height:1.5!important;padding-bottom:2px}
