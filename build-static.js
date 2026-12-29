@@ -12,7 +12,6 @@
  *   /suggest/ و /report/              فورمات مقترح شيخ وبلاغ لينك مكسور
  *   /sitemap.xml، /robots.txt، وروابط تحويل HTML ثابتة
  *   /sections-data.js                 خريطة الأقسام لموقع SPA
- *   (اختياري) /inbox-xxxx/            صفحة قراءة الرسايل لو forms.local.json موجود
  *
  * التشغيل:  node build-static.js
  */
@@ -866,15 +865,6 @@ function sheikhPage(sh) {
     body += '</div></div>\n';
   }
 
-  if (sh._empty && sh._empty.length) {
-    body += '<h3 class="sec">سلاسل مصدرها مش متاح حاليًا (' + num(sh._empty.length) + ')</h3>\n<div class="rows">\n';
-    for (const s of sh._empty) {
-      body += '<a class="row" href="/series/' + s.slugEnc + '/"><div class="play">' + PLAY_SVG + '</div>'
-        + '<div class="t"><b>' + esc(s.title) + '</b><small>' + (s.reason === 'no-data' ? 'لسه مفيش بيانات حلقات عندنا' : 'كل حلقاتها غير متاحة على يوتيوب حاليًا') + '</small></div></a>\n';
-    }
-    body += '</div>\n';
-  }
-
   body += '<div class="note">الشيخ: <b>' + esc(sh.name) + '</b>' + (sh.tag ? ' • التخصص: ' + esc(sh.tag) : '')
     + '<br>' + esc(RIGHTS) + '</div>\n';
   body += '<div class="links"><a class="btn" href="/">→ الرئيسية</a><a class="btn" href="/sheikh/">→ كل الشيوخ</a>'
@@ -891,30 +881,6 @@ function sheikhPage(sh) {
 }
 
 /* ---------------- صفحة سلسلة ---------------- */
-/* صفحة سلسلة مصدرها مش متاح حاليًا — بتظهر بسبب واضح بدل ما تختفي */
-function unavailableSeriesPage(s, sh) {
-  const url = SITE + '/series/' + s.slugEnc + '/';
-  const isData = s.reason === 'no-data';
-  const title = 'موسوعة الشيوخ — ' + s.title + ' — ' + sh.name;
-  const reasonText = isData
-    ? 'بيانات حلقات السلسلة دي لسه مش متوفرة عندنا، فمفيش قائمة حلقات نعرضها. مش بنخمّن العناوين ولا بنخترع أرقام.'
-    : 'كل حلقات السلسلة دي بقت غير متاحة على يوتيوب (فيديو خاص أو محذوف)، فمفيش حلقات نعرضها. بنعيد الفحص كل أسبوع، ولو رجعت الحلقات هتظهر تلقائيًا.';
-  const srcLink = isData
-    ? (sh.ch ? '<a class="btn primary" href="' + esc(sh.ch) + '" target="_blank" rel="noopener">' + YT_SVG + ' قناة الشيخ على يوتيوب</a>' : '')
-    : '<a class="btn primary" href="https://www.youtube.com/playlist?list=' + encodeURIComponent(s.pid) + '" target="_blank" rel="noopener">' + YT_SVG + ' قائمة التشغيل على يوتيوب</a>';
-  let body = '<div class="crumbbar"><a class="crumb" href="/sheikh/' + sh.id + '/">→ ' + esc(sh.name) + '</a><a class="crumb" href="/sheikh/">كل الشيوخ</a></div>\n';
-  body += '<h3 class="sec">' + esc(s.title) + '</h3>\n';
-  body += '<div class="note" style="font-size:1rem;line-height:2"><b>المصدر مش متاح حاليًا.</b><br>' + esc(reasonText) + '</div>\n';
-  body += '<div class="links">' + srcLink
-    + '<a class="btn" href="/sheikh/' + sh.id + '/">كل سلاسل ' + esc(sh.name) + '</a>'
-    + '<a class="btn" href="/sections/">الأقسام</a></div>\n';
-  body += '<div class="note">الشيخ: <b><a href="/sheikh/' + sh.id + '/">' + esc(sh.name) + '</a></b>'
-    + (s.reason === 'all-unavailable' ? ' • سبب عدم الإتاحة: حلقات خاصة أو محذوفة على المصدر' : ' • سبب عدم العرض: مفيش بيانات حلقات عندنا') + '<br>' + esc(RIGHTS) + '</div>\n';
-  const ld = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: url, inLanguage: 'ar' },
-    breadcrumbs([['الرئيسية', '/'], ['كل الشيوخ', '/sheikh/'], [sh.name, '/sheikh/' + sh.id + '/'], [s.title, '/series/' + s.slugEnc + '/']])];
-  return shell({ title, desc: s.title + ' — ' + sh.name + ': ' + (isData ? 'بيانات الحلقات غير متوفرة عندنا حاليًا.' : 'الحلقات غير متاحة على يوتيوب حاليًا.'), canonical: url, body, ld, active: '', robots: 'noindex,follow' });
-}
-
 function seriesPage(s, sh) {
   const url = SITE + '/series/' + s.slugEnc + '/';
   const title = 'موسوعة الشيوخ — ' + s.title + ' — ' + sh.name;
@@ -1227,17 +1193,6 @@ function formPage(cfg) {
   body += '<script>' + js + '</script>\n';
   return shell({ title: 'موسوعة الشيوخ — ' + cfg.title, desc: cfg.intro, canonical: url, body, ld: [], active: '', robots: 'index,follow', noShare: true });
 }
-
-/* ---------------- صفحة قراءة الرسايل (اختيارية) ---------------- */
-function inboxPage() {
-  const url = SITE + '/inbox/';
-  const body = '<div class="crumbbar"><a class="crumb" href="/">→ الرئيسية</a></div>\n'
-    + '<h3 class="sec">صندوق الرسائل</h3>\n'
-    + '<p class="secsum">مفيش صندوق رسائل آلي على الموقع: الاستضافة ثابتة ومفيش سيرفر بيستقبل رسايل. صفحة التواصل بتفتح تطبيق البريد على جهازك على عنوان الموسوعة مباشرة، والرسالة مبتتسجلش عندنا إلا لما تبعت من بريدك.</p>\n'
-    + '<p class="note"><a href="/app/contact.html">صفحة التواصل</a> · <a href="mailto:samisaleh875@gmail.com">فتح البريد الإلكتروني</a></p>\n';
-  return shell({ title: 'موسوعة الشيوخ — صندوق الرسائل', desc: 'معلومات عن استقبال رسائل الموسوعة.', canonical: url, body, ld: [], active: '', robots: 'noindex,nofollow', noShare: true });
-}
-
 
 /* ---------------- قاموس التصنيف ---------------- */
 function taxonomyPage() {
@@ -1645,7 +1600,7 @@ function methodologyPage() {
     + '<p><b>٦. التحقق الدوري.</b> نفحص روابط الحلقات على يوتيوب كل أسبوع، وأي حلقة اتشالت أو بقت خاصة بنشيلها من العرض فورًا — مفيش زرار بيوعد بحلقة مش موجودة. بنستقبل كمان بلاغات الزوار عن أي رابط لا يعمل.</p>'
     + '<p><b>٧. مجاني وبلا إعلانات.</b> الموسوعة صدقة جارية، بلا إعلانات ولا اشتراكات ولا بيع بيانات.</p>'
     + '<p><b>٨. التراجم ومصادرها.</b> بطاقة كل عالم فيها مصدر لكل معلومة. بعض التراجم — منها ' + num(deceasedWikiCount()) + ' من ' + num(deceasedTotal()) + ' في قائمة الراحلين — مصدرها ويكييبيديا كمصدر عام، ومكتوب عليها «مصدر عام» صريح. دي تراجم تحتاج مصدرًا متخصصًا أقوى، وسجلناها هنا بدل ما ندّعي توثيقًا كاملًا.</p>'
-    + '<p><b>٩. سلاسل مصدرها مش متاح.</b> لو سلسلة كل حلقاتها بقت خاصة أو محذوفة على يوتيوب، أو مفيش عندنا بيانات حلقاتها، بنعرض صفحة تقول «المصدر مش متاح حاليًا» وسببها. مفيش إخفاء صامت ولا أرقام بتوعد بحلقات مش موجودة.</p>'
+    + '<p><b>٩. سلاسل مصدرها مش متاح.</b> لو سلسلة كل حلقاتها بقت خاصة أو محذوفة على يوتيوب، أو مفيش عندنا بيانات حلقاتها، مش بننشر لها صفحة خالص ومش بنحسبها في العدّاد، عشان الزائر ما يدخلش صفحة فاضية. مفيش إخفاء صامت ولا أرقام بتوعد بحلقات مش موجودة.</p>'
     + '<p><b>١٠. التراجم بلا سلاسل.</b> العلماء القدامى اللي مفيش لهم مادة صوتية عندنا معروضين كتراجم، ومكتوب على بطاقاتهم «مفيش سلاسل عندنا» — مش بنقدّمهم كمزوّدي محتوى.</p>'
     + '</div>\n';
   body += '<h3 class="sec" id="numlog">سجل تحديث الأرقام</h3>\n';
@@ -1661,7 +1616,7 @@ function methodologyPage() {
     + '<tr><td>العدّاد القديم اللي كان معروض قبل التحديث</td><td>' + num(NUM_LOG.oldCount) + '</td></tr>'
     + '<tr><td>الفرق (تكرارات اتشالت من العدّاد − حلقات رجعت)</td><td>' + num(NUM_LOG.diff) + '</td></tr>'
     + '</table></div>\n';
-  body += '<p class="secsum">اللي رجع: ' + num(NUM_LOG.restored) + ' حلقة كانت في البيانات ومش منشورة. والـ' + num(NUM_LOG.excludedSeries) + ' سلسلة المستبعدة (' + num(NUM_LOG.allUnavailable) + ' كل حلقاتها مش متاحة على المصدر، و' + num(NUM_LOG.noData) + ' مفيش عندنا بيانات حلقاتها) صفحاتهم موجودة وبتقول «المصدر مش متاح حاليًا» — مش محسوبين في العدّاد.</p>\n';
+  body += '<p class="secsum">اللي رجع: ' + num(NUM_LOG.restored) + ' حلقة كانت في البيانات ومش منشورة. والـ' + num(NUM_LOG.excludedSeries) + ' سلسلة المستبعدة (' + num(NUM_LOG.allUnavailable) + ' كل حلقاتها مش متاحة على المصدر، و' + num(NUM_LOG.noData) + ' مفيش عندنا بيانات حلقاتها) مش منشور لهم صفحات خالص ومش محسوبين في العدّاد.</p>\n';
   body += '<p style="font-size:16px;margin:14px 0 0"><a href="/suggest/" style="color:#0f766e;font-weight:800">اقترح شيخًا</a> · <a href="/report/" style="color:#0f766e;font-weight:800">بلّغ عن لينك مكسور</a> · <a href="/rights/" style="color:#0f766e;font-weight:800">حقوق المحتوى</a></p>\n';
   const ld = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url: url, inLanguage: 'ar' },
     breadcrumbs([['الرئيسية', '/'], ['منهج الموسوعة', '/methodology/']])];
@@ -1702,23 +1657,25 @@ function manhajPage() {
   return shell({ title, desc, canonical: url, body, ld, active: '' });
 }
 
+/* كل مجلد اتكتب فيه صفحة في البناء ده — أساس تنظيف المخرجات القديمة */
+const WRITTEN = new Set();
+function markWritten(dir) {
+  WRITTEN.add(path.relative(ROOT, dir).split(path.sep).join('/'));
+}
 function writePage(rel, html) {
   const dir = path.join(ROOT, rel);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), html);
+  markWritten(dir);
 }
 
-let nSheikh = 0, nSeries = 0, nUnavailable = 0;
+let nSheikh = 0, nSeries = 0;
 for (const sh of SHEIKHS) {
   writePage('sheikh/' + sh.id, sheikhPage(sh));
   nSheikh++;
   for (const s of sh._series) {
     writePage('series/' + s.slug, seriesPage(s, sh));
     nSeries++;
-  }
-  for (const s of (sh._empty || [])) {
-    writePage('series/' + s.slug, unavailableSeriesPage(s, sh));
-    nUnavailable++;
   }
 }
 writePage('sheikh', sheikhIndexPage());
@@ -1787,9 +1744,6 @@ fs.writeFileSync(path.join(ROOT, 'sections-data.js'),
     .update(fs.readFileSync(path.join(ROOT, 'prototype.js'), 'utf8')).digest('hex').slice(0, 10);
   console.log('app.js وdata.js اتولدوا من المصادر — بصمة ' + BUILD_HASH);
 }
-
-/* صفحة صندوق الرسايل — محمية بمفتاح، مش في الريبو */
-writePage('inbox', inboxPage());
 
 
 /* ---------------- حقن قسم الرئيسية (الأقسام + آخر الإضافات) ---------------- */
@@ -2125,6 +2079,7 @@ function writeStaticRedirect(oldPath, targetPath, force = false) {
   const out = path.join(dir, 'index.html');
   if (fs.existsSync(out) && !force) return false;
   fs.mkdirSync(dir, { recursive: true });
+  markWritten(dir);
   const relative = path.posix.relative('/' + oldSegments.join('/'), '/' + target);
   const href = (relative || '.') + (relative && !relative.endsWith('/') ? '/' : '');
   const canonical = SITE + '/' + target.replace(/^\/+|\/+$/g, '') + '/';
@@ -2148,17 +2103,50 @@ try {
     if (writeStaticRedirect(parts[0], parts[1], true)) redirectPages++;
   }
 } catch (e) {}
-/* السلاسل اللي مصدرها مش متاح ليها صفحة حقيقية (unavailableSeriesPage) — مفيش تحويل بيغطي عليها */
-for (const s of EMPTY_SERIES) {
-  const old = String(s.oldSlug || '').trim();
-  if (old && old !== s.slug && /^[A-Za-z0-9._-]+$/.test(old) && writeStaticRedirect('/series/' + old + '/', '/series/' + s.slugEnc + '/')) redirectPages++;
-}
 for (const s of SERIES) {
   const old = String(s.oldSlug || '').trim();
   if (!old || old === s.slugEnc || !/^[A-Za-z0-9._-]+$/.test(old)) continue;
   if (writeStaticRedirect('/series/' + old + '/', '/series/' + s.slugEnc + '/')) redirectPages++;
 }
 console.log('صفحات التحويل الثابتة المتوافقة مع GitHub Pages: ' + redirectPages);
+
+/* ---------------- تنظيف المخرجات القديمة ----------------
+   الصفحات الثابتة بتتولد جوه المستودع وبتتنشر منه، فلو صفحة اتشالت من المولّد
+   لازم تتنضف من المخرجات كمان، وإلا تفضل منشورة من نسخة قديمة في المستودع.
+   المقصود هنا بس صفحات السلاسل اللي مبقى لها مولّد وصفحة الصندوق القديمة. */
+{
+  let pruned = 0;
+  const drop = rel => {
+    const dir = path.join(ROOT, rel);
+    if (!fs.existsSync(dir) || WRITTEN.has(rel)) return;
+    fs.rmSync(dir, { recursive: true, force: true });
+    pruned++;
+  };
+  /* ١) صفحات السلاسل اللي مبقى لها مولّد */
+  for (const s of EMPTY_SERIES) drop('series/' + s.slug);
+  /* ٢) تحويلات قديمة بتشاور على صفحات اتشالت — تحويل لصفحة مش موجودة أسوأ من مفيش صفحة */
+  const seriesDir = path.join(ROOT, 'series');
+  if (fs.existsSync(seriesDir)) {
+    for (const entry of fs.readdirSync(seriesDir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const rel = 'series/' + entry.name;
+      if (WRITTEN.has(rel)) continue;
+      let target = '';
+      try {
+        const html = fs.readFileSync(path.join(seriesDir, entry.name, 'index.html'), 'utf8');
+        const m = html.match(/<link rel="canonical" href="([^"]+)"/);
+        if (m) {
+          target = m[1].replace(SITE + '/', '').replace(/\/+$/, '')
+            .split('/').map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } }).join('/');
+        }
+      } catch (e) {}
+      if (target && target.indexOf('series/') === 0 && !WRITTEN.has(target)) drop(rel);
+    }
+  }
+  /* ٣) صفحة صندوق الرسايل القديمة */
+  drop('inbox');
+  if (pruned) console.log('صفحات قديمة اتشالت من المخرجات: ' + pruned);
+}
 
 /* ---------------- صفحات مسارات التطبيق (كانت بترجع 404 لو اتكتبت مباشرة) ---------------- */
 {
@@ -2271,7 +2259,7 @@ console.log('صفحات التحويل الثابتة المتوافقة مع Gi
 }
 
 console.log('صفحات الشيوخ: ' + nSheikh);
-console.log('صفحات السلاسل: ' + nSeries + ' — صفحات سلاسل مصدرها مش متاح: ' + nUnavailable);
+console.log('صفحات السلاسل: ' + nSeries);
 console.log('أقسام: ' + SECS.length);
 console.log('روابط sitemap: ' + urls.length);
 console.log('صفحات التحويل الثابتة: ' + redirectPages);
