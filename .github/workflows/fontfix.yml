@@ -1,0 +1,82 @@
+name: fontfix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: رفع أي خط أصغر من ١٤px إلى ١٦px
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re, os
+          pat = re.compile(r'font-size:\s*(\d+(?:\.\d+)?)px')
+          files = places = 0
+          samples = []
+          for root, dirs, fs in os.walk('.'):
+              if '.git' in root.split(os.sep):
+                  continue
+              for f in fs:
+                  if not f.lower().endswith(('.html', '.htm', '.css', '.js', '.mjs')):
+                      continue
+                  p = os.path.join(root, f)
+                  try:
+                      s = open(p, encoding='utf-8').read()
+                  except Exception:
+                      continue
+                  cnt = [0]
+                  def sub(m):
+                      v = float(m.group(1))
+                      if v < 14:
+                          cnt[0] += 1
+                          return 'font-size:16px'
+                      return m.group(0)
+                  ns = pat.sub(sub, s)
+                  if cnt[0]:
+                      open(p, 'w', encoding='utf-8').write(ns)
+                      files += 1
+                      places += cnt[0]
+                      if len(samples) < 15:
+                          samples.append(f'{p} ({cnt[0]})')
+          print('FILES_CHANGED', files)
+          print('PLACES_CHANGED', places)
+          for x in samples:
+              print('  ', x)
+          PY
+      - name: التأكد إن مفيش خط أصغر من ١٤px
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re, os
+          pat = re.compile(r'font-size:\s*(\d+(?:\.\d+)?)px')
+          left = []
+          for root, dirs, fs in os.walk('.'):
+              if '.git' in root.split(os.sep):
+                  continue
+              for f in fs:
+                  if not f.lower().endswith(('.html', '.htm', '.css', '.js', '.mjs')):
+                      continue
+                  p = os.path.join(root, f)
+                  try:
+                      s = open(p, encoding='utf-8').read()
+                  except Exception:
+                      continue
+                  for m in pat.finditer(s):
+                      if float(m.group(1)) < 14:
+                          left.append(f'{p}: {m.group(0)}')
+          print('REMAINING_UNDER_14', len(left))
+          for x in left[:20]:
+              print('  ', x)
+          PY
+      - name: دفع التغيير
+        run: |
+          set -euo pipefail
+          git config user.name "sami-bot"
+          git config user.email "sami-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "لا تغييرات"; exit 0; fi
+          git commit -m "الشيوخ: أي خط أصغر من ١٤px بقى ١٦px"
+          git push
