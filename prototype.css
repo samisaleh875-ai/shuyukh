@@ -546,3 +546,12 @@ html[data-sh-mode="light"] body header.top .navmore[aria-expanded="true"]{backgr
 
 /* كروت السلاسل: مساحة سطر كافية بعد رفع الخط (٢٨ ديسمبر ٢٠٢٦) */
 .dx-series-copy small,.dx-series-copy b,.dx-series-copy em{line-height:1.5!important;padding-bottom:2px}
+
+/* إصلاح تباين #seo-static على الخلفية الغامقة — مقيس مش مقدّر */
+#seo-static, #seo-static p, #seo-static li, #seo-static span, #seo-static b, #seo-static strong { color:#c8d8de !important }
+#seo-static h1, #seo-static h2, #seo-static h3, #seo-static h4 { color:#ffffff !important }
+#seo-static a, #seo-static a:visited { color:#8fd6cb !important; font-weight:800 !important }
+#seo-static a:hover { color:#f2e3b8 !important }
+#seo-static .sec-count, #seo-static .sec-series { color:#b3c6ce !important }
+#seo-static p.numlog a { color:#e3c78a !important }
+.dx-series-copy small{color:#5a6a70 !important}
