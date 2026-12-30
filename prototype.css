@@ -555,3 +555,6 @@ html[data-sh-mode="light"] body header.top .navmore[aria-expanded="true"]{backgr
 #seo-static .sec-count, #seo-static .sec-series { color:#b3c6ce !important }
 #seo-static p.numlog a { color:#e3c78a !important }
 .dx-series-copy small{color:#5a6a70 !important}
+/* صندوق numlog خلفيته بيضا — نص غامق (كان فاتح على أبيض = ١.٣٥:١) */
+#seo-static p.numlog, #seo-static p.numlog b, #seo-static p.numlog strong, #seo-static p.numlog span { color:#3a2a10 !important }
+#seo-static p.numlog a, #seo-static p.numlog a:visited { color:#8a5f24 !important }
