@@ -246,7 +246,7 @@ body:has(.dx-home){background:#f2f4f1}
 .dx-category-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,17,25,.08),rgba(4,17,25,.82))}
 .dx-category-glyph{position:absolute;z-index:1;top:13px;right:15px;color:#f1d8a6;font-size:1.5rem;text-shadow:0 3px 12px #000}
 .dx-category-count{position:absolute;z-index:1;bottom:13px;right:15px;color:#fff;font-size:.73rem;font-weight:800}
-.dx-category-number{position:absolute;z-index:1;bottom:10px;left:14px;color:#17303a;font-size:1.4rem;font-weight:900}
+.dx-category-number{position:absolute;z-index:1;bottom:10px;left:14px;color:#e5c05a;font-size:1.4rem;font-weight:900}
 .dx-category-copy{padding:15px 16px 17px}
 .dx-category-en{font-size:.58rem;letter-spacing:1.7px;color:#8e7044;font-weight:900}
 .dx-category-copy h3{margin:4px 0 5px;color:#17333e;font-size:1.03rem;font-weight:950}
@@ -439,14 +439,14 @@ body:has(.dx-home){background:#f2f4f1}
 }
 
 /* تباين: نص #seo-static المغمق على خلفية غامقة (كان 2.07:1) */
-#seo-static{--mut:#b3c6ce}
+#seo-static{--mut:#3f5a66}
 
 /* تباين: نص #seo-static (كان #48606f على خلفية غامقة = 2.07:1) — لون صريح عالي التحديد */
-#seo-static,#seo-static span,#seo-static li,#seo-static a,#seo-static b{color:#b3c6ce}
+#seo-static,#seo-static span,#seo-static li,#seo-static a,#seo-static b{color:#3f5a66}
 
 /* تباين بلوك #seo-static: اللون بقى هنا بدل inline styles (كان #48606f على خلفية غامقة = 2.07:1) */
-#seo-static{color:#b3c6ce}
-#seo-static h1,#seo-static h2,#seo-static h3,#seo-static h4,#seo-static b,#seo-static strong{color:#d7e6ec}
+#seo-static{color:#17303a}
+#seo-static h1,#seo-static h2,#seo-static h3,#seo-static h4,#seo-static b,#seo-static strong{color:#12303f}
 #seo-static a{color:#8fd6cb}
 
 /* نصوص #seo-static: اللون في CSS حسب الثيم بدل inline (كان #48606f على خلفية غامقة = 2.07:1) */

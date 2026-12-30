@@ -385,7 +385,7 @@ svg.ic-sm{width:18px;height:18px}
 
 #seo-static h3::before{content:"";width:18px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),transparent)}
 
-#seo-static p{font-size:.95rem!important;color:var(--ink-2)!important;margin:0 0 var(--sp3)!important}
+#seo-static p{font-size:.95rem!important;color:#3f5a66!important;margin:0 0 var(--sp3)!important}
 
 #seo-static ul{padding-inline-start:18px!important;margin:0!important}
 

@@ -150,7 +150,7 @@ h3.sec::before{content:"";width:5px;height:22px;border-radius:3px;background:lin
 
 .footcopy{font-size:.8rem;font-weight:800;color:var(--txt);margin-top:10px}
 
-.dedline{font-size:.9rem;line-height:1.8;color:#8a5f24;font-weight:800;margin-top:8px;text-align:center}
+.dedline{font-size:.9rem;line-height:1.8;color:#e2c77e;font-weight:800;margin-top:8px;text-align:center}
 
 .footlinks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:0 0 16px}
 .footlinks a{display:inline-flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;font-weight:800;font-size:.86rem;color:var(--txt);box-shadow:0 3px 10px transparent;box-shadow:0 3px 10px transparent;box-shadow:0 3px 10px color-mix(in srgb,var(--teal2) 10%,transparent);transition:.16s}
