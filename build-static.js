@@ -1780,8 +1780,7 @@ function homeBlock() {
     + '<a class="hstat reveal in" href="#/texts"><b data-count="4">٤</b><span>متون</span></a>'
     + '<a class="hstat reveal in" href="#/topic/core"><span>موضوعات</span></a>';
   const visibleSections = (() => { try { const sj = JSON.parse(fs.readFileSync(path.join(ROOT, 'sections.json'), 'utf8')); return (sj.sections || []).length; } catch (e) { return 0; } })();
-  const siteCounts = '<script>window.__SITE_COUNTS__={"sheikhs":' + SHEIKHS.length + ',"series":' + SERIES.length + ',"episodes":' + totalEps + ',"sections":' + visibleSections
-    + ',"log":' + JSON.stringify({ date: NUM_LOG.date, old: NUM_LOG.oldCount, now: NUM_LOG.now, diff: NUM_LOG.diff, restored: NUM_LOG.restored }) + '};</script>';
+  const siteCounts = '<script>window.__SITE_COUNTS__={"sheikhs":' + SHEIKHS.length + ',"series":' + SERIES.length + ',"episodes":' + totalEps + ',"sections":' + visibleSections + '};</script>';
   let synced = indexHtml
     // امسح كل النسخ القديمة أولًا؛ بعض الصفحات تراكم فيها تعريف العداد مرات كثيرة.
     .replace(/<script>window\.__SITE_COUNTS__=[\s\S]*?<\/script>\s*/g, '')
