@@ -104,6 +104,23 @@ jobs:
                   open(f, 'w', encoding='utf-8').write(s); n += 1
           print('بصمة البناء:', bid, '— صفحات:', n)
           PYEOF
+      - name: حراسة — ملفات مصدرها المستودع لازم تطابق المنشور (app.js · bundle.js)
+        run: |
+          set -uo pipefail
+          bad=0
+          for f in app.js bundle.js; do
+            if [ ! -f "out/$f" ]; then echo "::error::الملف $f مش في out/"; bad=1; continue; fi
+            a=$(sha256sum "$f" | cut -d' ' -f1); b=$(sha256sum "out/$f" | cut -d' ' -f1)
+            if [ "$a" != "$b" ]; then
+              echo "::error::حراسة المصدر: $f اتغيّر بعد البناء — المستودع $a · المنشور $b"
+              bad=1
+            else
+              echo "حراسة المصدر: $f مطابق ($a)"
+            fi
+          done
+          # إثبات إن إصلاح العدّاد (الـworker) لسه في app.js
+          grep -q 'sami-counters' out/app.js || { echo '::error::حراسة المصدر: عدّاد sami-counters اختفى من app.js'; bad=1; }
+          exit $bad
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
