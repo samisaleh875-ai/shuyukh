@@ -281,7 +281,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     var ids = map[sh.id] || [];
     if(!ids.length) return '';
     var h = '<div class="secrow">';
-    ids.forEach(function(id){ var nm=(L!=="ar"&&SEC_EN[id])?SEC_EN[id]:names[id]; if(nm) h += (plain ? '<span class="secchip">'+esc(nm)+'</span>' : '<a class="secchip" href="/section/'+id+'/">'+esc(nm)+'</a>'); });
+    ids.forEach(function(id){ var nm=(L!=="ar"&&SEC_EN[id])?SEC_EN[id]:names[id]; if(nm) h += (plain ? '<span class="secchip">'+esc(nm)+'</span>' : '<a class="secchip" href="/shuyukh/section/'+id+'/">'+esc(nm)+'</a>'); });
     return h + '</div>';
   }
   /* ===== نظام أيقونات مرسوم (24×24، خط واحد) ===== */
@@ -551,7 +551,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     var h='<a class="crumb" href="#/">'+esc(t("home"))+'</a><h2 class="sec">'+esc(t("start_h"))+'</h2>';
     h+='<p class="lead">'+(L==="ar"?'اختر ما تريد أن تبدأ به. لكل مسار سلسلة مقترحة.':'Choose a learning path. Each starts with one suggested series.')+'</p>';
     h+='<div class="starter-paths">';
-    h+='<a class="startcard starter-path" href="/ruhala/"><div><b>'+(L==="ar"?'الراحلون أولًا':'The departed first')+'</b><small>'+(L==="ar"?'تراث من رحلوا — دروسهم باقية':'Legacy of scholars who passed')+'</small></div><span class="sc" aria-hidden="true">›</span></a>';
+    h+='<a class="startcard starter-path" href="/shuyukh/ruhala/"><div><b>'+(L==="ar"?'الراحلون أولًا':'The departed first')+'</b><small>'+(L==="ar"?'تراث من رحلوا — دروسهم باقية':'Legacy of scholars who passed')+'</small></div><span class="sc" aria-hidden="true">›</span></a>';
     paths.forEach(function(path){
       var x=startSeries(path.sid,path.pid);
       h+='<a class="startcard starter-path" href="#/series/'+encodeURIComponent(x.sid)+'/'+encodeURIComponent(x.pid)+'"><div><b>'+esc(L==="ar"?path.ar:path.en)+'</b><small>'+esc(x.title)+' · '+esc(x.sname)+'</small></div><span class="sc" aria-hidden="true">›</span></a>';
@@ -981,7 +981,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   function vSheikhs(){
     var h='<a class="crumb" href="#/">'+esc(t("home"))+'</a>';
     h+='<h2 class="sec">'+esc(t("sheikhs_h"))+' <span style="font-size:.8rem;color:var(--mut);font-weight:800">('+S.length+')</span></h2>';
-    h+='<p style="margin:0 0 12px"><a href="/ruhala/" style="font-weight:800;color:#0f766e">'+esc(t("ruhala_h"))+' ←</a></p>';
+    h+='<p style="margin:0 0 12px"><a href="/shuyukh/ruhala/" style="font-weight:800;color:#0f766e">'+esc(t("ruhala_h"))+' ←</a></p>';
     h+='<section class="lesson-subjects" aria-labelledby="pickhelp-t"><h3 id="pickhelp-t">'+esc(t("pickhelp_t"))+'</h3><ul style="margin:0;padding-inline-start:20px;line-height:1.9;font-size:1rem"><li>'+esc(t("pickhelp_1"))+'</li><li>'+esc(t("pickhelp_2"))+'</li><li>'+esc(t("pickhelp_3"))+'</li></ul><p style="margin:8px 0 0;font-size:.9rem;color:var(--mut);font-weight:700">'+esc(t("embed_note"))+'</p></section>';
     h+='<input id="shsheikhq" class="shq" type="search" placeholder="'+(L==="ar"?"ابحث باسم الشيخ أو التخصص…":"Search a scholar or a topic…")+'" aria-label="'+(L==="ar"?"بحث في الشيوخ":"Search scholars")+'" value="'+esc(shQuery)+'">';
     h+='<div class="ftlabel">'+esc(t("filter_topic"))+'</div><div class="topics" id="shtopics">';
@@ -999,7 +999,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     h+='<h2 class="sec">'+esc(t("lessons"))+' <span style="font-size:.8rem;color:var(--mut);font-weight:800">('+SERIES.length+')</span></h2>';
     var subjects=[["tafsir","تفسير القرآن","Quran commentary"],["hadith","الحديث","Hadith"],["tazkiya","التزكية والرقائق","Spiritual growth"]];
     h+='<section class="lesson-subjects" aria-labelledby="lesson-subject-title"><h3 id="lesson-subject-title">'+(L==="ar"?'تصفّح حسب ما تريد تعلّمه':'Browse by subject')+'</h3><div class="lesson-subject-links">';
-    subjects.forEach(function(subject){h+='<a class="btn" href="/section/'+subject[0]+'/">'+esc(L==="ar"?subject[1]:subject[2])+'</a>';});
+    subjects.forEach(function(subject){h+='<a class="btn" href="/shuyukh/section/'+subject[0]+'/">'+esc(L==="ar"?subject[1]:subject[2])+'</a>';});
     h+='</div></section>';
     h+='<div class="topics" style="margin-bottom:18px">';
     TOPICS.forEach(function(tp){
@@ -1201,10 +1201,10 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
   }
 
   /* ---------------- counters (free, no personal data) ---------------- */
-  var CAPI = "/counts.json";
+  var CAPI = "/shuyukh/counts.json";
   function paintCount(id, n){ var el=document.getElementById(id); if(!el || typeof n!=="number") return; var w=el.closest(".cnt"); if(w){ if(n<10){ w.hidden=true; el.textContent=""; return; } w.hidden=false; } if(L!=="ar"){ el.textContent=String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); return; } el.textContent=String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u066C").replace(/[0-9]/g,function(d){return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".charAt(+d);}); }
   function paintAll(d){ if(!d) return; paintCount("c-visits-v2", d.total||0); paintCount("c-installs", d.dl||0); }
-  function paintDl(){ fetch("/counts.json", {cache:"no-store"}).then(function(r){return r.json();}).then(function(d){ if(d && typeof d.dl==="number") paintCount("c-installs", d.dl); }).catch(function(){}); }
+  function paintDl(){ fetch("/shuyukh/counts.json", {cache:"no-store"}).then(function(r){return r.json();}).then(function(d){ if(d && typeof d.dl==="number") paintCount("c-installs", d.dl); }).catch(function(){}); }
   function counters(){
     var qs = new URLSearchParams(location.search);
     var owner = false, test = false;
@@ -1252,7 +1252,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     try{ localizeSeries(); }catch(e){}
     if(!noNav){
       var onEn = /^\/en(\/|$)/.test(location.pathname);
-      if(L==="en" && !onEn){ location.replace("/en/"+location.hash); return; }
+      if(L==="en" && !onEn){ location.replace("/shuyukh/en/"+location.hash); return; }
       if(L==="ar" && onEn){ location.replace("/"+location.hash); return; }
     }
     store(LG_KEY, L);
@@ -1521,7 +1521,7 @@ Object.assign(T.ar,{nav_sections:"الأقسام",fl_sheikhs:"فهرس الشي�
     var route = location.origin + '/#/series/' + encodeURIComponent(item.sid) + '/' + encodeURIComponent(item.pid);
     if(vid) route += '/' + encodeURIComponent(vid);
     var about = item.sname + ': ' + item.title + (episode ? ' | الحلقة ' + arD(episode) : '');
-    return '/report/?'+new URLSearchParams({url:route, about:about}).toString();
+    return '/shuyukh/report/?'+new URLSearchParams({url:route, about:about}).toString();
   }
   function upgradeSeries(sid, pid, vid){
     var box = document.getElementById("serEps");
