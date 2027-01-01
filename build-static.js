@@ -1756,9 +1756,7 @@ function homeBlock() {
   const latest = latestDiverse(8).map(s =>
     '<li style="margin-bottom:6px"><a href="/series/' + s.slugEnc + '/" style="color:#0f766e;font-weight:700">' + esc(s.title) + '</a>'
     + ' <span class="sec-series" style="font-size:14px">— ' + esc(s.sname) + '</span></li>').join('');
-  const logLine = '<p class="numlog"><b>سجل تحديث ' + NUM_LOG.date + ':</b> العدّاد كان ' + num(NUM_LOG.oldCount)
-    + ' حلقة وبقى ' + num(NUM_LOG.now) + ' — الفرق ' + num(NUM_LOG.diff) + ' كله تكرار بنفس معرّف الفيديو اتشال من العدّاد، '
-    + 'ورجّعنا ' + num(NUM_LOG.restored) + ' حلقة كانت ناقصة. <a href="/methodology/#numlog">التفصيل ←</a></p>';
+  const logLine = '';
   return logLine
     + '<p><a href="/#/start">ابدأ من هنا: ثلاثة مسارات مقترحة</a></p>'
     + '<h3 style="font-size:19px;margin:18px 0 8px;color:#0f766e">أقسام الموسوعة</h3>'
