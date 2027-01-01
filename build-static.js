@@ -1805,9 +1805,7 @@ function homeBlock() {
     .replace(/<b data-dx-count="\d+" data-dx-metric="sections">[^<]*<\/b>/, '<b data-dx-count="' + visibleSections + '" data-dx-metric="sections">' + arGroup(visibleSections) + '</b>');
   /* سطر سجل التحديث فوق الطية، جوّه بلوك الأرقام نفسه */
   {
-    const mini = '<p class="numlog numlog-mini"><b>سجل تحديث ' + NUM_LOG.date + ':</b> العدّاد كان ' + num(NUM_LOG.oldCount)
-      + ' حلقة وبقى ' + num(NUM_LOG.now) + ' — الفرق ' + num(NUM_LOG.diff) + ' كله تكرار بنفس معرّف الفيديو، ورجّعنا '
-      + num(NUM_LOG.restored) + ' حلقة كانت ناقصة. <a href="/methodology/#numlog">التفصيل ←</a></p>';
+    const mini = '';
     let s2 = synced.replace(/<p class="numlog numlog-mini">[\s\S]*?<\/p>/g, '');
     s2 = s2.replace(/(<div class="dx-stat"><b data-dx-count="\d+" data-dx-metric="sections">[^<]*<\/b><span>[^<]*<\/span><\/div><\/section>)/, (m) => m + mini);
     synced = s2;
