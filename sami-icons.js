@@ -24,7 +24,7 @@
   function svg(name, extra) {
     if (name === 'a11y') return '<svg class="' + CSS + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
       '<text x="12" y="16.8" text-anchor="middle" font-size="12.5" font-weight="800" ' +
-      'font-family="system-ui,Tahoma,Arial,sans-serif" style="fill:currentColor;stroke:none">Aa</text></svg>';
+      'font-family="system-ui,Tahoma,Arial,sans-serif" style="fill:currentColor;stroke:none">أ</text></svg>';
     var d = P[name] || '';
     var body = '<path d="' + d + '"/>';
     if (KNOBS[name]) body += KNOBS[name].map(function (c) {
