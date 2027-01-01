@@ -121,6 +121,38 @@ jobs:
           # إثبات إن إصلاح العدّاد (الـworker) لسه في app.js
           grep -q 'sami-counters' out/app.js || { echo '::error::حراسة المصدر: عدّاد sami-counters اختفى من app.js'; bad=1; }
           exit $bad
+      - name: جرد — مطابقة out/ لمصادر المستودع (تقرير فقط، مايفشلش البناء)
+        run: |
+          set -uo pipefail
+          python3 - <<'PYAUD' || true
+          import hashlib, os, pathlib, sys
+          out = pathlib.Path('out')
+          SKIP = ('.github/','.git/','node_modules/','.wrangler/','out/')
+          def h(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          checked = same = mirror_only = 0
+          diffs = []
+          for root, dirs, files in os.walk(out):
+              for fn in files:
+                  p = pathlib.Path(root)/fn
+                  rel = p.relative_to(out)
+                  if any(str(rel).startswith(s) for s in SKIP): continue
+                  src = pathlib.Path(str(rel))
+                  if not src.is_file():
+                      mirror_only += 1; continue
+                  checked += 1
+                  try:
+                      if h(p) == h(src): same += 1
+                      else: diffs.append(str(rel))
+                  except Exception: pass
+          print(f'جرد المصادر: لها مصدر {checked} · مطابق {same} · مختلف {len(diffs)} · مش له مصدر {mirror_only}')
+          diffs.sort()
+          for d in diffs[:40]: print('DIFF', d)
+          try:
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:
+                  f.write(f"### جرد المصادر\n- لها مصدر: {checked}\n- مطابق: {same}\n- مختلف: {len(diffs)}\n- مش له مصدر: {mirror_only}\n")
+                  for d in diffs[:100]: f.write(f"- `{d}`\n")
+          except Exception: pass
+          PYAUD
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
