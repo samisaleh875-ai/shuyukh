@@ -15,7 +15,7 @@ var cats=[
 {id:'tazkiya',name:'التزكية والرقائق',en:'TAZKIYAH',desc:'أعمال القلوب والسلوك والتربية الإيمانية',cover:['shouman','yaqoub','habib_omar','bin_mesfr'],glyph:'✧'},
 {id:'lugha',name:'اللغة العربية',en:'ARABIC',desc:'النحو والبلاغة واللغة وأدبها',cover:['deddo','samarrai','shams_alddin','yousri'],glyph:'أ'},
 {id:'fatwa',name:'الفتاوى',en:'FATWA',desc:'الأسئلة الشرعية وأجوبة أهل العلم',cover:['ibnbaz','uthaymeen','ali_gomaa','karima'],glyph:'؟'},
-{id:'qiraat',name:'القراءات والتلاوات',en:'QIRAAT',desc:'القراء والتلاوات والروايات القرآنية',cover:['sudais','afasy','muaiqly','saad_ghamdi'],glyph:'♫'},
+{id:'qiraat',name:'القراءات والتلاوات',en:'QIRAAT',desc:'القراء والتلاوات والروايات القرآنية',cover:['sudais','muaiqly','saad_ghamdi'],glyph:'♫'},
 {id:'usra',name:'الأسرة والمجتمع',en:'FAMILY',desc:'الأسرة والتربية والعلاقات الاجتماعية',cover:['saydah','hosny','jasem','hulaibi'],glyph:'⌂'},
 {id:'sira',name:'السيرة والتاريخ',en:'SEERAH',desc:'السيرة النبوية والتاريخ والدعوة',cover:['huwaini','hassan','kishk','sergany'],glyph:'✥'}
 ,{id:'ifriqiya',name:'علماء إفريقيا',en:'AFRICAN SCHOLARS',desc:'تراجم علماء غرب إفريقيا والسودان الغربي والمغرب الإسلامي',cover:['ibnabdis','kharshi'],glyph:'◇'}
