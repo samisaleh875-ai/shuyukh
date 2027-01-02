@@ -24,7 +24,7 @@ var cats=[
 ,{id:'alimat',name:'العالمات',en:'WOMEN SCHOLARS',desc:'تراجم العالمات والمحدثات والفقيهات عبر العصور',cover:['fihriyya'],glyph:'✧'}
 
 ];
-var featured=['ibnbaz','sharawi','fawzan','uthaymeen','abdelkafy','shouman','saydah','sudais','afasy','ali_gomaa','muaiqly','deddo'];
+var featured=['ibnbaz','sharawi','fawzan','uthaymeen','abdelkafy','shouman','saydah','sudais','ali_gomaa','muaiqly','deddo'];
 var spotlight=[
 {sid:'samir',title:'عقيدتنا',pid:'PLSUcSqxe9RhyDlHYURbQ8gdwaqKLHSHip',tag:'مسار علمي'},
 {sid:'huwaini',title:'مدرسة الحياة',pid:'PLDEC3C061AEEDAFBE',tag:'علوم الحديث'},
