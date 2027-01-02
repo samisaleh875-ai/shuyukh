@@ -962,3 +962,8 @@ a.sheikh{text-decoration:none}
 .pagelinks{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 var(--sp4)}
 @media(max-width:760px){.legalgrid{grid-template-columns:1fr}.pagehead{margin-top:var(--sp4)}}
 
+
+/* تباين زر السلاسل في الوضع الغامق: --teal = #50c4ff هناك، والنص الأبيض عليه 1.97:1.
+   نص غامق #0b1220 على نفس الأزرق = 9.52:1. الوضع الفاتح مش متأثر (--teal غامق هناك). */
+html[data-theme="dark"] .btn.primary,
+html[data-theme="dark"] .chip.on{color:#0b1220}

@@ -558,3 +558,8 @@ html[data-sh-mode="light"] body header.top .navmore[aria-expanded="true"]{backgr
 /* صندوق numlog خلفيته بيضا — نص غامق (كان فاتح على أبيض = ١.٣٥:١) */
 #seo-static p.numlog, #seo-static p.numlog b, #seo-static p.numlog strong, #seo-static p.numlog span { color:#3a2a10 !important }
 #seo-static p.numlog a, #seo-static p.numlog a:visited { color:#8a5f24 !important }
+
+/* تباين زر السلاسل في الوضع الغامق: --teal = #50c4ff هناك، والنص الأبيض عليه 1.97:1.
+   نص غامق #0b1220 على نفس الأزرق = 9.52:1. الوضع الفاتح مش متأثر (--teal غامق هناك). */
+html[data-theme="dark"] .btn.primary,
+html[data-theme="dark"] .chip.on{color:#0b1220}
