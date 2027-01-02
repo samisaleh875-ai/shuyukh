@@ -154,8 +154,8 @@ b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})
   <div class="footlinks"><a href="/sheikh/" data-i18n="fl_sheikhs">فهرس الشيوخ</a><a href="https://samisaleh875-ai.github.io/rawabti/" target="_blank" rel="noopener" id="allLinks">كل روابطي</a><a href="/privacy/" data-i18n="fl_privacy">سياسة الخصوصية</a><a href="/terms/" data-i18n="fl_terms">الشروط والأحكام</a><a href="/rights/" data-i18n="fl_rights">حقوق المحتوى والمصادر</a><a href="/methodology/">منهج الموسوعة</a><a href="/manhaj/">منهج الإضافة والرفض</a><a href="/app/contact.html" data-i18n="fl_contact">تواصل معي</a></div>
   <div id="foot1" class="footnote">موسوعة الشيوخ — صدقة جارية</div>
   <div class="footnote" id="foot-rights">مصدر كل مادة موضح في الموسوعة، وحقوقها لأصحابها. الموقع مجاني وبلا إعلانات.</div>
-  <div class="dedline" data-i18n="dedline">صدقة جارية عن سامي صالح ووالديه وإخوته، تقبل الله منهم</div>
-  <div id="foot2" class="footcopy">© ٢٠٢٧ سامي صالح — جميع الحقوق محفوظة</div>
+  <div id="foot2" class="footcopy">© موسوعة الشيوخ ٢٠٢٦ — إشراف: سامي صالح</div>
+  <div class="dedline" data-i18n="dedline">صدقة جارية عن سامي صالح ووالديه وإخوته وأخواته وأبنائهم</div>
 </footer>
 <div class="toast" id="toast"></div>
 
@@ -170,7 +170,5 @@ b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})
 <script>/*الوصف في خانة البحث يتقصّر على الشاشات الضيقة بدل ما يتقطع في النص*/(function(){var q=document.getElementById('q');if(!q)return;var L='ابحث باسم شيخ أو عنوان سلسلة أو موضوع…',M='ابحث باسم شيخ أو سلسلة…',S='ابحث باسم شيخ…';
 function fit(){var w=(q.clientWidth||0)-30;q.placeholder=(w>=320)?L:((w>=200)?M:S);}fit();window.addEventListener('resize',fit);setTimeout(fit,600);})();</script>
 <script src="/sami-colors.js?v=20261226z3" data-site="shuyukh" data-icon="/brand/shuyukh-v1/header.webp" data-name="موسوعة الشيوخ" defer></script>
-
-<script id="sami-year">(function(){var A="٠١٢٣٤٥٦٧٨٩",y=String(new Date().getFullYear()).replace(/[0-9]/g,function(c){return A[+c]}),re=/(٢٠[٠-٩]{2}|20[0-9]{2})/;function go(){if(!document.body)return;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false),n;while(n=w.nextNode()){var p=n.parentNode;if(!p||!p.textContent)continue;if(p.textContent.indexOf("\u00a9")<0&&p.textContent.indexOf("الحقوق محفوظة")<0)continue;if(re.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(re,y)}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();window.addEventListener("load",function(){go();setTimeout(go,1500)})})();</script>
 </body>
   </html>
